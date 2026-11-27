@@ -84,7 +84,7 @@ class TestWrite:
         old["contract_version"] = version
         path = write_series(old)
         write_bible(path, premise_changed(path), APPROVAL)
-        assert read(path)["contract_version"] == "0.7.0"
+        assert read(path)["contract_version"] == "0.8.0"
         assert read(history_path(path, len(old["log"])))["contract_version"] == version
 
     def test_each_write_keeps_the_one_before_under_its_own_number(self, bible_path: Path) -> None:

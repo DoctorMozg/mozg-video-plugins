@@ -188,13 +188,13 @@ class TestVersions:
         document["contract_version"] = version
         assert typed(document).series_id == document["series_id"]
 
-    @pytest.mark.parametrize("version", ["0.8.0", "1.0.0", "0.0.1"])
+    @pytest.mark.parametrize("version", ["0.9.0", "1.0.0", "0.0.1"])
     def test_a_version_the_reader_does_not_know_is_refused(
         self, make_bible: MakeBible, version: str
     ) -> None:
         message = refusal(make_bible({"contract_version": version}))
         assert "contract_version" in message
-        assert "0.7.0" in message
+        assert "0.8.0" in message
 
 
 class TestContinuityAndPlaceViews:

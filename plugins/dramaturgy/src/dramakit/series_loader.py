@@ -79,8 +79,8 @@ LOG = logging.getLogger(__name__)
 _LAPSING_VOICE_MODELS = ("minimax",)
 
 CONTRACT: Final = "series-bible"
-# Before 1.0 the minor leads: 0.2 to 0.7 only added fields, so an older bible is read as it stands.
-READABLE: Final = ((0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6))
+# Before 1.0 the minor leads: 0.2 to 0.8 only added fields, so an older bible is read as it stands.
+READABLE: Final = ((0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7))
 _VERSION: Final = re.compile(r"(?P<major>[0-9]+)\.(?P<minor>[0-9]+)\.(?P<patch>[0-9]+)")
 # A bible with many breaks is mended in rounds; the first three say what is wrong with it.
 _SHOWN_BREAKS: Final = 3

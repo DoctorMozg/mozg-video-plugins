@@ -27,7 +27,7 @@ BIBLE_PLACE: Final = Path("series") / "bible.json"
 SCHEMA_PATH: Final = PLUGIN_ROOT / "data" / "contracts" / "series-bible.schema.json"
 _VERSION: Final = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 # Earlier series whose cast, consent and library fields read as the bundled one's do.
-_ALSO_READ: Final = ("0.6", "0.5", "0.4", "0.3", "0.2", "0.1")
+_ALSO_READ: Final = ("0.7", "0.6", "0.5", "0.4", "0.3", "0.2", "0.1")
 
 
 class ConsentError(FalError):

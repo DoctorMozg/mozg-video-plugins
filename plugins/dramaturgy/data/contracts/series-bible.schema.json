@@ -18,7 +18,7 @@
   "additionalProperties": false,
   "properties": {
     "contract_version": {
-      "const": "0.7.0"
+      "const": "0.8.0"
     },
     "series_id": {
       "$ref": "#/$defs/id"
@@ -1180,6 +1180,24 @@
           "type": "integer",
           "minimum": 1,
           "description": "The open or released episode whose series_delta starts the state the plate shows; the plate waits for the close of that episode, which takes this member off. Absent for a plate of a state the bible has."
+        },
+        "retired": {
+          "type": "object",
+          "required": [
+            "words"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "words": {
+              "$ref": "#/$defs/text",
+              "description": "The owner's words for taking the plate out of use."
+            },
+            "replaced_by": {
+              "$ref": "#/$defs/id",
+              "description": "The plate that takes its place, when one was recorded at the same time."
+            }
+          },
+          "description": "Present when the plate is out of use: the record stays, and no episode takes the plate. Its file may be archived, so a check of files skips it."
         }
       }
     },

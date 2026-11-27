@@ -643,7 +643,7 @@ class TestWhereTheBibleIsFound:
 
 
 class TestABibleThatCannotBeRead:
-    @pytest.mark.parametrize("version", ["0.8.0", "0.10.0", "1.1.0", "0.1", "v0.2.0"])
+    @pytest.mark.parametrize("version", ["0.9.0", "0.10.0", "1.1.0", "0.1", "v0.2.0"])
     def test_a_bible_of_another_series_of_the_contract_stops_every_file_under_it(
         self, series: Path, stop: ConsentStop, version: str
     ) -> None:
@@ -654,8 +654,8 @@ class TestABibleThatCannotBeRead:
 
         assert str(raised.value) == (
             f"the series bible {bible_file} is series-bible '{version}', and falkit reads "
-            "0.1.x, 0.2.x, 0.3.x, 0.4.x, 0.5.x, 0.6.x and 0.7.x; no file under it goes up until "
-            "falkit reads it"
+            "0.1.x, 0.2.x, 0.3.x, 0.4.x, 0.5.x, 0.6.x, 0.7.x and 0.8.x; "
+            "no file under it goes up until falkit reads it"
         )
 
     def test_a_later_patch_of_the_series_is_read(self, series: Path, stop: ConsentStop) -> None:
@@ -694,7 +694,7 @@ class TestABibleThatCannotBeRead:
         assert ConsentStop(series / "footage").problem(photo) is None
 
     def test_the_series_read_is_the_one_of_the_bundled_schema(self) -> None:
-        assert readable_series() == ("0.7", "0.6", "0.5", "0.4", "0.3", "0.2", "0.1")
+        assert readable_series() == ("0.8", "0.7", "0.6", "0.5", "0.4", "0.3", "0.2", "0.1")
 
     @pytest.mark.parametrize(
         ("document", "place"),
@@ -776,12 +776,13 @@ class TestTheUploadCommand:
     def test_an_unreadable_bible_refuses_the_upload(
         self, series: Path, transport: PuttingTransport
     ) -> None:
-        write_bible(series, bible(version="0.8.0"))
+        write_bible(series, bible(version="0.9.0"))
 
         result = self.upload(series, transport)
 
         assert result.status == 3
-        assert "falkit reads 0.1.x, 0.2.x, 0.3.x, 0.4.x, 0.5.x, 0.6.x and 0.7.x" in result.err
+        readable = "0.1.x, 0.2.x, 0.3.x, 0.4.x, 0.5.x, 0.6.x, 0.7.x and 0.8.x"
+        assert f"falkit reads {readable}" in result.err
         assert transport.puts == []
 
 
@@ -829,13 +830,13 @@ class TestThePlanCheck:
     def test_an_unreadable_bible_stops_the_plan_without_ending_the_check(
         self, checker: PlanChecker, series: Path
     ) -> None:
-        write_bible(series, bible(version="0.8.0"))
+        write_bible(series, bible(version="0.9.0"))
         a_file(series / "footage")
         plan = plan_in(series / "footage", holding("shot", image_urls=["@file:photo.jpg"]))
 
         (problem,) = checker.review(plan).plan_problems
 
         assert problem.endswith(
-            "and falkit reads 0.1.x, 0.2.x, 0.3.x, 0.4.x, 0.5.x, 0.6.x and 0.7.x; "
+            "and falkit reads 0.1.x, 0.2.x, 0.3.x, 0.4.x, 0.5.x, 0.6.x, 0.7.x and 0.8.x; "
             "no file under it goes up until falkit reads it"
         )
