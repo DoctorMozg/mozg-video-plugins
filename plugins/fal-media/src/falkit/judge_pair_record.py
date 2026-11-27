@@ -18,6 +18,7 @@ from falkit.judge_questions import ACTING
 from falkit.judge_record import SUFFIX
 from falkit.judge_render import question_document
 from falkit.judge_sheet import SheetQuestion
+from falkit.judge_supersede import plan_supersede, replace_record
 from falkit.ledger_cli_write import Refusal
 from falkit.ledger_export_file import write_new
 from falkit.report_json import to_json
@@ -328,14 +329,26 @@ class PairWritten:
 
 
 def write_pair_record(
-    answer: PairAnswer, verdict: PairVerdict, journal: JournalFactory
+    answer: PairAnswer,
+    verdict: PairVerdict,
+    journal: JournalFactory,
+    supersede: str | None = None,
 ) -> PairWritten:
     """The record file first, so a second record of the joint beside that take is refused before
-    the journal; a pass adds no row, which would outvote a fault at the take's other joint."""
+    the journal unless `supersede` says why; a pass adds no row, which would outvote a fault at
+    the take's other joint."""
     kept = _faulted(answer, verdict)
     joint = answer.sheet.pair.id
     path = pair_record_path(kept.judged.path, joint)
-    write_new(path, to_json(pair_document(answer, verdict)))
+    text = to_json(pair_document(answer, verdict))
+    # The joint's name goes into the file stem so the kept record never takes the take's own
+    # superseded name.
+    stem = path.with_name(path.name.removesuffix(SUFFIX))
+    earlier = plan_supersede(stem, path, supersede)
+    if earlier is None:
+        write_new(path, text)
+    else:
+        replace_record(path, text, earlier)
     LOG.info("wrote %s: %s, faults to the %s take", path.name, verdict.decision, verdict.fault_to)
     entry = kept.judged.entry
     if verdict.decision == "pass" or entry is None:

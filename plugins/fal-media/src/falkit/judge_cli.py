@@ -389,6 +389,16 @@ class JudgeCommand:
         given.add_argument(
             "--answer", type=_path, metavar="FILE", help="record the judge's answer, as JSON"
         )
+        pair.add_argument(
+            FLAG,
+            type=_reason,
+            metavar="REASON",
+            help=(
+                "with --answer, replace the record of the joint beside that take, such as one "
+                "made for a take since drawn again: the earlier record is kept beside it as "
+                "<file>.pair-<joint>.judge.superseded-<n>.json"
+            ),
+        )
         pair.add_argument("--json", action="store_true", help="print JSON")
         pick = actions.add_parser(
             "pick",
@@ -555,7 +565,9 @@ class JudgeCommand:
             )
             return run_ingest(taken, self._stdin, out)
         if args.judge_command == "pair":
-            paired = PairOptions(args.plan, args.join, args.frames, args.json, args.answer)
+            paired = PairOptions(
+                args.plan, args.join, args.frames, args.json, args.answer, args.supersede
+            )
             if paired.answer is not None:
                 return run_pair_answer(self._sources, self._journal, paired, out, err)
             return run_pair_sheet(self._sources, self._journal, paired, out)

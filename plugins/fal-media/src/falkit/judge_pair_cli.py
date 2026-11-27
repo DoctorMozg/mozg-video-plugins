@@ -60,6 +60,8 @@ class PairOptions:
     as_json: bool = False
     # The judge's answer to the sheet; given, it is recorded instead of the sheet being printed.
     answer: Path | None = None
+    # The reason for filing a second record of the joint beside the take; None for a first one.
+    supersede: str | None = None
 
 
 def load_pair(
@@ -247,7 +249,7 @@ def run_pair_answer(
     ctx, pair = load_pair(sources, options.plan, options.join, journal)
     answer = check_pair_answer(_sides(ctx, pair), _read_answer(options.answer))
     decided = _decide(ctx, pair, answer)
-    written = write_pair_record(answer, decided.verdict, journal)
+    written = write_pair_record(answer, decided.verdict, journal, options.supersede)
     if written.journal_fault is not None:
         err.write(f"{PROG}: note: the record is written, but the journal did not take it\n")
     if decided.original is not None and decided.edit is not None:

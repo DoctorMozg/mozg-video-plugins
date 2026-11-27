@@ -100,6 +100,12 @@ def record_beside(file: Path) -> Json:
     return json.loads(text)  # type: ignore[no-any-return]
 
 
+def earlier_of(record: Json) -> Json:
+    side = record["earlier"]
+    assert isinstance(side, dict)
+    return side
+
+
 def own_record(rig: JudgeRig, step: str, tags: object) -> None:
     """The take's own `.judge.json`, as far as the pair decision reads it."""
     file = rig.files[f"{step}#1"]
@@ -164,6 +170,48 @@ class TestThePlanEdit:
             plan_pair_redraw(
                 document, status_for(parsed(document)), step_of(document, "next"), [" "]
             )
+
+
+class TestARecordMadeForOtherTakes:
+    @pytest.fixture
+    def retaken(self, rig: JudgeRig) -> JudgeRig:
+        """The joint judged once, then the earlier take fetched again with other bytes."""
+        assert answer(rig).status == EXIT_OK
+        rig.lay(Laid("shot", kind="video"))
+        rig.keep_scan("shot", CALM, number=2)
+        return rig
+
+    def test_it_is_refused_without_a_reason_and_the_refusal_names_the_flag(
+        self, retaken: JudgeRig
+    ) -> None:
+        done = answer(retaken)
+
+        assert done.status == EXIT_REFUSED
+        assert "already exists and is never replaced" in done.err
+        assert "--supersede REASON" in done.err
+
+    def test_a_reason_keeps_the_old_record_and_files_the_new_one(self, retaken: JudgeRig) -> None:
+        done = answer(retaken, "--supersede", "the earlier take was drawn again")
+
+        assert done.status == EXIT_OK, done.err
+        later = retaken.files["next#1"]
+        kept = later.with_name(f"{later.name}.pair-j1.judge.superseded-1.json")
+        assert earlier_of(json.loads(kept.read_text(encoding="utf-8")))["file"] == "shot-t1.mp4"
+        assert earlier_of(record_beside(later))["file"] == "shot-t2.mp4"
+
+    def test_the_new_record_names_the_bytes_of_the_take_drawn_again(
+        self, retaken: JudgeRig
+    ) -> None:
+        answer(retaken, "--supersede", "the earlier take was drawn again")
+
+        earlier = earlier_of(record_beside(retaken.files["next#1"]))
+        assert earlier["sha256"] == digest_of(retaken.files["shot#2"].read_bytes())
+
+    def test_a_reason_is_refused_where_there_is_no_record_to_replace(self, rig: JudgeRig) -> None:
+        done = answer(rig, "--supersede", "nothing filed yet")
+
+        assert done.status == EXIT_REFUSED
+        assert "nothing to supersede" in done.err
 
 
 class TestWithRedrawsOff:
