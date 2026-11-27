@@ -1,0 +1,330 @@
+{
+  "result_count": 240,
+  "page_count": 12,
+  "page_size": 20,
+  "page": 1,
+  "results": [
+    {
+      "id": "6d6e2841-09cb-4efa-82cf-d1be88572978",
+      "title": "Kalimba Atmosphere",
+      "foreign_landing_url": "https://freesound.org/people/creator/sounds/271291",
+      "url": "https://cdn.freesound.org/previews/271/271291_3986112-hq.mp3",
+      "creator": "Creator 1",
+      "license": "cc0",
+      "license_version": "1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provider": "freesound",
+      "source": "freesound",
+      "category": null,
+      "genres": null,
+      "filesize": 1204195,
+      "filetype": "mp3",
+      "tags": [
+        {
+          "name": "african",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "ambiance",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "ambience",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "ambient",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "atmos",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "atmosphere",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        }
+      ],
+      "alt_files": [
+        {
+          "url": "https://freesound.org/apiv2/sounds/271291/download/",
+          "bit_rate": 0,
+          "filesize": 18634876,
+          "filetype": "wav",
+          "sample_rate": 44100
+        }
+      ],
+      "attribution": "\"Kalimba Atmosphere\" by Creator 1 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "mature": false,
+      "audio_set": null,
+      "duration": 52819,
+      "bit_rate": 128000,
+      "sample_rate": null,
+      "detail_url": "https://api.openverse.org/v1/audio/6d6e2841-09cb-4efa-82cf-d1be88572978/"
+    },
+    {
+      "id": "a406f5a1-f77b-4f73-aa9b-717081a54191",
+      "title": "Revolution Now (Instrumental)",
+      "foreign_landing_url": "https://www.jamendo.com/track/625673",
+      "url": "https://prod-1.storage.jamendo.com/?trackid=625673&format=mp32",
+      "creator": "Creator 2",
+      "license": "by",
+      "license_version": "3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "provider": "jamendo",
+      "source": "jamendo",
+      "category": "music",
+      "genres": [
+        "poprock",
+        "rock"
+      ],
+      "filesize": null,
+      "filetype": "mp32",
+      "tags": [
+        {
+          "name": "electricguitar",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "electroamplified",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "instrumental",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "motivational",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "neutral",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "speed_medium",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        }
+      ],
+      "alt_files": null,
+      "attribution": "\"Revolution Now (Instrumental)\" by Creator 2 is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+      "mature": false,
+      "audio_set": null,
+      "duration": 231000,
+      "bit_rate": null,
+      "sample_rate": null,
+      "detail_url": "https://api.openverse.org/v1/audio/a406f5a1-f77b-4f73-aa9b-717081a54191/"
+    },
+    {
+      "id": "90143f32-d05e-4c79-865e-6bb443fcbe76",
+      "title": "Autopista Pop",
+      "foreign_landing_url": "https://www.jamendo.com/track/1265991",
+      "url": "https://prod-1.storage.jamendo.com/?trackid=1265991&format=mp32",
+      "creator": "Creator 3",
+      "license": "by-sa",
+      "license_version": "3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provider": "jamendo",
+      "source": "jamendo",
+      "category": "music",
+      "genres": [
+        "breakbeat",
+        "electronic",
+        "synthpop"
+      ],
+      "filesize": null,
+      "filetype": "mp32",
+      "tags": [
+        {
+          "name": "happy",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "instrumental",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "sintetizers",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "speed_high",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        }
+      ],
+      "alt_files": null,
+      "attribution": "\"Autopista Pop\" by Creator 3 is licensed under CC BY-SA 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/3.0/.",
+      "mature": false,
+      "audio_set": null,
+      "duration": 333000,
+      "bit_rate": null,
+      "sample_rate": null,
+      "detail_url": "https://api.openverse.org/v1/audio/90143f32-d05e-4c79-865e-6bb443fcbe76/"
+    },
+    {
+      "id": "ac2b5358-9110-4a08-bbf3-d7396b493e8d",
+      "title": "Pop the Champagne REMIX (feat. Lexi Vito)",
+      "foreign_landing_url": "https://www.jamendo.com/track/1756718",
+      "url": "https://prod-1.storage.jamendo.com/?trackid=1756718&format=mp32",
+      "creator": "Creator 4",
+      "license": "by-nd",
+      "license_version": "3.0",
+      "license_url": "https://creativecommons.org/licenses/by-nd/3.0/",
+      "provider": "jamendo",
+      "source": "jamendo",
+      "category": "music",
+      "genres": [
+        "indiepop",
+        "pop",
+        "poprock"
+      ],
+      "filesize": null,
+      "filetype": "mp32",
+      "tags": [
+        {
+          "name": "anthem",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "happy",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "male",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "neutral",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "party",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        },
+        {
+          "name": "speed_medium",
+          "accuracy": null,
+          "unstable__provider": "jamendo"
+        }
+      ],
+      "alt_files": null,
+      "attribution": "\"Pop the Champagne REMIX (feat. Lexi Vito)\" by Creator 4 is licensed under CC BY-ND 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nd/3.0/.",
+      "mature": false,
+      "audio_set": null,
+      "duration": 210000,
+      "bit_rate": null,
+      "sample_rate": null,
+      "detail_url": "https://api.openverse.org/v1/audio/ac2b5358-9110-4a08-bbf3-d7396b493e8d/"
+    },
+    {
+      "id": "35f40e33-fa2d-4982-8d4c-80cfb67ed3dd",
+      "title": "horror effect3",
+      "foreign_landing_url": "https://freesound.org/people/creator/sounds/320581",
+      "url": "https://cdn.freesound.org/previews/320/320581_5137631-hq.mp3",
+      "creator": "Creator 5",
+      "license": "by",
+      "license_version": "4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "provider": "freesound",
+      "source": "freesound",
+      "category": null,
+      "genres": null,
+      "filesize": 277178,
+      "filetype": "mp3",
+      "tags": [
+        {
+          "name": "ambience",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "ambient",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "atmosphere",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "background",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "background-sound",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        },
+        {
+          "name": "cinematic",
+          "accuracy": null,
+          "unstable__provider": "freesound"
+        }
+      ],
+      "alt_files": [
+        {
+          "url": "https://freesound.org/apiv2/sounds/320581/download/",
+          "bit_rate": 0,
+          "filesize": 2166610,
+          "filetype": "wav",
+          "sample_rate": 44100
+        }
+      ],
+      "attribution": "\"horror effect3\" by Creator 5 is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+      "mature": false,
+      "audio_set": null,
+      "duration": 12273,
+      "bit_rate": 128000,
+      "sample_rate": null,
+      "detail_url": "https://api.openverse.org/v1/audio/35f40e33-fa2d-4982-8d4c-80cfb67ed3dd/"
+    },
+    {
+      "id": "b5bdcfde-dd4a-43ec-b299-35816cd46966",
+      "title": "LL-Q1860 (eng)-Speaker-energetics",
+      "foreign_landing_url": "https://commons.wikimedia.org/w/index.php?curid=144096563",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/LL-Q1860_%28eng%29-Speaker-energetics.wav",
+      "creator": "Creator 6",
+      "license": "cc0",
+      "license_version": "1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+      "provider": "wikimedia_audio",
+      "source": "wikimedia_audio",
+      "category": "pronunciation",
+      "genres": null,
+      "filesize": 119852,
+      "filetype": "wav",
+      "tags": [],
+      "alt_files": null,
+      "attribution": "\"LL-Q1860 (eng)-Speaker-energetics\" by Creator 6 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/deed.en/.",
+      "mature": false,
+      "audio_set": null,
+      "duration": 1248,
+      "bit_rate": 768000,
+      "sample_rate": 48000,
+      "detail_url": "https://api.openverse.org/v1/audio/b5bdcfde-dd4a-43ec-b299-35816cd46966/"
+    }
+  ]
+}

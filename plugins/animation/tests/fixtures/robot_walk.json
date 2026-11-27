@@ -1,0 +1,380 @@
+{
+  "scene_version": 2,
+  "size": [
+    960,
+    540
+  ],
+  "fps": 24,
+  "duration_s": 5,
+  "stepping": "twos",
+  "background": "#f4efe6",
+  "parts": [
+    {
+      "id": "ground",
+      "art": "<rect x=\"0\" y=\"0\" width=\"960\" height=\"4\" rx=\"0\" fill=\"#d8cfc0\"/>",
+      "position": [
+        0,
+        440
+      ]
+    },
+    {
+      "id": "title",
+      "art": "<text text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#2d3142\">Cutout rig on twos</text>",
+      "position": [
+        480,
+        70
+      ]
+    },
+    {
+      "id": "caption",
+      "art": "<text text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" fill=\"#4f5d75\">walk cycle \u00b7 blink \u00b7 antenna follow-through \u00b7 squash and stretch</text>",
+      "position": [
+        480,
+        500
+      ]
+    },
+    {
+      "id": "hip",
+      "position": [
+        150,
+        362
+      ]
+    },
+    {
+      "id": "thigh_r",
+      "parent": "hip",
+      "pivot": [
+        5,
+        4
+      ],
+      "z": -2,
+      "art": "<rect x=\"0\" y=\"0\" width=\"10\" height=\"42\" rx=\"5\" fill=\"#3b4256\"/>",
+      "position": [
+        10,
+        0
+      ]
+    },
+    {
+      "id": "shin_r",
+      "parent": "thigh_r",
+      "pivot": [
+        5,
+        2
+      ],
+      "art": "<rect x=\"0\" y=\"0\" width=\"10\" height=\"38\" rx=\"5\" fill=\"#3b4256\"/><rect x=\"0\" y=\"34\" width=\"22\" height=\"8\" rx=\"4\" fill=\"#3b4256\"/>",
+      "position": [
+        5,
+        38
+      ]
+    },
+    {
+      "id": "arm_l",
+      "parent": "body",
+      "pivot": [
+        4,
+        2
+      ],
+      "z": -1,
+      "art": "<rect x=\"0\" y=\"0\" width=\"8\" height=\"46\" rx=\"4\" fill=\"#3b4256\"/>",
+      "position": [
+        14,
+        30
+      ]
+    },
+    {
+      "id": "body",
+      "parent": "hip",
+      "pivot": [
+        40,
+        92
+      ],
+      "art": "<rect x=\"0\" y=\"0\" width=\"80\" height=\"100\" rx=\"18\" fill=\"#4f5d75\"/><rect x=\"18\" y=\"40\" width=\"44\" height=\"26\" rx=\"6\" fill=\"#f4efe6\"/>",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "body",
+      "pivot": [
+        36,
+        62
+      ],
+      "art": "<rect x=\"0\" y=\"0\" width=\"72\" height=\"62\" rx=\"16\" fill=\"#2d3142\"/>",
+      "position": [
+        40,
+        2
+      ]
+    },
+    {
+      "id": "eyes",
+      "parent": "head",
+      "swaps": {
+        "open": "<circle cx=\"-14\" cy=\"0\" r=\"8\" fill=\"#ffffff\"/><circle cx=\"14\" cy=\"0\" r=\"8\" fill=\"#ffffff\"/><circle cx=\"-12\" cy=\"1\" r=\"3.5\" fill=\"#2d3142\"/><circle cx=\"16\" cy=\"1\" r=\"3.5\" fill=\"#2d3142\"/>",
+        "half": "<ellipse cx=\"-14\" cy=\"2\" rx=\"8\" ry=\"3.5\" fill=\"#ffffff\"/><ellipse cx=\"14\" cy=\"2\" rx=\"8\" ry=\"3.5\" fill=\"#ffffff\"/>",
+        "closed": "<rect x=\"-22\" y=\"1\" width=\"16\" height=\"3\" rx=\"1.5\" fill=\"#ffffff\"/><rect x=\"6\" y=\"1\" width=\"16\" height=\"3\" rx=\"1.5\" fill=\"#ffffff\"/>"
+      },
+      "position": [
+        36,
+        30
+      ]
+    },
+    {
+      "id": "antenna",
+      "parent": "head",
+      "pivot": [
+        3,
+        22
+      ],
+      "z": -1,
+      "art": "<rect x=\"0\" y=\"0\" width=\"6\" height=\"24\" rx=\"3\" fill=\"#2d3142\"/>",
+      "position": [
+        36,
+        2
+      ]
+    },
+    {
+      "id": "antenna_tip",
+      "parent": "antenna",
+      "pivot": [
+        3,
+        20
+      ],
+      "art": "<rect x=\"0\" y=\"0\" width=\"6\" height=\"22\" rx=\"3\" fill=\"#2d3142\"/><circle cx=\"3\" cy=\"-2\" r=\"7\" fill=\"#ef8354\"/>",
+      "position": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "arm_r",
+      "parent": "body",
+      "pivot": [
+        4,
+        2
+      ],
+      "art": "<rect x=\"0\" y=\"0\" width=\"8\" height=\"46\" rx=\"4\" fill=\"#5d6b85\"/>",
+      "position": [
+        66,
+        30
+      ]
+    },
+    {
+      "id": "thigh_l",
+      "parent": "hip",
+      "pivot": [
+        5,
+        4
+      ],
+      "art": "<rect x=\"0\" y=\"0\" width=\"10\" height=\"42\" rx=\"5\" fill=\"#5d6b85\"/>",
+      "position": [
+        -10,
+        0
+      ]
+    },
+    {
+      "id": "shin_l",
+      "parent": "thigh_l",
+      "pivot": [
+        5,
+        2
+      ],
+      "art": "<rect x=\"0\" y=\"0\" width=\"10\" height=\"38\" rx=\"5\" fill=\"#5d6b85\"/><rect x=\"0\" y=\"34\" width=\"22\" height=\"8\" rx=\"4\" fill=\"#5d6b85\"/>",
+      "position": [
+        5,
+        38
+      ]
+    },
+    {
+      "id": "ball",
+      "pivot": [
+        0,
+        30
+      ],
+      "art": "<circle cx=\"0\" cy=\"0\" r=\"30\" fill=\"#ef8354\"/>",
+      "position": [
+        790,
+        440
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "part": "antenna",
+      "prop": "rotate",
+      "follow": {
+        "part": "thigh_l",
+        "lag_s": 0.08,
+        "gain": 0.35
+      }
+    },
+    {
+      "part": "antenna_tip",
+      "prop": "rotate",
+      "follow": {
+        "part": "antenna",
+        "lag_s": 0.08,
+        "gain": 0.9
+      }
+    }
+  ],
+  "actions": [
+    {
+      "do": "walk",
+      "period_s": 1.0,
+      "bob": 4,
+      "parts": {
+        "hip": "hip",
+        "thigh_l": "thigh_l",
+        "shin_l": "shin_l",
+        "thigh_r": "thigh_r",
+        "shin_r": "shin_r",
+        "arm_l": "arm_l",
+        "arm_r": "arm_r"
+      }
+    },
+    {
+      "do": "move",
+      "part": "hip",
+      "prop": "x",
+      "from": 150.0,
+      "to": 650.0,
+      "start": 0,
+      "end": 5,
+      "settle": "linear"
+    },
+    {
+      "do": "blink",
+      "part": "eyes",
+      "seed": 3,
+      "mean_s": 1.6,
+      "spread_s": 0.6
+    },
+    {
+      "do": "idle",
+      "part": "body",
+      "period_s": 1.0,
+      "amount": 0.02
+    },
+    {
+      "do": "move",
+      "part": "title",
+      "prop": "opacity",
+      "from": 0,
+      "to": 1,
+      "start": 0,
+      "end": 0.6
+    },
+    {
+      "do": "move",
+      "part": "caption",
+      "prop": "opacity",
+      "from": 0,
+      "to": 1,
+      "start": 0.4,
+      "end": 1.0
+    },
+    {
+      "do": "move",
+      "part": "ball",
+      "prop": "y",
+      "from": 270.0,
+      "to": 440.0,
+      "start": 0.208333,
+      "end": 0.666667,
+      "settle": "cubic-in"
+    },
+    {
+      "do": "move",
+      "part": "ball",
+      "prop": "y",
+      "to": 270.0,
+      "start": 0.708333,
+      "end": 1.166667,
+      "settle": "cubic-out"
+    },
+    {
+      "do": "squash",
+      "part": "ball",
+      "t": 0.666667,
+      "amount": 0.35,
+      "frames": 2
+    },
+    {
+      "do": "move",
+      "part": "ball",
+      "prop": "y",
+      "to": 440.0,
+      "start": 1.208333,
+      "end": 1.666667,
+      "settle": "cubic-in"
+    },
+    {
+      "do": "move",
+      "part": "ball",
+      "prop": "y",
+      "to": 295.0,
+      "start": 1.708333,
+      "end": 2.166667,
+      "settle": "cubic-out"
+    },
+    {
+      "do": "squash",
+      "part": "ball",
+      "t": 1.666667,
+      "amount": 0.35,
+      "frames": 2
+    },
+    {
+      "do": "move",
+      "part": "ball",
+      "prop": "y",
+      "to": 440.0,
+      "start": 2.208333,
+      "end": 2.666667,
+      "settle": "cubic-in"
+    },
+    {
+      "do": "move",
+      "part": "ball",
+      "prop": "y",
+      "to": 320.0,
+      "start": 2.708333,
+      "end": 3.166667,
+      "settle": "cubic-out"
+    },
+    {
+      "do": "squash",
+      "part": "ball",
+      "t": 2.666667,
+      "amount": 0.35,
+      "frames": 2
+    },
+    {
+      "do": "move",
+      "part": "ball",
+      "prop": "y",
+      "to": 440.0,
+      "start": 3.208333,
+      "end": 3.666667,
+      "settle": "cubic-in"
+    },
+    {
+      "do": "move",
+      "part": "ball",
+      "prop": "y",
+      "to": 345.0,
+      "start": 3.708333,
+      "end": 4.166667,
+      "settle": "cubic-out"
+    },
+    {
+      "do": "squash",
+      "part": "ball",
+      "t": 3.666667,
+      "amount": 0.35,
+      "frames": 2
+    }
+  ]
+}

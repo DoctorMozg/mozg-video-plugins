@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: ff-montage-positive-3
+description: "Other language, talking clip."
+tags: [ff-montage, positive]
+runs: 3
+execution:
+  prompt: >-
+    Сделай вертикальный ролик из моего длинного видео с разговором: выбери удачные места и добавь субтитры прямо в картинку.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ff-montage"'

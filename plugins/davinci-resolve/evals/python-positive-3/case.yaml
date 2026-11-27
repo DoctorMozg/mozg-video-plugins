@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: python-positive-3
+description: "Freeze behind a dialog: the hang symptom without the word dialog."
+tags: [resolve-python, positive]
+runs: 3
+execution:
+  prompt: >-
+    Ever since my last script, every call into Resolve just hangs with no error, and the
+    window looks stuck. What should I do?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-python"'

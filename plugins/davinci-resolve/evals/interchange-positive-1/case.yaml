@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: interchange-positive-1
+description: "EDL export and its losses."
+tags: [resolve-interchange, positive]
+runs: 3
+execution:
+  prompt: >-
+    Export my Resolve timeline as an EDL for the client's editor, and tell me what the
+    EDL will lose compared with the original cut.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-interchange"'

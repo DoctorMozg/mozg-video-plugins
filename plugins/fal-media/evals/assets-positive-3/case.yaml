@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: assets-positive-3
+description: "An upload of a local picture, and what the upload exposes."
+tags: [fal-assets, positive]
+runs: 3
+execution:
+  prompt: >-
+    Upload this photo of my kitchen to fal so a video clip can use it as a reference.
+    Who will be able to see it once it is up there?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-assets"'

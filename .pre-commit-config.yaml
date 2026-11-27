@@ -1,0 +1,50 @@
+default_install_hook_types: [pre-commit, commit-msg]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: pretty-format-json
+        args: [--autofix, --indent, "2", --no-sort-keys]
+      # Vendored three.js and three-mesh-bvh are pinned by sha256 as published; a whitespace fix
+      # would break the pin.
+      - id: end-of-file-fixer
+        exclude: ^(contracts/three(-mesh-bvh)?|plugins/[^/]+/data/vendor/three(-mesh-bvh)?)/
+      - id: trailing-whitespace
+        exclude: ^(contracts/three(-mesh-bvh)?|plugins/[^/]+/data/vendor/three(-mesh-bvh)?)/
+      - id: check-merge-conflict
+  - repo: https://github.com/executablebooks/mdformat
+    rev: 0.7.21
+    hooks:
+      - id: mdformat
+        # render_traps.py writes these files and a test compares them byte for byte.
+        exclude: ^plugins/[^/]+/skills/[^/]+/references/traps\.md$
+        additional_dependencies:
+          - mdformat-gfm
+          - mdformat-frontmatter
+          - mdformat-tables
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0.1
+    hooks:
+      - id: shellcheck
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.11.0-1
+    hooks:
+      - id: shfmt
+        args: [-i, "2", -ci]
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format --check
+        language: system
+        types: [python]
+      - id: commit-message
+        name: commit message rules
+        entry: python3 tools/check_commit_msg.py
+        language: system
+        stages: [commit-msg]

@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: deliver-negative-1
+description: "Near-miss: making the master itself belongs to resolve-render."
+tags: [resolve-deliver, negative]
+runs: 3
+execution:
+  prompt: >-
+    Set up the render of my vertical cut in Resolve as a ProRes 422 HQ master at 1080x1920
+    and 30 fps with 24-bit sound, then start it.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-deliver"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-render"'

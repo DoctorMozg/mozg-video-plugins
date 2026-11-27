@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: render-positive-3
+description: "Formats and codecs question."
+tags: [resolve-render, positive]
+runs: 3
+execution:
+  prompt: >-
+    Which codecs can Resolve render to on this machine, and can it put AAC sound in an
+    MP4?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-render"'

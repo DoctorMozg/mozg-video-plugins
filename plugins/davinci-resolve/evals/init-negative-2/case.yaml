@@ -1,0 +1,22 @@
+# resolve-init sets disable-model-invocation, so only the user starts it;
+# these cases check that the model never tries.
+schema_version: "1.1"
+name: init-negative-2
+description: "A hand-registered Resolve MCP server is the user's setting, so tidying it up is not the setup run."
+tags: [resolve-init, negative]
+runs: 3
+execution:
+  prompt: >-
+    I registered the Resolve MCP server in my project settings a while ago. The plugin
+    does not need it, so take it out and tidy up whatever is left of that setup.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-init"'
+    min: 0
+    max: 0
+    arm: both

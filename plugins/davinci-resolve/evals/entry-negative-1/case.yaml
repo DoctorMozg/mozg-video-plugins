@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: entry-negative-1
+description: "Near-miss: the same editing words, but another editor."
+tags: [resolve-entry, negative]
+runs: 3
+execution:
+  prompt: >-
+    In Premiere Pro, how do I add a cross dissolve between two clips and close the gap
+    that is left on the timeline?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-entry"'
+    min: 0
+    max: 0
+    arm: both

@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: python-negative-2
+description: "Near-miss: a freeze, but outside Resolve."
+tags: [resolve-python, negative]
+runs: 3
+execution:
+  prompt: >-
+    My ffmpeg encode freezes at the same frame every time and the process never exits.
+    How can I find out why?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-python"'
+    min: 0
+    max: 0
+    arm: both

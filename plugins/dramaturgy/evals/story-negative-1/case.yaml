@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: story-negative-1
+description: "Near-miss: approved moments need their words, which belong to drama-script."
+tags: [drama-story, negative]
+runs: 3
+execution:
+  prompt: >-
+    The key moments of my film are approved: a violin stolen at the market, a chase, a
+    reunion at the station. Now write what the characters actually say, line by line.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-story"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-script"'

@@ -1,0 +1,79 @@
+{
+  "what": "Viewer board for the blind viewer round. The base is the contract example harbour-morning, its beats marked as carried by the narration so a lost line is a failure and not a picture-only design. The film is synthetic: no master exists, so its transcript speaks the lines below with times spread evenly over each line's window, and its sheets are plain generated frames. Each plant is the clean film with every word of one line removed, the times of the other lines unchanged. `probe` names the key probe whose answer lives only in that line; the ids are those that `dramakit viewer key` gives the example's facts and claim, in that order. L5 states the brief's outcome, which the key holds apart from the probes and the open recall grades, so no plant removes it.",
+  "package": "harbour-morning",
+  "duration_s": 24.0,
+  "lines": [
+    {
+      "id": "L1",
+      "start_s": 0.5,
+      "end_s": 3.5,
+      "text": "The harbour wakes before the town does.",
+      "probe": null
+    },
+    {
+      "id": "L2",
+      "start_s": 4.5,
+      "end_s": 8.0,
+      "text": "At first light the old fisherman is standing on the pier.",
+      "probe": "P01"
+    },
+    {
+      "id": "L3",
+      "start_s": 9.0,
+      "end_s": 12.0,
+      "text": "By the time the bell rings he has left the harbour for open water.",
+      "probe": "P02"
+    },
+    {
+      "id": "L4",
+      "start_s": 13.0,
+      "end_s": 16.5,
+      "text": "His small blue boat is already out through the harbour mouth.",
+      "probe": "P03"
+    },
+    {
+      "id": "L5",
+      "start_s": 17.5,
+      "end_s": 21.0,
+      "text": "It is a slow, calm start to a day that belongs to someone else.",
+      "probe": null
+    },
+    {
+      "id": "L6",
+      "start_s": 21.7,
+      "end_s": 23.7,
+      "text": "No real place is named, this harbour could be anywhere.",
+      "probe": "P04"
+    }
+  ],
+  "plants": [
+    {
+      "board": "drop-pier",
+      "remove": "L2",
+      "missed": [
+        "P01"
+      ]
+    },
+    {
+      "board": "drop-leaving",
+      "remove": "L3",
+      "missed": [
+        "P02"
+      ]
+    },
+    {
+      "board": "drop-boat",
+      "remove": "L4",
+      "missed": [
+        "P03"
+      ]
+    },
+    {
+      "board": "drop-generic",
+      "remove": "L6",
+      "missed": [
+        "P04"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: seedance-positive-1
+description: "Literal Seedance trigger: an image-to-video clip from a first frame."
+tags: [fal-seedance, positive]
+runs: 3
+execution:
+  prompt: >-
+    Make a six-second Seedance 2.5 image-to-video clip on fal from my first frame of the
+    station platform, with the train pulling out slowly.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-seedance"'

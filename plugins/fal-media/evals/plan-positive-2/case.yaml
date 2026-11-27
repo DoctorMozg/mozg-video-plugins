@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: plan-positive-2
+description: "A price question before anything is made, with neither fal nor the plan named."
+tags: [fal-plan, positive]
+runs: 3
+execution:
+  prompt: >-
+    Before anything gets generated, how much will these twelve clips and four reference
+    stills cost, and does that fit inside my budget?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-plan"'

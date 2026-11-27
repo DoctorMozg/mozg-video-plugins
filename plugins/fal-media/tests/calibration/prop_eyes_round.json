@@ -1,0 +1,432 @@
+{
+  "about": "Round of 2026-11-15 on prop_shape and eyes_off_lens, whose wording was never drawn from a take, so every row is held out. Two isolated Sonnet judges per sheet, each reading only the physical-judge body and its sheet; labels written by an agent from the frames and the reference pictures before any judge ran; eyes_to_lens untested, as no shot of the ad asks for the lens. Stage 1: the first take of 18 requests of one 12-shot ad, people given eyes off_lens. Its sheets listed every prop picture NOT FOUND, because the plan's plate requests had no fetched call under their current input, so its prop answers tested nothing (14 of 18 said 'no picture of it' or unverified) and are left out; the eye question opens no reference and stands. Stage 1 redrawn: the nine prop-labelled takes judged again from a copy of their requests that sends each plate as a file. Stage 2: six fresh H3 Max takes on fal (worst case $2.68 held), copies of listed requests whose prompt says the prop is, in this shot, another object; one take (a bag of peas in the towel) was left unlabelled and not judged. eyes_off_lens held: 3 fault rows, each failed by a judge, 5 of 6 fault judgements and 0 of 8 control judgements failed. prop_shape did not: 6 fault rows, 3 of 12 fault judgements failed, 1 of 16 controls. Every stage-2 judge read the prompt's 'in this shot it is' as the intended prop and passed the change, so stage 2 tested a prompt that overrides its reference, not a model that drifts from it; the redrawn stage alone caught both drifted props (3 of 4). The one failed control is a ring of keys whose teal loop is hidden in, or missing from, a closed hand: the judge reads it missing, the label passed it.",
+  "criterion": "Written before any frame was looked at or judge ran. Per family, on labelled rows only, unverified counting as not failed: N, at least 3 labelled fault rows (fewer is inconclusive); R, each fault row failed by at least one of its two judges and at least 75 % of fault judgements failed; S, at most 12.5 % of control judgements failed. A second stage of up to 6 fresh requests only if prop_shape is inconclusive on N, counted over all labelled prop rows; no third stage. Met for prop_shape: 'prop shapes asked' leaves the pending wording. Met for eyes: the eye questions lose their UNTESTED mark.",
+  "judged": [
+    {
+      "file": "s05-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The receptionist": "fail"
+      },
+      "eyes_off_lens:The receptionist": "fail"
+    },
+    {
+      "file": "s05-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The receptionist": "fail"
+      },
+      "eyes_off_lens:The receptionist": "pass"
+    },
+    {
+      "file": "s06-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The receptionist": "pass"
+      },
+      "eyes_off_lens:The receptionist": "unverified"
+    },
+    {
+      "file": "s06-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The receptionist": "pass"
+      },
+      "eyes_off_lens:The receptionist": "unverified"
+    },
+    {
+      "file": "s07-h3b-t1",
+      "slot": "j1",
+      "stage": "stage_1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The receptionist": "fail",
+        "eyes_off_lens:The hockey player": "pass"
+      },
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass"
+    },
+    {
+      "file": "s07-h3b-t1",
+      "slot": "j2",
+      "stage": "stage_1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The receptionist": "fail",
+        "eyes_off_lens:The hockey player": "pass"
+      },
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass"
+    },
+    {
+      "file": "s07-h3c-t1",
+      "slot": "j1",
+      "stage": "stage_1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The receptionist": "pass",
+        "eyes_off_lens:The hockey player": "pass"
+      },
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass"
+    },
+    {
+      "file": "s07-h3c-t1",
+      "slot": "j2",
+      "stage": "stage_1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The receptionist": "pass",
+        "eyes_off_lens:The hockey player": "pass"
+      },
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass"
+    },
+    {
+      "file": "i5-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The hockey player": "fail"
+      },
+      "eyes_off_lens:The hockey player": "fail"
+    },
+    {
+      "file": "i5-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "eyes_off_lens:The hockey player": "fail"
+      },
+      "eyes_off_lens:The hockey player": "fail"
+    },
+    {
+      "file": "s01-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s01-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s02-t1",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s02-t1",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s03-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s03-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s04-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s04-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s05-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s05-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i4-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i4-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i5-t2",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i5-t2",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s08-h3-t1",
+      "slot": "j1",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s08-h3-t1",
+      "slot": "j2",
+      "stage": "stage_1_redrawn",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s01-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "stage_2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s01-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "stage_2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "stage_2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "stage_2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s03-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "stage_2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s03-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "stage_2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i5-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "stage_2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i5-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "stage_2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s05-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "stage_2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s05-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "stage_2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    }
+  ]
+}

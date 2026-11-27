@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: seedance-negative-2
+description: "Near-miss: a singer lip-syncing the user's own song belongs to fal-h3, which pins the soundtrack."
+tags: [fal-seedance, negative]
+runs: 3
+execution:
+  prompt: >-
+    Make the singer lip-sync my song on fal: the first chorus, about twelve seconds,
+    sung over my own recording.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-seedance"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-h3"'

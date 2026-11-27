@@ -1,0 +1,705 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queue OpenAPI for fal-ai/sam-3/3d-objects",
+    "version": "1.0.0",
+    "description": "The OpenAPI schema for the fal-ai/sam-3/3d-objects queue.",
+    "x-fal-metadata": {
+      "endpointId": "fal-ai/sam-3/3d-objects",
+      "category": "image-to-3d",
+      "thumbnailUrl": "https://v3b.fal.media/files/b/0a84bb3e/wqkR8Gs7K2y82b7XDaNLt_4c480ee51bf94761b8f769d5b27a1921.jpg",
+      "playgroundUrl": "https://fal.ai/models/fal-ai/sam-3/3d-objects",
+      "documentationUrl": "https://fal.ai/models/fal-ai/sam-3/3d-objects/api",
+      "about": "Reconstruct one or more 3D objects from image and masks."
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Fal Key"
+      }
+    },
+    "schemas": {
+      "QueueStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The request id."
+          },
+          "response_url": {
+            "type": "string",
+            "description": "The response url."
+          },
+          "status_url": {
+            "type": "string",
+            "description": "The status url."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "The cancel url."
+          },
+          "logs": {
+            "type": "object",
+            "description": "The logs.",
+            "additionalProperties": true
+          },
+          "metrics": {
+            "type": "object",
+            "description": "The metrics.",
+            "additionalProperties": true
+          },
+          "queue_position": {
+            "type": "integer",
+            "description": "The queue position."
+          }
+        },
+        "required": [
+          "status",
+          "request_id"
+        ]
+      },
+      "Sam33dObjectsInput": {
+        "required": [
+          "image_url"
+        ],
+        "properties": {
+          "pointmap_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pointmap Url",
+            "description": "Optional URL to external pointmap/depth data (NPY or NPZ format) for improved 3D reconstruction depth estimation"
+          },
+          "detection_threshold": {
+            "anyOf": [
+              {
+                "minimum": 0.1,
+                "type": "number",
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detection Threshold",
+            "description": "Detection confidence threshold (0.1-1.0). Lower = more detections but less precise. If not set, uses the model's default."
+          },
+          "point_prompts": {
+            "type": "array",
+            "title": "Point Prompts",
+            "description": "Point prompts for auto-segmentation when no masks provided",
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PointPromptBase"
+            }
+          },
+          "box_prompts": {
+            "type": "array",
+            "title": "Box Prompts",
+            "description": "Box prompts for auto-segmentation when no masks provided. Multiple boxes supported - each produces a separate object mask for 3D reconstruction.",
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/BoxPromptBase"
+            }
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "title": "Enable Safety Checker",
+            "default": true
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "description": "Random seed for reproducibility"
+          },
+          "export_textured_glb": {
+            "type": "boolean",
+            "title": "Export Textured Glb",
+            "description": "If True, exports GLB with baked texture and UVs instead of vertex colors.",
+            "default": false
+          },
+          "mask_urls": {
+            "type": "array",
+            "title": "Mask Urls",
+            "description": "Optional list of mask URLs (one per object). If not provided, use prompt/point_prompts/box_prompts to auto-segment, or entire image will be used.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt",
+            "description": "Text prompt for auto-segmentation when no masks provided (e.g., 'chair', 'lamp')",
+            "default": "car"
+          },
+          "image_url": {
+            "examples": [
+              "https://v3b.fal.media/files/b/0a8439e5/TyAmfW5w_sqRXRzWVBGsW_car.jpeg"
+            ],
+            "type": "string",
+            "title": "Image Url",
+            "description": "URL of the image to reconstruct in 3D"
+          }
+        },
+        "title": "SAM3DObjectInput",
+        "type": "object",
+        "x-fal-order-properties": [
+          "enable_safety_checker",
+          "image_url",
+          "mask_urls",
+          "prompt",
+          "point_prompts",
+          "box_prompts",
+          "seed",
+          "pointmap_url",
+          "detection_threshold",
+          "export_textured_glb"
+        ]
+      },
+      "Sam33dObjectsOutput": {
+        "required": [
+          "gaussian_splat",
+          "metadata"
+        ],
+        "properties": {
+          "gaussian_splat": {
+            "$ref": "#/components/schemas/File",
+            "description": "Gaussian splat file (.ply) - combined scene splat for multi-object, single splat otherwise"
+          },
+          "individual_glbs": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/File"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Individual Glbs",
+            "description": "Individual GLB mesh files per object (only for multi-object scenes)"
+          },
+          "individual_splats": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/File"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Individual Splats",
+            "description": "Individual Gaussian splat files per object (only for multi-object scenes)"
+          },
+          "model_glb": {
+            "$ref": "#/components/schemas/File",
+            "description": "3D mesh in GLB format - combined scene for multi-object, single mesh otherwise",
+            "default": "https://v3b.fal.media/files/b/0a8439e7/mqHMt17hzqDaqVMF7q0dB_combined_scene.glb"
+          },
+          "artifacts_zip": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Zip bundle containing all artifacts and metadata"
+          },
+          "metadata": {
+            "type": "array",
+            "title": "Metadata",
+            "description": "Per-object metadata (rotation/translation/scale)",
+            "items": {
+              "$ref": "#/components/schemas/SAM3DObjectMetadata"
+            }
+          }
+        },
+        "title": "SAM3DObjectOutput",
+        "type": "object",
+        "x-fal-order-properties": [
+          "gaussian_splat",
+          "model_glb",
+          "metadata",
+          "individual_splats",
+          "individual_glbs",
+          "artifacts_zip"
+        ]
+      },
+      "PointPromptBase": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  1
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label",
+            "description": "1 for foreground, 0 for background"
+          },
+          "object_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Object Id",
+            "description": "Optional object identifier. Prompts sharing an object id refine the same object. When a text prompt is also given, the id selects which detected object the points refine."
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X",
+            "description": "X Coordinate of the prompt"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y",
+            "description": "Y Coordinate of the prompt"
+          }
+        },
+        "title": "PointPromptBase",
+        "type": "object",
+        "x-fal-order-properties": [
+          "x",
+          "y",
+          "label",
+          "object_id"
+        ]
+      },
+      "BoxPromptBase": {
+        "properties": {
+          "y_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y Min",
+            "description": "Y Min Coordinate of the box"
+          },
+          "object_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Object Id",
+            "description": "Optional object identifier. Boxes sharing an object id refine the same object."
+          },
+          "x_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X Min",
+            "description": "X Min Coordinate of the box"
+          },
+          "y_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y Max",
+            "description": "Y Max Coordinate of the box"
+          },
+          "x_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X Max",
+            "description": "X Max Coordinate of the box"
+          }
+        },
+        "title": "BoxPromptBase",
+        "type": "object",
+        "x-fal-order-properties": [
+          "x_min",
+          "y_min",
+          "x_max",
+          "y_max",
+          "object_id"
+        ]
+      },
+      "File": {
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "file_size": {
+            "examples": [
+              4404019
+            ],
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Size",
+            "description": "The size of the file in bytes."
+          },
+          "file_name": {
+            "examples": [
+              "z9RV14K95DvU.png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Name",
+            "description": "The name of the file. It will be auto-generated if not provided."
+          },
+          "content_type": {
+            "examples": [
+              "image/png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Type",
+            "description": "The mime type of the file."
+          },
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "The URL where the file can be downloaded from."
+          }
+        },
+        "title": "File",
+        "type": "object",
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size"
+        ]
+      },
+      "SAM3DObjectMetadata": {
+        "required": [
+          "object_index"
+        ],
+        "properties": {
+          "scale": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scale",
+            "description": "Scale factors [sx, sy, sz]"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation",
+            "description": "Translation [tx, ty, tz]"
+          },
+          "rotation": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rotation",
+            "description": "Rotation quaternion [x, y, z, w]"
+          },
+          "object_index": {
+            "type": "integer",
+            "title": "Object Index",
+            "description": "Index of the object in the scene"
+          },
+          "camera_pose": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Camera Pose",
+            "description": "Camera pose matrix"
+          }
+        },
+        "type": "object",
+        "title": "SAM3DObjectMetadata",
+        "description": "Per-object metadata for 3D reconstruction.",
+        "x-fal-order-properties": [
+          "object_index",
+          "scale",
+          "rotation",
+          "translation",
+          "camera_pose"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/fal-ai/sam-3/3d-objects/requests/{request_id}/status": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          },
+          {
+            "name": "logs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": "Whether to include logs (`1`) in the response or not (`0`)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/sam-3/3d-objects/requests/{request_id}/cancel": {
+      "put": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request was cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the request was cancelled successfully."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/sam-3/3d-objects": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sam33dObjectsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/sam-3/3d-objects/requests/{request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result of the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sam33dObjectsOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://queue.fal.run"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ]
+}

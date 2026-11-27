@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: interchange-negative-1
+description: "Near-miss: tracks belong to resolve-timeline."
+tags: [resolve-interchange, negative]
+runs: 3
+execution:
+  prompt: >-
+    Add a second video track to my Resolve timeline and move the overlay clip up onto
+    it.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-interchange"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-timeline"'

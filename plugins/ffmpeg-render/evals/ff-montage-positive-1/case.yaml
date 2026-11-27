@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: ff-montage-positive-1
+description: "Best moments from a long recording."
+tags: [ff-montage, positive]
+runs: 3
+execution:
+  prompt: >-
+    I filmed a two hour hike on my phone. Find the best moments and cut them into a vertical reel for Reels.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ff-montage"'

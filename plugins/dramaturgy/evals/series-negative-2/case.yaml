@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: series-negative-2
+description: "Near-miss: judging a script against what came before belongs to drama-review."
+tags: [drama-series, negative]
+runs: 3
+execution:
+  prompt: >-
+    Here is the script of my fourth episode. Critique it for contradictions with the earlier episodes, such as a character speaking after the story already said they were gone.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-series"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-review"'

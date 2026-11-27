@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: colour-positive-2
+description: "LUT on every clip with a way back."
+tags: [resolve-colour, positive]
+runs: 3
+execution:
+  prompt: >-
+    Apply a warm .cube LUT to every clip on my Resolve timeline, but keep the original
+    grade so I can go back to it.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-colour"'

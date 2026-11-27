@@ -1,0 +1,238 @@
+{
+  "contract_version": "0.7.0",
+  "series_id": "pull-up-hundred",
+  "title": "One Hundred Days of Pull-ups",
+  "kind": "footage",
+  "language": "en",
+  "premise": "One person films a short training clip every day for a hundred days, one more pull-up each week.",
+  "endgame": "Day 100: twenty clean pull-ups.",
+  "format": {
+    "runtime_band": {
+      "min_s": 30,
+      "max_s": 60
+    },
+    "family": "social",
+    "structure_template": "recap@1",
+    "platform": "instagram_reels",
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "loudness_target": {
+      "integrated_lufs": -14,
+      "true_peak_dbtp": -1
+    }
+  },
+  "style": {
+    "style_line": "Handheld phone footage in a home gym, warm grade, bold day counter on screen."
+  },
+  "rules": [
+    {
+      "id": "real-count",
+      "text": "The counter shows the real day of the challenge; a missed day is said, never hidden."
+    }
+  ],
+  "cast": [
+    {
+      "id": "athlete",
+      "name": "the athlete",
+      "role": "the person on the challenge",
+      "identity_anchors": {
+        "outfit": "a black training shirt and grey shorts"
+      },
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ],
+      "person": {
+        "consent": {
+          "words": "Yes, use my clips and make plates of me for this series.",
+          "recorded_at": "2026-11-01T18:00:00Z",
+          "scope": "plates and takes of this series"
+        },
+        "sources": [
+          {
+            "file": "../footage/day-001/clip-01.mp4",
+            "sha256": "a1d0d37d44d59d1e64dbeec3f4a8f77eae9d20db89ebb5444cacdbdeb4ab43a9"
+          }
+        ]
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "home-gym",
+      "name": "the home gym",
+      "spec": "a garage gym with a pull-up bar and rubber mats",
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "library": {
+    "plates": [
+      {
+        "id": "athlete-base-front",
+        "subject": "athlete",
+        "state": "base",
+        "view": "front",
+        "file": "../library/plates/athlete/base/front.png",
+        "sha256": "10460161164be914817c340760e4d397002644823550eeca811e1bb496cff808",
+        "made_by": "the user"
+      }
+    ],
+    "intro": {
+      "file": "../library/look/intro.mov",
+      "sha256": "ee26a41584dada8f8468dca3d124795b7623fa2677a78d5493dccef32d884e68",
+      "length_s": 1.5,
+      "made_by": "the user"
+    },
+    "voices": [
+      {
+        "id": "athlete-voice",
+        "character": "athlete",
+        "profile": "qwen3_tts",
+        "origin": "cloned",
+        "embedding": {
+          "file": "../library/voices/athlete.safetensors",
+          "sha256": "d3e47bca49a9d5c8d28060b19fc4d5e07c6c829304b5c6d7e8f90a1b2c3d4e5f"
+        },
+        "reference_line": {
+          "file": "../library/voices/athlete-line.wav",
+          "sha256": "e4f58cdb5ab0e6d9e39171c2a0d5e6f18d7d93a415c6d7e8f90a1b2c3d4e5f60"
+        },
+        "made_by": "the athlete's recording, with their consent on file"
+      }
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Day 1",
+      "status": "closed",
+      "story_time": {
+        "start": {
+          "day": 1
+        },
+        "end": {
+          "day": 1
+        }
+      },
+      "folder": "../episodes/e01-day-001",
+      "package": {
+        "file": "../episodes/e01-day-001/drama/package.json",
+        "sha256": "bfa341a3c3d2dbd1f346b44093f9952bfd42435769f8a709dd0ffae733a8cd63"
+      }
+    },
+    {
+      "number": 2,
+      "title": "Day 8",
+      "status": "closed",
+      "story_time": {
+        "start": {
+          "day": 8
+        },
+        "end": {
+          "day": 8
+        }
+      },
+      "folder": "../episodes/e02-day-008",
+      "package": {
+        "file": "../episodes/e02-day-008/drama/package.json",
+        "sha256": "db63abd4b6243aaec197f9ecefb9e6e833b1d944c82cf058d608345f7db94d8f"
+      }
+    },
+    {
+      "number": 3,
+      "title": "Day 15",
+      "status": "open",
+      "story_time": {
+        "start": {
+          "day": 15
+        },
+        "end": {
+          "day": 15
+        }
+      },
+      "folder": "../episodes/e03-day-015"
+    }
+  ],
+  "facts": [
+    {
+      "id": "count-day-1",
+      "subject": "the athlete",
+      "subject_id": "athlete",
+      "kind": "counter",
+      "value": "Day 1: five pull-ups.",
+      "count": 5,
+      "story_time": {
+        "day": 1
+      },
+      "source": "episode",
+      "episode": 1
+    },
+    {
+      "id": "count-day-8",
+      "subject": "the athlete",
+      "subject_id": "athlete",
+      "kind": "counter",
+      "value": "Day 8: six pull-ups.",
+      "count": 6,
+      "story_time": {
+        "day": 8
+      },
+      "source": "episode",
+      "episode": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "first-set",
+      "episode": 1,
+      "story_time": {
+        "day": 1
+      },
+      "summary": "The first set: five pull-ups.",
+      "facts": [
+        "count-day-1"
+      ]
+    },
+    {
+      "id": "first-gain",
+      "episode": 2,
+      "story_time": {
+        "day": 8
+      },
+      "summary": "One more than the week before.",
+      "facts": [
+        "count-day-8"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-01T18:05:00Z",
+      "command": "dramakit series init pull-up-hundred --from draft.json",
+      "words": "Start it, the consent is above."
+    },
+    {
+      "at": "2026-11-02T20:00:00Z",
+      "command": "dramakit series close 1",
+      "words": "Day 1 is fine."
+    },
+    {
+      "at": "2026-11-09T20:00:00Z",
+      "command": "dramakit series close 2",
+      "words": "Close day 8."
+    }
+  ]
+}

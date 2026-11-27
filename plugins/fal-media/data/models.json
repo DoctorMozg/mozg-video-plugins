@@ -1,0 +1,2713 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "models": {
+    "seedance-2.5": {
+      "kind": "video",
+      "pricing": "seedance",
+      "endpoints": {
+        "bytedance/seedance-2.5/text-to-video": {
+          "sync_ok": false
+        },
+        "bytedance/seedance-2.5/image-to-video": {
+          "sync_ok": false
+        },
+        "bytedance/seedance-2.5/reference-to-video": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second.480p": {
+          "value": 0.2205,
+          "unit": "usd per generated second",
+          "population": "480p output, per generated second, audio on or off, the vendor figure for the common 16:9 case",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "For 480p, your request will cost roughly $0.2205 per second of generated video,",
+          "note": "The model page says its per-second figures are approximations for 16:9 and that the token formula is authoritative; the tests keep this figure at or above the formula for the documented frame sizes."
+        },
+        "usd_per_second.720p": {
+          "value": 0.473,
+          "unit": "usd per generated second",
+          "population": "720p output, per generated second, audio on or off, the vendor figure for the common 16:9 case",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "for 720p, you will be charged roughly $0.4730 per second of generated video,",
+          "note": "The model page says its per-second figures are approximations for 16:9 and that the token formula is authoritative; the tests keep this figure at or above the formula for the documented frame sizes."
+        },
+        "usd_per_second.1080p": {
+          "value": 1.164,
+          "unit": "usd per generated second",
+          "population": "1080p output, per generated second, audio on or off, the vendor figure for the common 16:9 case",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "and for 1080p, roughly $1.164 per second of generated video.",
+          "note": "UNTESTED: llms.txt lists 1080p in the resolution options and prices it, but the model page says 'up to 720p' and lists only 480p and 720p. Kept as a ceiling in case the resolution is offered."
+        },
+        "default_resolution": {
+          "value": "720p",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Video resolution - 480p for faster generation, 720p for balance, 1080p for high quality. Default value: \"720p\""
+        },
+        "draft_resolution": {
+          "value": "480p",
+          "unit": "resolution",
+          "population": "a request with draft true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Generate a draft preview at 480p, overriding resolution.",
+          "note": "No draft price is published: a draft is counted at the 480p rate and the request asks first. UNTESTED."
+        },
+        "video_reference_factor": {
+          "value": 0.6,
+          "unit": "factor on the price",
+          "population": "a request with any video input (reference-to-video)",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "If video inputs are provided the price is multiplied by 0.6.",
+          "note": "The page gives roughly $0.2838 per second at 720p with video inputs, which is 0.473 x 0.6. 'With video references, you will be charged for both input and output videos.'"
+        },
+        "video_reference_seconds": {
+          "value": 30.2,
+          "unit": "seconds",
+          "population": "all video inputs of one request together",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Each video must be 1.8 to 30.2 seconds and no larger than 200 MB; combined duration must not exceed 30.2 seconds.",
+          "note": "Input seconds are billed like output seconds. The estimate counts the length falkit measured when a video went up with --file-url, and the whole limit when any video of the request has no such record."
+        },
+        "video_reference_min_seconds": {
+          "value": 1.8,
+          "unit": "seconds",
+          "population": "each video input of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "verified_on": "2026-10-28",
+          "quote": "Each video must be 1.8 to 30.2 seconds and no larger than 200 MB; combined duration must not exceed 30.2 seconds.",
+          "note": "The plan check holds the seconds of an @tail: to this window; the upper end of one video is video_reference_seconds, which is also the combined limit."
+        },
+        "auto_duration_seconds": {
+          "value": 30,
+          "unit": "seconds",
+          "population": "a request with duration auto or no duration",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Duration of the video in seconds. Supports 4 to 30 seconds, or auto to let the model decide based on the prompt.",
+          "note": "Auto may choose the longest clip, so the worst case counts 30 seconds."
+        }
+      }
+    },
+    "h3-max": {
+      "kind": "video",
+      "pricing": "h3",
+      "endpoints": {
+        "minimax/h3-max/text-to-video": {
+          "sync_ok": false
+        },
+        "minimax/h3-max/image-to-video": {
+          "sync_ok": false
+        },
+        "minimax/h3-max/reference-to-video": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second.480P": {
+          "value": 0.05,
+          "unit": "usd per requested output second",
+          "population": "one requested output second at 480P, on all three endpoints; the resolution names are capitalised, as the schema spells them",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-11-21",
+          "quote": "Billing uses the requested output duration at $0.05 per second for 480p, $0.08 for 768p, and $0.16 for 1080p.",
+          "note": "The list rate. Promotional rates ($0.0325, $0.052 and $0.104 per second through 2026-10-31, $0.035, $0.056 and $0.112 from 2026-11-01 to 2026-11-15) ended with 2026-11-15; the text-to-video and image-to-video pages (\u2026/h3-max/text-to-video/llms.txt and \u2026/image-to-video/llms.txt), read 2026-11-21, state these standard rates from 2026-11-16 and the reference-to-video page dates nothing. fal's get_pricing quoted $0.0375 per second at 1080P on 2026-11-20 (n=1, one H3 Max call of a session), well below this list rate and not explained by the pages; `falkit estimate` prints such a gap as MISMATCH and the guard reserves at the list rate."
+        },
+        "usd_per_second.768P": {
+          "value": 0.08,
+          "unit": "usd per requested output second",
+          "population": "one requested output second at 768P, on all three endpoints; the resolution names are capitalised, as the schema spells them",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-11-21",
+          "quote": "Billing uses the requested output duration at $0.05 per second for 480p, $0.08 for 768p, and $0.16 for 1080p.",
+          "note": "The list rate; see usd_per_second.480P for the promotions."
+        },
+        "usd_per_second.1080P": {
+          "value": 0.16,
+          "unit": "usd per requested output second",
+          "population": "one requested output second at 1080P, on all three endpoints; the resolution names are capitalised, as the schema spells them",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-11-21",
+          "quote": "Billing uses the requested output duration at $0.05 per second for 480p, $0.08 for 768p, and $0.16 for 1080p.",
+          "note": "The list rate; see usd_per_second.480P for the promotions."
+        },
+        "default_resolution": {
+          "value": "768P",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "The native generation resolution, or 1080P latent refinement from a native 768P source. Default value: \"768P\"",
+          "note": "1080P is not generated natively: the page calls it a latent refinement from a native 768P source."
+        },
+        "default_duration_seconds": {
+          "value": 5,
+          "unit": "seconds",
+          "population": "a request that names no duration",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "Video length in seconds. The output can run up to about 0.7 s longer than requested. Default value: 5",
+          "note": "Billing uses the requested duration (reference-to-video page), so the overrun of the output is not counted."
+        },
+        "duration_min_seconds": {
+          "value": 0.92,
+          "unit": "seconds",
+          "population": "the duration field of one request, on all three endpoints",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "Range: 0.92 to 15",
+          "note": "With target_audio_url the page asks for at least 2 s."
+        },
+        "target_audio_min_seconds": {
+          "value": 2,
+          "unit": "seconds",
+          "population": "the audio clip of target_audio_url, on the text-to-video and image-to-video endpoints (reference-to-video has no such field)",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/text-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "Optional URL of an audio clip at least 2 seconds long (maximum 15 MB) to pin to the generated soundtrack.",
+          "note": "The page also says a longer clip is trimmed to the video, keeping its beginning, and a shorter one is padded with silence. The plan check refuses a @slice: shorter than this; the 15 MB maximum is not checked."
+        },
+        "duration_max_seconds": {
+          "value": 15,
+          "unit": "seconds",
+          "population": "the duration field of one request, on all three endpoints",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "Range: 0.92 to 15"
+        },
+        "duration_overrun_seconds": {
+          "value": 0.7,
+          "unit": "seconds",
+          "population": "how much longer than the requested duration a finished clip can run, on all three endpoints",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "The output can run up to about 0.7 s longer than requested.",
+          "note": "All three pages say it. falkit fetch allows this much extra length over the expected one and never less than its usual tolerance on the short side (UNTESTED against a real file)."
+        },
+        "reference_tokens_included": {
+          "value": 4096,
+          "unit": "tokens",
+          "population": "one reference-to-video request, shared by its reference images, videos and audio clips and its first, middle and end frame images",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "Each request includes 4,096 reference tokens, shared across all reference images, videos, and audio clips; additional usage costs $0.02 per 1,000 tokens, prorated."
+        },
+        "usd_per_1000_reference_tokens": {
+          "value": 0.02,
+          "unit": "usd per 1000 reference tokens",
+          "population": "reference tokens beyond the included ones of one reference-to-video request, prorated",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "Each request includes 4,096 reference tokens, shared across all reference images, videos, and audio clips; additional usage costs $0.02 per 1,000 tokens, prorated.",
+          "note": "The page works the example: five square images on a 5-second 768P output cost $0.42048, which is $0.40 plus 1,024 tokens at this rate."
+        },
+        "reference_image_tokens": {
+          "value": 1024,
+          "unit": "tokens per reference image",
+          "population": "one square reference image (1024 x 1024 or 2048 x 2048) of a reference-to-video request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "Square reference images, including 1024 \u00d7 1024 and 2048 \u00d7 2048 uploads, contribute 1,024 tokens each.",
+          "note": "The page says its pricing details for other image shapes, video references and audio references are below, and that section is not on the page. Every reference image is counted at this figure (UNTESTED for other shapes); a video, an audio clip and reference_conditions have no stated token price, so a request with one is not priced."
+        },
+        "reference_image_tokens_by_shape": {
+          "value": {
+            "16:9/1080P": 1824,
+            "9:16/768P": 1824
+          },
+          "unit": "tokens per reference image",
+          "population": "one reference image of a reference-to-video request, keyed by the aspect_ratio and resolution of the request",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Square reference images, including 1024 \u00d7 1024 and 2048 \u00d7 2048 uploads, contribute 1,024 tokens each.",
+          "note": "The page gives the square figure only. Measured: read from the reference_tokens of reference-to-video results returned by fal: 87 results on 2026-11-01, all 16:9 at 1080P with 1 to 5 images, and 12 results on 2026-11-12, all 9:16 at 768P with 4, 6 and 7 images (7,296, 10,944 and 12,768 tokens). Every result was exactly 1,824 tokens a picture, whatever the shape and resolution of the request. Upload records hold no pixel size, so the request's shape stands for the picture's. Any other shape is counted at the largest figure measured, since every measured shape came out above the square figure (UNTESTED for them)."
+        },
+        "frame_tokens": {
+          "value": 1008,
+          "unit": "tokens per frame image",
+          "population": "one first, middle or end frame image (image_url, middle_image_url, end_image_url) of a reference-to-video request, counted at the larger of the two stated output sizes",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-10-31",
+          "quote": "Each adds the output canvas\u2019s token count, (output width \u00f7 32) \u00d7 (output height \u00f7 32): 576 tokens for a square 768p output, about 1,008 for 16:9 768p.",
+          "note": "The page states two sizes only: 576 for a square 768P output and about 1,008 for 16:9 768P. Every frame is counted at 1,008, whatever the aspect ratio and resolution (UNTESTED for 21:9 and for 480P or 1080P output)."
+        },
+        "reference_audio_tokens_per_second": {
+          "value": 80,
+          "unit": "reference tokens per second of reference audio",
+          "population": "the clips of reference_audio_urls of one reference-to-video request, whatever the output resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video",
+          "verified_on": "2026-11-05",
+          "quote": "Audio supplied through reference_audio_urls contributes approximately 80 tokens per second, independent of output resolution. Exact usage can vary, so duration-based amounts below are estimates.",
+          "note": "An approximate rate: the page's own table gives 800 tokens for 10 seconds. The tokens join those of the images and frames before the included 4,096 are taken off (UNTESTED against an invoice)."
+        },
+        "reference_audio_max_seconds": {
+          "value": 15,
+          "unit": "seconds",
+          "population": "all clips of reference_audio_urls of one request together",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "URLs of reference audio clips (2-15 seconds each, combined duration at most 15 seconds), referenced in the prompt as Audio 1, Audio 2, and so on.",
+          "note": "Counted for reference audio whose length is not known beforehand, as the most the request can hold."
+        },
+        "reference_audio_min_seconds": {
+          "value": 2,
+          "unit": "seconds",
+          "population": "each clip of reference_audio_urls of one reference-to-video request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-11-14",
+          "quote": "URLs of reference audio clips (2-15 seconds each, combined duration at most 15 seconds)",
+          "note": "fal refused a 1.567 s clip after submit with 'Minimum is 2.0 seconds' (one run, 2026-11-14). plan next refuses an @ref whose fetched sound is shorter; plan check cannot know the length."
+        },
+        "output_sound": {
+          "value": "always",
+          "unit": "when an output has a soundtrack",
+          "population": "every output of the text-to-video, image-to-video and reference-to-video endpoints",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/minimax/h3-max/text-to-video/llms.txt",
+          "verified_on": "2026-11-14",
+          "quote": "Optional URL of an audio clip at least 2 seconds long (maximum 15 MB) to pin to the generated soundtrack.",
+          "note": "The page speaks of a generated soundtrack and has no field that turns sound off. One H3 Max take that a plan expected silent came back with sound and fetch refused it (n=1, 2026-11-14); every other output is UNTESTED."
+        }
+      }
+    },
+    "h3-max-recast": {
+      "kind": "video",
+      "pricing": "recast",
+      "endpoints": {
+        "minimax/h3-max/recast": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second.768P": {
+          "value": 0.3,
+          "unit": "usd per output second",
+          "population": "one second of output video at 768P",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/recast/llms.txt",
+          "verified_on": "2026-11-01",
+          "quote": "Your request will cost $0.30 per second of output video at 768p or $0.45 per second at 1080p. Reference images are included at no additional charge.",
+          "note": "The resolution names are capitalised, as the schema spells them; the page prints the prices with 768p and 1080p."
+        },
+        "usd_per_second.1080P": {
+          "value": 0.45,
+          "unit": "usd per output second",
+          "population": "one second of output video at 1080P",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/recast/llms.txt",
+          "verified_on": "2026-11-01",
+          "quote": "Your request will cost $0.30 per second of output video at 768p or $0.45 per second at 1080p. Reference images are included at no additional charge.",
+          "note": "The resolution names are capitalised, as the schema spells them; the page prints the prices with 768p and 1080p."
+        },
+        "default_resolution": {
+          "value": "1080P",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/recast/llms.txt",
+          "verified_on": "2026-11-01",
+          "quote": "Default value: \"1080P\"",
+          "note": "The default is the dearer rate; falkit recast always writes the resolution."
+        },
+        "output_seconds_per_source_second": {
+          "value": 1,
+          "unit": "output seconds per second of the source video",
+          "population": "the length billed for one request",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/minimax/h3-max/recast/llms.txt",
+          "verified_on": "2026-11-01",
+          "note": "The page bills the seconds of output video and says the model preserves the source motion, camera, shot timing and audio, but states no output length rule and no rounding, so the output is counted as long as the source, to the millisecond (UNTESTED against a real file). The margin of the worst case covers a small difference."
+        },
+        "source_min_seconds": {
+          "value": 5,
+          "unit": "seconds",
+          "population": "the source video of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/recast/llms.txt",
+          "verified_on": "2026-11-01",
+          "quote": "The source video, 5 to 30 seconds long, with no single shot longer than 15 seconds."
+        },
+        "source_max_seconds": {
+          "value": 30,
+          "unit": "seconds",
+          "population": "the source video of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/recast/llms.txt",
+          "verified_on": "2026-11-01",
+          "quote": "The source video, 5 to 30 seconds long, with no single shot longer than 15 seconds."
+        },
+        "shot_max_seconds": {
+          "value": 15,
+          "unit": "seconds",
+          "population": "one shot of the source video",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/recast/llms.txt",
+          "verified_on": "2026-11-01",
+          "quote": "The source video, 5 to 30 seconds long, with no single shot longer than 15 seconds.",
+          "note": "falkit cannot see cuts in a file, so it only says so for a source longer than this; what fal does with a longer shot is not stated."
+        }
+      }
+    },
+    "h3-max-insert": {
+      "kind": "video",
+      "pricing": "h3_insert",
+      "endpoints": {
+        "minimax/h3-max/insert-video": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second.480p": {
+          "value": 0.05,
+          "unit": "usd per generated second",
+          "population": "one second of the generated scene at 480p",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/insert-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Your request will cost **$0.05 per second** of generated scene at **480p** or **$0.06 per second** at **768p**. Only the newly generated scene duration is billed, not the full output video.",
+          "note": "The resolution names are lower case, as the schema spells them."
+        },
+        "usd_per_second.768p": {
+          "value": 0.06,
+          "unit": "usd per generated second",
+          "population": "one second of the generated scene at 768p",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/insert-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Your request will cost **$0.05 per second** of generated scene at **480p** or **$0.06 per second** at **768p**. Only the newly generated scene duration is billed, not the full output video.",
+          "note": "See usd_per_second.480p."
+        },
+        "default_resolution": {
+          "value": "768p",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/insert-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Default value: `\"768p\"`"
+        },
+        "default_duration_seconds": {
+          "value": 5,
+          "unit": "seconds",
+          "population": "the generated scene of a request that names no duration",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/insert-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Default value: `5` - Default: `5` - Range: `5` to `13`"
+        },
+        "duration_min_seconds": {
+          "value": 5,
+          "unit": "seconds",
+          "population": "the generated scene of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/insert-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Default value: `5` - Default: `5` - Range: `5` to `13`"
+        },
+        "duration_max_seconds": {
+          "value": 13,
+          "unit": "seconds",
+          "population": "the generated scene of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/insert-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Default value: `5` - Default: `5` - Range: `5` to `13`"
+        },
+        "reference_tokens_included": {
+          "value": 4096,
+          "unit": "tokens",
+          "population": "the reference tokens of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/insert-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "The first **4,096 reference tokens** are included; additional reference tokens cost **$0.02 per 1,000 tokens**, prorated."
+        },
+        "usd_per_1000_reference_tokens": {
+          "value": 0.02,
+          "unit": "usd per 1000 tokens",
+          "population": "reference tokens past the included ones",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/insert-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "The first **4,096 reference tokens** are included; additional reference tokens cost **$0.02 per 1,000 tokens**, prorated."
+        },
+        "reference_image_tokens": {
+          "value": 1824,
+          "unit": "tokens per reference image",
+          "population": "one reference image of an insert request",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/minimax/h3-max/reference-to-video/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The insert page states no tokens per reference image and no insert result was measured. The figure is the largest per-image count measured on H3 Max reference-to-video (1,824 in 99 results, 16:9 1080P and 9:16 768P), above the page's 1,024 for a square image, counted for every image as a safe upper bound (UNTESTED for insert). Whether the source video adds reference tokens is not stated; a reference video has no stated token price, so a request with one is not priced."
+        }
+      }
+    },
+    "h3-max-extend": {
+      "kind": "video",
+      "pricing": "h3_extend",
+      "endpoints": {
+        "minimax/h3-max/extend-video": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second.480P": {
+          "value": 0.05,
+          "unit": "usd per output second",
+          "population": "one second of output video at 480P",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Video costs **$0.05** per second at **480p**, **$0.08** per second at **768p**, **$0.16** per second at **1080p**, and **$0.32** per second at **2K**.",
+          "note": "The page says 'Billing is calculated per second of generated video' and does not say whether the source in an extended output counts, nor whether the source adds reference tokens; falkit counts the whole output (UNTESTED until a billed call is settled)."
+        },
+        "usd_per_second.768P": {
+          "value": 0.08,
+          "unit": "usd per output second",
+          "population": "one second of output video at 768P",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Video costs **$0.05** per second at **480p**, **$0.08** per second at **768p**, **$0.16** per second at **1080p**, and **$0.32** per second at **2K**.",
+          "note": "See usd_per_second.480P."
+        },
+        "usd_per_second.1080P": {
+          "value": 0.16,
+          "unit": "usd per output second",
+          "population": "one second of output video at 1080P",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Video costs **$0.05** per second at **480p**, **$0.08** per second at **768p**, **$0.16** per second at **1080p**, and **$0.32** per second at **2K**.",
+          "note": "See usd_per_second.480P."
+        },
+        "usd_per_second.2K": {
+          "value": 0.32,
+          "unit": "usd per output second",
+          "population": "one second of output video at 2K",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Video costs **$0.05** per second at **480p**, **$0.08** per second at **768p**, **$0.16** per second at **1080p**, and **$0.32** per second at **2K**.",
+          "note": "See usd_per_second.480P."
+        },
+        "default_resolution": {
+          "value": "768P",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Output video resolution. Default value: `\"768P\"`"
+        },
+        "default_duration_seconds": {
+          "value": 5,
+          "unit": "seconds",
+          "population": "the new footage of a request that names no duration",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Seconds of new footage to add. The continuation clip also includes 1.625 seconds from the source's ending and may be longer because of frame rounding. Default value: `5`"
+        },
+        "duration_min_seconds": {
+          "value": 0.71,
+          "unit": "seconds",
+          "population": "the new footage of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Range: `0.71` to `15`"
+        },
+        "duration_max_seconds": {
+          "value": 15,
+          "unit": "seconds",
+          "population": "the new footage of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "Range: `0.71` to `15`"
+        },
+        "default_output": {
+          "value": "extended",
+          "unit": "output name",
+          "population": "a request that names no output",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "'extended' returns the source and new footage as one video. 'continuation' returns a clip that starts with a 1.625-second repeat of the source's ending, then shows the new footage. Default value: `\"extended\"`"
+        },
+        "continuation_repeat_seconds": {
+          "value": 1.625,
+          "unit": "seconds",
+          "population": "the repeat of the source's end that a continuation output opens with",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "'extended' returns the source and new footage as one video. 'continuation' returns a clip that starts with a 1.625-second repeat of the source's ending, then shows the new footage. Default value: `\"extended\"`",
+          "note": "The duration field adds that the clip may be longer because of frame rounding; the margin of the worst case covers a small overrun (UNTESTED)."
+        },
+        "source_min_seconds": {
+          "value": 1.625,
+          "unit": "seconds",
+          "population": "the source video of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "URL of the video to extend. Must be 1.625 s to 60 s long, up to 50 MB, aspect ratio between 0.4 and 2.5."
+        },
+        "source_max_seconds": {
+          "value": 60,
+          "unit": "seconds",
+          "population": "the source video of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3-max/extend-video/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "URL of the video to extend. Must be 1.625 s to 60 s long, up to 50 MB, aspect ratio between 0.4 and 2.5.",
+          "note": "A source of unknown length is counted at this limit."
+        }
+      }
+    },
+    "sync-lipsync-v2-pro": {
+      "kind": "video",
+      "pricing": "lipsync",
+      "endpoints": {
+        "fal-ai/sync-lipsync/v2/pro": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_minute": {
+          "value": 5,
+          "unit": "usd per minute",
+          "population": "one minute of a lip-sync call",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/sync-lipsync/v2/pro",
+          "verified_on": "2026-11-05",
+          "quote": "Your request will cost $5 per minute.",
+          "note": "The llms.txt says 'Price: $5 per minutes'. Neither page states a rounding rule, a longest input or whether the video or the audio sets the minutes, so falkit counts a started minute of the longer input and refuses an input of unknown length (UNTESTED until a billed call is settled)."
+        }
+      }
+    },
+    "h3": {
+      "kind": "video",
+      "pricing": "h3",
+      "endpoints": {
+        "minimax/h3/text-to-video": {
+          "sync_ok": false
+        },
+        "minimax/h3/image-to-video": {
+          "sync_ok": false
+        },
+        "minimax/h3/reference-to-video": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second.480P": {
+          "value": 0.05,
+          "unit": "usd per requested output second",
+          "population": "one requested output second at 480P, on all three endpoints; the resolution names are capitalised, as the schema spells them",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "Video costs **$0.05** per second at **480p**, **$0.06** per second at **768p**, **$0.13** per second at **2K** and **$0.16** per second at **4K**",
+          "note": "The image-to-video and reference-to-video pages state the same rates. The page does not say whether the requested or the generated seconds are billed; the requested ones are counted (UNTESTED against an invoice)."
+        },
+        "usd_per_second.768P": {
+          "value": 0.06,
+          "unit": "usd per requested output second",
+          "population": "one requested output second at 768P, on all three endpoints; the resolution names are capitalised, as the schema spells them",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "Video costs **$0.05** per second at **480p**, **$0.06** per second at **768p**, **$0.13** per second at **2K** and **$0.16** per second at **4K**",
+          "note": "See usd_per_second.480P."
+        },
+        "usd_per_second.2K": {
+          "value": 0.13,
+          "unit": "usd per requested output second",
+          "population": "one requested output second at 2K, on all three endpoints; the resolution names are capitalised, as the schema spells them",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "Video costs **$0.05** per second at **480p**, **$0.06** per second at **768p**, **$0.13** per second at **2K** and **$0.16** per second at **4K**",
+          "note": "The page says 2K and 4K upscale a native 768P result. See usd_per_second.480P."
+        },
+        "usd_per_second.4K": {
+          "value": 0.16,
+          "unit": "usd per requested output second",
+          "population": "one requested output second at 4K, on all three endpoints; the resolution names are capitalised, as the schema spells them",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "Video costs **$0.05** per second at **480p**, **$0.06** per second at **768p**, **$0.13** per second at **2K** and **$0.16** per second at **4K**",
+          "note": "See usd_per_second.2K."
+        },
+        "default_resolution": {
+          "value": "2K",
+          "unit": "resolution",
+          "population": "a request that names no resolution, on all three endpoints",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "480P and 768P are native generation modes; 2K and 4K upscale a 768P base result. Default value: `\"2K\"`"
+        },
+        "default_duration_seconds": {
+          "value": 5,
+          "unit": "seconds",
+          "population": "a request that names no duration, on all three endpoints",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "The duration of the video in seconds. Default value: `5`"
+        },
+        "duration_min_seconds": {
+          "value": 5,
+          "unit": "seconds",
+          "population": "the duration field of one request, a whole number of seconds, on all three endpoints",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "Range: `5` to `15`"
+        },
+        "duration_max_seconds": {
+          "value": 15,
+          "unit": "seconds",
+          "population": "the duration field of one request, a whole number of seconds, on all three endpoints",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "Range: `5` to `15`"
+        },
+        "target_audio_min_seconds": {
+          "value": 2,
+          "unit": "seconds",
+          "population": "the audio clip of target_audio_url, on the text-to-video and image-to-video endpoints (reference-to-video has no such field)",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "Optional URL of an audio clip at least 2 seconds long (maximum 15 MB) to pin to the generated soundtrack.",
+          "note": "The plan check refuses a @slice: or @part: shorter than this; the 15 MB maximum is not checked."
+        },
+        "reference_images_free": {
+          "value": 5,
+          "unit": "reference images",
+          "population": "the reference_image_urls of one reference-to-video request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/reference-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "the first **5** reference images are free and each additional image costs **$0.08**.",
+          "note": "The page names no charge for a first or last frame image or for target_audio_url, so none is counted; it names no price for reference videos or audio, so a request with one is not priced."
+        },
+        "usd_per_extra_reference_image": {
+          "value": 0.08,
+          "unit": "usd per reference image beyond the free ones",
+          "population": "each reference image past the fifth of one reference-to-video request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/reference-to-video/llms.txt",
+          "verified_on": "2026-11-02",
+          "quote": "the first **5** reference images are free and each additional image costs **$0.08**."
+        },
+        "reference_audio_min_seconds": {
+          "value": 2,
+          "unit": "seconds",
+          "population": "each clip of reference_audio_urls of one reference-to-video request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/minimax/h3/reference-to-video/llms.txt",
+          "verified_on": "2026-11-14",
+          "quote": "URLs of reference audio clips (2-15 seconds each, combined duration at most 15 seconds)",
+          "note": "fal refused a 1.567 s clip after submit with 'Minimum is 2.0 seconds' (one run, 2026-11-14). plan next refuses an @ref whose fetched sound is shorter; plan check cannot know the length."
+        },
+        "output_sound": {
+          "value": "always",
+          "unit": "when an output has a soundtrack",
+          "population": "every output of the text-to-video, image-to-video and reference-to-video endpoints",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "verified_on": "2026-11-14",
+          "quote": "Optional URL of an audio clip at least 2 seconds long (maximum 15 MB) to pin to the generated soundtrack.",
+          "note": "The page speaks of a generated soundtrack and has no field that turns sound off. One H3 Max take that a plan expected silent came back with sound and fetch refused it (n=1, 2026-11-14); every other output is UNTESTED."
+        }
+      }
+    },
+    "nano-banana-2.1": {
+      "kind": "image",
+      "pricing": "image_tiers",
+      "endpoints": {
+        "google/nano-banana-2.1": {
+          "sync_ok": true
+        },
+        "google/nano-banana-2.1/edit": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_image": {
+          "value": {
+            "1K": 0.04,
+            "2K": 0.059,
+            "4K": 0.134
+          },
+          "unit": "usd per output image",
+          "population": "one output image of a short prompt (about 100 tokens), by output resolution, text-to-image",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/google/nano-banana-2.1",
+          "verified_on": "2026-10-24",
+          "quote": "Cost table, text-to-image column, \"representative costs for one output image from a short prompt (about 100 tokens)\": 1K \"$0.040\", 2K \"$0.059\", 4K \"$0.134\"",
+          "note": "Billing is by tokens: 'There are no flat per-image fees or surcharges for resolution, web search, or thinking; those settings only change how many tokens a request uses.' 'Every 1,000 prompt or system prompt tokens adds about $0.002.' Long prompts are not modelled; the margin covers short ones."
+        },
+        "usd_per_input_image": {
+          "value": 0.002,
+          "unit": "usd per input image, for each output image",
+          "population": "one input image of an edit",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/google/nano-banana-2.1/edit",
+          "verified_on": "2026-10-24",
+          "quote": "Each input image is about 1,120 tokens, roughly $0.002, so 14 reference images add about $0.028.",
+          "note": "Agrees with the table: an edit with two 1K input images costs $0.004 more than text-to-image at every resolution. With num_images above 1 every output image counts every input again."
+        },
+        "default_resolution": {
+          "value": "1K",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/google/nano-banana-2.1",
+          "verified_on": "2026-10-24",
+          "quote": "Field table, resolution: enum, default 1K, values 1K, 2K or 4K"
+        }
+      }
+    },
+    "nano-banana-2": {
+      "kind": "image",
+      "pricing": "image_tiers",
+      "endpoints": {
+        "fal-ai/nano-banana-2": {
+          "sync_ok": false
+        },
+        "fal-ai/nano-banana-2/edit": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_image": {
+          "value": {
+            "0.5K": 0.06,
+            "1K": 0.08,
+            "2K": 0.12,
+            "4K": 0.16
+          },
+          "unit": "usd per output image",
+          "population": "one output image, by output resolution, text-to-image and edit",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/nano-banana-2/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Your request will cost $0.08 per image. 2K and 4K outputs will be charged at 1.5 times and 2 times the standard rate, respectively. 0.5K (512px) resolution outputs will be charged at 0.75 times the standard rate.",
+          "note": "0.06 = 0.08 x 0.75, 0.12 = 0.08 x 1.5, 0.16 = 0.08 x 2. 'Note: Pricing is subject to change.' The edit page prints the same figures and names no charge for input images (UNTESTED that there is none)."
+        },
+        "default_resolution": {
+          "value": "1K",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/nano-banana-2/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "The resolution of the image to generate. Default value: \"1K\""
+        },
+        "thinking_high_usd": {
+          "value": 0.002,
+          "unit": "usd added when thinking_level is high",
+          "population": "a request with thinking_level high",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/nano-banana-2/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "If high thinking is used, an additional $0.002 will be charged.",
+          "note": "The page does not say whether the amount is per image or per request; it is counted for every output image."
+        },
+        "web_search_usd": {
+          "value": 0.015,
+          "unit": "usd added when web search is used",
+          "population": "a request with enable_web_search true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/nano-banana-2/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "If web search is used, an additional $0.015 will be charged.",
+          "note": "The page does not say whether the amount is per image or per request; it is counted for every output image."
+        }
+      }
+    },
+    "nano-banana-pro": {
+      "kind": "image",
+      "pricing": "image_tiers",
+      "endpoints": {
+        "fal-ai/nano-banana-pro": {
+          "sync_ok": false
+        },
+        "fal-ai/nano-banana-pro/edit": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_image": {
+          "value": {
+            "1K": 0.15,
+            "2K": 0.15,
+            "4K": 0.3
+          },
+          "unit": "usd per output image",
+          "population": "one output image, by output resolution, text-to-image and edit",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/nano-banana-pro/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Your request will cost $0.15 per image. 4K outputs will be charged at double the standard rate.",
+          "note": "0.30 = 0.15 x 2. The page lists the options 1K, 2K and 4K and doubles only 4K, so 2K is the standard 0.15 (re-read 2026-10-24). UNTESTED against an invoice. 'Note: Pricing may change in the future.'"
+        },
+        "default_resolution": {
+          "value": "1K",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/nano-banana-pro/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "The resolution of the image to generate. Default value: \"1K\""
+        },
+        "web_search_usd": {
+          "value": 0.015,
+          "unit": "usd added when web search is used",
+          "population": "a request with enable_web_search true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/nano-banana-pro/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "If web search is used, an additional $0.015 will be charged.",
+          "note": "The page does not say whether the amount is per image or per request; it is counted for every output image."
+        }
+      }
+    },
+    "gpt-image-2": {
+      "kind": "image",
+      "pricing": "image_table",
+      "endpoints": {
+        "openai/gpt-image-2": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_image": {
+          "value": {
+            "1024x768": {
+              "low": 0.005,
+              "medium": 0.037,
+              "high": 0.145
+            },
+            "1024x1024": {
+              "low": 0.006,
+              "medium": 0.053,
+              "high": 0.211
+            },
+            "1024x1536": {
+              "low": 0.005,
+              "medium": 0.042,
+              "high": 0.165
+            },
+            "1920x1080": {
+              "low": 0.005,
+              "medium": 0.04,
+              "high": 0.158
+            },
+            "2560x1440": {
+              "low": 0.007,
+              "medium": 0.056,
+              "high": 0.222
+            },
+            "3840x2160": {
+              "low": 0.012,
+              "medium": 0.101,
+              "high": 0.401
+            }
+          },
+          "unit": "usd per output image",
+          "population": "one output image, by size and quality, text-to-image",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2",
+          "verified_on": "2026-10-24",
+          "quote": "Price table, \"The following table shows the pricing of ChatGPT Images 2.0 from a technical standpoint.\": rows 1024 x 768 to 3840 x 2160, columns Low, Medium and High Quality",
+          "note": "'Total cost is rounded up to the closest hundredth of a cent ($0.0001.)' Prompt and image tokens are billed at the token rates of the page, which the table folds in for a short prompt."
+        },
+        "image_size_presets": {
+          "value": {
+            "square_hd": "1024x1024",
+            "square": "512x512",
+            "portrait_4_3": "768x1024",
+            "portrait_16_9": "576x1024",
+            "landscape_4_3": "1024x768",
+            "landscape_16_9": "1024x576"
+          },
+          "unit": "pixels, width x height",
+          "population": "the image_size preset names",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2",
+          "verified_on": "2026-10-24",
+          "quote": "Table \"Image size presets\": square_hd 1024 x 1024, square 512 x 512, portrait_4_3 768 x 1024, portrait_16_9 576 x 1024, landscape_4_3 1024 x 768, landscape_16_9 1024 x 576",
+          "note": "Prices are by the pixel size each preset names."
+        },
+        "default_image_size": {
+          "value": "landscape_4_3",
+          "unit": "image_size preset or auto",
+          "population": "a request that names no image_size",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Default value: landscape_4_3",
+          "note": "Only sizes that are rows of the price table are priced exactly; any other size, auto included, is counted at the dearest row of its quality."
+        },
+        "default_quality": {
+          "value": "high",
+          "unit": "quality",
+          "population": "a request that names no quality",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Changing the quality parameter significantly affects cost; by default we use high.",
+          "note": "The values are auto, low, medium and high; auto and unknown values are counted at the dearest quality."
+        }
+      }
+    },
+    "gpt-image-2-edit": {
+      "kind": "image",
+      "pricing": "image_table",
+      "endpoints": {
+        "openai/gpt-image-2/edit": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_image": {
+          "value": {
+            "1024x768": {
+              "low": 0.011,
+              "medium": 0.043,
+              "high": 0.151
+            },
+            "1024x1024": {
+              "low": 0.015,
+              "medium": 0.061,
+              "high": 0.219
+            },
+            "1024x1536": {
+              "low": 0.018,
+              "medium": 0.054,
+              "high": 0.178
+            },
+            "1920x1080": {
+              "low": 0.017,
+              "medium": 0.053,
+              "high": 0.158
+            },
+            "2560x1440": {
+              "low": 0.019,
+              "medium": 0.068,
+              "high": 0.234
+            },
+            "3840x2160": {
+              "low": 0.024,
+              "medium": 0.113,
+              "high": 0.413
+            }
+          },
+          "unit": "usd per output image, with one input image",
+          "population": "one output image of an edit with one input image, by size and quality",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2/edit",
+          "verified_on": "2026-10-24",
+          "quote": "Price table, \"... from a technical standpoint, including one input image.\": rows 1024 x 768 to 3840 x 2160, columns Low, Medium and High Quality",
+          "note": "'Total cost is rounded up to the closest hundredth of a cent ($0.0001.)'"
+        },
+        "usd_per_extra_input_image": {
+          "value": 0.013,
+          "unit": "usd per input image beyond the first, for each output image",
+          "population": "an edit with more than one input image",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2/edit",
+          "verified_on": "2026-10-24",
+          "quote": "The following table shows the pricing of ChatGPT Images 2.0 from a technical standpoint, including one input image.",
+          "note": "The page prices no further input images. The largest difference between an edit price and the text-to-image price of the same size and quality (0.013, for example at 1024 x 1536 low) is counted for each. UNTESTED."
+        },
+        "image_size_presets": {
+          "value": {
+            "square_hd": "1024x1024",
+            "square": "512x512",
+            "portrait_4_3": "768x1024",
+            "portrait_16_9": "576x1024",
+            "landscape_4_3": "1024x768",
+            "landscape_16_9": "1024x576"
+          },
+          "unit": "pixels, width x height",
+          "population": "the image_size preset names",
+          "basis": "assumed",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2",
+          "verified_on": "2026-10-24",
+          "quote": "Table \"Image size presets\": square_hd 1024 x 1024, square 512 x 512, portrait_4_3 768 x 1024, portrait_16_9 576 x 1024, landscape_4_3 1024 x 768, landscape_16_9 1024 x 576",
+          "note": "The edit page names no presets; those of the text-to-image page are assumed to apply. UNTESTED."
+        },
+        "default_image_size": {
+          "value": "auto",
+          "unit": "image_size preset or auto",
+          "population": "a request that names no image_size",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2/edit/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Default value: auto",
+          "note": "Only sizes that are rows of the price table are priced exactly; any other size, auto included, is counted at the dearest row of its quality."
+        },
+        "default_quality": {
+          "value": "high",
+          "unit": "quality",
+          "population": "a request that names no quality",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/openai/gpt-image-2/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Changing the quality parameter significantly affects cost; by default we use high.",
+          "note": "The values are auto, low, medium and high; auto and unknown values are counted at the dearest quality."
+        }
+      }
+    },
+    "eleven-v4": {
+      "kind": "speech",
+      "pricing": "per_1000_chars",
+      "endpoints": {
+        "fal-ai/elevenlabs/tts/eleven-v4": {
+          "sync_ok": true
+        }
+      },
+      "facts": {
+        "usd_per_1000_chars": {
+          "value": 0.08,
+          "unit": "usd per 1000 characters",
+          "population": "characters of the text sent; partial thousands are not rounded on the page",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v4/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Price: $0.08 per 1000 characters",
+          "note": "No rounding or minimum is stated. https://fal.ai/elevenlabs does not list this endpoint."
+        },
+        "max_chars": {
+          "value": 5000,
+          "unit": "characters",
+          "population": "text of one call",
+          "basis": "assumed",
+          "source_url": "https://elevenlabs.io/docs/overview/models",
+          "verified_on": "2026-10-24",
+          "quote": "Eleven v4: 10,000",
+          "note": "The plugin design caps Eleven v3 and v4 at 5,000 characters per call (research of 2026-10-19); ElevenLabs lists 10,000 for v4. The stricter value is kept. UNTESTED on fal."
+        }
+      }
+    },
+    "eleven-v3": {
+      "kind": "speech",
+      "pricing": "per_1000_chars",
+      "endpoints": {
+        "fal-ai/elevenlabs/tts/eleven-v3": {
+          "sync_ok": true
+        }
+      },
+      "facts": {
+        "usd_per_1000_chars": {
+          "value": 0.1,
+          "unit": "usd per 1000 characters",
+          "population": "characters of the text sent; partial thousands are not rounded on the page",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Price: $0.1 per 1000 characters",
+          "note": "No rounding or minimum is stated. https://fal.ai/elevenlabs prints the same figure."
+        },
+        "max_chars": {
+          "value": 5000,
+          "unit": "characters",
+          "population": "text of one call",
+          "basis": "page",
+          "source_url": "https://elevenlabs.io/docs/overview/models",
+          "verified_on": "2026-10-24",
+          "quote": "Eleven v3: 5,000"
+        }
+      }
+    },
+    "multilingual-v2": {
+      "kind": "speech",
+      "pricing": "per_1000_chars",
+      "endpoints": {
+        "fal-ai/elevenlabs/tts/multilingual-v2": {
+          "sync_ok": true
+        }
+      },
+      "facts": {
+        "usd_per_1000_chars": {
+          "value": 0.1,
+          "unit": "usd per 1000 characters",
+          "population": "characters of the text sent; partial thousands are not rounded on the page",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/tts/multilingual-v2/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Price: $0.1 per 1000 characters",
+          "note": "No rounding or minimum is stated. https://fal.ai/elevenlabs prints the same figure."
+        },
+        "max_chars": {
+          "value": 10000,
+          "unit": "characters",
+          "population": "text of one call",
+          "basis": "page",
+          "source_url": "https://elevenlabs.io/docs/overview/models",
+          "verified_on": "2026-10-24",
+          "quote": "Eleven Multilingual v2: 10,000"
+        }
+      }
+    },
+    "turbo-v2.5": {
+      "kind": "speech",
+      "pricing": "per_1000_chars",
+      "endpoints": {
+        "fal-ai/elevenlabs/tts/turbo-v2.5": {
+          "sync_ok": true
+        }
+      },
+      "facts": {
+        "usd_per_1000_chars": {
+          "value": 0.05,
+          "unit": "usd per 1000 characters",
+          "population": "characters of the text sent; partial thousands are not rounded on the page",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/tts/turbo-v2.5/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Price: $0.05 per 1000 characters",
+          "note": "No rounding or minimum is stated. https://fal.ai/elevenlabs prints the same figure."
+        }
+      }
+    },
+    "dialogue-v3": {
+      "kind": "speech",
+      "pricing": "per_1000_chars",
+      "endpoints": {
+        "fal-ai/elevenlabs/text-to-dialogue/eleven-v3": {
+          "sync_ok": true
+        }
+      },
+      "facts": {
+        "usd_per_1000_chars": {
+          "value": 0.1,
+          "unit": "usd per 1000 characters",
+          "population": "characters of the text sent; partial thousands are not rounded on the page",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/text-to-dialogue/eleven-v3/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Price: $0.1 per 1000 characters",
+          "note": "No rounding or minimum is stated. https://fal.ai/elevenlabs does not list this endpoint."
+        },
+        "max_chars": {
+          "value": 5000,
+          "unit": "characters",
+          "population": "all dialogue texts of one call together",
+          "basis": "assumed",
+          "source_url": "https://elevenlabs.io/docs/overview/models",
+          "verified_on": "2026-10-24",
+          "quote": "Eleven v3: 5,000",
+          "note": "The dialogue endpoint runs Eleven v3, whose ElevenLabs limit is 5,000 characters; the fal page states no limit. UNTESTED."
+        }
+      }
+    },
+    "qwen-3-tts": {
+      "kind": "speech",
+      "pricing": "per_1000_chars",
+      "endpoints": {
+        "fal-ai/qwen-3-tts/text-to-speech/1.7b": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_1000_chars": {
+          "value": 0.09,
+          "unit": "usd per 1000 characters",
+          "population": "characters of `text`; whether the style `prompt` is billed besides is not stated, so UNTESTED",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/qwen-3-tts/text-to-speech/1.7b/llms.txt",
+          "verified_on": "2026-11-06",
+          "quote": "Price: $0.09 per 1000 characters",
+          "note": "No rounding, minimum or maximum text length is stated. fal's get_pricing for the endpoint (read 2026-11-06) gives the same figure. Traps from the schema, UNTESTED against a call: `prompt` and `voice` are ignored once `speaker_voice_embedding_file_url` is passed, and `max_new_tokens` defaults to 200 codec tokens (about 16 s at a 12.5 Hz codec rate, an estimate) so a longer line may be cut short without an error."
+        }
+      }
+    },
+    "qwen-3-tts-voice-design": {
+      "kind": "speech",
+      "pricing": "per_1000_chars",
+      "endpoints": {
+        "fal-ai/qwen-3-tts/voice-design/1.7b": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_1000_chars": {
+          "value": 0.09,
+          "unit": "usd per 1000 characters",
+          "population": "characters of the fields named by counted_fields",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/qwen-3-tts/voice-design/1.7b/llms.txt",
+          "verified_on": "2026-11-06",
+          "quote": "Price: $0.09 per 1000 characters",
+          "note": "No rounding, minimum or maximum text length is stated. fal's get_pricing for the endpoint (read 2026-11-06) gives the same figure. `max_new_tokens` defaults to 200 and may cut a longer line short, UNTESTED."
+        },
+        "counted_fields": {
+          "value": "text,prompt",
+          "unit": "field names",
+          "population": "fields whose characters are reserved and settled",
+          "basis": "assumed",
+          "source_url": "https://fal.ai/models/fal-ai/qwen-3-tts/voice-design/1.7b/llms.txt",
+          "verified_on": "2026-11-06",
+          "note": "The page states the price per 1000 characters and does not say whether the voice description `prompt` is billed besides `text`, so both are counted as the worst case. UNTESTED against a billed call."
+        }
+      }
+    },
+    "qwen-3-tts-clone-voice": {
+      "kind": "speech",
+      "pricing": "per_reference_minute",
+      "endpoints": {
+        "fal-ai/qwen-3-tts/clone-voice/1.7b": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_minute": {
+          "value": 0.0008,
+          "unit": "usd per minute",
+          "population": "minutes of reference audio, as the page words it; rounding is not stated, so a started minute is counted",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/qwen-3-tts/clone-voice/1.7b/llms.txt",
+          "verified_on": "2026-11-06",
+          "quote": "Price: $0.0008 per minutes",
+          "note": "fal's get_pricing for the endpoint (read 2026-11-06) gives the same figure. Whether the minutes are those of the reference audio or of work done is not stated. UNTESTED."
+        },
+        "max_seconds": {
+          "value": 300,
+          "unit": "seconds",
+          "population": "length of the reference audio",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/qwen-3-tts/clone-voice/1.7b/llms.txt",
+          "verified_on": "2026-11-06",
+          "quote": "Must be at most 300 seconds (5 minutes) long",
+          "note": "The length is unknown before the call unless it was measured, so the reservation is the cap, 5 minutes. The result is a safetensors speaker embedding with no duration, so the reservation stays as the charge."
+        }
+      }
+    },
+    "minimax-voice-design": {
+      "kind": "speech",
+      "pricing": "per_1000_chars",
+      "endpoints": {
+        "fal-ai/minimax/voice-design": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_call": {
+          "value": 3,
+          "unit": "usd per designed voice",
+          "population": "one created voice",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/minimax/voice-design/llms.txt",
+          "verified_on": "2026-11-06",
+          "quote": "Designing a voice will cost $3 per created voice",
+          "note": "fal's get_pricing (read 2026-11-06) gives $3 per 'cloned voices'."
+        },
+        "usd_per_1000_chars": {
+          "value": 0.03,
+          "unit": "usd per 1000 characters",
+          "population": "characters of `preview_text`",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/minimax/voice-design/llms.txt",
+          "verified_on": "2026-11-06",
+          "quote": "A fee of $30 per 1M characters will be charged for the generation of the preview audio.",
+          "note": "The pricing line of the page says $0.03 per 1,000 preview characters, the same rate. Whether it is charged in addition to the $3 is not stated, so it is added as the worst case. UNTESTED against a billed call."
+        },
+        "counted_fields": {
+          "value": "preview_text",
+          "unit": "field names",
+          "population": "fields whose characters are reserved and settled",
+          "basis": "assumed",
+          "source_url": "https://fal.ai/models/fal-ai/minimax/voice-design/llms.txt",
+          "verified_on": "2026-11-06",
+          "note": "The only field the preview fee is stated for; the page does not say that `prompt` is free. UNTESTED."
+        },
+        "max_chars": {
+          "value": 500,
+          "unit": "characters",
+          "population": "preview_text of one call; the reservation counts it when the field is absent",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/minimax/voice-design/llms.txt",
+          "verified_on": "2026-11-06",
+          "quote": "Must be at least 1 character and limited to 500 characters."
+        }
+      }
+    },
+    "music-v1": {
+      "kind": "music",
+      "pricing": "per_minute",
+      "endpoints": {
+        "fal-ai/elevenlabs/music": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_minute": {
+          "value": 0.8,
+          "unit": "usd per started minute of output audio",
+          "population": "output audio of one request, rounded up to the closest minute",
+          "basis": "page",
+          "source_url": "https://fal.ai/elevenlabs",
+          "verified_on": "2026-10-24",
+          "quote": "Pricing is $0.80 per minute of generated audio.",
+          "note": "CONFLICT: the model page https://fal.ai/models/fal-ai/elevenlabs/music/llms.txt says 'Your request will cost $0.6 per output audio minute.' and 'The audio will be rounded up to the closest minute.' The higher figure is kept as the ceiling. UNTESTED which one is billed."
+        },
+        "max_length_ms": {
+          "value": 600000,
+          "unit": "milliseconds",
+          "population": "music_length_ms of one request; counted when no length is given",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/music/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+        }
+      }
+    },
+    "music-v2.5": {
+      "kind": "music",
+      "pricing": "per_minute",
+      "endpoints": {
+        "elevenlabs/music/v2.5": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_minute": {
+          "value": 0.8,
+          "unit": "usd per started minute of output audio",
+          "population": "output audio of one request, rounded up to the closest minute",
+          "basis": "page",
+          "source_url": "https://fal.ai/elevenlabs",
+          "verified_on": "2026-10-24",
+          "quote": "Pricing is $0.80 per minute of generated audio.",
+          "note": "CONFLICT: the model page https://fal.ai/models/elevenlabs/music/v2.5/llms.txt says 'Your request will cost $0.6 per output audio minute.' and 'The audio will be rounded up to the closest minute.' The higher figure is kept as the ceiling. UNTESTED which one is billed."
+        },
+        "max_length_ms": {
+          "value": 600000,
+          "unit": "milliseconds",
+          "population": "music_length_ms of one request; counted when no length is given",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/elevenlabs/music/v2.5/llms.txt",
+          "verified_on": "2026-10-24",
+          "quote": "Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+        },
+        "chunk_line_max_chars": {
+          "value": 200,
+          "unit": "characters",
+          "population": "one line of the text of one chunk of a composition plan; at most 30 lines a chunk",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/elevenlabs/music/v2.5/api",
+          "verified_on": "2026-11-15",
+          "quote": "At most 30 lines are allowed, each at most 200 characters."
+        }
+      }
+    },
+    "stable-audio-2.5": {
+      "kind": "sound",
+      "pricing": "per_request",
+      "endpoints": {
+        "fal-ai/stable-audio-25/text-to-audio": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_request": {
+          "value": 0.2,
+          "unit": "usd per request",
+          "population": "one call, whatever length seconds_total asks for",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/stable-audio-25/text-to-audio",
+          "verified_on": "2026-11-05",
+          "quote": "Your request will cost $0.2 per audio.",
+          "note": "https://fal.ai/models/fal-ai/stable-audio-25/text-to-audio/llms.txt says 'Price: $0.2 per audios'. Neither states a price by length. UNTESTED against a billed call."
+        },
+        "max_seconds_total": {
+          "value": 190,
+          "unit": "seconds",
+          "population": "seconds_total of one request; also the default when none is given",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/stable-audio-25/text-to-audio/llms.txt",
+          "verified_on": "2026-11-05",
+          "quote": "The duration of the audio clip to generate Default value: `190` - Range: `1` to `190`",
+          "note": "The queue OpenAPI document of the same day states minimum 1, maximum 190, default 190."
+        }
+      }
+    },
+    "seedream-v5-pro": {
+      "kind": "image",
+      "pricing": "image_area",
+      "endpoints": {
+        "bytedance/seedream/v5/pro/text-to-image": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_image": {
+          "value": {
+            "1536x1536": 0.0675,
+            "2048x2048": 0.135
+          },
+          "unit": "usd per output image, by the largest output area of the band",
+          "population": "one output image whose area is at most the named square, above the band before it",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Tentative pricing is $0.0675 per output image for an area up to and including 1536 \u00d7 1536 pixels, or $0.135 per output image for an area above 1536 \u00d7 1536 and up to 2048 \u00d7 2048 pixels.",
+          "note": "The page marks the price tentative. It states two bands by output area and no price above 2048x2048; the named sizes and the auto sizes give no area, so the rule counts them in the higher band."
+        },
+        "default_image_size": {
+          "value": "auto_2K",
+          "unit": "image size",
+          "population": "a request that names no image size",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Total pixels must be between 921600 and 4624220, with aspect ratio between 1/16 and 16. Default value: auto_2K",
+          "note": "The queue OpenAPI document of 2026-11-10 states the same default."
+        }
+      }
+    },
+    "seedream-v5-pro-edit": {
+      "kind": "image",
+      "pricing": "image_area",
+      "endpoints": {
+        "bytedance/seedream/v5/pro/edit": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_image": {
+          "value": {
+            "1536x1536": 0.0675,
+            "2048x2048": 0.135
+          },
+          "unit": "usd per output image before any additional input image, by the largest output area of the band",
+          "population": "one output image whose area is at most the named square, above the band before it",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedream/v5/pro/edit/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Tentative pricing is $0.0675+ $(0.0045 x number of additional input images) per output image for images of total area less than or equal to 1536x1536 pixels. For output images with area in between 1536x1536 and 2048x2048 pixels, the price is $0.135 + $(0.0045 x number of additional input images) per image.",
+          "note": "The page marks the price tentative. It states two bands by output area and no price above 2048x2048; the named sizes and the auto sizes give no area, so the rule counts them in the higher band."
+        },
+        "usd_per_additional_input_image": {
+          "value": 0.0045,
+          "unit": "usd per input image beyond the first, for each output image",
+          "population": "an edit with more than one input image",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedream/v5/pro/edit/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "The first input image is not charged, and every additional input image will cost $0.0045.",
+          "note": "The page says up to 10 input images are used and only the last 10 are kept; the rule counts every image sent."
+        },
+        "default_image_size": {
+          "value": "auto_2K",
+          "unit": "image size",
+          "population": "a request that names no image size",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/bytedance/seedream/v5/pro/edit/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Total pixels must be between 921600 and 4624220, with aspect ratio between 1/16 and 16. Default value: auto_2K",
+          "note": "The queue OpenAPI document of 2026-11-10 states the same default."
+        }
+      }
+    },
+    "hunyuan-3d-v3.1-pro": {
+      "kind": "mesh",
+      "pricing": "hunyuan_3d",
+      "endpoints": {
+        "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_generation": {
+          "value": 0.375,
+          "unit": "usd per generation",
+          "population": "one generation with no billed option",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Your request will cost $0.375 per generation."
+        },
+        "usd_pbr": {
+          "value": 0.15,
+          "unit": "usd per generation",
+          "population": "a request with enable_pbr true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Enabling PBR materials adds $0.15. Using multi-view images adds $0.15. Custom face count adds $0.15.",
+          "note": "The page says PBR is ignored when generate_type is Geometry but states no change of price, so the surcharge is counted whenever enable_pbr is true."
+        },
+        "usd_multiview": {
+          "value": 0.15,
+          "unit": "usd per generation",
+          "population": "a request with any view image beyond the front one",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Enabling PBR materials adds $0.15. Using multi-view images adds $0.15. Custom face count adds $0.15.",
+          "note": "The page does not name the fields; the rule counts a surcharge once when any of multiview_fields is set."
+        },
+        "multiview_fields": {
+          "value": "back_image_url,left_image_url,right_image_url,top_image_url,bottom_image_url,left_front_image_url,right_front_image_url",
+          "unit": "field names",
+          "population": "the view inputs other than input_image_url",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Optional back/rear view image URL (JPG/PNG recommended).",
+          "note": "The seven optional view fields are read from the queue OpenAPI document of 2026-11-10; the page prices them together as multi-view images."
+        },
+        "usd_custom_face_count": {
+          "value": 0.15,
+          "unit": "usd per generation",
+          "population": "a request that sets face_count",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Enabling PBR materials adds $0.15. Using multi-view images adds $0.15. Custom face count adds $0.15.",
+          "note": "The page does not say whether face_count equal to its default of 500000 is custom; the rule counts any request that sets the field."
+        }
+      }
+    },
+    "hunyuan-3d-v3.1-rapid": {
+      "kind": "mesh",
+      "pricing": "hunyuan_3d",
+      "endpoints": {
+        "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_generation": {
+          "value": 0.225,
+          "unit": "usd per generation",
+          "population": "one generation, image or text input",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Base generation (text or image to 3D) costs $0.225. Enabling PBR materials adds $0.15."
+        },
+        "usd_pbr": {
+          "value": 0.15,
+          "unit": "usd per generation",
+          "population": "a generation with enable_pbr true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Base generation (text or image to 3D) costs $0.225. Enabling PBR materials adds $0.15.",
+          "note": "Rapid takes no extra views and no face_count; enable_geometry adds no stated charge."
+        }
+      }
+    },
+    "meshy-t2": {
+      "kind": "mesh",
+      "pricing": "meshy_mesh",
+      "endpoints": {
+        "meshy/t2/image-to-3d": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_untextured": {
+          "value": 0.2,
+          "unit": "usd per generation",
+          "population": "a generation with should_texture false",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/t2/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "An untextured mesh costs $0.20, and a textured mesh costs $0.60; PBR maps and the choice of texture model are included at no extra charge."
+        },
+        "usd_textured": {
+          "value": 0.6,
+          "unit": "usd per generation",
+          "population": "a generation with should_texture true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/t2/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "An untextured mesh costs $0.20, and a textured mesh costs $0.60; PBR maps and the choice of texture model are included at no extra charge.",
+          "note": "fal's pricing API lists 0.80 per generation for this endpoint; the page states 0.60 for a textured mesh. The page figure is used (UNTESTED against a bill)."
+        },
+        "usd_rigging": {
+          "value": 0.2,
+          "unit": "usd per generation",
+          "population": "a request with enable_rigging true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/t2/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Optional auto-rigging adds $0.20, and animation adds $0.12 per call."
+        },
+        "usd_animation": {
+          "value": 0.12,
+          "unit": "usd per generation",
+          "population": "a request with enable_animation true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/t2/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Optional auto-rigging adds $0.20, and animation adds $0.12 per call.",
+          "note": "The page says animation needs rigging; the rule counts it whenever enable_animation is true."
+        }
+      }
+    },
+    "meshy-t2.5": {
+      "kind": "mesh",
+      "pricing": "meshy_mesh",
+      "endpoints": {
+        "meshy/t2.5/image-to-3d": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_untextured": {
+          "value": 0.2,
+          "unit": "usd per generation",
+          "population": "a generation with should_texture false",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/t2.5/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "An untextured mesh costs $0.20, and a textured mesh costs $0.60; PBR maps and the choice of texture model are included at no extra charge. Optional auto-rigging adds $0.20, and animation adds $0.12 per call."
+        },
+        "usd_textured": {
+          "value": 0.6,
+          "unit": "usd per generation",
+          "population": "a generation with should_texture true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/t2.5/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "An untextured mesh costs $0.20, and a textured mesh costs $0.60; PBR maps and the choice of texture model are included at no extra charge. Optional auto-rigging adds $0.20, and animation adds $0.12 per call.",
+          "note": "Failed requests are not billed, as the page states."
+        },
+        "usd_rigging": {
+          "value": 0.2,
+          "unit": "usd per generation",
+          "population": "a request with enable_rigging true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/t2.5/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "An untextured mesh costs $0.20, and a textured mesh costs $0.60; PBR maps and the choice of texture model are included at no extra charge. Optional auto-rigging adds $0.20, and animation adds $0.12 per call."
+        },
+        "usd_animation": {
+          "value": 0.12,
+          "unit": "usd per generation",
+          "population": "a request with enable_animation true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/t2.5/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "An untextured mesh costs $0.20, and a textured mesh costs $0.60; PBR maps and the choice of texture model are included at no extra charge. Optional auto-rigging adds $0.20, and animation adds $0.12 per call."
+        }
+      }
+    },
+    "meshy-v7.1-multi": {
+      "kind": "mesh",
+      "pricing": "meshy_mesh",
+      "endpoints": {
+        "meshy/v7.1/multi-image-to-3d": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_untextured": {
+          "value": 0.8,
+          "unit": "usd per generation",
+          "population": "a generation with should_texture false",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/v7.1/multi-image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "A base model without textures costs $0.80. Adding textures brings the total to $1.20."
+        },
+        "usd_textured": {
+          "value": 1.2,
+          "unit": "usd per generation",
+          "population": "a generation with should_texture true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/v7.1/multi-image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "A base model without textures costs $0.80. Adding textures brings the total to $1.20."
+        },
+        "usd_rigging": {
+          "value": 0.2,
+          "unit": "usd per generation",
+          "population": "a request with enable_rigging true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/v7.1/multi-image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Optional auto-rigging adds $0.20, and animation adds $0.12 per call."
+        },
+        "usd_animation": {
+          "value": 0.12,
+          "unit": "usd per generation",
+          "population": "a request with enable_animation true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/meshy/v7.1/multi-image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Optional auto-rigging adds $0.20, and animation adds $0.12 per call.",
+          "note": "The page says animation needs rigging; the rule counts it whenever enable_animation is true."
+        },
+        "unpriced_values": {
+          "value": {
+            "geometry_resolution": "2k"
+          },
+          "unit": "field and the value that has no stated price",
+          "population": "a request that sets geometry_resolution to 2k",
+          "basis": "assumed",
+          "source_url": "https://fal.ai/models/meshy/v7.1/multi-image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Geometry resolution. Multi-image generation does not support 4k.",
+          "note": "The page lists geometry_resolution (standard or 2k) and states no price for either; the standard tier is taken as the base price and 2k asks. UNTESTED."
+        }
+      }
+    },
+    "meshy-rigging": {
+      "kind": "mesh",
+      "pricing": "meshy_rigging",
+      "endpoints": {
+        "fal-ai/meshy/rigging": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_request": {
+          "value": 0.2,
+          "unit": "usd per request",
+          "population": "a request with no animation",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/meshy/rigging/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "$0.20 per request. +$0.12 when enable_animation=true ($0.32 total).",
+          "note": "fal's pricing API lists 0.80 per generation for this endpoint; the page states 0.20 per request. The page figure is used (UNTESTED against a bill)."
+        },
+        "usd_animation": {
+          "value": 0.12,
+          "unit": "usd per request",
+          "population": "a request with enable_animation true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/meshy/rigging/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "$0.20 per request. +$0.12 when enable_animation=true ($0.32 total)."
+        }
+      }
+    },
+    "tripo-p2": {
+      "kind": "mesh",
+      "pricing": "tripo_mesh",
+      "endpoints": {
+        "tripo3d/p2/image-to-3d": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_model": {
+          "value": {
+            "none": 1.0,
+            "fast": 1.1,
+            "standard": 1.1,
+            "detailed": 1.2,
+            "extreme": 1.3
+          },
+          "unit": "usd per generated 3D model, by texture quality",
+          "population": "one model; none is the price with texture and pbr both false",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/tripo3d/p2/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Each request costs $1.00 without textures, $1.10 with fast or standard textures, $1.20 with detailed textures, or $1.30 with extreme textures. PBR enables textures and uses the selected texture rate. Quad topology adds no extra charge. To generate without textures, set both texture and pbr to false.",
+          "note": "fal's pricing API quotes tripo in credits at 0.01 each; the page states dollars, so no credit table is needed. Quad topology adds no extra charge. Billing is per model."
+        },
+        "default_texture_quality": {
+          "value": "standard",
+          "unit": "texture quality",
+          "population": "a request that names no texture_quality",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/tripo3d/p2/image-to-3d/llms.txt",
+          "verified_on": "2026-11-10",
+          "quote": "Texture quality level. Default value: \"standard\"",
+          "note": "The queue OpenAPI document of 2026-11-10 states the same default."
+        }
+      }
+    },
+    "tripo-h3.1": {
+      "kind": "mesh",
+      "pricing": "tripo_mesh",
+      "endpoints": {
+        "tripo3d/h3.1/image-to-3d": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_model": {
+          "value": {
+            "none": 0.2,
+            "standard": 0.3,
+            "detailed": 0.4
+          },
+          "unit": "usd per generated 3D model, by texture quality",
+          "population": "one model; none is the price with texture and pbr both false",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/tripo3d/h3.1/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Your request will cost $0.20 (without textures), $0.30 (with standard textures), or $0.40 (with HD textures), plus an additional $0.20 for detailed geometry and $0.05 for quad mesh if selected.",
+          "note": "The page prices HD textures; the texture_quality enum lists standard and detailed, and detailed is read as HD."
+        },
+        "default_texture_quality": {
+          "value": "standard",
+          "unit": "texture quality",
+          "population": "a request that names no texture_quality",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/tripo3d/h3.1/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Quality level for textures. 'detailed' produces higher-resolution textures. Default value: \"standard\""
+        },
+        "usd_detailed_geometry": {
+          "value": 0.2,
+          "unit": "usd per generation",
+          "population": "a request with geometry_quality detailed",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/tripo3d/h3.1/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Your request will cost $0.20 (without textures), $0.30 (with standard textures), or $0.40 (with HD textures), plus an additional $0.20 for detailed geometry and $0.05 for quad mesh if selected."
+        },
+        "usd_quad": {
+          "value": 0.05,
+          "unit": "usd per generation",
+          "population": "a request with quad true",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/tripo3d/h3.1/image-to-3d/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Your request will cost $0.20 (without textures), $0.30 (with standard textures), or $0.40 (with HD textures), plus an additional $0.20 for detailed geometry and $0.05 for quad mesh if selected.",
+          "note": "A quad request may return FBX instead of GLB, as the page states."
+        }
+      }
+    },
+    "trellis-2": {
+      "kind": "mesh",
+      "pricing": "trellis_mesh",
+      "endpoints": {
+        "fal-ai/trellis-2": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_by_resolution": {
+          "value": {
+            "512": 0.25,
+            "1024": 0.3,
+            "1536": 0.35
+          },
+          "unit": "usd per generated 3D model, by output resolution",
+          "population": "one model; the key is the resolution field",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/trellis-2/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Your request will cost $0.25 for 512p resolution, $0.30 for 1024p resolution and $0.35 for 1536p resolution.",
+          "note": "The page bills by resolution alone: texture_size (1024, 2048 default, 4096) and decimation_target (vertices, 500k default, 20k-50k suggested for web) add no stated charge."
+        },
+        "default_resolution": {
+          "value": "1024",
+          "unit": "resolution",
+          "population": "a request that names no resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/trellis-2/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Output resolution; higher is slower but more detailed",
+          "note": "The page lists 512, 1024 and 1536 with 1024 as the default; the queue OpenAPI document of 2026-11-15 is pinned beside it."
+        }
+      }
+    },
+    "sam-3-3d-objects": {
+      "kind": "mesh",
+      "pricing": "per_unit",
+      "endpoints": {
+        "fal-ai/sam-3/3d-objects": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_unit": {
+          "value": 0.02,
+          "unit": "usd per unit",
+          "population": "one unit, which the vendor does not define",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/sam-3/3d-objects/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Your request will cost $0.02 per unit.",
+          "note": "fal's get_pricing of 2026-11-22 states 0.02 per 'units'; whether a unit is a request or an object is UNTESTED, so the guard asks each time."
+        },
+        "unit_name": {
+          "value": "unit",
+          "unit": "name",
+          "population": "the billed unit",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/sam-3/3d-objects/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Your request will cost $0.02 per unit."
+        }
+      }
+    },
+    "moge-3": {
+      "kind": "mesh",
+      "pricing": "per_unit",
+      "endpoints": {
+        "fal-ai/moge-3": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_unit": {
+          "value": 0.015,
+          "unit": "usd per input megapixel, rounded up",
+          "population": "one image, at least 1 megapixel",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/moge-3/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Billing is calculated per megapixel of the input image, rounded up to the next whole megapixel, with a minimum of 1 megapixel per request. Each megapixel costs $0.015. A 1600\u00d71067 image (1.7 MP) costs $0.03, a 1920\u00d71080 image (2.1 MP) costs $0.045, and the largest supported input, 2048\u00d72048 (4.2 MP), costs $0.075.",
+          "note": "fal's get_pricing of 2026-11-22 states 0.015 per megapixel too. Depth, normal and mask maps, intrinsics, GLB and PLY are included."
+        },
+        "unit_name": {
+          "value": "input megapixel",
+          "unit": "name",
+          "population": "the billed unit",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/moge-3/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Billing is calculated per megapixel of the input image, rounded up to the next whole megapixel, with a minimum of 1 megapixel per request. Each megapixel costs $0.015. A 1600\u00d71067 image (1.7 MP) costs $0.03, a 1920\u00d71080 image (2.1 MP) costs $0.045, and the largest supported input, 2048\u00d72048 (4.2 MP), costs $0.075."
+        },
+        "max_units": {
+          "value": 5,
+          "unit": "megapixels",
+          "population": "the largest supported input, 2048x2048 (4.2 MP) rounded up",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/moge-3/llms.txt",
+          "verified_on": "2026-11-22",
+          "quote": "Billing is calculated per megapixel of the input image, rounded up to the next whole megapixel, with a minimum of 1 megapixel per request. Each megapixel costs $0.015. A 1600\u00d71067 image (1.7 MP) costs $0.03, a 1920\u00d71080 image (2.1 MP) costs $0.045, and the largest supported input, 2048\u00d72048 (4.2 MP), costs $0.075.",
+          "note": "$0.075 for the largest input is 5 megapixels at $0.015, so the rounding is up to 5."
+        }
+      }
+    },
+    "kling-v3-pro-motion-control": {
+      "kind": "video",
+      "pricing": "motion_control",
+      "endpoints": {
+        "fal-ai/kling-video/v3/pro/motion-control": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second": {
+          "value": 0.168,
+          "unit": "usd per second",
+          "population": "one second billed, at either tier of orientation",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/pro/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "- **Price**: $0.168 per seconds",
+          "note": "The page does not say whose seconds, so they are counted as the seconds of the output; the output length itself is not stated either (see output_seconds_per_reference_second)."
+        },
+        "output_seconds_per_reference_second": {
+          "value": 1,
+          "unit": "output seconds per second of the reference video",
+          "population": "the length billed for one request",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/pro/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page states no output length rule and no rounding, so the output is counted as long as the reference video (UNTESTED against a billed call). The margin of the worst case covers a small difference; a reference of unknown length counts at the limit of its orientation."
+        },
+        "reference_max_seconds.video": {
+          "value": 30,
+          "unit": "seconds",
+          "population": "the reference video when character_orientation is video",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/pro/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'."
+        },
+        "reference_max_seconds.image": {
+          "value": 10,
+          "unit": "seconds",
+          "population": "the reference video when character_orientation is image",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/pro/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'."
+        }
+      }
+    },
+    "kling-v3-standard-motion-control": {
+      "kind": "video",
+      "pricing": "motion_control",
+      "endpoints": {
+        "fal-ai/kling-video/v3/standard/motion-control": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second": {
+          "value": 0.126,
+          "unit": "usd per second",
+          "population": "one second billed, at either tier of orientation",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/standard/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "- **Price**: $0.126 per seconds",
+          "note": "The page does not say whose seconds, so they are counted as the seconds of the output; the output length itself is not stated either (see output_seconds_per_reference_second)."
+        },
+        "output_seconds_per_reference_second": {
+          "value": 1,
+          "unit": "output seconds per second of the reference video",
+          "population": "the length billed for one request",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/standard/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page states no output length rule and no rounding, so the output is counted as long as the reference video (UNTESTED against a billed call). The margin of the worst case covers a small difference; a reference of unknown length counts at the limit of its orientation."
+        },
+        "reference_max_seconds.video": {
+          "value": 30,
+          "unit": "seconds",
+          "population": "the reference video when character_orientation is video",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/standard/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'."
+        },
+        "reference_max_seconds.image": {
+          "value": 10,
+          "unit": "seconds",
+          "population": "the reference video when character_orientation is image",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v3/standard/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'."
+        }
+      }
+    },
+    "kling-v2.6-pro-motion-control": {
+      "kind": "video",
+      "pricing": "motion_control",
+      "endpoints": {
+        "fal-ai/kling-video/v2.6/pro/motion-control": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second": {
+          "value": 0.112,
+          "unit": "usd per second",
+          "population": "one second billed, at either tier of orientation",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "- **Price**: $0.112 per seconds",
+          "note": "The page does not say whose seconds, so they are counted as the seconds of the output; the output length itself is not stated either (see output_seconds_per_reference_second)."
+        },
+        "output_seconds_per_reference_second": {
+          "value": 1,
+          "unit": "output seconds per second of the reference video",
+          "population": "the length billed for one request",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page states no output length rule and no rounding, so the output is counted as long as the reference video (UNTESTED against a billed call). The margin of the worst case covers a small difference; a reference of unknown length counts at the limit of its orientation."
+        },
+        "reference_max_seconds.video": {
+          "value": 30,
+          "unit": "seconds",
+          "population": "the reference video when character_orientation is video",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'."
+        },
+        "reference_max_seconds.image": {
+          "value": 10,
+          "unit": "seconds",
+          "population": "the reference video when character_orientation is image",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'."
+        }
+      }
+    },
+    "kling-v2.6-standard-motion-control": {
+      "kind": "video",
+      "pricing": "motion_control",
+      "endpoints": {
+        "fal-ai/kling-video/v2.6/standard/motion-control": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second": {
+          "value": 0.07,
+          "unit": "usd per second",
+          "population": "one second billed, at either tier of orientation",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v2.6/standard/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "- **Price**: $0.07 per seconds",
+          "note": "The page does not say whose seconds, so they are counted as the seconds of the output; the output length itself is not stated either (see output_seconds_per_reference_second)."
+        },
+        "output_seconds_per_reference_second": {
+          "value": 1,
+          "unit": "output seconds per second of the reference video",
+          "population": "the length billed for one request",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v2.6/standard/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page states no output length rule and no rounding, so the output is counted as long as the reference video (UNTESTED against a billed call). The margin of the worst case covers a small difference; a reference of unknown length counts at the limit of its orientation."
+        },
+        "reference_max_seconds.video": {
+          "value": 30,
+          "unit": "seconds",
+          "population": "the reference video when character_orientation is video",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v2.6/standard/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'."
+        },
+        "reference_max_seconds.image": {
+          "value": 10,
+          "unit": "seconds",
+          "population": "the reference video when character_orientation is image",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/v2.6/standard/motion-control/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'."
+        }
+      }
+    },
+    "ltx-2.5-alpha-gen": {
+      "kind": "video",
+      "pricing": "per_input_second",
+      "endpoints": {
+        "lightricks/ltx-2.5/alpha-gen": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "input_field": {
+          "value": "video_url",
+          "unit": "field name",
+          "population": "the input whose seconds are billed",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/lightricks/ltx-2.5/alpha-gen/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Billing is calculated per second of input video"
+        },
+        "usd_per_second.1080p": {
+          "value": 0.1,
+          "unit": "usd per second of input video",
+          "population": "an input whose shorter side is 1080p",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/lightricks/ltx-2.5/alpha-gen/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Billing is calculated per second of input video, based on its resolution: **$0.10** at **1080p**, **$0.25** at **1440p**, and **$1.00** at **2160p**.",
+          "note": "The tier follows the shorter side of the input, which a request does not state, so the guard counts the dearest tier."
+        },
+        "usd_per_second.1440p": {
+          "value": 0.25,
+          "unit": "usd per second of input video",
+          "population": "an input whose shorter side is 1440p",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/lightricks/ltx-2.5/alpha-gen/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Billing is calculated per second of input video, based on its resolution: **$0.10** at **1080p**, **$0.25** at **1440p**, and **$1.00** at **2160p**.",
+          "note": "The tier follows the shorter side of the input, which a request does not state, so the guard counts the dearest tier."
+        },
+        "usd_per_second.2160p": {
+          "value": 1.0,
+          "unit": "usd per second of input video",
+          "population": "an input whose shorter side is 2160p",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/lightricks/ltx-2.5/alpha-gen/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Billing is calculated per second of input video, based on its resolution: **$0.10** at **1080p**, **$0.25** at **1440p**, and **$1.00** at **2160p**.",
+          "note": "The tier follows the shorter side of the input, which a request does not state, so the guard counts the dearest tier."
+        }
+      }
+    },
+    "topaz-upscale-video-precision": {
+      "kind": "video",
+      "pricing": "per_input_second",
+      "endpoints": {
+        "topaz/upscale/video/precision": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "input_field": {
+          "value": "video_url",
+          "unit": "field name",
+          "population": "the input whose seconds are billed",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/topaz/upscale/video/precision/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page bills seconds of output and the output is as long as the video_url input unless target_fps changes the frames, which the page says moves the price without a rule (UNTESTED)."
+        },
+        "usd_per_second.720p": {
+          "value": 0.01,
+          "unit": "usd per second of video",
+          "population": "an output at 720p, at 30 fps",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/topaz/upscale/video/precision/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page prints the price per 10 seconds of output and says its examples assume 30 fps; the rate per second is that price divided by 10. The output size follows the input size and upscale_factor, which a request does not state, so the guard counts the dearest tier, and the 1-minute 4K example ($3.10) is below it."
+        },
+        "usd_per_second.1080p": {
+          "value": 0.02,
+          "unit": "usd per second of video",
+          "population": "an output at 1080p, at 30 fps",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/topaz/upscale/video/precision/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page prints the price per 10 seconds of output and says its examples assume 30 fps; the rate per second is that price divided by 10. The output size follows the input size and upscale_factor, which a request does not state, so the guard counts the dearest tier, and the 1-minute 4K example ($3.10) is below it."
+        },
+        "usd_per_second.4K": {
+          "value": 0.06,
+          "unit": "usd per second of video",
+          "population": "an output at 4K, at 30 fps, with the dearest precision models",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/topaz/upscale/video/precision/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page prints the price per 10 seconds of output and says its examples assume 30 fps; the rate per second is that price divided by 10. The output size follows the input size and upscale_factor, which a request does not state, so the guard counts the dearest tier, and the 1-minute 4K example ($3.10) is below it."
+        }
+      }
+    },
+    "demucs": {
+      "kind": "sound",
+      "pricing": "per_input_second",
+      "endpoints": {
+        "fal-ai/demucs": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "input_field": {
+          "value": "audio_url",
+          "unit": "field name",
+          "population": "the input whose seconds are billed",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/demucs/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page names no unit but seconds; the seconds of the audio input are counted (UNTESTED). If fal bills compute seconds instead, this is the dearer reading for any song a stem split takes less than real time to run."
+        },
+        "usd_per_second.audio": {
+          "value": 0.0007,
+          "unit": "usd per second",
+          "population": "one second of the audio input",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/demucs/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "- **Price**: $0.0007 per seconds",
+          "note": "The page does not say whose seconds, so they are counted as the seconds of the input audio."
+        }
+      }
+    },
+    "elevenlabs-sound-effects-v2": {
+      "kind": "sound",
+      "pricing": "per_output_second",
+      "endpoints": {
+        "fal-ai/elevenlabs/sound-effects/v2": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second": {
+          "value": 0.002,
+          "unit": "usd per output second",
+          "population": "one second of the sound",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2/llms.txt",
+          "verified_on": "2026-11-23",
+          "quote": "**Price**: $0.002 per seconds",
+          "note": "The page does not say whose seconds, so they are counted as the seconds of the output."
+        },
+        "seconds_field": {
+          "value": "duration_seconds",
+          "unit": "field name",
+          "population": "the field that asks for the length",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2/llms.txt",
+          "verified_on": "2026-11-23",
+          "quote": "Duration in seconds (0.5-22). If None, optimal duration will be determined from prompt."
+        },
+        "min_seconds": {
+          "value": 0.5,
+          "unit": "seconds",
+          "population": "duration_seconds of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2/llms.txt",
+          "verified_on": "2026-11-23",
+          "quote": "Duration in seconds (0.5-22). If None, optimal duration will be determined from prompt."
+        },
+        "max_seconds": {
+          "value": 22,
+          "unit": "seconds",
+          "population": "duration_seconds of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2/llms.txt",
+          "verified_on": "2026-11-23",
+          "quote": "Duration in seconds (0.5-22). If None, optimal duration will be determined from prompt.",
+          "note": "With no duration the length comes from the prompt, so a request that asks for none counts at this limit."
+        }
+      }
+    },
+    "elevenlabs-sound-effects-v3": {
+      "kind": "sound",
+      "pricing": "per_output_second",
+      "endpoints": {
+        "elevenlabs/sound-effects/v3": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second": {
+          "value": 0.002,
+          "unit": "usd per output second",
+          "population": "one second of the sound",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/elevenlabs/sound-effects/v3/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "- **Price**: $0.002 per seconds",
+          "note": "The page does not say whose seconds, so they are counted as the seconds of the output."
+        },
+        "seconds_field": {
+          "value": "duration_seconds",
+          "unit": "field name",
+          "population": "the field that asks for the length",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/elevenlabs/sound-effects/v3/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration in seconds (0.5-30). If None, optimal duration will be determined from prompt."
+        },
+        "min_seconds": {
+          "value": 0.5,
+          "unit": "seconds",
+          "population": "duration_seconds of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/elevenlabs/sound-effects/v3/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration in seconds (0.5-30). If None, optimal duration will be determined from prompt."
+        },
+        "max_seconds": {
+          "value": 30,
+          "unit": "seconds",
+          "population": "duration_seconds of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/elevenlabs/sound-effects/v3/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Duration in seconds (0.5-30). If None, optimal duration will be determined from prompt.",
+          "note": "With no duration the length comes from the prompt, so a request that asks for none counts at this limit."
+        }
+      }
+    },
+    "mirelo-sfx-2.0": {
+      "kind": "sound",
+      "pricing": "per_output_second",
+      "endpoints": {
+        "mirelo-ai/sfx2.0/video-to-audio": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second": {
+          "value": 0.015,
+          "unit": "usd per second of generated audio, per sample",
+          "population": "one second of one sample, from 2026-12-13",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "$0.010 per second through December 13, 2026 (33% off the standard $0.015 per second), then $0.015 per second. Billed per second of generated audio, per sample.",
+          "note": "Until 2026-12-13 fal charges $0.010; the guard counts the standard rate for every day, so the estimate runs 50 percent high until then."
+        },
+        "seconds_field": {
+          "value": "duration",
+          "unit": "field name",
+          "population": "the field that asks for the length",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Seconds of sound to generate, from 1 s to 600 s, clamped to the video's length."
+        },
+        "min_seconds": {
+          "value": 1,
+          "unit": "seconds",
+          "population": "duration of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Seconds of sound to generate, from 1 s to 600 s, clamped to the video's length."
+        },
+        "max_seconds": {
+          "value": 600,
+          "unit": "seconds",
+          "population": "duration of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Seconds of sound to generate, from 1 s to 600 s, clamped to the video's length."
+        },
+        "default_seconds": {
+          "value": 10,
+          "unit": "seconds",
+          "population": "a request that names no duration",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Default value: `10`",
+          "note": "The clamp to the video's length can only lower the bill, so the requested length is counted."
+        },
+        "samples_field": {
+          "value": "num_samples",
+          "unit": "field name",
+          "population": "the field that asks for the number of variations",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Number of variations to generate. Billed per sample."
+        },
+        "default_samples": {
+          "value": 2,
+          "unit": "samples",
+          "population": "a request that names no num_samples",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Default value: `2`"
+        },
+        "max_samples": {
+          "value": 4,
+          "unit": "samples",
+          "population": "num_samples of one request",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Range: `1` to `4`"
+        }
+      }
+    },
+    "sam-audio-separate": {
+      "kind": "sound",
+      "pricing": "audio_blocks",
+      "endpoints": {
+        "fal-ai/sam-audio/separate": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "input_field": {
+          "value": "audio_url",
+          "unit": "field name",
+          "population": "the input whose length sets the output length",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/sam-audio/separate/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page bills the output audio, which separates the input, so it is counted as long as the input (UNTESTED)."
+        },
+        "block_seconds": {
+          "value": 30,
+          "unit": "seconds",
+          "population": "one billed block of output audio",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/sam-audio/separate/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Your request will be billed **$0.05** per 30s of output audio. Note: You'll be charged **$0.025** per 30s per additional reranking candidate.",
+          "note": "The page states no rounding, so a started block counts whole."
+        },
+        "usd_per_block": {
+          "value": 0.05,
+          "unit": "usd per block",
+          "population": "one 30 s block with one candidate",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/sam-audio/separate/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Your request will be billed **$0.05** per 30s of output audio. Note: You'll be charged **$0.025** per 30s per additional reranking candidate."
+        },
+        "usd_per_extra_candidate_block": {
+          "value": 0.025,
+          "unit": "usd per block",
+          "population": "one 30 s block for each reranking candidate after the first",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/sam-audio/separate/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Your request will be billed **$0.05** per 30s of output audio. Note: You'll be charged **$0.025** per 30s per additional reranking candidate."
+        },
+        "candidates_field": {
+          "value": "reranking_candidates",
+          "unit": "field name",
+          "population": "the field that asks for the candidates",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/sam-audio/separate/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Number of candidates to generate and rank. Higher improves quality but increases latency and cost. Default value: `1`"
+        }
+      }
+    },
+    "bytedance-video-upscaler": {
+      "kind": "video",
+      "pricing": "video_upscaler",
+      "endpoints": {
+        "fal-ai/bytedance-upscaler/upscale/video": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "usd_per_second.1080p": {
+          "value": 0.0072,
+          "unit": "usd per second of video",
+          "population": "an output at 1080p, at 30 fps, standard or fast tier",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Upscaling to 1080p costs **$0.0072**/s, 2K costs **$0.0144**/s, 4K costs **$0.0288**/s,  6K costs **$0.0574**/s, and 8K costs **$0.1148**/s at a 30fps rate."
+        },
+        "usd_per_second.2k": {
+          "value": 0.0144,
+          "unit": "usd per second of video",
+          "population": "an output at 2k, at 30 fps, standard or fast tier",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Upscaling to 1080p costs **$0.0072**/s, 2K costs **$0.0144**/s, 4K costs **$0.0288**/s,  6K costs **$0.0574**/s, and 8K costs **$0.1148**/s at a 30fps rate."
+        },
+        "usd_per_second.4k": {
+          "value": 0.0288,
+          "unit": "usd per second of video",
+          "population": "an output at 4k, at 30 fps, standard or fast tier",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Upscaling to 1080p costs **$0.0072**/s, 2K costs **$0.0144**/s, 4K costs **$0.0288**/s,  6K costs **$0.0574**/s, and 8K costs **$0.1148**/s at a 30fps rate."
+        },
+        "usd_per_second.6k": {
+          "value": 0.0574,
+          "unit": "usd per second of video",
+          "population": "an output at 6k, at 30 fps, standard or fast tier",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Upscaling to 1080p costs **$0.0072**/s, 2K costs **$0.0144**/s, 4K costs **$0.0288**/s,  6K costs **$0.0574**/s, and 8K costs **$0.1148**/s at a 30fps rate."
+        },
+        "usd_per_second.8k": {
+          "value": 0.1148,
+          "unit": "usd per second of video",
+          "population": "an output at 8k, at 30 fps, standard or fast tier",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Upscaling to 1080p costs **$0.0072**/s, 2K costs **$0.0144**/s, 4K costs **$0.0288**/s,  6K costs **$0.0574**/s, and 8K costs **$0.1148**/s at a 30fps rate."
+        },
+        "default_resolution": {
+          "value": "1080p",
+          "unit": "resolution",
+          "population": "a request that names no target_resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Default value: `\"1080p\"`"
+        },
+        "default_fps": {
+          "value": 30,
+          "unit": "frames per second",
+          "population": "a request that names no target_fps",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Default value: `30`"
+        },
+        "fps_factor_above_30": {
+          "value": 2,
+          "unit": "times the 30 fps rate",
+          "population": "a target_fps above 30 up to and including 60",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Processing at 30-60fps (excluding 30fps, including 60fps) doubles the cost for any resolution. Processing over 60fps further doubles it (i.e 4x of 30fps rate)."
+        },
+        "fps_factor_above_60": {
+          "value": 4,
+          "unit": "times the 30 fps rate",
+          "population": "a target_fps above 60",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Processing at 30-60fps (excluding 30fps, including 60fps) doubles the cost for any resolution. Processing over 60fps further doubles it (i.e 4x of 30fps rate)."
+        },
+        "pro_factor": {
+          "value": 10,
+          "unit": "times the standard rate",
+          "population": "enhancement_tier pro",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Processing in `pro` mode makes the price 10 times of the normal price"
+        },
+        "scale_ratio_resolution": {
+          "value": "4k",
+          "unit": "resolution",
+          "population": "a request with scale_ratio, which overrides target_resolution",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "quote": "Please note that this is valid only up to 4k resolution, and trying to scale beyond 4k will result in an error.",
+          "note": "The size reached is not stated beforehand, so the 4k rate is counted, the dearest the field allows."
+        },
+        "input_field": {
+          "value": "video_url",
+          "unit": "field name",
+          "population": "the input whose seconds are billed",
+          "basis": "derived",
+          "source_url": "https://fal.ai/models/fal-ai/bytedance-upscaler/upscale/video/llms.txt",
+          "verified_on": "2026-11-12",
+          "note": "The page bills per second of video and the output is as long as the input (UNTESTED)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# dvr-doctor: says whether Resolve and this machine are fit for scripted work. The time limit is
+# the last resort: the doctor bounds its own calls and prints what it found before it comes to that.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+# The command is the first word that is not an option; a later word may be a project's name.
+subcommand=
+for word in "$@"; do
+  if [[ $word != -* ]]; then
+    subcommand=$word
+    break
+  fi
+done
+
+limit=${DVR_DOCTOR_TIMEOUT:-60}
+case $subcommand in
+# A watch runs as long as it was asked to, an hour at most; its ceiling leaves a minute over.
+watch) limit=${DVR_DOCTOR_TIMEOUT:-3660} ;;
+# A recovery waits up to 90 s for the script server and up to 60 s for the project to load.
+recover) limit=${DVR_DOCTOR_TIMEOUT:-240} ;;
+# A launch waits up to 90 s for the script server and opens no project.
+launch) limit=${DVR_DOCTOR_TIMEOUT:-150} ;;
+# A fetch of a model may take its download deadline of an hour; the ceiling leaves a minute over.
+weights) limit=${DVR_DOCTOR_TIMEOUT:-3660} ;;
+esac
+
+dvr_exec dvrkit.doctor_cli "$limit" "$@"
+exit $?

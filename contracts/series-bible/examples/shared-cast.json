@@ -1,0 +1,131 @@
+{
+  "contract_version": "0.7.0",
+  "series_id": "harbour-nights",
+  "title": "Harbour Nights",
+  "kind": "fiction",
+  "language": "en",
+  "premise": "Stories of the night shift at the ferry terminal, where the pilot of the last ferry drops in for tea.",
+  "format": {
+    "runtime_band": {
+      "min_s": 30,
+      "max_s": 45
+    },
+    "family": "narrative",
+    "structure_template": "micro-drama@1",
+    "platform": "tiktok",
+    "aspect_ratio": "9:16"
+  },
+  "style": {
+    "style_line": "Night crossings under sodium deck lamps, wet steel and black water, stylised 3D animation with soft painted skies.",
+    "palette": "colour",
+    "style_family": "animation_3d"
+  },
+  "cast": [
+    {
+      "id": "noor",
+      "name": "Noor",
+      "role": "the pilot of the last ferry, a guest at the terminal",
+      "identity_anchors": {
+        "sex": "woman",
+        "age_range": "mid-forties",
+        "hair": "grey-streaked black hair in a low knot",
+        "outfit": "a navy wool pea coat and a knitted cap",
+        "base_expression": "steady, unreadable",
+        "build": "tall and broad-shouldered, a head taller than Bo"
+      },
+      "height_cm": 178,
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ],
+      "shared": {
+        "series_id": "last-ferry",
+        "bible": "fiction.json",
+        "id": "noor",
+        "bible_sha": "f525c64900147bf98acd2fd5ef2c63ce3e3671d9974b584805589ef528f89fb9"
+      }
+    },
+    {
+      "id": "ana",
+      "name": "Ana",
+      "role": "the night clerk",
+      "identity_anchors": {
+        "age_range": "thirties",
+        "outfit": "a terminal uniform with a lanyard"
+      },
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "terminal",
+      "name": "the terminal cafe",
+      "spec": "a strip-lit cafe at the ferry terminal",
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "library": {
+    "plates": [
+      {
+        "id": "ana-base-front",
+        "subject": "ana",
+        "state": "base",
+        "view": "front",
+        "file": "../library/plates/ana/base/front.png",
+        "sha256": "b6b6f668ee463e1a0ea956e94562d4d950e2cb632aa99a7c0f266fb416d41699"
+      },
+      {
+        "id": "terminal-base-wide",
+        "subject": "terminal",
+        "state": "base",
+        "view": "wide",
+        "file": "../library/plates/terminal/base/wide.png",
+        "sha256": "c0e48169a6fe95f7730cb5bd9e37dd965c86df3cd57ca7efb05ff7738ecd5a42"
+      }
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Tea",
+      "status": "open",
+      "story_time": {
+        "start": {
+          "day": 5
+        },
+        "end": {
+          "day": 5
+        }
+      },
+      "folder": "../episodes/e01-tea"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-05T16:00:00Z",
+      "command": "dramakit series init harbour-nights --from draft.json",
+      "words": "Borrow Noor as she is now."
+    }
+  ]
+}

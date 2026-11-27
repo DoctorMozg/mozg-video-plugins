@@ -1,0 +1,564 @@
+{
+  "effects": [
+    {
+      "id": "dissolve",
+      "kind": "transition",
+      "description": "cross dissolve, what the manifest's transition_in dissolve asks for (0.5 s)",
+      "duration_s": 0.5,
+      "transition": "fade",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "fadeblack",
+      "kind": "transition",
+      "description": "dip to black, darkest on the cut and the same length either side of it",
+      "duration_s": 0.6,
+      "transition": "custom",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "expr": "if(lt((1-P),0.5),if(eq(PLANE,0),16,128)*2*(1-P)+A*(1-2*(1-P)),if(eq(PLANE,0),16,128)*(2-2*(1-P))+B*(2*(1-P)-1))",
+      "dip": "black"
+    },
+    {
+      "id": "fadewhite",
+      "kind": "transition",
+      "description": "dip to white, brightest on the cut and the same length either side of it",
+      "duration_s": 0.4,
+      "transition": "custom",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "expr": "if(lt((1-P),0.5),if(eq(PLANE,0),235,128)*2*(1-P)+A*(1-2*(1-P)),if(eq(PLANE,0),235,128)*(2-2*(1-P))+B*(2*(1-P)-1))",
+      "dip": "white"
+    },
+    {
+      "id": "dip-black",
+      "kind": "transition",
+      "description": "a short dip to black, darkest on the cut, for calm music",
+      "duration_s": 0.3,
+      "transition": "custom",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "expr": "if(lt((1-P),0.5),if(eq(PLANE,0),16,128)*2*(1-P)+A*(1-2*(1-P)),if(eq(PLANE,0),16,128)*(2-2*(1-P))+B*(2*(1-P)-1))",
+      "dip": "black"
+    },
+    {
+      "id": "dip-white",
+      "kind": "transition",
+      "description": "a short dip to white, brightest on the cut",
+      "duration_s": 0.3,
+      "transition": "custom",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "expr": "if(lt((1-P),0.5),if(eq(PLANE,0),235,128)*2*(1-P)+A*(1-2*(1-P)),if(eq(PLANE,0),235,128)*(2-2*(1-P))+B*(2*(1-P)-1))",
+      "dip": "white"
+    },
+    {
+      "id": "flash",
+      "kind": "transition",
+      "description": "white flash, brightest on the cut, short",
+      "duration_s": 0.16,
+      "transition": "custom",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "expr": "if(lt((1-P),0.5),if(eq(PLANE,0),235,128)*2*(1-P)+A*(1-2*(1-P)),if(eq(PLANE,0),235,128)*(2-2*(1-P))+B*(2*(1-P)-1))",
+      "dip": "white"
+    },
+    {
+      "id": "zoom-punch",
+      "kind": "transition",
+      "description": "a pull in: both pictures are scaled up to `zoom` times toward the centre, the last one rising and the next one settling back, and the next replaces it in a quick mix at the top; the top of the zoom is on the cut frame",
+      "duration_s": 0.2,
+      "transition": "custom",
+      "peak_at": 0.55,
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "expr": "if(eq(PLANE,0),a0((W/2+(X-W/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45))),(H/2+(Y-H/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45)))),if(eq(PLANE,1),a1((W/2+(X-W/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45))),(H/2+(Y-H/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45)))),a2((W/2+(X-W/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45))),(H/2+(Y-H/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45))))))*(1-clip(((1-P)-0.45)/0.2,0,1))+if(eq(PLANE,0),b0((W/2+(X-W/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45))),(H/2+(Y-H/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45)))),if(eq(PLANE,1),b1((W/2+(X-W/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45))),(H/2+(Y-H/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45)))),b2((W/2+(X-W/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45))),(H/2+(Y-H/2)/(1+({zoom}-1)*if(lt((1-P),0.55),(1-P)/0.55,(1-(1-P))/0.45))))))*clip(((1-P)-0.45)/0.2,0,1)",
+      "params": {
+        "zoom": 1.3
+      }
+    },
+    {
+      "id": "wipeleft",
+      "kind": "transition",
+      "description": "the edge of the wipe travels left: the next picture enters from the right, the last stays in place",
+      "duration_s": 0.5,
+      "transition": "wipeleft",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "wiperight",
+      "kind": "transition",
+      "description": "the edge of the wipe travels right: the next picture enters from the left, the last stays in place",
+      "duration_s": 0.5,
+      "transition": "wiperight",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "wipeup",
+      "kind": "transition",
+      "description": "the edge of the wipe travels up: the next picture enters from the bottom, the last stays in place",
+      "duration_s": 0.5,
+      "transition": "wipeup",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "wipedown",
+      "kind": "transition",
+      "description": "the edge of the wipe travels down: the next picture enters from the top, the last stays in place",
+      "duration_s": 0.5,
+      "transition": "wipedown",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "slideleft",
+      "kind": "transition",
+      "description": "both pictures move left: the next slides in from the right and pushes the last out",
+      "duration_s": 0.5,
+      "transition": "slideleft",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "slideright",
+      "kind": "transition",
+      "description": "both pictures move right: the next slides in from the left and pushes the last out",
+      "duration_s": 0.5,
+      "transition": "slideright",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "slideup",
+      "kind": "transition",
+      "description": "both pictures move up: the next slides in from the bottom and pushes the last out",
+      "duration_s": 0.5,
+      "transition": "slideup",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "slidedown",
+      "kind": "transition",
+      "description": "both pictures move down: the next slides in from the top and pushes the last out",
+      "duration_s": 0.5,
+      "transition": "slidedown",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "circleopen",
+      "kind": "transition",
+      "description": "the next picture opens from the centre as a circle",
+      "duration_s": 0.6,
+      "transition": "circleopen",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "circleclose",
+      "kind": "transition",
+      "description": "the last picture closes to the centre as a circle",
+      "duration_s": 0.6,
+      "transition": "circleclose",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "pixelize",
+      "kind": "transition",
+      "description": "both pictures break into growing blocks",
+      "duration_s": 0.6,
+      "transition": "pixelize",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "radial",
+      "kind": "transition",
+      "description": "a clock wipe",
+      "duration_s": 0.6,
+      "transition": "radial",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "smoothleft",
+      "kind": "transition",
+      "description": "a soft-edged wipe whose edge travels left: the next picture enters from the right",
+      "duration_s": 0.6,
+      "transition": "smoothleft",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "smoothright",
+      "kind": "transition",
+      "description": "a soft-edged wipe whose edge travels right: the next picture enters from the left",
+      "duration_s": 0.6,
+      "transition": "smoothright",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "smoothup",
+      "kind": "transition",
+      "description": "a soft-edged wipe whose edge travels up: the next picture enters from the bottom",
+      "duration_s": 0.6,
+      "transition": "smoothup",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "smoothdown",
+      "kind": "transition",
+      "description": "a soft-edged wipe whose edge travels down: the next picture enters from the top",
+      "duration_s": 0.6,
+      "transition": "smoothdown",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "whip-left",
+      "kind": "transition",
+      "description": "whip with the picture moving left (the same as a camera pan to the right): a slide, the next picture entering from the right, with horizontal motion blur through it and a whoosh before it",
+      "duration_s": 0.25,
+      "transition": "slideleft",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "video_post": [
+        "gblur=sigma={blur}:sigmaV=0:steps=2:enable='between(t,{T0},{T1})'"
+      ],
+      "params": {
+        "blur": 40
+      },
+      "audio": {
+        "sfx": "whoosh",
+        "lead_s": 0.08,
+        "gain_db": -14,
+        "duration_s": 0.4
+      }
+    },
+    {
+      "id": "whip-right",
+      "kind": "transition",
+      "description": "whip with the picture moving right (the same as a camera pan to the left): a slide, the next picture entering from the left, with horizontal motion blur through it and a whoosh before it",
+      "duration_s": 0.25,
+      "transition": "slideright",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "video_post": [
+        "gblur=sigma={blur}:sigmaV=0:steps=2:enable='between(t,{T0},{T1})'"
+      ],
+      "params": {
+        "blur": 40
+      },
+      "audio": {
+        "sfx": "whoosh",
+        "lead_s": 0.08,
+        "gain_db": -14,
+        "duration_s": 0.4
+      }
+    },
+    {
+      "id": "shake",
+      "kind": "shot",
+      "description": "camera shake from the start of the shot: summed sines with exponential decay, a small crop-in hides the edges",
+      "duration_s": 0.0,
+      "requires": [
+        "crop",
+        "scale"
+      ],
+      "deterministic": true,
+      "params": {
+        "zoom": 1.1,
+        "amp": 0.9,
+        "decay": 5.0,
+        "f1": 7.0,
+        "f2": 11.0
+      },
+      "video": [
+        "crop=w='trunc(iw/{zoom}/2)*2':h='trunc(ih/{zoom}/2)*2':x='(iw-ow)/2*(1+{amp}*exp(-{decay}*max(t-{T0},0))*(sin(2*PI*{f1}*t)+sin(2*PI*{f2}*t+1.3))/2)':y='(ih-oh)/2*(1+{amp}*exp(-{decay}*max(t-{T0},0))*(sin(2*PI*{f2}*t+0.7)+sin(2*PI*{f1}*t+2.1))/2)':exact=1",
+        "scale={W}:{H}:flags=bicubic",
+        "setsar=1"
+      ]
+    },
+    {
+      "id": "punch-in",
+      "kind": "shot",
+      "description": "a cut to a tighter crop, from `at` seconds into the shot",
+      "duration_s": 0.0,
+      "requires": [
+        "scale",
+        "crop"
+      ],
+      "deterministic": true,
+      "params": {
+        "zoom": 1.25,
+        "at": 0.0
+      },
+      "video": [
+        "scale=w='trunc(iw*(1+({zoom}-1)*gte(t-{T0},{at}))/2)*2':h='trunc(ih*(1+({zoom}-1)*gte(t-{T0},{at}))/2)*2':eval=frame:flags=bicubic",
+        "crop={W}:{H}",
+        "setsar=1"
+      ]
+    },
+    {
+      "id": "speed-ramp",
+      "kind": "shot",
+      "description": "retime in segments: the shot keeps its length, its source plays at 1x, slows and returns (sound follows with atempo)",
+      "duration_s": 0.0,
+      "requires": [
+        "setpts",
+        "atempo"
+      ],
+      "deterministic": true,
+      "retime": [
+        [
+          0.4,
+          1.0
+        ],
+        [
+          0.3,
+          0.4
+        ],
+        [
+          0.3,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "freeze",
+      "kind": "shot",
+      "description": "the picture stops at `at` seconds and holds to the end of the shot; the sound plays on",
+      "duration_s": 0.0,
+      "requires": [
+        "tpad",
+        "trim"
+      ],
+      "deterministic": true,
+      "params": {
+        "at": 0.5
+      },
+      "video": [
+        "trim=end_frame={AT_FRAME},tpad=stop_mode=clone:stop_duration={DUR}"
+      ]
+    },
+    {
+      "id": "flash-in",
+      "kind": "shot",
+      "description": "a white flash at the start of the shot that decays",
+      "duration_s": 0.0,
+      "requires": [
+        "eq"
+      ],
+      "deterministic": true,
+      "params": {
+        "peak": 1.0,
+        "decay": 12.0
+      },
+      "video": [
+        "eq=brightness='{peak}*gte(t,{T0})*exp(-{decay}*(t-{T0}))':eval=frame"
+      ]
+    },
+    {
+      "id": "light-leak",
+      "kind": "shot",
+      "description": "a warm gradient screened over the shot (blend in 8-bit RGB), drifting slowly",
+      "duration_s": 0.0,
+      "requires": [
+        "gradients",
+        "blend"
+      ],
+      "deterministic": true,
+      "params": {
+        "opacity": 0.45,
+        "speed": 0.05
+      },
+      "layer": {
+        "source": "gradients=s={W}x{H}:r={FPS}:d={LAYER_S}:c0=0xFF6A00:c1=0xFFC46B:c2=0x2A0A3A:nb_colors=3:seed=11:speed={speed}",
+        "chain": [
+          "format=gbrp"
+        ],
+        "mode": "screen",
+        "opacity": "opacity"
+      }
+    },
+    {
+      "id": "vhs",
+      "kind": "shot",
+      "description": "VHS and CRT look: seeded noise, red and blue pulled apart, soft chroma, scanlines",
+      "duration_s": 0.0,
+      "requires": [
+        "noise",
+        "rgbashift",
+        "boxblur",
+        "drawgrid"
+      ],
+      "deterministic": true,
+      "params": {
+        "noise": 14,
+        "shift": 3,
+        "scan": 0.22
+      },
+      "video": [
+        "noise=alls={noise}:allf=t:all_seed=7",
+        "{RGB_IN}",
+        "rgbashift=rh={shift}:bh=-{shift}",
+        "{RGB_OUT}",
+        "boxblur=luma_radius=0:luma_power=0:chroma_radius=2:chroma_power=1",
+        "drawgrid=width=0:height=2:thickness=1:color=black@{scan}"
+      ]
+    },
+    {
+      "id": "chromatic",
+      "kind": "shot",
+      "description": "chromatic aberration: red and blue shifted apart",
+      "duration_s": 0.0,
+      "requires": [
+        "rgbashift"
+      ],
+      "deterministic": true,
+      "params": {
+        "shift": 4
+      },
+      "video": [
+        "{RGB_IN}",
+        "rgbashift=rh={shift}:bh=-{shift}",
+        "{RGB_OUT}"
+      ]
+    },
+    {
+      "id": "glitch",
+      "kind": "shot",
+      "description": "a glitch accent on the first frames of the shot: red and blue torn apart and seeded noise, then clean",
+      "duration_s": 0.0,
+      "requires": [
+        "rgbashift",
+        "noise"
+      ],
+      "deterministic": true,
+      "params": {
+        "shift": 10,
+        "noise": 40,
+        "len": 0.13
+      },
+      "video": [
+        "{RGB_IN}",
+        "rgbashift=rh={shift}:bh=-{shift}:enable='between(t,{T0},{T0}+{len})'",
+        "noise=alls={noise}:allf=t:all_seed=9:enable='between(t,{T0},{T0}+{len})'",
+        "{RGB_OUT}"
+      ]
+    },
+    {
+      "id": "glow",
+      "kind": "shot",
+      "description": "a blurred copy screened over the shot",
+      "duration_s": 0.0,
+      "requires": [
+        "gblur",
+        "blend"
+      ],
+      "deterministic": true,
+      "params": {
+        "sigma": 18,
+        "opacity": 0.35
+      },
+      "layer": {
+        "source": "self",
+        "chain": [
+          "gblur=sigma={sigma}"
+        ],
+        "mode": "screen",
+        "opacity": "opacity"
+      }
+    },
+    {
+      "id": "whoosh",
+      "kind": "audio",
+      "description": "a seeded noise whoosh placed before the start of the shot",
+      "duration_s": 0.0,
+      "requires": [
+        "anoisesrc"
+      ],
+      "deterministic": true,
+      "audio": {
+        "sfx": "whoosh",
+        "lead_s": 0.08,
+        "gain_db": -14,
+        "duration_s": 0.4
+      }
+    },
+    {
+      "id": "hit",
+      "kind": "audio",
+      "description": "a low impact on the first frame of the shot",
+      "duration_s": 0.0,
+      "requires": [
+        "sine"
+      ],
+      "deterministic": true,
+      "audio": {
+        "sfx": "hit",
+        "lead_s": 0.0,
+        "gain_db": -10,
+        "duration_s": 0.5
+      }
+    }
+  ]
+}

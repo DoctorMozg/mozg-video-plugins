@@ -1,0 +1,185 @@
+{
+  "conform_plan_version": 1,
+  "created_at": "2027-01-15T08:00:00Z",
+  "manifest": {
+    "path": "{root}/footage-skeleton/manifest.json",
+    "sha256": "0126d049cdc46e89d653edabd1845ce547368e1dd0daf2c52c2d5181c73374a3",
+    "manifest_id": "kitchen-recap-skeleton"
+  },
+  "prepared": null,
+  "project": {
+    "name": "Kitchen Recap",
+    "timeline_fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "audio_rate": 48000,
+    "fit": null,
+    "take_sound": "by_content"
+  },
+  "settings": [
+    [
+      "useCustomSettings",
+      "1"
+    ],
+    [
+      "timelineResolutionWidth",
+      "1080"
+    ],
+    [
+      "timelineResolutionHeight",
+      "1920"
+    ],
+    [
+      "timelineFrameRate",
+      "30"
+    ]
+  ],
+  "media": [],
+  "segments": [
+    {
+      "kind": "gap",
+      "shot_id": "f01",
+      "scene_id": "demolition",
+      "media_key": null,
+      "start_frame": 0,
+      "frames": 150,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_planned",
+      "wanted_fallback": "black",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "f03",
+      "scene_id": "result",
+      "media_key": null,
+      "start_frame": 150,
+      "frames": 90,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_planned",
+      "wanted_fallback": "hold",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "f04",
+      "scene_id": "result",
+      "media_key": null,
+      "start_frame": 240,
+      "frames": 60,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_planned",
+      "wanted_fallback": "title",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    }
+  ],
+  "skipped": [
+    {
+      "shot_id": "f02",
+      "scene_id": "demolition",
+      "reason": "status_planned"
+    }
+  ],
+  "audio_tracks": [],
+  "stems": [],
+  "captions": [],
+  "markers": [
+    {
+      "frame": 0,
+      "color": "Red",
+      "name": "GAP f01 / TEXT label_f01",
+      "note": "status planned; status_planned: its status is planned; criticality must; wanted fallback skip\nWeek 1",
+      "duration": 150
+    },
+    {
+      "frame": 150,
+      "color": "Red",
+      "name": "GAP f03",
+      "note": "status planned; status_planned: its status is planned; criticality should; wanted fallback hold",
+      "duration": 90
+    },
+    {
+      "frame": 240,
+      "color": "Red",
+      "name": "GAP f04 / TEXT end_card",
+      "note": "status planned; status_planned: its status is planned; criticality may; wanted fallback title\nNew kitchen, six weeks",
+      "duration": 60
+    }
+  ],
+  "findings": [
+    {
+      "level": "fail",
+      "code": "must_unavailable",
+      "path": "/shots/0",
+      "message": "shot f01 must be in the film and has no picture: status_planned, its status is planned"
+    },
+    {
+      "level": "warn",
+      "code": "status_planned",
+      "path": "/shots/1",
+      "message": "shot f02 has no picture (its status is planned); it is skipped and the shots after it move up"
+    },
+    {
+      "level": "warn",
+      "code": "status_planned",
+      "path": "/shots/2",
+      "message": "shot f03 has no picture (its status is planned); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "fallback_unavailable",
+      "path": "/shots/2",
+      "message": "shot f03 wants a hold in its place, and no clip made by dvr-prepare stands in for it (dvr-prepare makes holds and title cards from the manifest); black is planned"
+    },
+    {
+      "level": "warn",
+      "code": "status_planned",
+      "path": "/shots/3",
+      "message": "shot f04 has no picture (its status is planned); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "fallback_unavailable",
+      "path": "/shots/3",
+      "message": "shot f04 wants a title in its place, and no clip made by dvr-prepare stands in for it (dvr-prepare makes holds and title cards from the manifest); black is planned"
+    },
+    {
+      "level": "warn",
+      "code": "stem_unavailable",
+      "path": "/stems/0",
+      "message": "stem narration_f03 is left out: its status is planned"
+    },
+    {
+      "level": "warn",
+      "code": "stem_unavailable",
+      "path": "/stems/1",
+      "message": "stem cue_crash is left out: its status is planned"
+    },
+    {
+      "level": "warn",
+      "code": "stem_unavailable",
+      "path": "/stems/2",
+      "message": "stem cue_bed is left out: its status is planned"
+    }
+  ],
+  "blocked": true,
+  "totals": {
+    "frames": 300,
+    "seconds": 10.0,
+    "placed": 0,
+    "gaps": 3,
+    "skipped": 1
+  }
+}

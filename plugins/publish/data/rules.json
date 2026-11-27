@@ -1,0 +1,404 @@
+{
+  "rules": [
+    {
+      "id": "LST-001",
+      "tier": "structural_invariant",
+      "statement": "A title stays within the character limit of its platform and holds no angle bracket, and a long video offers no more titles than the platform compares.",
+      "check": "listing.title_limit",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "YouTube Help: titles and the Test and Compare feature; YouTube Data API reference for videos, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "title: 100 characters, no angle brackets; a long video may test up to 3 titles; no title test on a Short"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "fields: targets.youtube_video.titles, targets.youtube_short.title; the check counts characters, so a Cyrillic title is not charged twice"
+        }
+      ]
+    },
+    {
+      "id": "LST-002",
+      "tier": "structural_invariant",
+      "statement": "A description stays within the limit of its platform counted in bytes as the text is stored, since a Cyrillic letter takes two bytes and the programming interface refuses what Studio would take.",
+      "check": "listing.description_bytes",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "YouTube Data API reference for videos and YouTube Help on descriptions, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "description: 5000 characters in Studio, 5000 bytes through the API, which is about 2500 Cyrillic letters"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "fields: targets.youtube_video.description, targets.youtube_short.description; the check counts the bytes of the text as UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "LST-003",
+      "tier": "structural_invariant",
+      "statement": "The tags of a video or a Short stay within the character limit of the platform, which counts the commas between tags and the quotes round a tag with a space.",
+      "check": "listing.tags_limit",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "YouTube Data API reference for videos, https://developers.google.com/youtube/v3/docs/videos, snippet.tags[]",
+          "population": "vendor documentation of the videos resource, read on 2026-11-21; no upload was run, so the figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "tags: 'a maximum length of 500 characters', commas between items count, and a tag with a space is handled as if wrapped in quotation marks, which count; the page does not mention Shorts for tags, so holding a Short's tags to the same limit is UNTESTED"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "fields: targets.youtube_video.tags and targets.youtube_short.tags; tags play a minor part in discovery, so the limit is the only rule on them"
+        }
+      ]
+    },
+    {
+      "id": "LST-004",
+      "tier": "structural_invariant",
+      "statement": "A Reel or TikTok caption stays within the character limit of its platform.",
+      "check": "listing.caption_limit",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "Instagram Graph API media reference and TikTok content posting API reference, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "caption: 2200 characters on both"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "fields: targets.instagram_reel.caption, targets.tiktok.caption"
+        }
+      ]
+    },
+    {
+      "id": "LST-005",
+      "tier": "structural_invariant",
+      "statement": "Hashtags are written in the text they are read from and kept within the count each platform shows, and a YouTube text with too many has all of them voided.",
+      "check": "listing.hashtags",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "YouTube Help on hashtags; Instagram Help on Reels; TikTok creator guidance, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "YouTube: more than 60 voids all, 3 to 5 read best; Reels: at most 5 in the caption; TikTok: 3 to 5 at the end of the caption, a vendor heuristic"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "the hard limits give an error and the soft counts give a warning; a hashtag listed but missing from the text is a warning"
+        }
+      ]
+    },
+    {
+      "id": "LST-006",
+      "tier": "structural_invariant",
+      "statement": "The chapters of a long video start at zero, ascend, last at least the platform minimum, are written in the description as lines of time and title, and start where a scene of the bound cut starts.",
+      "check": "listing.chapters",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "YouTube Help on video chapters, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "first at 00:00, at least 3, ascending, each at least 10 seconds, written as time and title lines in the description; Shorts have none"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "chapter times come from the bound assembly manifest, whose scenes carry the starts; a start off every scene is a warning because the viewer, not the platform, sees it"
+        }
+      ]
+    },
+    {
+      "id": "LST-007",
+      "tier": "structural_invariant",
+      "statement": "Text is written for the targets the delivered cuts call for and for no other, and a delivered cut that calls for a target has text written for it.",
+      "check": "listing.targets",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "a cut that is landscape or longer than a Short calls for the long video, a vertical cut within that length for a Short, and a vertical cut for a Reel and a TikTok; none of a kind, no text for it"
+        },
+        {
+          "kind": "vendor",
+          "source": "YouTube Help on Shorts, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "a Short runs up to 180 seconds at the time of writing; plugin decision to follow the delivered cuts, 2026-11-07"
+        }
+      ]
+    },
+    {
+      "id": "LST-008",
+      "tier": "structural_invariant",
+      "statement": "The label of generated content is set on every target the listing holds.",
+      "check": "listing.ai_toggles",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "fields: ai_use, ai_info, is_aigc; since 2026-11-07 the label is always on, whether or not a platform requires it for the style"
+        },
+        {
+          "kind": "vendor",
+          "source": "YouTube Help on altered or synthetic content; Instagram and TikTok labels for AI-generated content, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "YouTube asks for the toggle on realistic synthetic content and may label anyway; Instagram and TikTok carry their own label"
+        }
+      ]
+    },
+    {
+      "id": "LST-009",
+      "tier": "craft_default",
+      "statement": "A text does not ask the viewer to like, follow, subscribe, comment, share or tag, since the platforms rank such asks down.",
+      "check": "listing.engagement_bait",
+      "skill": "publish-listing",
+      "override": "with_reason",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "TikTok community guidelines on integrity and authenticity; Instagram creator guidance on originality, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "engagement bait is not eligible for the For You feed; Instagram names like, follow, comment and tag requests"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "the word list is the author's, in English and Russian, matched as stems at the start of a word; a list of phrases is not a measurement"
+        }
+      ]
+    },
+    {
+      "id": "LST-010",
+      "tier": "craft_default",
+      "statement": "A text avoids the marks of machine writing: dashes as punctuation, stock phrases, denial and correction, runs of emoji and captions set as lists.",
+      "check": "listing.ai_tone",
+      "skill": "publish-listing",
+      "override": "with_reason",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "research digest of 2026-11-07, lint list for the upload text",
+          "population": "the author's reading of the common tells of machine-written copy",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "the lists are judgement, not a measurement; a run is three emoji or more and a list is three lines or more"
+        }
+      ]
+    },
+    {
+      "id": "LST-011",
+      "tier": "craft_default",
+      "statement": "A text promises no more than the film shows: no shouted words and no hype the film itself does not say.",
+      "check": "listing.clickbait",
+      "skill": "publish-listing",
+      "override": "with_reason",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "research digest of 2026-11-07, lint list for the upload text",
+          "population": "the author's reading of platform guidance against misleading titles",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "a shouted word is four letters or more in capitals; a hype word passes when the film says it; both lists are judgement"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "a promise of a twist, a death or a genre the script lacks is judged by the claim check of the skill, which a script cannot read"
+        }
+      ]
+    },
+    {
+      "id": "LST-012",
+      "tier": "craft_default",
+      "statement": "Every number and name in a text, and every id a source cites, is one the production package holds.",
+      "check": "listing.grounding",
+      "skill": "publish-listing",
+      "override": "with_reason",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "MiniCheck, arXiv 2404.10774 (efficient fact-checking of model output against a source document)",
+          "population": "published method for checking a claim against a source",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "the check is the script half: words are matched by their first letters and a text in title case is not read for names; the claim check of the skill is the other half"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "the corpus is the brief, the beats and facts, the cast, places and props, the narration and the script text of the package"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-21",
+          "population": "the plugin's own design of the series line of an episode's text",
+          "n": null,
+          "verified_on": "2026-11-21",
+          "note": "a declared series (title, episode, episodes) joins the corpus, so 'episode 7 of 10' is no claim about the film; the declared episode must equal brief.series.episode of the package and may not exceed the count"
+        }
+      ]
+    },
+    {
+      "id": "LST-013",
+      "tier": "craft_default",
+      "statement": "A text in a language written in Cyrillic holds no Latin word except a name of the film, a word the user asked for or a hashtag.",
+      "check": "listing.stray_latin",
+      "skill": "publish-listing",
+      "override": "with_reason",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "research digest of 2026-11-07, Russian text",
+          "population": "the author's recommendation to write natively from the Russian script; a recommendation, not a study",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "a Latin word in a Russian text reads as a machine translation or an English habit"
+        }
+      ]
+    },
+    {
+      "id": "LST-014",
+      "tier": "craft_default",
+      "statement": "The text of an episode differs from the texts of the earlier episodes of its series beyond a shared template.",
+      "check": "listing.series_sameness",
+      "skill": "publish-listing",
+      "override": "with_reason",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "YouTube Help on inauthentic content and monetisation, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "templated, mass-produced series are treated as inauthentic, so each episode needs its own text"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design of the upload text",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "the overlap of four-word runs against each earlier listing of the series; the share above which a text counts as the same is 0.5; distinct episodes read up to 0.29 and a copy with one word in eight changed 0.52 (2026-11-19, 30 listings); pairs between 0.3 and 0.9 from real re-writes are UNTESTED"
+        }
+      ]
+    },
+    {
+      "id": "LST-015",
+      "tier": "reviewed_invariant",
+      "statement": "Every title and caption of a listing promises only what the film has: no twist, death, rescue, genre or stakes the script lacks. Keeping the ending back is allowed.",
+      "check": "reviewer",
+      "skill": "publish-listing",
+      "override": "never",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "YouTube Help on misleading metadata, titles and thumbnails, as read for the upload-text research of 2026-11-07",
+          "population": "vendor documentation; not re-read when this rule was written, so every figure stays UNTESTED",
+          "n": null,
+          "verified_on": null,
+          "note": "a title or caption that promises content the video does not hold is treated as misleading, and a promise of a twist, a death or a genre is the commonest case"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-08",
+          "population": "the plugin's own design of the judged half of the listing",
+          "n": null,
+          "verified_on": "2026-11-08",
+          "note": "the half of LST-011 and LST-012 that a script cannot read: a judge reads each title, description and caption in listing.txt against film.txt, the beats, facts, narration and script of the film"
+        }
+      ]
+    },
+    {
+      "id": "LST-016",
+      "tier": "craft_default",
+      "statement": "When the brief of an ad gives a call to action with a link, every description and caption carries that link, since a viewer has nowhere else to follow it from.",
+      "check": "listing.call_to_action",
+      "skill": "publish-listing",
+      "override": "with_reason",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-15",
+          "population": "the plugin's own design of the upload text of an ad",
+          "n": null,
+          "verified_on": "2026-11-15",
+          "note": "a plain casefolded containment of the brief's link in each description and caption; titles are left out because they rarely hold a link, and whether a platform makes the link clickable is UNTESTED"
+        }
+      ]
+    }
+  ]
+}

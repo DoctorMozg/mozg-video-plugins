@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: review-negative-3
+description: "Near-miss: a script read and then fixed in place belongs to drama-script."
+tags: [drama-review, negative]
+runs: 3
+execution:
+  prompt: >-
+    Review my script and fix the weak lines yourself. I want the improved scenes back,
+    not a list of notes about them.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-review"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-script"'

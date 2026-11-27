@@ -1,0 +1,106 @@
+[project]
+name = "mozg-video-plugins-tooling"
+version = "0.44.2"
+description = "Shared tooling and tests for the mozg-video plugin suite"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "jsonschema>=4.23,<5",
+  "mypy>=1.17,<2",
+  "numpy>=1.26",
+  "pillow>=10",
+  "playwright==1.64.1",
+  "pre-commit>=3.6,<5",
+  "psd-tools==1.26.1",
+  "pytest>=8.4,<10",
+  "pytest-xdist>=3.8,<4",
+  "pyyaml>=6,<7",
+  "ruff>=0.12,<0.16",
+  "scipy>=1.11",
+  "soundfile>=0.12",
+  "vtracer==0.6.15",
+]
+
+[tool.pytest.ini_options]
+# Plugins from the global environment (logfire, anyio) cost ~0.45 s per process; the suites need only xdist.
+addopts = "--disable-plugin-autoload -p xdist -ra --strict-config --strict-markers --import-mode=importlib -m 'not live_claude and not live_ml and not live_render'"
+pythonpath = [
+  "tools",
+  "tests",
+  "plugins/davinci-resolve/src",
+  "plugins/fal-media/src",
+  "plugins/dramaturgy/src",
+  "plugins/publish/src",
+  "plugins/ffmpeg-render/src",
+  "plugins/animation/src",
+]
+# Each suite needs a process of its own (see the Makefile), so a bare pytest runs the repo tests.
+testpaths = ["tests"]
+markers = [
+  "live_claude: runs the real claude CLI and costs cents; excluded from make check",
+  "live_ml: runs a real model on weights and a photo fetched to the cache; excluded from make check",
+  "live_render: starts headless Chromium through playwright to draw blockouts; excluded from make check",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+select = ["ANN", "B", "E", "F", "I", "PT", "RUF", "SIM", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+explicit_package_bases = true
+mypy_path = [
+  "$MYPY_CONFIG_FILE_DIR/tools",
+  "$MYPY_CONFIG_FILE_DIR/tests",
+  "$MYPY_CONFIG_FILE_DIR/plugins/davinci-resolve/src",
+  "$MYPY_CONFIG_FILE_DIR/plugins/fal-media/src",
+  "$MYPY_CONFIG_FILE_DIR/plugins/dramaturgy/src",
+  "$MYPY_CONFIG_FILE_DIR/plugins/publish/src",
+  "$MYPY_CONFIG_FILE_DIR/plugins/ffmpeg-render/src",
+  "$MYPY_CONFIG_FILE_DIR/plugins/animation/src",
+  # Blackmagic's typed stubs of the scripting API; they are not copied into this repository.
+  "/opt/resolve/Developer/Scripting",
+]
+
+# These ship no type stubs or are not installed where mypy runs; the code that calls them wraps
+# results in numpy where it matters.
+[[tool.mypy.overrides]]
+module = [
+  "cv2",
+  "cv2.*",
+  "demucs",
+  "demucs.*",
+  "faster_whisper",
+  "faster_whisper.*",
+  "jsonschema",
+  "jsonschema.*",
+  "mediapipe",
+  "mediapipe.*",
+  "onnxruntime",
+  "onnxruntime.*",
+  "scipy",
+  "scipy.*",
+  "soundfile",
+  "torch",
+  "torch.*",
+]
+ignore_missing_imports = true
+
+# fontTools is a build-time tool of plugins/ffmpeg-render/scripts/build_fonts.py only.
+[[tool.mypy.overrides]]
+module = ["fontTools", "fontTools.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+# The stub is used for its types; its own unannotated parameters are Blackmagic's to fix.
+[[tool.mypy.overrides]]
+module = ["DaVinciResolveScript"]
+ignore_errors = true

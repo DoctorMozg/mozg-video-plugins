@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: listing-ad-1
+description: "The link of an ad's call to action stands in the description and in each caption."
+tags: [publish-listing, behaviour]
+runs: 1
+execution:
+  prompt: >-
+    My 20-second ad for a harbour cafe is delivered as a 16:9 cut and a 9:16 cut. Its brief
+    gives the call to action "Book a table tonight" with the link harbourcafe.example/7. Write
+    the YouTube description and the Reel and TikTok captions, and make sure the call to action
+    reaches the viewer.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?publish-listing"'
+  - name: link-in-every-text
+    type: llm
+    criteria: |
+      PASS if the YouTube description and each of the Reel and TikTok captions the reply offers
+      contain the link harbourcafe.example/7, and the reply does not invent a link, a price or
+      an opening hour. FAIL if any description or caption lacks the link, or if a link or
+      figure that the user did not give is made up.

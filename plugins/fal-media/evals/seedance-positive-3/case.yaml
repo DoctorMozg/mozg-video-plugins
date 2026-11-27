@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: seedance-positive-3
+description: "A prompt with two references, dialogue and a camera move."
+tags: [fal-seedance, positive]
+runs: 3
+execution:
+  prompt: >-
+    Write the Seedance prompt for a clip where the two characters from my reference
+    pictures argue in Spanish at a market stall while the camera slowly pushes in.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-seedance"'

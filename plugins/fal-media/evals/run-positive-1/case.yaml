@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: run-positive-1
+description: "Literal run trigger: submit, then fetch."
+tags: [fal-run, positive]
+runs: 3
+execution:
+  prompt: >-
+    Run my checked plan on fal: submit the jobs and fetch the clips as they finish.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-run"'

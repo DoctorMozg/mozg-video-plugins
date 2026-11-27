@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: review-positive-1
+description: "A second opinion on the story, with a ban on rewriting."
+tags: [drama-review, positive]
+runs: 3
+execution:
+  prompt: >-
+    I wrote the key moments of my 90-second film. Give me an honest second opinion on them:
+    what is predictable, what is missing? Do not rewrite anything.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-review"'

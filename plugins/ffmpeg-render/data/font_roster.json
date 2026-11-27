@@ -1,0 +1,1376 @@
+{
+  "source": {
+    "repo": "google/fonts",
+    "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+  },
+  "total_bytes": 8089580,
+  "faces": [
+    {
+      "family": "Montserrat",
+      "weight": 700,
+      "fontname": "Montserrat Bold",
+      "ass_bold": 0,
+      "file": "Montserrat-Bold.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/montserrat-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/montserrat/Montserrat[wght].ttf",
+      "source_sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "sha256": "951f240733dd65bfbc51b563eb00d037f305d8603e0b1fcd65c02c340c043c3f",
+      "bytes": 256652,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Montserrat",
+      "weight": 800,
+      "fontname": "Montserrat ExtraBold",
+      "ass_bold": 0,
+      "file": "Montserrat-ExtraBold.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/montserrat-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/montserrat/Montserrat[wght].ttf",
+      "source_sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "sha256": "301b7f18862134c141b11bda82973a33f91bfd1d1174b3b095f682e26fe4e382",
+      "bytes": 262148,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Montserrat",
+      "weight": 900,
+      "fontname": "Montserrat Black",
+      "ass_bold": 0,
+      "file": "Montserrat-Black.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/montserrat-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/montserrat/Montserrat[wght].ttf",
+      "source_sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "sha256": "5cb8c2f17a6c929cf23746bac7a5004a47d2bb0fd156463b6916687ea1ed6aa4",
+      "bytes": 261460,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Rubik",
+      "weight": 700,
+      "fontname": "Rubik Bold",
+      "ass_bold": 0,
+      "file": "Rubik-Bold.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/rubik-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/rubik/Rubik[wght].ttf",
+      "source_sha256": "1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88",
+      "sha256": "5c8045a05f680e12944abe3bca2e3635c84f05d23408ff2580103951c2666c24",
+      "bytes": 101708,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Rubik",
+      "weight": 800,
+      "fontname": "Rubik ExtraBold",
+      "ass_bold": 0,
+      "file": "Rubik-ExtraBold.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/rubik-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/rubik/Rubik[wght].ttf",
+      "source_sha256": "1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88",
+      "sha256": "c2d67ef5719264aaeefd73d9aaca2ad84534e76bb352df2436109a0ffff31134",
+      "bytes": 101572,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Rubik",
+      "weight": 900,
+      "fontname": "Rubik Black",
+      "ass_bold": 0,
+      "file": "Rubik-Black.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/rubik-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/rubik/Rubik[wght].ttf",
+      "source_sha256": "1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88",
+      "sha256": "1663700a058dbe802a04bc0b9af42de80648e62f6df6680711a50e43f802b198",
+      "bytes": 101316,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Inter",
+      "weight": 500,
+      "fontname": "Inter Medium",
+      "ass_bold": 0,
+      "file": "Inter-Medium.ttf",
+      "roles": [
+        "caption_heavy",
+        "labels"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/inter-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/inter/Inter[opsz,wght].ttf",
+      "source_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+      "sha256": "89bcd2a4ff116d2a7fc760c377b491099a192e4390d45127043e3eb237f9e34d",
+      "bytes": 205916,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Inter",
+      "weight": 700,
+      "fontname": "Inter Bold",
+      "ass_bold": 0,
+      "file": "Inter-Bold.ttf",
+      "roles": [
+        "caption_heavy",
+        "labels"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/inter-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/inter/Inter[opsz,wght].ttf",
+      "source_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+      "sha256": "d2c74a88c35ed72f5d2f1e8aedb8f538be059b7993771328fa48125c564dd2f8",
+      "bytes": 206680,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Inter",
+      "weight": 900,
+      "fontname": "Inter Black",
+      "ass_bold": 0,
+      "file": "Inter-Black.ttf",
+      "roles": [
+        "caption_heavy",
+        "labels"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/inter-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/inter/Inter[opsz,wght].ttf",
+      "source_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+      "sha256": "b196641eba87eaf915c1547e7a568d08a134fd9df000865ae040a350e7c27641",
+      "bytes": 207236,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Golos Text",
+      "weight": 600,
+      "fontname": "Golos Text SemiBold",
+      "ass_bold": 0,
+      "file": "GolosText-SemiBold.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/golostext-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/golostext/GolosText[wght].ttf",
+      "source_sha256": "17bb58fb69aec2dfb047a2ebf52534023e9b688c97a6b7ac795b0a72912c2063",
+      "sha256": "cd8ac1bf3723c793c8eefd418e6454ab1a353bc0cf0fc247dbe0c9db70d128e2",
+      "bytes": 61508,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Golos Text",
+      "weight": 800,
+      "fontname": "Golos Text ExtraBold",
+      "ass_bold": 0,
+      "file": "GolosText-ExtraBold.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/golostext-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/golostext/GolosText[wght].ttf",
+      "source_sha256": "17bb58fb69aec2dfb047a2ebf52534023e9b688c97a6b7ac795b0a72912c2063",
+      "sha256": "714cb8d13ac8645e6c966123fe4e3bfa3825d6b87ea4555fe8ea1744b48dd20f",
+      "bytes": 61460,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Golos Text",
+      "weight": 900,
+      "fontname": "Golos Text Black",
+      "ass_bold": 0,
+      "file": "GolosText-Black.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/golostext-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/golostext/GolosText[wght].ttf",
+      "source_sha256": "17bb58fb69aec2dfb047a2ebf52534023e9b688c97a6b7ac795b0a72912c2063",
+      "sha256": "934be136debf859429c0e0700696043245f16aa3ecc01beea17895c1f227eeeb",
+      "bytes": 61340,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Onest",
+      "weight": 500,
+      "fontname": "Onest Medium",
+      "ass_bold": 0,
+      "file": "Onest-Medium.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/onest-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/onest/Onest[wght].ttf",
+      "source_sha256": "966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31",
+      "sha256": "1115e8b46e29c0b7bd7dce4e43eb16055023f9e185327d76ca515ca1a2fbace9",
+      "bytes": 85256,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Onest",
+      "weight": 800,
+      "fontname": "Onest ExtraBold",
+      "ass_bold": 0,
+      "file": "Onest-ExtraBold.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/onest-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/onest/Onest[wght].ttf",
+      "source_sha256": "966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31",
+      "sha256": "47c6a1d956fcea445d186d1d386bd661dcebccb488ae0b1958379de8562b18bc",
+      "bytes": 85108,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Onest",
+      "weight": 900,
+      "fontname": "Onest Black",
+      "ass_bold": 0,
+      "file": "Onest-Black.ttf",
+      "roles": [
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/onest-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/onest/Onest[wght].ttf",
+      "source_sha256": "966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31",
+      "sha256": "61bd6d22dc35dab493ab5bf2cc526cddbc901a2fd21165d6c132ed56943e5413",
+      "bytes": 84752,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Manrope",
+      "weight": 500,
+      "fontname": "Manrope Medium",
+      "ass_bold": 0,
+      "file": "Manrope-Medium.ttf",
+      "roles": [
+        "caption_clean",
+        "labels"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/manrope-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/manrope/Manrope[wght].ttf",
+      "source_sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "sha256": "8a98efc7c9b083f55602bbb946b78f3ffeb59580a029a124ad974870937c87a0",
+      "bytes": 82772,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Manrope",
+      "weight": 700,
+      "fontname": "Manrope Bold",
+      "ass_bold": 0,
+      "file": "Manrope-Bold.ttf",
+      "roles": [
+        "caption_clean",
+        "labels"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/manrope-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/manrope/Manrope[wght].ttf",
+      "source_sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "sha256": "a91626742a1a600f50ca00e8ddf2efaebd1fee9ee5e3b3b420c0ad6fa3897d46",
+      "bytes": 82716,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Manrope",
+      "weight": 800,
+      "fontname": "Manrope ExtraBold",
+      "ass_bold": 0,
+      "file": "Manrope-ExtraBold.ttf",
+      "roles": [
+        "caption_clean",
+        "labels"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/manrope-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/manrope/Manrope[wght].ttf",
+      "source_sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "sha256": "b9291814c88e0e5944fb2f59a64c18c7ee5805466f6ae4b9eb36974309ac9c5e",
+      "bytes": 83308,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "PT Sans",
+      "weight": 400,
+      "fontname": "PT Sans",
+      "ass_bold": 0,
+      "file": "PT_Sans-Web-Regular.ttf",
+      "roles": [
+        "labels",
+        "caption_clean"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/ptsans-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/ptsans/PT_Sans-Web-Regular.ttf",
+      "source_sha256": "9cc831490532009bae2b3ce0d39c62adfc889060beb421593bfd9d2396d0f10a",
+      "sha256": "9cc831490532009bae2b3ce0d39c62adfc889060beb421593bfd9d2396d0f10a",
+      "bytes": 442960,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "PT Sans",
+      "weight": 700,
+      "fontname": "PT Sans Bold",
+      "ass_bold": 0,
+      "file": "PT_Sans-Web-Bold.ttf",
+      "roles": [
+        "labels",
+        "caption_clean"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/ptsans-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/ptsans/PT_Sans-Web-Bold.ttf",
+      "source_sha256": "3128bd5ecf01816e59a23d54c57a7a6b14615b07db53ff277c77376010265b05",
+      "sha256": "3128bd5ecf01816e59a23d54c57a7a6b14615b07db53ff277c77376010265b05",
+      "bytes": 470240,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "Oswald",
+      "weight": 500,
+      "fontname": "Oswald Medium",
+      "ass_bold": 0,
+      "file": "Oswald-Medium.ttf",
+      "roles": [
+        "condensed_title"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/oswald-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/oswald/Oswald[wght].ttf",
+      "source_sha256": "5b38c246e255a12f5712d640d56bcced0472466fc68983d2d0410ec0457c2817",
+      "sha256": "e810e394b7af4a5d22018d7798b03cf7d8a3a8ffd5e913bb12dfa5a54c8e30ca",
+      "bytes": 78836,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Oswald",
+      "weight": 700,
+      "fontname": "Oswald Bold",
+      "ass_bold": 0,
+      "file": "Oswald-Bold.ttf",
+      "roles": [
+        "condensed_title"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/oswald-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/oswald/Oswald[wght].ttf",
+      "source_sha256": "5b38c246e255a12f5712d640d56bcced0472466fc68983d2d0410ec0457c2817",
+      "sha256": "daa783f30cafa222f8c26ea5f69ca86b5f78ede3be693d9b0fd7a9a7a3599ceb",
+      "bytes": 78864,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Roboto Condensed",
+      "weight": 700,
+      "fontname": "Roboto Condensed Bold",
+      "ass_bold": 0,
+      "file": "RobotoCondensed-Bold.ttf",
+      "roles": [
+        "condensed_title"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/robotocondensed-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/robotocondensed/RobotoCondensed[wght].ttf",
+      "source_sha256": "dace262afcee68a5276f200d8026c57221735c0118ab5fda8c2c0d3dc409a8d0",
+      "sha256": "c882c0b6223f79f263cad847c97aca643715e0923b8e744d14ffad11ca5c95a1",
+      "bytes": 102460,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Roboto Condensed",
+      "weight": 900,
+      "fontname": "Roboto Condensed Black",
+      "ass_bold": 0,
+      "file": "RobotoCondensed-Black.ttf",
+      "roles": [
+        "condensed_title"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/robotocondensed-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/robotocondensed/RobotoCondensed[wght].ttf",
+      "source_sha256": "dace262afcee68a5276f200d8026c57221735c0118ab5fda8c2c0d3dc409a8d0",
+      "sha256": "1cd4d439849a83a5ba7a79c68f8f9040a2bbe0abd81443c3509f68ee4c360e42",
+      "bytes": 102944,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Alumni Sans",
+      "weight": 700,
+      "fontname": "Alumni Sans Bold",
+      "ass_bold": 0,
+      "file": "AlumniSans-Bold.ttf",
+      "roles": [
+        "condensed_title"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/alumnisans-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/alumnisans/AlumniSans[wght].ttf",
+      "source_sha256": "9255d5201c7aba5bf1bde1e8521f0fee691f0588b83f40db228a5f9bbaacfbc4",
+      "sha256": "49edd8e6026935eddd204a1e4ef3678a077a50f3b559f151681e7a8a646639e8",
+      "bytes": 76448,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Alumni Sans",
+      "weight": 900,
+      "fontname": "Alumni Sans Black",
+      "ass_bold": 0,
+      "file": "AlumniSans-Black.ttf",
+      "roles": [
+        "condensed_title"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/alumnisans-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/alumnisans/AlumniSans[wght].ttf",
+      "source_sha256": "9255d5201c7aba5bf1bde1e8521f0fee691f0588b83f40db228a5f9bbaacfbc4",
+      "sha256": "7c70eeae3dad02b1c0216e0674f88dbf664b2c1f4f3e2c96d913a4c92bef1e2a",
+      "bytes": 76060,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Yanone Kaffeesatz",
+      "weight": 500,
+      "fontname": "Yanone Kaffeesatz Medium",
+      "ass_bold": 0,
+      "file": "YanoneKaffeesatz-Medium.ttf",
+      "roles": [
+        "condensed_title"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/yanonekaffeesatz-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/yanonekaffeesatz/YanoneKaffeesatz[wght].ttf",
+      "source_sha256": "17e3bd546d57d2c41200866ac310bd76b8c59c44cd738f6ca402a285f45e97b8",
+      "sha256": "eca07a6a00ffbb4eefea95928fc27ff2b37ea2d2fd682a57b1f1efca87c2f708",
+      "bytes": 70952,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Yanone Kaffeesatz",
+      "weight": 700,
+      "fontname": "Yanone Kaffeesatz Bold",
+      "ass_bold": 0,
+      "file": "YanoneKaffeesatz-Bold.ttf",
+      "roles": [
+        "condensed_title"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/yanonekaffeesatz-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/yanonekaffeesatz/YanoneKaffeesatz[wght].ttf",
+      "source_sha256": "17e3bd546d57d2c41200866ac310bd76b8c59c44cd738f6ca402a285f45e97b8",
+      "sha256": "67a34b691ae8bc743e2ab2d973772ea6fdcf9efc83bd6c44a0e1d12c013fff0a",
+      "bytes": 70772,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Tektur Condensed",
+      "weight": 900,
+      "fontname": "Tektur Condensed Black",
+      "ass_bold": 0,
+      "file": "TekturCondensed-Black.ttf",
+      "roles": [
+        "condensed_title",
+        "display"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/tektur-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/tektur/Tektur[wdth,wght].ttf",
+      "source_sha256": "a4c451e5336874811267c2a514efa09bca7bc8cabf32a310f0b44e111eacb933",
+      "sha256": "1ac953ffec7e7bb6ae930018961242b6cf9f2bea034e712fd4d2df6c953ba2f0",
+      "bytes": 56380,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Tektur",
+      "weight": 700,
+      "fontname": "Tektur Bold",
+      "ass_bold": 0,
+      "file": "Tektur-Bold.ttf",
+      "roles": [
+        "display"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/tektur-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/tektur/Tektur[wdth,wght].ttf",
+      "source_sha256": "a4c451e5336874811267c2a514efa09bca7bc8cabf32a310f0b44e111eacb933",
+      "sha256": "439eda3777ea6d26a4186bcfc60309d60b7f3f3484d2c1c557d15dfe431b85d9",
+      "bytes": 57420,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Russo One",
+      "weight": 400,
+      "fontname": "Russo One",
+      "ass_bold": 0,
+      "file": "RussoOne-Regular.ttf",
+      "roles": [
+        "display"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/russoone-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/russoone/RussoOne-Regular.ttf",
+      "source_sha256": "bc0abcc660bd8b7ad3000ecb2898a27c58a29a50f7ec81652fa12e75148d09df",
+      "sha256": "bc0abcc660bd8b7ad3000ecb2898a27c58a29a50f7ec81652fa12e75148d09df",
+      "bytes": 39124,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "Unbounded",
+      "weight": 700,
+      "fontname": "Unbounded Bold",
+      "ass_bold": 0,
+      "file": "Unbounded-Bold.ttf",
+      "roles": [
+        "display"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/unbounded-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/unbounded/Unbounded[wght].ttf",
+      "source_sha256": "323b511be380c8d474ef030686b71aedde501f8d9cd46da558b7c40454372c3f",
+      "sha256": "aadfe15dcc25bfe6a5f56d62779df8d2fe814e295f41ea27c1c30083f16c267b",
+      "bytes": 276192,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Unbounded",
+      "weight": 900,
+      "fontname": "Unbounded Black",
+      "ass_bold": 0,
+      "file": "Unbounded-Black.ttf",
+      "roles": [
+        "display"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/unbounded-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/unbounded/Unbounded[wght].ttf",
+      "source_sha256": "323b511be380c8d474ef030686b71aedde501f8d9cd46da558b7c40454372c3f",
+      "sha256": "fd6e07e0f7ec96de36f9a493297a35d9133906734b31a660621617b13aaa8c49",
+      "bytes": 310476,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Dela Gothic One",
+      "weight": 400,
+      "fontname": "Dela Gothic One Regular",
+      "ass_bold": 0,
+      "file": "DelaGothicOne-Regular.ttf",
+      "roles": [
+        "display"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/delagothicone-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/delagothicone/DelaGothicOne-Regular.ttf",
+      "source_sha256": "4ff87a0965f1b0505e5a2c58424bc6ad3cff27e56a82f21c2fc9d6b0e3857ee2",
+      "sha256": "014230feb3fc96c02bed23428bb68a32e906e25d07a84ee660c0613ec3a8823a",
+      "bytes": 70828,
+      "modified": {
+        "instanced": false,
+        "subset": true
+      }
+    },
+    {
+      "family": "Rubik Mono One",
+      "weight": 400,
+      "fontname": "Rubik Mono One Regular",
+      "ass_bold": 0,
+      "file": "RubikMonoOne-Regular.ttf",
+      "roles": [
+        "display",
+        "retro"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/rubikmonoone-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/rubikmonoone/RubikMonoOne-Regular.ttf",
+      "source_sha256": "b22624b6a36e543e942106edfccd198c50b57b65b924bfe02a6f0a5699429e6b",
+      "sha256": "eb0f9cad46605dea2e4b0c60d070079fccfe51e0eab14f19686b9826492bb428",
+      "bytes": 77012,
+      "modified": {
+        "instanced": false,
+        "subset": true
+      }
+    },
+    {
+      "family": "Press Start 2P",
+      "weight": 400,
+      "fontname": "Press Start 2P Regular",
+      "ass_bold": 0,
+      "file": "PressStart2P-Regular.ttf",
+      "roles": [
+        "retro"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/pressstart2p-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/pressstart2p/PressStart2P-Regular.ttf",
+      "source_sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d",
+      "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d",
+      "bytes": 118204,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "Exo 2",
+      "weight": 700,
+      "fontname": "Exo 2 Bold",
+      "ass_bold": 0,
+      "file": "Exo2-Bold.ttf",
+      "roles": [
+        "retro"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/exo2-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/exo2/Exo2[wght].ttf",
+      "source_sha256": "205a448676a2586f9c57c25f3d5c58ca8db7e6cf5edf7506783a010c6fe2bfb5",
+      "sha256": "823fbf83e0601b493fa0a3072618025b129e19cf538e539996bcc8ae40698c84",
+      "bytes": 128764,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Exo 2",
+      "weight": 900,
+      "fontname": "Exo 2 Black",
+      "ass_bold": 0,
+      "file": "Exo2-Black.ttf",
+      "roles": [
+        "retro"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/exo2-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/exo2/Exo2[wght].ttf",
+      "source_sha256": "205a448676a2586f9c57c25f3d5c58ca8db7e6cf5edf7506783a010c6fe2bfb5",
+      "sha256": "52f1f8318869d805dcc71f2bbf225a31b9484942994c049669c9cb282cc056a2",
+      "bytes": 128592,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Play",
+      "weight": 400,
+      "fontname": "Play Regular",
+      "ass_bold": 0,
+      "file": "Play-Regular.ttf",
+      "roles": [
+        "labels",
+        "retro"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/play-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/play/Play-Regular.ttf",
+      "source_sha256": "eed0da79005cab35d6ed0eacab594ed67cc643be0b2632fa9e440b3bc5078dc4",
+      "sha256": "eed0da79005cab35d6ed0eacab594ed67cc643be0b2632fa9e440b3bc5078dc4",
+      "bytes": 199020,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "Play",
+      "weight": 700,
+      "fontname": "Play Bold",
+      "ass_bold": 0,
+      "file": "Play-Bold.ttf",
+      "roles": [
+        "labels",
+        "retro"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/play-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/play/Play-Bold.ttf",
+      "source_sha256": "45c572eccda4cf335165b750345258e753035bf48ee2fdf37faa07c7db88bce0",
+      "sha256": "45c572eccda4cf335165b750345258e753035bf48ee2fdf37faa07c7db88bce0",
+      "bytes": 210704,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "Lobster",
+      "weight": 400,
+      "fontname": "Lobster Regular",
+      "ass_bold": 0,
+      "file": "Lobster-Regular.ttf",
+      "roles": [
+        "script"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/lobster-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/lobster/Lobster-Regular.ttf",
+      "source_sha256": "d6568e697fd50cedc0be04d8aae4127fe95add607e7bff954ca88604be80c205",
+      "sha256": "d6568e697fd50cedc0be04d8aae4127fe95add607e7bff954ca88604be80c205",
+      "bytes": 406076,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "Pacifico",
+      "weight": 400,
+      "fontname": "Pacifico Regular",
+      "ass_bold": 0,
+      "file": "Pacifico-Regular.ttf",
+      "roles": [
+        "script"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/pacifico-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/pacifico/Pacifico-Regular.ttf",
+      "source_sha256": "5b6c0d5334a7bf77dea52b975c5a0c408878c0f7115ed5b6fb151f634b7bf701",
+      "sha256": "d5e818474bb8e43e8bdeb8ac994af287f2f42397636eda36cba0d1b515b41ee4",
+      "bytes": 199640,
+      "modified": {
+        "instanced": false,
+        "subset": true
+      }
+    },
+    {
+      "family": "Caveat",
+      "weight": 700,
+      "fontname": "Caveat Bold",
+      "ass_bold": 0,
+      "file": "Caveat-Bold.ttf",
+      "roles": [
+        "handwritten"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/caveat-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/caveat/Caveat[wght].ttf",
+      "source_sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+      "sha256": "14248aee58bfbda6792082287c38bb101348c551efc74affc0f2f41730a975c2",
+      "bytes": 244976,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Amatic SC",
+      "weight": 700,
+      "fontname": "Amatic SC Bold",
+      "ass_bold": 0,
+      "file": "AmaticSC-Bold.ttf",
+      "roles": [
+        "handwritten"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/amaticsc-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/amaticsc/AmaticSC-Bold.ttf",
+      "source_sha256": "d367beadee66efbb657d24d3d8f30f3b60633e9d5c8ded7385541cf775cabb4d",
+      "sha256": "c03c4e7d26b8d302311d07900eaea2c0011cb56516355a520a1e4b6af9ae5d5c",
+      "bytes": 81620,
+      "modified": {
+        "instanced": false,
+        "subset": true
+      }
+    },
+    {
+      "family": "Neucha",
+      "weight": 400,
+      "fontname": "Neucha",
+      "ass_bold": 0,
+      "file": "Neucha.ttf",
+      "roles": [
+        "handwritten"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/neucha-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/neucha/Neucha.ttf",
+      "source_sha256": "7927bd6ce090fa032857dcbc3ad0e8b765c462d0a72a8779068132496b4e087d",
+      "sha256": "457bf93f2118970e8a86a45f3c4cdceab757b7fa641cb77d60dd326daba50718",
+      "bytes": 63952,
+      "modified": {
+        "instanced": false,
+        "subset": true
+      }
+    },
+    {
+      "family": "Marck Script",
+      "weight": 400,
+      "fontname": "Marck Script",
+      "ass_bold": 0,
+      "file": "MarckScript-Regular.ttf",
+      "roles": [
+        "handwritten",
+        "script"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/marckscript-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/marckscript/MarckScript-Regular.ttf",
+      "source_sha256": "504de8cc6f919163bc9afb67b9bc208d258230c5e8d00cb82ec52474f9fafc3b",
+      "sha256": "504de8cc6f919163bc9afb67b9bc208d258230c5e8d00cb82ec52474f9fafc3b",
+      "bytes": 83664,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "Bad Script",
+      "weight": 400,
+      "fontname": "Bad Script Regular",
+      "ass_bold": 0,
+      "file": "BadScript-Regular.ttf",
+      "roles": [
+        "handwritten",
+        "script"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/badscript-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/badscript/BadScript-Regular.ttf",
+      "source_sha256": "40ec737eee65ec4efbc24ae636fa31d7d84d1ccca83ab54cd555edb72cb3eaf0",
+      "sha256": "0fe6570eb7d401715f2d7bd9a72e1e62f91d823e0bf6275be205dca0cbd09ec9",
+      "bytes": 118016,
+      "modified": {
+        "instanced": false,
+        "subset": true
+      }
+    },
+    {
+      "family": "Pangolin",
+      "weight": 400,
+      "fontname": "Pangolin Regular",
+      "ass_bold": 0,
+      "file": "Pangolin-Regular.ttf",
+      "roles": [
+        "handwritten"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/pangolin-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/pangolin/Pangolin-Regular.ttf",
+      "source_sha256": "cf4f0a46704c7859d4943320fce6c6d06cc7dc450ef971c3676ef36f9f482299",
+      "sha256": "49fd9d19ee35f80c2ad8e47a7dfad12d1f986e6cb18e1be692a28a41ba9f9a6f",
+      "bytes": 219844,
+      "modified": {
+        "instanced": false,
+        "subset": true
+      }
+    },
+    {
+      "family": "Nunito",
+      "weight": 800,
+      "fontname": "Nunito ExtraBold",
+      "ass_bold": 0,
+      "file": "Nunito-ExtraBold.ttf",
+      "roles": [
+        "caption_clean",
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/nunito-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/nunito/Nunito[wght].ttf",
+      "source_sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+      "sha256": "ac185056c9836a4b779166fbfd6603ca18c014af734f2a4cda25125ecca00d43",
+      "bytes": 117228,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Nunito",
+      "weight": 900,
+      "fontname": "Nunito Black",
+      "ass_bold": 0,
+      "file": "Nunito-Black.ttf",
+      "roles": [
+        "caption_clean",
+        "caption_heavy"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/nunito-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/nunito/Nunito[wght].ttf",
+      "source_sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+      "sha256": "8d8166011df8fb9e32e5f1f7c94b628522cc2960b37c203cf0ee90eb49991d9c",
+      "bytes": 117176,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Jost",
+      "weight": 500,
+      "fontname": "Jost Medium",
+      "ass_bold": 0,
+      "file": "Jost-Medium.ttf",
+      "roles": [
+        "labels"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/jost-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/jost/Jost[wght].ttf",
+      "source_sha256": "6343b70971000b04c5d401c96ae08ce371086135e999d5e1e1413039c0213076",
+      "sha256": "4a2116b064aee115735a986c02f24160369646c7c794a0edeeea7e170717f8e8",
+      "bytes": 51100,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "Jost",
+      "weight": 700,
+      "fontname": "Jost Bold",
+      "ass_bold": 0,
+      "file": "Jost-Bold.ttf",
+      "roles": [
+        "labels"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/jost-OFL.txt",
+      "rfn": false,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/jost/Jost[wght].ttf",
+      "source_sha256": "6343b70971000b04c5d401c96ae08ce371086135e999d5e1e1413039c0213076",
+      "sha256": "5808832eb50ad942af136293957377ad22035ca10358440f325aa3ab1f8465e1",
+      "bytes": 51084,
+      "modified": {
+        "instanced": true,
+        "subset": true
+      }
+    },
+    {
+      "family": "PT Serif",
+      "weight": 400,
+      "fontname": "PT Serif",
+      "ass_bold": 0,
+      "file": "PT_Serif-Web-Regular.ttf",
+      "roles": [
+        "serif"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/ptserif-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/ptserif/PT_Serif-Web-Regular.ttf",
+      "source_sha256": "a4951fade06ff8f09b7673aa81ffb65a8cd409e24d3289a6dc670bc4dda2557a",
+      "sha256": "a4951fade06ff8f09b7673aa81ffb65a8cd409e24d3289a6dc670bc4dda2557a",
+      "bytes": 359048,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    },
+    {
+      "family": "PT Serif",
+      "weight": 700,
+      "fontname": "PT Serif Bold",
+      "ass_bold": 0,
+      "file": "PT_Serif-Web-Bold.ttf",
+      "roles": [
+        "serif"
+      ],
+      "license": "OFL-1.1",
+      "licence_file": "font_licenses/ptserif-OFL.txt",
+      "rfn": true,
+      "source": {
+        "repo": "google/fonts",
+        "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a"
+      },
+      "source_path": "ofl/ptserif/PT_Serif-Web-Bold.ttf",
+      "source_sha256": "038ba7336bd7ea14f12ad155bed51a4345cac5153275d521dec3ba04021c526e",
+      "sha256": "038ba7336bd7ea14f12ad155bed51a4345cac5153275d521dec3ba04021c526e",
+      "bytes": 339996,
+      "modified": {
+        "instanced": false,
+        "subset": false
+      }
+    }
+  ],
+  "dropped": []
+}

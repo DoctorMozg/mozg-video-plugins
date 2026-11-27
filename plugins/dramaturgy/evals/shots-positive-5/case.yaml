@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: shots-positive-5
+description: "A story piece cut into shots with both a far and a close view of each scene."
+tags: [drama-shots, positive]
+runs: 3
+execution:
+  prompt: >-
+    My three-minute short has a final screenplay. Break it into shots with timings and camera.
+    Every scene should show its place from far and its key action from close, and a small
+    detail such as a hand or a prop should cut in over a longer shot, not as its own one-second shot.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-shots"'

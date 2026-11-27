@@ -1,0 +1,238 @@
+{
+  "conform_plan_version": 1,
+  "created_at": "2027-01-15T08:00:00Z",
+  "manifest": {
+    "path": "{root}/partial-with-gaps/manifest.json",
+    "sha256": "26501e28ac02f0821dd7e77ae635720f64857768abc772b86b1424bb5118450b",
+    "manifest_id": "night-market-bound-2"
+  },
+  "prepared": null,
+  "project": {
+    "name": "Night Market",
+    "timeline_fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "audio_rate": 48000,
+    "fit": "fill",
+    "take_sound": "by_content"
+  },
+  "settings": [
+    [
+      "useCustomSettings",
+      "1"
+    ],
+    [
+      "timelineResolutionWidth",
+      "1080"
+    ],
+    [
+      "timelineResolutionHeight",
+      "1920"
+    ],
+    [
+      "timelineFrameRate",
+      "24"
+    ],
+    [
+      "timelineInputResMismatchBehavior",
+      "scaleToCrop"
+    ]
+  ],
+  "media": [
+    {
+      "key": "shot:g01",
+      "path": "{root}/partial-with-gaps/media/g01.mp4",
+      "sha256": "739b3a6005b7900988d641b5e46947a2fe7a54f6546586abf004997b22d91d27",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 121,
+      "fps": "24/1",
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    }
+  ],
+  "segments": [
+    {
+      "kind": "shot",
+      "shot_id": "g01",
+      "scene_id": "market",
+      "media_key": "shot:g01",
+      "start_frame": 0,
+      "frames": 120,
+      "source_in": 0,
+      "source_out": 120,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "g03",
+      "scene_id": "market",
+      "media_key": null,
+      "start_frame": 120,
+      "frames": 96,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_refused",
+      "wanted_fallback": "hold",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "g04",
+      "scene_id": "stage",
+      "media_key": null,
+      "start_frame": 216,
+      "frames": 120,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_stale",
+      "wanted_fallback": "hold",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "g05",
+      "scene_id": "stage",
+      "media_key": null,
+      "start_frame": 336,
+      "frames": 96,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_planned",
+      "wanted_fallback": "black",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "g06",
+      "scene_id": "stage",
+      "media_key": null,
+      "start_frame": 432,
+      "frames": 144,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_refused",
+      "wanted_fallback": "title",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    }
+  ],
+  "skipped": [
+    {
+      "shot_id": "g02",
+      "scene_id": "market",
+      "reason": "status_missing"
+    }
+  ],
+  "audio_tracks": [],
+  "stems": [],
+  "captions": [],
+  "markers": [
+    {
+      "frame": 120,
+      "color": "Red",
+      "name": "GAP g03",
+      "note": "status refused; status_refused: its status is refused; criticality should; wanted fallback hold",
+      "duration": 96
+    },
+    {
+      "frame": 216,
+      "color": "Red",
+      "name": "GAP g04",
+      "note": "status stale; status_stale: its status is stale; criticality should; wanted fallback hold",
+      "duration": 120
+    },
+    {
+      "frame": 336,
+      "color": "Red",
+      "name": "GAP g05",
+      "note": "status planned; status_planned: its status is planned; criticality may; wanted fallback black",
+      "duration": 96
+    },
+    {
+      "frame": 432,
+      "color": "Red",
+      "name": "GAP g06",
+      "note": "status refused; status_refused: its status is refused; criticality must; wanted fallback title",
+      "duration": 144
+    }
+  ],
+  "findings": [
+    {
+      "level": "warn",
+      "code": "status_missing",
+      "path": "/shots/1",
+      "message": "shot g02 has no picture (its status is missing); it is skipped and the shots after it move up"
+    },
+    {
+      "level": "warn",
+      "code": "status_refused",
+      "path": "/shots/2",
+      "message": "shot g03 has no picture (its status is refused); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "fallback_unavailable",
+      "path": "/shots/2",
+      "message": "shot g03 wants a hold in its place, and no clip made by dvr-prepare stands in for it (dvr-prepare makes holds and title cards from the manifest); black is planned"
+    },
+    {
+      "level": "warn",
+      "code": "status_stale",
+      "path": "/shots/3",
+      "message": "shot g04 has no picture (its status is stale); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "fallback_unavailable",
+      "path": "/shots/3",
+      "message": "shot g04 wants a hold in its place, and no clip made by dvr-prepare stands in for it (dvr-prepare makes holds and title cards from the manifest); black is planned"
+    },
+    {
+      "level": "warn",
+      "code": "status_planned",
+      "path": "/shots/4",
+      "message": "shot g05 has no picture (its status is planned); black is planned in its place"
+    },
+    {
+      "level": "fail",
+      "code": "must_unavailable",
+      "path": "/shots/5",
+      "message": "shot g06 must be in the film and has no picture: status_refused, its status is refused"
+    },
+    {
+      "level": "warn",
+      "code": "fallback_unavailable",
+      "path": "/shots/5",
+      "message": "shot g06 wants a title in its place, and no clip made by dvr-prepare stands in for it (dvr-prepare makes holds and title cards from the manifest); black is planned"
+    }
+  ],
+  "blocked": true,
+  "totals": {
+    "frames": 576,
+    "seconds": 24.0,
+    "placed": 1,
+    "gaps": 4,
+    "skipped": 1
+  }
+}

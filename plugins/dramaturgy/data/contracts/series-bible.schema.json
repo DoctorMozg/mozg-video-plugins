@@ -1,0 +1,2149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mozg-video:contract:series-bible",
+  "title": "series-bible",
+  "description": "The canon of one series: who and what it holds, the world's rules, the files made once, and the running canon of its episodes, every part as of a story time. A state may end (`until`) and may drop or replace an identity anchor, from 0.2.0. The library holds music, sounds, footage, graphics and voices beside its plates, from 0.3.0; a 0.1 or 0.2 bible reads as it stands. Written by dramakit series, only on the owner's words, and read by dramakit's canon checks; falkit reads the consent and sources of a person. References between parts (a plate to its subject and state, a fact to its successor, a slot to its loops) and the order of story times are checked by dramakit, which JSON Schema cannot express. Paths are relative to the folder of the bible file. The format says whether episodes carry continuity (`continuity`), and a library plate of a place may name the view it shows (`place_view`), from 0.4.0. The format says whether each episode names the next one on its end card (`next_card`), from 0.7.0.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "series_id",
+    "title",
+    "kind",
+    "language",
+    "premise",
+    "format",
+    "style",
+    "log"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.7.0"
+    },
+    "series_id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "kind": {
+      "enum": [
+        "fiction",
+        "footage",
+        "music"
+      ],
+      "description": "fiction (scripted and generated), footage (episodes cut from the user's clips, such as a challenge counted in days) or music (a run of music videos)."
+    },
+    "language": {
+      "const": "en"
+    },
+    "premise": {
+      "$ref": "#/$defs/text"
+    },
+    "endgame": {
+      "$ref": "#/$defs/text",
+      "description": "Where the series ends, when it has an end in view."
+    },
+    "format": {
+      "type": "object",
+      "required": [
+        "runtime_band",
+        "platform",
+        "aspect_ratio"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "runtime_band": {
+          "type": "object",
+          "required": [
+            "min_s",
+            "max_s"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "min_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "description": "The runtime of an episode, in seconds; the writer checks that max_s is not below min_s."
+        },
+        "family": {
+          "$ref": "#/$defs/text",
+          "description": "The family of each episode brief."
+        },
+        "continuity": {
+          "enum": [
+            "serial",
+            "standalone"
+          ],
+          "description": "serial, the default and what every bible so far means: states and facts carry from one episode to the next. standalone: no episode carries state to the next, so a look or a tracked state an episode declares for itself is no series state."
+        },
+        "next_card": {
+          "type": "boolean",
+          "description": "true: each episode ends on a call to action that names the next episode of the series, by number and, where the bible gives one, by title. absent or false: no such card is asked, from 0.7.0."
+        },
+        "wordless": {
+          "type": "boolean",
+          "description": "The answer to the speech question, asked once for the series: true orders a series with no spoken line and no voice-over. An episode brief copies it word for word; absent, the question is asked of each episode."
+        },
+        "text_mode": {
+          "enum": [
+            "visual_first",
+            "balanced",
+            "speech_first"
+          ],
+          "description": "How much of each episode the words carry, as an episode brief states it; absent, asked of each episode."
+        },
+        "youngest_viewer_age": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The age in years of the youngest person the series is made for, as an episode brief states it; absent, asked of each episode."
+        },
+        "inserts": {
+          "enum": [
+            "none",
+            "key_moments",
+            "dense"
+          ],
+          "description": "How many inserts each episode holds, as an episode brief states it; absent, asked of each episode."
+        },
+        "structure_template": {
+          "$ref": "#/$defs/revisioned"
+        },
+        "platform": {
+          "$ref": "#/$defs/text"
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "pattern": "^\\d+:\\d+$"
+        },
+        "resolution": {
+          "$ref": "#/$defs/text"
+        },
+        "loudness_target": {
+          "type": "object",
+          "required": [
+            "integrated_lufs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "integrated_lufs": {
+              "type": "number",
+              "minimum": -70,
+              "maximum": 0
+            },
+            "true_peak_dbtp": {
+              "type": "number",
+              "maximum": 0
+            }
+          },
+          "description": "The loudness every episode master is made to; the exporter copies it into the assembly manifest."
+        }
+      },
+      "description": "What every episode shares; an episode brief copies these fields word for word."
+    },
+    "style": {
+      "type": "object",
+      "required": [
+        "style_line"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "style_line": {
+          "$ref": "#/$defs/text"
+        },
+        "palette": {
+          "enum": [
+            "colour",
+            "monochrome"
+          ],
+          "description": "The colour of the pictures: monochrome says the film is black and white, or nearly, by design, so a check of lost colour in a plate stands down. colour when absent. The words of style_line do not say it."
+        },
+        "style_family": {
+          "$ref": "#/$defs/style_family"
+        }
+      },
+      "description": "The look of the series in the fields of a brief, copied into each episode brief."
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "text": {
+            "$ref": "#/$defs/text"
+          },
+          "since_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The first episode the rule holds in; absent, it holds from the start."
+          },
+          "exception": {
+            "$ref": "#/$defs/text",
+            "description": "A case the owner recorded once in which the rule cannot be kept and is not raised again, such as no real image exists for a printed prop, which is drawn from words."
+          }
+        }
+      },
+      "description": "The rules of the world, which the script of every episode keeps."
+    },
+    "cast": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bible_character"
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bible_place"
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bible_prop"
+      }
+    },
+    "library": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/plate"
+          },
+          "description": "Reference plates, each made once and reused by every episode."
+        },
+        "look": {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/text",
+              "description": "The file, relative to the folder of the bible file."
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "kind": {
+              "enum": [
+                "lut",
+                "drx"
+              ]
+            },
+            "made_by": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "description": "The grade of the series."
+        },
+        "intro": {
+          "$ref": "#/$defs/clip"
+        },
+        "outro": {
+          "$ref": "#/$defs/clip"
+        },
+        "music": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/library_music"
+          },
+          "description": "Music made once; a theme returns in episodes instead of being made again."
+        },
+        "sounds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/library_sound"
+          },
+          "description": "Sound effects and ambiences made once."
+        },
+        "footage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/library_footage"
+          },
+          "description": "Footage shot once that episodes cut in again."
+        },
+        "graphics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/library_graphic"
+          },
+          "description": "Logos and title templates."
+        },
+        "voices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/library_voice"
+          },
+          "description": "The voices of characters."
+        }
+      },
+      "description": "Files made once for the series."
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/episode"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact"
+      },
+      "description": "Running canon, one atomic fact each; a superseded fact stays, pointing at its successor."
+    },
+    "loops": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/loop"
+      }
+    },
+    "secrets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/secret"
+      }
+    },
+    "irony_gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/irony_gap"
+      }
+    },
+    "payoffs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/payoff"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "window": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/slot"
+      },
+      "description": "The next three to five episodes as planned, re-planned after each; the writer checks the count."
+    },
+    "retcons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/retcon"
+      }
+    },
+    "rulings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ruling"
+      }
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edit"
+      }
+    },
+    "log": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/log_entry"
+      },
+      "description": "Every write of the bible in order, the first being its creation, each with the owner's words that allowed it."
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?(Z|[+-]([01]\\d|2[0-3]):[0-5]\\d)$"
+    },
+    "revisioned": {
+      "type": "string",
+      "pattern": "^[^@\\s]+@[^@\\s]+$"
+    },
+    "style_family": {
+      "enum": [
+        "live_action",
+        "animation_2d",
+        "animation_3d",
+        "stop_motion",
+        "painterly",
+        "mixed"
+      ],
+      "description": "What the pictures of a film are made to look like: live_action (filmed, or made to look filmed), animation_2d (drawn or cel animation), animation_3d (rendered computer animation), stop_motion (puppets or models shot frame by frame), painterly (painted or illustrated, such as watercolour or oil) and mixed (more than one, such as live action with drawn parts)."
+    },
+    "look": {
+      "type": "object",
+      "required": [
+        "id",
+        "outfit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "outfit": {
+          "$ref": "#/$defs/text",
+          "description": "The clothes of this look, in place of the anchor outfit."
+        },
+        "hair": {
+          "$ref": "#/$defs/text",
+          "description": "Hair that changes with the look; left out, the anchor hair holds."
+        }
+      }
+    },
+    "light": {
+      "type": "object",
+      "required": [
+        "source",
+        "side"
+      ],
+      "additionalProperties": false,
+      "description": "One source of light at a location and the side it comes from, named as camera side a of the scene's line of action sees it. For a shot on side b the exporter swaps left and right, and front and back; above stays.",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/text",
+          "description": "What gives the light, such as the low sun or a paraffin lamp."
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "front",
+            "back",
+            "above"
+          ],
+          "description": "Where the light comes from: the left or right of the frame, front from behind the camera, back from behind the subjects toward the lens, above from overhead."
+        }
+      }
+    },
+    "story_time": {
+      "type": "object",
+      "required": [
+        "day"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "type": "integer",
+          "description": "The story day, printed as day N. A later day is a larger number; a flashback may go below the first day of the series."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The order within the day, when two moments share it; absent counts as 0."
+        }
+      },
+      "description": "A moment of the story's own time, which can differ from the order the episodes come out in. Moments sort by day, then by order."
+    },
+    "span": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/story_time"
+        },
+        "end": {
+          "$ref": "#/$defs/story_time"
+        }
+      },
+      "description": "The story time an episode covers; the writer checks that the end is not before the start."
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The file, relative to the folder of the bible file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "bible_character": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "identity_anchors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sex": {
+              "$ref": "#/$defs/text"
+            },
+            "age_range": {
+              "$ref": "#/$defs/text"
+            },
+            "hair": {
+              "$ref": "#/$defs/text"
+            },
+            "outfit": {
+              "$ref": "#/$defs/text"
+            },
+            "base_expression": {
+              "$ref": "#/$defs/text"
+            },
+            "build": {
+              "$ref": "#/$defs/text",
+              "description": "Height and build measured against a person or an object the piece shows, such as a head shorter than Ben; repeated in every shot like the other anchors."
+            }
+          }
+        },
+        "silhouette_hook": {
+          "$ref": "#/$defs/text"
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "profile": {
+              "$ref": "#/$defs/text"
+            },
+            "voice_id": {
+              "$ref": "#/$defs/text"
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "looks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/look"
+          },
+          "description": "Clothes the character changes into. A shot names the look in force; a shot that names none shows the outfit of the identity anchors."
+        },
+        "height_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "description": "The standing height of the character in centimetres. The exporter measures the sized props of a picture against it, so that a size reads in the words of the body, such as reaching the knee."
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state"
+          },
+          "description": "The looks or conditions the subject passes through, each from a story time on. The subject has the state whose from_story_time is the latest at or before a moment; a library plate names the state it shows."
+        },
+        "status": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/character_status"
+          },
+          "description": "Whether the character is in the story at a story time: the entry whose from_story_time is the latest at or before it holds. Absent or empty, the character is active throughout."
+        },
+        "person": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "consent": {
+              "type": "object",
+              "required": [
+                "words",
+                "recorded_at",
+                "scope"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "words": {
+                  "$ref": "#/$defs/text",
+                  "description": "The yes of the person, quoted as they gave it."
+                },
+                "recorded_at": {
+                  "$ref": "#/$defs/timestamp"
+                },
+                "scope": {
+                  "$ref": "#/$defs/text",
+                  "description": "What the consent covers, such as plates and takes of this series."
+                }
+              },
+              "description": "The recorded consent of the person. Absent, no plate of the character is made and no source or plate of it is uploaded."
+            },
+            "sources": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/file"
+              },
+              "description": "The photographs or clips of the person that plates and takes start from, each with the sha256 of its bytes, so that a tool can know such a file by its hash wherever it lies."
+            }
+          },
+          "description": "Present when the character is a real person, as in a footage series. A recast to another person replaces the sources and asks for consent again."
+        },
+        "shared": {
+          "$ref": "#/$defs/shared"
+        }
+      },
+      "description": "A character of the series in the shape of a production package character, which an episode copies, plus what changes over the series."
+    },
+    "bible_place": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "spec": {
+          "$ref": "#/$defs/text"
+        },
+        "time_of_day": {
+          "$ref": "#/$defs/text"
+        },
+        "lighting": {
+          "$ref": "#/$defs/text"
+        },
+        "light": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/light"
+          },
+          "description": "The sources of light at the location, each with the side it comes from. The exporter words the light of a picture from them, and lighting stays the free text beside them; empty or absent, lighting alone says how the place is lit."
+        },
+        "close_spec": {
+          "$ref": "#/$defs/text",
+          "description": "What a close shot shows of the location: the surface or support nearest the subject, such as the wet stone of the quay edge. A close-up or an extreme close-up names it in place of spec; absent, such a shot keeps spec."
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state"
+          },
+          "description": "The looks or conditions the subject passes through, each from a story time on. The subject has the state whose from_story_time is the latest at or before a moment; a library plate names the state it shows."
+        },
+        "status": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/thing_status"
+          },
+          "description": "Whether the place stands at a story time, as status of a character does. Absent or empty, it is intact throughout."
+        },
+        "floor_plan": {
+          "$ref": "#/$defs/floor_plan",
+          "description": "Optional, from 0.6.0. Where the walls, openings, furniture and people of the place stand, as data, kept for every episode. Absent, the place is words alone."
+        }
+      },
+      "description": "A place of the series in the shape of a production package location, plus its states."
+    },
+    "floor_plan": {
+      "type": "object",
+      "required": [
+        "width_m",
+        "depth_m",
+        "pieces"
+      ],
+      "additionalProperties": false,
+      "description": "The set seen from above, in metres, written once so every plate and take of the place agrees: x runs east along the width, y north along the depth, z up, from the south-west corner of the floor. Every piece is an upright box. The blockout renderer of dramaturgy draws the boxes in grey from each camera, and a plate drawn over a blockout keeps the position, size, facing and count of everything.",
+      "properties": {
+        "width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "East to west across the floor."
+        },
+        "depth_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "South to north across the floor."
+        },
+        "pieces": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/plan_piece"
+          }
+        },
+        "cameras": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/plan_camera"
+          },
+          "description": "The eye-level cameras of the views of the place; the renderer adds its own isometric view. Absent, only the isometric view is drawn."
+        }
+      }
+    },
+    "plan_piece": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "x_m",
+        "y_m",
+        "width_m",
+        "depth_m",
+        "height_m"
+      ],
+      "additionalProperties": false,
+      "description": "One upright box of the set: a wall, an opening, a piece of furniture or a standing person.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Unique within the floor plan."
+        },
+        "kind": {
+          "enum": [
+            "wall",
+            "door",
+            "window",
+            "furniture",
+            "fitting",
+            "plant",
+            "person"
+          ],
+          "description": "What the box stands for; the blockout shades each kind apart. A door or a window is drawn inside the wall that holds it."
+        },
+        "of": {
+          "$ref": "#/$defs/id",
+          "description": "The prop the piece is, or for a person the character. A reader refuses an id the package does not hold, a character on a piece that is no person, and a prop on a person."
+        },
+        "x_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "The centre of the box's footprint, east of the south-west corner."
+        },
+        "y_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "The centre of the box's footprint, north of the south-west corner."
+        },
+        "z_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "How high the bottom of the box is above the floor, as for a window sill or a shelf. Absent, 0."
+        },
+        "width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "Across the piece, from its left to its right as it faces."
+        },
+        "depth_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "From its front to its back."
+        },
+        "height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "From its bottom to its top."
+        },
+        "facing_deg": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The way its front looks, in degrees clockwise from north: 90 faces east, and 0 and 360 are both north. A person faces where the face looks, a chair where one sitting in it looks. Absent, 0.",
+          "maximum": 360
+        }
+      }
+    },
+    "plan_camera": {
+      "type": "object",
+      "required": [
+        "id",
+        "at",
+        "looks_at",
+        "lens_mm"
+      ],
+      "additionalProperties": false,
+      "description": "A camera of the blockout: where it stands, what it looks at and its lens. A view of the place names it with place_view.plan_camera.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Unique within the floor plan."
+        },
+        "at": {
+          "$ref": "#/$defs/plan_point",
+          "description": "The lens, such as eye height 1.6 m."
+        },
+        "looks_at": {
+          "$ref": "#/$defs/plan_point",
+          "description": "The point at the centre of the frame. A reader refuses one equal to at."
+        },
+        "lens_mm": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 400,
+          "description": "The focal length as on a full-frame camera; 35 is a natural wide view, 85 a close portrait."
+        }
+      }
+    },
+    "plan_point": {
+      "type": "object",
+      "required": [
+        "x_m",
+        "y_m",
+        "z_m"
+      ],
+      "additionalProperties": false,
+      "description": "A point of the floor plan in metres: x east, y north, z up from the floor.",
+      "properties": {
+        "x_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "East of the south-west corner."
+        },
+        "y_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "North of the south-west corner."
+        },
+        "z_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "Above the floor."
+        }
+      }
+    },
+    "bible_prop": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "spec": {
+          "$ref": "#/$defs/text"
+        },
+        "independent": {
+          "type": "boolean"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "size_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "description": "The size of the prop in centimetres along size_axis. The exporter writes it into every prompt of a picture that shows the prop, measured against the people and the sized props of the same picture, because image and video models draw an object whose size is not stated too large."
+        },
+        "size_axis": {
+          "enum": [
+            "height",
+            "length",
+            "width"
+          ],
+          "description": "Which size size_cm gives: height as the prop stands, length along its longest side as it lies or is held, width across it."
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state"
+          },
+          "description": "The looks or conditions the subject passes through, each from a story time on. The subject has the state whose from_story_time is the latest at or before a moment; a library plate names the state it shows."
+        },
+        "status": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/thing_status"
+          },
+          "description": "Whether the prop exists at a story time, as status of a character does. Absent or empty, it is intact throughout."
+        }
+      },
+      "dependentRequired": {
+        "size_cm": [
+          "size_axis"
+        ],
+        "size_axis": [
+          "size_cm"
+        ]
+      },
+      "description": "A prop of the series in the shape of a production package prop, plus its states, which work as those of a character do: a library plate of a prop names one."
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_story_time"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_story_time": {
+          "$ref": "#/$defs/story_time"
+        },
+        "until": {
+          "$ref": "#/$defs/story_time",
+          "description": "The moment the state ends, not itself included. From then on the subject is in the latest earlier state that still holds, or in none, which is its identity as the bible gives it. Absent, the state holds until a later state starts. It lies after from_story_time."
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that started the state; absent when the bible set it."
+        },
+        "parent": {
+          "$ref": "#/$defs/id",
+          "description": "The state of the same subject this one is derived from; its plates are edits of the parent's. Absent for a first state, or a recast that starts anew."
+        },
+        "changes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "outfit": {
+              "$ref": "#/$defs/text"
+            },
+            "hair": {
+              "$ref": "#/$defs/text"
+            },
+            "base_expression": {
+              "$ref": "#/$defs/text",
+              "description": "The neutral face in this state, in place of the anchor of that name."
+            },
+            "build": {
+              "$ref": "#/$defs/text",
+              "description": "The build in this state, in place of the anchor of that name."
+            },
+            "marks": {
+              "$ref": "#/$defs/text",
+              "description": "Scars, wounds, dirt and the like."
+            },
+            "condition": {
+              "$ref": "#/$defs/text",
+              "description": "The condition of a place or a prop, such as burnt or repaired."
+            },
+            "drops": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "hair",
+                  "outfit",
+                  "base_expression",
+                  "build"
+                ]
+              },
+              "description": "Identity anchors the subject does not show in this state, such as the outfit of a character who has taken off a coat. An anchor a state both drops and sets is replaced, not dropped."
+            }
+          },
+          "minProperties": 1,
+          "description": "What differs from the identity of the subject in this state; absent for the state the subject starts in. A text replaces the anchor of the same name."
+        },
+        "tracked": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/tracked_level"
+          },
+          "description": "Levels of tracked states that hold across episodes from this state on, such as the damage of a prop. A level never falls over story time; an episode's shots start from it."
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "tracked_level": {
+      "type": "object",
+      "required": [
+        "state",
+        "level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/text",
+          "description": "The name of what is tracked, such as integrity or health."
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 is untouched."
+        }
+      }
+    },
+    "character_status": {
+      "type": "object",
+      "required": [
+        "status",
+        "from_story_time"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "active",
+            "exited",
+            "dead",
+            "recast"
+          ],
+          "description": "active (in the story), exited (left it), dead, or recast (played by another person or another look from then on, under the same id)."
+        },
+        "from_story_time": {
+          "$ref": "#/$defs/story_time"
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that set it; absent when the bible set it."
+        },
+        "fact": {
+          "$ref": "#/$defs/id",
+          "description": "The fact that set it. Once that fact is superseded, by a retcon for instance, this entry no longer holds."
+        }
+      }
+    },
+    "thing_status": {
+      "type": "object",
+      "required": [
+        "status",
+        "from_story_time"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "intact",
+            "destroyed",
+            "used_up"
+          ],
+          "description": "intact, destroyed, or used_up (consumed, as food or a fuse)."
+        },
+        "from_story_time": {
+          "$ref": "#/$defs/story_time"
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that set it; absent when the bible set it."
+        },
+        "fact": {
+          "$ref": "#/$defs/id",
+          "description": "The fact that set it. Once that fact is superseded, by a retcon for instance, this entry no longer holds."
+        }
+      }
+    },
+    "shared": {
+      "type": "object",
+      "required": [
+        "series_id",
+        "bible",
+        "id",
+        "bible_sha"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "series_id": {
+          "$ref": "#/$defs/id",
+          "description": "The series that owns the character."
+        },
+        "bible": {
+          "$ref": "#/$defs/text",
+          "description": "The owning series' bible file, relative to the folder of this bible file."
+        },
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "The id of the character in the owning bible."
+        },
+        "bible_sha": {
+          "$ref": "#/$defs/sha256",
+          "description": "The sha256 of the owning bible file when this series last took the character over; the identity here is the one that bible held then."
+        }
+      },
+      "description": "Present when the canonical character lives in another series. This series keeps a copy of its identity, pinned to the owning bible's bytes, and states of its own."
+    },
+    "plate": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "state",
+        "view",
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject": {
+          "$ref": "#/$defs/id",
+          "description": "The character, place or prop the plate shows; ids are unique across the three lists."
+        },
+        "state": {
+          "$ref": "#/$defs/id",
+          "description": "The state of the subject the plate shows; for a pending plate, one the named episode is to start."
+        },
+        "view": {
+          "$ref": "#/$defs/text",
+          "description": "The view the plate shows, such as front or a wide of a place. A character plate whose view is a face view of the production package is copied into an episode with that view."
+        },
+        "place_view": {
+          "$ref": "#/$defs/place_view",
+          "description": "On a plate of a place: the structured view it shows, beside the free text of view. A reader of the package copies it to the asset of an episode."
+        },
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The plate file, relative to the folder of the bible file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "parent_plate": {
+          "$ref": "#/$defs/id",
+          "description": "The earlier plate of the same subject this one is an edit of; absent for a plate made anew."
+        },
+        "made_by": {
+          "$ref": "#/$defs/text",
+          "description": "What made the plate, such as a plan and its request id, or the user."
+        },
+        "pending_episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The open or released episode whose series_delta starts the state the plate shows; the plate waits for the close of that episode, which takes this member off. Absent for a plate of a state the bible has."
+        }
+      }
+    },
+    "place_view": {
+      "type": "object",
+      "required": [
+        "side",
+        "size",
+        "angle",
+        "faces"
+      ],
+      "additionalProperties": false,
+      "description": "A view of a place: which side of the scene's line of action the camera stands on, how far away it is, from which height, and what the view looks toward. Shots of the place are staged from the view that matches their side, size and angle.",
+      "properties": {
+        "side": {
+          "enum": [
+            "a",
+            "b"
+          ],
+          "description": "The side of the scene's line of action the view is drawn from, named as the staging of a shot names its camera side."
+        },
+        "size": {
+          "enum": [
+            "wide",
+            "medium",
+            "close"
+          ]
+        },
+        "angle": {
+          "enum": [
+            "eye",
+            "high",
+            "low"
+          ]
+        },
+        "faces": {
+          "$ref": "#/$defs/text",
+          "description": "The words for what the view looks toward, such as the door of the booth or the far wall."
+        },
+        "light": {
+          "$ref": "#/$defs/text",
+          "description": "Optional, from 0.17.0. How this view is lit when that differs from the place, such as flat daylight on an apron outside a lit cabin. Absent, the view takes the lighting and the light sources of the place; present, it replaces both in every take staged from the view, in what the take shows and in the plate of the view."
+        },
+        "plan_camera": {
+          "$ref": "#/$defs/id",
+          "description": "Optional, from 0.6.0. The camera of the floor plan of the place this view is drawn from; its blockout is the first reference of the view's plate. A reader refuses a camera the floor plan does not hold, or one on a place with no floor plan."
+        }
+      }
+    },
+    "clip": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256",
+        "length_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The file, relative to the folder of the bible file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "length_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "made_by": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "episode": {
+      "type": "object",
+      "required": [
+        "number",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode's place in the release order."
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "open",
+            "released",
+            "closed"
+          ],
+          "description": "planned (in the window only), open (its folder made), released (delivered, with the package file recorded) or closed (its delta applied to canon)."
+        },
+        "story_time": {
+          "$ref": "#/$defs/span"
+        },
+        "folder": {
+          "$ref": "#/$defs/text",
+          "description": "The episode's film folder, relative to the folder of the bible file."
+        },
+        "package": {
+          "$ref": "#/$defs/file",
+          "description": "The package file as it was released."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "open",
+                  "released",
+                  "closed"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "story_time",
+              "folder"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "released",
+                  "closed"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "package"
+            ]
+          }
+        }
+      ]
+    },
+    "fact_kind": {
+      "enum": [
+        "alive",
+        "exited",
+        "holds",
+        "knows",
+        "at",
+        "relation",
+        "counter",
+        "free"
+      ],
+      "description": "What the fact says of its subject: alive (living or dead), exited (left the story), holds (has an object), knows (knows a thing), at (is at a place), relation (stands to someone), counter (a count), free (anything else)."
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "kind",
+        "value",
+        "story_time",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject": {
+          "$ref": "#/$defs/text",
+          "description": "Who or what the fact is about, as the story words it."
+        },
+        "subject_id": {
+          "$ref": "#/$defs/id",
+          "description": "The character, place or prop the subject is."
+        },
+        "kind": {
+          "$ref": "#/$defs/fact_kind"
+        },
+        "value": {
+          "$ref": "#/$defs/text",
+          "description": "The fact itself, in words."
+        },
+        "object_id": {
+          "$ref": "#/$defs/id",
+          "description": "The character, place, prop or secret the value names, when it names one: the prop of a holds fact, the place of an at fact, the other side of a relation, the secret of a knows fact."
+        },
+        "count": {
+          "type": "number",
+          "description": "The number of a counter fact, such as the day of a challenge."
+        },
+        "story_time": {
+          "$ref": "#/$defs/story_time",
+          "description": "From when the fact holds."
+        },
+        "source": {
+          "enum": [
+            "bible",
+            "episode",
+            "retcon"
+          ],
+          "description": "What established it: the bible, a closed episode, or a retcon."
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode whose delta established the fact."
+        },
+        "retcon": {
+          "$ref": "#/$defs/id",
+          "description": "The retcon that established the fact."
+        },
+        "superseded_by": {
+          "$ref": "#/$defs/id",
+          "description": "The later fact that replaces this one; absent, the fact holds on."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "episode"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "episode"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "retcon"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "retcon"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "counter"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "count"
+            ]
+          }
+        }
+      ]
+    },
+    "episode_range": {
+      "type": "object",
+      "required": [
+        "first",
+        "last"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The first episode of the range."
+        },
+        "last": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The last episode of the range; the writer checks it is not before first."
+        }
+      }
+    },
+    "loop": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "weight",
+        "opened_in",
+        "window"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text",
+          "description": "The question the loop leaves open."
+        },
+        "weight": {
+          "enum": [
+            "major",
+            "minor"
+          ]
+        },
+        "opened_in": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that opened it."
+        },
+        "window": {
+          "$ref": "#/$defs/episode_range",
+          "description": "The episodes it should close in; a re-plan may move it."
+        },
+        "closed_in": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that closed it; absent while it is open."
+        }
+      }
+    },
+    "knower": {
+      "type": "object",
+      "required": [
+        "who",
+        "since"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "who": {
+          "$ref": "#/$defs/id",
+          "description": "A character."
+        },
+        "since": {
+          "$ref": "#/$defs/story_time",
+          "description": "From when the character knows it."
+        }
+      }
+    },
+    "secret": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "known_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "known_by": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knower"
+          },
+          "description": "Who knows the secret and since when; a flashback asks who knew it then."
+        },
+        "revealed_in": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that reveals it to the audience; absent while it is hidden."
+        }
+      }
+    },
+    "irony_gap": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "unaware"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text",
+          "description": "What the audience knows that the characters named in unaware do not."
+        },
+        "unaware": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The characters who do not know it.",
+          "minItems": 1
+        },
+        "secret": {
+          "$ref": "#/$defs/id",
+          "description": "The secret the gap rests on, when it rests on one."
+        },
+        "reveal_in": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode planned to close the gap."
+        },
+        "closed_in": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that closed it; absent while it is open."
+        }
+      }
+    },
+    "payoff": {
+      "type": "object",
+      "required": [
+        "id",
+        "target",
+        "setup_in",
+        "payoff"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/text",
+          "description": "Who or what the payoff lands on."
+        },
+        "setup_in": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that sets it up."
+        },
+        "buildup": {
+          "$ref": "#/$defs/text"
+        },
+        "payoff": {
+          "$ref": "#/$defs/text",
+          "description": "What pays off."
+        },
+        "due_in": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode it is planned for."
+        },
+        "paid_in": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode that paid it off; absent until then."
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "id",
+        "episode",
+        "story_time",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode the event happens in."
+        },
+        "story_time": {
+          "$ref": "#/$defs/story_time"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "facts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The facts the event establishes."
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": [
+        "episode",
+        "purpose",
+        "focus",
+        "tension"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode the slot plans."
+        },
+        "purpose": {
+          "$ref": "#/$defs/text",
+          "description": "What the episode is for in the run."
+        },
+        "focus": {
+          "$ref": "#/$defs/id",
+          "description": "The character the episode centres on."
+        },
+        "loops": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The loops the episode moves or closes."
+        },
+        "secrets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The secrets it reveals or deepens."
+        },
+        "payoffs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The payoffs it sets up or pays."
+        },
+        "tension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "How high the episode runs, from 1 (a breather) to 5 (a peak)."
+        }
+      }
+    },
+    "log_entry": {
+      "type": "object",
+      "required": [
+        "at",
+        "command",
+        "words"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "command": {
+          "$ref": "#/$defs/text",
+          "description": "The command that wrote the bible, with its arguments."
+        },
+        "words": {
+          "$ref": "#/$defs/text",
+          "description": "The owner's words that allowed the write, quoted, never paraphrased."
+        }
+      }
+    },
+    "retcon": {
+      "type": "object",
+      "required": [
+        "id",
+        "log",
+        "reason",
+        "from_story_time",
+        "episodes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "log": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The write in log that recorded it, counted from 1, which holds the owner's words."
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "from_story_time": {
+          "$ref": "#/$defs/story_time",
+          "description": "The story time from which canon changes."
+        },
+        "episodes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "The episodes it affected: from that story time on, those citing a fact it superseded. The facts it adds name it as their retcon."
+        }
+      }
+    },
+    "ruling": {
+      "type": "object",
+      "required": [
+        "id",
+        "log",
+        "rule",
+        "episode",
+        "path",
+        "quote"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "log": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The write in log that recorded it, counted from 1, which holds the owner's words."
+        },
+        "rule": {
+          "$ref": "#/$defs/id",
+          "description": "The judged rule the finding came from."
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The episode of the finding."
+        },
+        "path": {
+          "$ref": "#/$defs/text",
+          "description": "Where in the package the finding points."
+        },
+        "quote": {
+          "$ref": "#/$defs/text",
+          "description": "The finding as the judge wrote it."
+        }
+      },
+      "description": "The owner's word that a judged finding is wrong. Canon is unchanged, and the finding no longer blocks the episode."
+    },
+    "edit": {
+      "type": "object",
+      "required": [
+        "id",
+        "log",
+        "diff"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "log": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The write in log that recorded it, counted from 1, which holds the owner's words."
+        },
+        "diff": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "description": "The lines of the change, as shown to the owner."
+        }
+      },
+      "description": "A change to the static bible (identity, rules, cast, places, props) on the owner's words; running canon never changes this way."
+    },
+    "size": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "A picture size in pixels."
+    },
+    "library_music": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "sha256",
+        "role",
+        "length_s",
+        "loudness_lufs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The file, relative to the folder of the bible file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "made_by": {
+          "$ref": "#/$defs/text",
+          "description": "What made the file, such as a plan and its request id, or the user."
+        },
+        "role": {
+          "enum": [
+            "theme",
+            "sting",
+            "bed"
+          ],
+          "description": "theme (the tune that returns across episodes), sting (a short hit on a turn) or bed (music under a scene)."
+        },
+        "length_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "loudness_lufs": {
+          "type": "number",
+          "maximum": 0,
+          "description": "Integrated loudness of the file as measured when it was recorded."
+        },
+        "rights": {
+          "$ref": "#/$defs/text",
+          "description": "What the series may do with the file, such as a licence or who made it."
+        }
+      },
+      "description": "A piece of music made once for the series."
+    },
+    "library_sound": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "sha256",
+        "kind",
+        "length_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The file, relative to the folder of the bible file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "made_by": {
+          "$ref": "#/$defs/text",
+          "description": "What made the file, such as a plan and its request id, or the user."
+        },
+        "kind": {
+          "enum": [
+            "sfx",
+            "ambience"
+          ]
+        },
+        "length_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "place": {
+          "$ref": "#/$defs/id",
+          "description": "The place of the bible an ambience belongs to."
+        }
+      },
+      "description": "A sound effect or an ambience made once for the series."
+    },
+    "library_footage": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "sha256",
+        "length_s",
+        "size",
+        "fps",
+        "has_audio"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The file, relative to the folder of the bible file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "made_by": {
+          "$ref": "#/$defs/text",
+          "description": "What made the file, such as a plan and its request id, or the user."
+        },
+        "length_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "has_audio": {
+          "type": "boolean"
+        },
+        "graded": {
+          "type": "boolean",
+          "description": "The footage already carries its grade, so the series look is not laid over it."
+        },
+        "shows": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The ids of the places and subjects the footage shows."
+        }
+      },
+      "description": "Footage shot once that episodes cut in again, such as an establishing shot."
+    },
+    "library_graphic": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "sha256",
+        "kind",
+        "alpha",
+        "size"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The file, relative to the folder of the bible file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "made_by": {
+          "$ref": "#/$defs/text",
+          "description": "What made the file, such as a plan and its request id, or the user."
+        },
+        "kind": {
+          "enum": [
+            "logo",
+            "title_template"
+          ]
+        },
+        "alpha": {
+          "type": "boolean",
+          "description": "Whether the picture or the template carries transparency."
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "description": "The text slots of a title template, in the order an overlay's text and fields fill them."
+        }
+      },
+      "description": "A logo or a title template made once for the series."
+    },
+    "library_voice": {
+      "type": "object",
+      "required": [
+        "id",
+        "character",
+        "profile",
+        "origin"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "character": {
+          "$ref": "#/$defs/id",
+          "description": "The character of the bible this is the voice of."
+        },
+        "profile": {
+          "$ref": "#/$defs/text",
+          "description": "The speech profile the voice is for, such as qwen3_tts."
+        },
+        "origin": {
+          "enum": [
+            "designed",
+            "cloned",
+            "preset"
+          ],
+          "description": "How the voice came to be: designed from a description, cloned from a recording of a real person (the character must carry a person, whose recorded consent the clone needs), or a preset voice of a speech service."
+        },
+        "embedding": {
+          "$ref": "#/$defs/file",
+          "description": "The speaker embedding, a file whose bytes the speech model reads."
+        },
+        "reference_line": {
+          "$ref": "#/$defs/file",
+          "description": "A spoken line of this voice that the owner approved, kept to compare later lines with."
+        },
+        "made_by": {
+          "$ref": "#/$defs/text",
+          "description": "What made the voice, such as a plan and its request id, or the user."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "embedding"
+          ]
+        },
+        {
+          "required": [
+            "reference_line"
+          ]
+        }
+      ],
+      "description": "The voice of a character, kept as files. Whose voice it is stays with the character: a clone of a real person's voice needs that person's recorded consent."
+    }
+  }
+}

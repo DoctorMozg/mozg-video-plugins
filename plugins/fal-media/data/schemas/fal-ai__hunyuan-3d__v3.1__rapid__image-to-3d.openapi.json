@@ -1,0 +1,508 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queue OpenAPI for fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d",
+    "version": "1.0.0",
+    "description": "The OpenAPI schema for the fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d queue.",
+    "x-fal-metadata": {
+      "endpointId": "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d",
+      "category": "image-to-3d",
+      "thumbnailUrl": "https://v3b.fal.media/files/b/0a8c200a/ZLBPlKxexbZ3FeJjnT5vD_934f811d42f24e81a89313c8387a9bc8.jpg",
+      "playgroundUrl": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d",
+      "documentationUrl": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d/api",
+      "about": "Rapid Image To 3D"
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Fal Key"
+      }
+    },
+    "schemas": {
+      "QueueStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The request id."
+          },
+          "response_url": {
+            "type": "string",
+            "description": "The response url."
+          },
+          "status_url": {
+            "type": "string",
+            "description": "The status url."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "The cancel url."
+          },
+          "logs": {
+            "type": "object",
+            "description": "The logs.",
+            "additionalProperties": true
+          },
+          "metrics": {
+            "type": "object",
+            "description": "The metrics.",
+            "additionalProperties": true
+          },
+          "queue_position": {
+            "type": "integer",
+            "description": "The queue position."
+          }
+        },
+        "required": [
+          "status",
+          "request_id"
+        ]
+      },
+      "Hunyuan3dV31RapidImageTo3dInput": {
+        "type": "object",
+        "x-fal-order-properties": [
+          "input_image_url",
+          "enable_pbr",
+          "enable_geometry"
+        ],
+        "required": [
+          "input_image_url"
+        ],
+        "properties": {
+          "input_image_url": {
+            "title": "Input Image Url",
+            "max_file_size": 8388608,
+            "_fal_ui_field": "image",
+            "examples": [
+              "https://v3b.fal.media/files/b/0a865ab1/omYcawLUo4RZbO8J6ZgZR.png"
+            ],
+            "type": "string",
+            "description": "Front view image URL. Resolution: 128-5000px, max 8MB (recommended \u22646MB for base64 encoding), formats: JPG/PNG/WEBP. Tips: simple background, single object, object >50% of frame."
+          },
+          "enable_pbr": {
+            "title": "Enable Pbr",
+            "default": false,
+            "type": "boolean",
+            "description": "Enable PBR material generation (metallic, roughness, normal textures). Does not take effect when enable_geometry is True."
+          },
+          "enable_geometry": {
+            "title": "Enable Geometry",
+            "default": false,
+            "type": "boolean",
+            "description": "Generate geometry-only white model without textures. When enabled, enable_pbr is ignored and OBJ is not supported (default output is GLB)."
+          }
+        },
+        "title": "RapidImageTo3DInput"
+      },
+      "Hunyuan3dV31RapidImageTo3dOutput": {
+        "type": "object",
+        "x-fal-order-properties": [
+          "model_glb",
+          "material_mtl",
+          "texture",
+          "thumbnail",
+          "model_urls"
+        ],
+        "required": [
+          "model_urls"
+        ],
+        "properties": {
+          "model_glb": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              {
+                "url": "https://v3b.fal.media/files/b/0a8c4439/vj933H8B4W3wbd3e2RNby_8b1dbea208d194b9089a950abc2df426.obj",
+                "file_name": "8b1dbea208d194b9089a950abc2df426.obj",
+                "file_size": 3172659,
+                "content_type": "model/obj"
+              }
+            ],
+            "description": "Generated 3D model file. Contains GLB if available, otherwise OBJ."
+          },
+          "texture": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              {
+                "url": "https://v3b.fal.media/files/b/0a8c4439/_4NXiSoGcZ-GYwmgUTfHZ_texture_20250901.png",
+                "file_name": "texture_20250901.png",
+                "file_size": 11728567,
+                "content_type": "image/png"
+              }
+            ],
+            "description": "Texture image for the 3D model."
+          },
+          "model_urls": {
+            "description": "URLs for different 3D model formats.",
+            "$ref": "#/components/schemas/ModelUrls",
+            "examples": [
+              {
+                "texture": {
+                  "url": "https://v3b.fal.media/files/b/0a8c4439/_4NXiSoGcZ-GYwmgUTfHZ_texture_20250901.png",
+                  "file_name": "texture_20250901.png",
+                  "file_size": 11728567,
+                  "content_type": "image/png"
+                },
+                "mtl": {
+                  "url": "https://v3b.fal.media/files/b/0a8c4439/_RhytNH4xZ5EFHr34YzJt_material.mtl",
+                  "file_name": "material.mtl",
+                  "file_size": 88,
+                  "content_type": "text/plain"
+                },
+                "obj": {
+                  "url": "https://v3b.fal.media/files/b/0a8c4439/vj933H8B4W3wbd3e2RNby_8b1dbea208d194b9089a950abc2df426.obj",
+                  "file_name": "8b1dbea208d194b9089a950abc2df426.obj",
+                  "file_size": 3172659,
+                  "content_type": "model/obj"
+                }
+              }
+            ]
+          },
+          "thumbnail": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              {
+                "url": "https://v3b.fal.media/files/b/0a8c4439/70Sm1pZ16SQP-mEbaKICC_preview.png",
+                "file_name": "preview.png",
+                "file_size": 82521,
+                "content_type": "image/png"
+              }
+            ],
+            "description": "Preview thumbnail of the generated model"
+          },
+          "material_mtl": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              {
+                "url": "https://v3b.fal.media/files/b/0a8c4439/_RhytNH4xZ5EFHr34YzJt_material.mtl",
+                "file_name": "material.mtl",
+                "file_size": 88,
+                "content_type": "text/plain"
+              }
+            ],
+            "description": "MTL material file for the OBJ model."
+          }
+        },
+        "title": "RapidImageTo3DOutput"
+      },
+      "File": {
+        "type": "object",
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size"
+        ],
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "description": "The URL where the file can be downloaded from."
+          },
+          "file_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Name",
+            "examples": [
+              "z9RV14K95DvU.png"
+            ],
+            "description": "The name of the file. It will be auto-generated if not provided."
+          },
+          "file_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Size",
+            "examples": [
+              4404019
+            ],
+            "description": "The size of the file in bytes."
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Type",
+            "examples": [
+              "image/png"
+            ],
+            "description": "The mime type of the file."
+          }
+        },
+        "title": "File"
+      },
+      "ModelUrls": {
+        "type": "object",
+        "x-fal-order-properties": [
+          "glb",
+          "fbx",
+          "obj",
+          "mtl",
+          "texture",
+          "usdz"
+        ],
+        "properties": {
+          "glb": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "GLB format 3D model"
+          },
+          "texture": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Texture image for the 3D model"
+          },
+          "fbx": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "FBX format 3D model"
+          },
+          "mtl": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "MTL material file for OBJ model"
+          },
+          "usdz": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "USDZ format 3D model"
+          },
+          "obj": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "OBJ format 3D model"
+          }
+        },
+        "title": "ModelUrls"
+      }
+    }
+  },
+  "paths": {
+    "/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d/requests/{request_id}/status": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          },
+          {
+            "name": "logs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": "Whether to include logs (`1`) in the response or not (`0`)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d/requests/{request_id}/cancel": {
+      "put": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request was cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the request was cancelled successfully."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Hunyuan3dV31RapidImageTo3dInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d/requests/{request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result of the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hunyuan3dV31RapidImageTo3dOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://queue.fal.run"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ]
+}

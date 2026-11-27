@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "decided_on": "2026-11-05",
+  "what": "One record per journal tag: the judge questions whose fault carries the tag, a prevention sentence for the plan once the tag has come back prevent_after times for one model, a correction sentence for the prompt of a redraw (null where the judge's own sentence must do), and cheaper restagings to offer when the tag is flagged. A restaging lasts `seconds` when it names them and the take's own length otherwise; `questions` limits it to faults of those questions. `needs` holds it back until a take opens on the plate of its place: `place_view` for the one that names the views of the place the plan holds, `no_place_view` for the one that says the plan holds none; `{views}` and `{shot}` in its text are filled in then.",
+  "source": "Seeded from the fault classes found in one audited production and from two of its findings: contact lost in a wide take with a spin (five failed takes, one film) and mirror prompts that put a figure in place of a reflection. Every prevent_after count is a starting value and every sentence a starting wording, neither checked against how often it prevents the fault (UNTESTED).",
+  "records": {
+    "pull_out": {
+      "questions": [
+        "static_holds"
+      ],
+      "prevention": "Say in every take prompt that the camera holds the framing it starts on for the whole take, and give the take a first frame drawn at that size.",
+      "prevent_after": 3,
+      "correction": "The camera holds the framing of the first frame from start to end and does not pull back or widen.",
+      "restagings": [
+        {
+          "id": "locked_camera",
+          "text": "Lock the camera: a static shot at the size of the first frame, with only the people moving."
+        },
+        {
+          "id": "place_view",
+          "text": "Send the view of the place that matches the shot ({shot}) as the setting picture instead of the plate; the plan holds {views}.",
+          "questions": [
+            "static_holds"
+          ],
+          "needs": "place_view"
+        },
+        {
+          "id": "place_view_missing",
+          "text": "The plan holds no view of the place for the shot ({shot}); make one as an edit of the plate, from the shot's side, size and angle, and send it as the setting picture instead of the plate.",
+          "questions": [
+            "static_holds"
+          ],
+          "needs": "no_place_view"
+        }
+      ]
+    },
+    "face_unlike": {
+      "questions": [
+        "face_unlike"
+      ],
+      "prevention": "Give each person a face reference of their own, describe them with the same words in every prompt, and keep their face large enough in the frame to be read.",
+      "prevent_after": 3,
+      "correction": "Each face has the face shape, eyes, nose, mouth, hairline and age of its reference picture.",
+      "restagings": [
+        {
+          "id": "closer_size",
+          "text": "Frame the person closer, at a medium close-up, so that the face fills more of the picture."
+        }
+      ]
+    },
+    "extra_person": {
+      "questions": [
+        "extra_person",
+        "stays_clear",
+        "face_shown"
+      ],
+      "prevention": "Describe a mirror or glass by what stands in front of it, never with wording such as 'in place of' or 'where their reflection', keep two people off one screen slot, and give no two characters the same anchor word.",
+      "prevent_after": 2,
+      "correction": "Only the people the prompt names are in the picture, and a mirror or glass shows only the reflections of what stands in front of it.",
+      "restagings": [
+        {
+          "id": "matte_background",
+          "text": "Stage the shot against a matte wall, away from mirrors, glass and windows."
+        },
+        {
+          "id": "apart_in_depth",
+          "text": "Place the two people apart, one nearer the camera than the other, never both at the centre."
+        }
+      ]
+    },
+    "cut": {
+      "questions": [
+        "scene_flash",
+        "cut_seen",
+        "flash_seen",
+        "black_seen"
+      ],
+      "prevention": "Keep cut and montage words out of take prompts and style lines, and say in each take prompt that it is one continuous shot.",
+      "prevent_after": 3,
+      "correction": "One continuous shot from start to end, with no cut, no jump and no flash.",
+      "restagings": [
+        {
+          "id": "shorter_take",
+          "text": "A shorter take of one action in one place, with nothing that asks for a change of view.",
+          "seconds": 5
+        },
+        {
+          "id": "place_view",
+          "text": "Send the view of the place that matches the shot ({shot}) as the setting picture instead of the plate; the plan holds {views}.",
+          "questions": [
+            "scene_flash",
+            "cut_seen"
+          ],
+          "needs": "place_view"
+        },
+        {
+          "id": "place_view_missing",
+          "text": "The plan holds no view of the place for the shot ({shot}); make one as an edit of the plate, from the shot's side, size and angle, and send it as the setting picture instead of the plate.",
+          "questions": [
+            "scene_flash",
+            "cut_seen"
+          ],
+          "needs": "no_place_view"
+        }
+      ]
+    },
+    "montage": {
+      "questions": [],
+      "prevention": "Give each take one place and one moment, and put a change of scene in a cut between two takes.",
+      "prevent_after": 3,
+      "correction": "One place and one moment for the whole take.",
+      "restagings": [
+        {
+          "id": "shorter_take",
+          "text": "A shorter take that keeps only the first place and moment; the next one becomes a take of its own.",
+          "seconds": 5
+        }
+      ]
+    },
+    "framing": {
+      "questions": [
+        "framing",
+        "static_push_in",
+        "cover_band"
+      ],
+      "prevention": "Name the shot size and angle in plain words at the start of the prompt, and draw the first frame at that size.",
+      "prevent_after": 3,
+      "correction": "The shot is framed at exactly the size and angle the prompt names, with the headroom it gives.",
+      "restagings": []
+    },
+    "lips": {
+      "questions": [],
+      "prevention": "Give a speaking take its line as its own sound, keep the speaker's face turned to the camera and unhidden, and say that the silent people keep their mouths closed.",
+      "prevent_after": 3,
+      "correction": "The lips move only with the speech and in time with it; the silent people keep their mouths closed.",
+      "restagings": [
+        {
+          "id": "face_on",
+          "text": "Turn the speaker toward the camera at a medium close-up, the mouth clearly seen."
+        }
+      ]
+    },
+    "wardrobe": {
+      "questions": [
+        "wardrobe",
+        "wardrobe_hair"
+      ],
+      "prevention": "Describe each person's clothes and worn objects with the same words in every prompt, and give the take the plate that shows them.",
+      "prevent_after": 3,
+      "correction": "The clothes, hair and worn objects keep the cut, colour and material of the reference picture for the whole take.",
+      "restagings": []
+    },
+    "artefact": {
+      "questions": [
+        "interpenetration",
+        "duplicate",
+        "morphing",
+        "person_pops",
+        "prop_pops",
+        "people_count",
+        "props_count",
+        "overlay",
+        "text",
+        "medium",
+        "reflection",
+        "reflection_of",
+        "freeze",
+        "bad_start",
+        "cover_title",
+        "cover_no_text",
+        "copies_reference"
+      ],
+      "prevention": "Keep fewer people and props in the frame, keep written text out of the picture, and give the take one simple movement.",
+      "writing_prevention": "Keep fewer people and props in the frame, keep every text but the written words out of the picture, and give the take one simple movement.",
+      "prevent_after": 3,
+      "correction": "Every object keeps one solid shape for the whole take: nothing melts, doubles, appears or vanishes, and no text is written in the picture.",
+      "writing_correction": "Every object keeps one solid shape for the whole take: nothing melts, doubles, appears or vanishes, and no other text is written in the picture.",
+      "restagings": [
+        {
+          "id": "fewer_things",
+          "text": "Fewer props and people in the frame, each one clearly apart from the others."
+        }
+      ]
+    },
+    "anatomy": {
+      "questions": [
+        "anatomy",
+        "limbs_merge",
+        "cover_faces",
+        "turn_shape"
+      ],
+      "prevention": "Keep hands and limbs apart and in view in the action, without crossed arms, clasped hands or bodies pressed together.",
+      "prevent_after": 3,
+      "correction": "Every person has one head, two arms, two legs and five fingers on each hand, and every joint bends the way a body bends.",
+      "restagings": [
+        {
+          "id": "hands_apart",
+          "text": "Keep the hands apart and in plain view, away from the body and from each other."
+        }
+      ]
+    },
+    "scale": {
+      "questions": [
+        "debris",
+        "scale_everyday",
+        "scale"
+      ],
+      "prevention": "Give the size of each prop and person against something beside it, such as a mug as tall as a hand.",
+      "prevent_after": 3,
+      "correction": "Every object and person is at its true size against what stands beside it.",
+      "restagings": []
+    },
+    "support": {
+      "questions": [
+        "support"
+      ],
+      "prevention": "Say what each object stands on, hangs from or leans on.",
+      "prevent_after": 3,
+      "correction": "Every object rests on, hangs from or leans on something that can hold it.",
+      "restagings": []
+    },
+    "location": {
+      "questions": [
+        "location",
+        "openings",
+        "place",
+        "set_layout"
+      ],
+      "prevention": "Give the take the plate of its place, and describe the place with the same words in every prompt.",
+      "prevent_after": 3,
+      "correction": "The place and its landmarks are exactly those of the place reference.",
+      "restagings": []
+    },
+    "continuity": {
+      "questions": [
+        "prop_hand_state",
+        "counts",
+        "screen_direction",
+        "matching_action",
+        "prop_shape"
+      ],
+      "prevention": "Write at each joint what carries across it: the hand that holds each prop and its state, who stands on which side, and which way they face and move.",
+      "prevent_after": 3,
+      "correction": "The take starts as the take before it ends: the same props in the same hands, the same people on the same sides, facing and moving the same way.",
+      "restagings": []
+    },
+    "light": {
+      "questions": [
+        "shadows",
+        "light",
+        "light_people",
+        "light_hour"
+      ],
+      "prevention": "Name the light source and the time of day in every prompt set in a place, with the same words each time.",
+      "prevent_after": 3,
+      "correction": "The light comes from the sources the place has, at the time of day the prompt names.",
+      "restagings": []
+    },
+    "colour": {
+      "questions": [
+        "skin_colour",
+        "colour_kept",
+        "colour_holds"
+      ],
+      "prevention": "Keep colour words out of the edit prompts that make identity plates, and name the colours of each person's skin, hair and clothes in the take prompt.",
+      "prevent_after": 2,
+      "correction": "The skin, hair, eyes and clothes keep the colours of their reference pictures, as saturated as there.",
+      "restagings": []
+    },
+    "filter": {
+      "questions": [],
+      "prevention": "Take out of the next prompt for this model, and out of its pictures, what the refused requests carried that a content filter may object to, such as a lifelike face, and send one probe before the rest.",
+      "prevent_after": 2,
+      "correction": null,
+      "restagings": []
+    },
+    "action": {
+      "questions": [
+        "action"
+      ],
+      "prevention": "Name the take's one action in a plain sentence, and leave a second action to a take of its own.",
+      "prevent_after": 3,
+      "correction": null,
+      "restagings": []
+    },
+    "start_state": {
+      "questions": [
+        "start_state"
+      ],
+      "prevention": "Send a first frame drawn in the state the take is to start in, and write that state in the prompt.",
+      "prevent_after": 3,
+      "correction": null,
+      "restagings": []
+    },
+    "end_state": {
+      "questions": [
+        "end_state"
+      ],
+      "prevention": "Write the state the take ends in, and send a last frame drawn in it where the endpoint takes one.",
+      "prevent_after": 3,
+      "correction": null,
+      "restagings": []
+    },
+    "style": {
+      "questions": [],
+      "prevention": "Name the look in words the model reads, such as how worn, lived-in or grainy the surfaces are, and send a reference that shows it.",
+      "prevent_after": 3,
+      "correction": null,
+      "restagings": []
+    },
+    "other": {
+      "questions": [
+        "gaze_position",
+        "placement",
+        "part_placement",
+        "contact",
+        "lands_on_last_frame",
+        "earlier_fault",
+        "facing_whom",
+        "eyes_off_lens",
+        "eyes_to_lens"
+      ],
+      "prevention": "Name where each strike or touch meets its target, who stands where, and the picture the take ends on.",
+      "prevent_after": 3,
+      "correction": null,
+      "restagings": [
+        {
+          "id": "contact_sentence",
+          "text": "Add one plain sentence that says where the strike meets its target: what touches what, and where.",
+          "questions": [
+            "contact"
+          ]
+        },
+        {
+          "id": "medium_size",
+          "text": "Stage the strike at a medium size, the striker and the target both in frame.",
+          "questions": [
+            "contact"
+          ]
+        },
+        {
+          "id": "move_off_impact",
+          "text": "Put a requested spin or turn before the wind-up or after the impact, never into the strike.",
+          "questions": [
+            "contact"
+          ]
+        },
+        {
+          "id": "contact_insert",
+          "text": "Split the strike: keep the wind-up in the wide take and show the contact in a close insert of its own.",
+          "seconds": 5,
+          "questions": [
+            "contact"
+          ]
+        }
+      ]
+    }
+  }
+}

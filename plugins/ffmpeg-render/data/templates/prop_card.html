@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>prop card</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+canvas { display: block; }
+</style></head><body>
+<canvas id="c"></canvas>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script>
+// A document or a sign drawn on a canvas: it slides in, holds, and slides out; an optional stamp
+// lands at params.stamp_at.
+const p = ffkit.params;
+const canvas = document.getElementById('c');
+const W = canvas.width = innerWidth, H = canvas.height = innerHeight;
+const g = canvas.getContext('2d');
+const U = Math.min(W, H) / 100;
+const sign = p.kind === 'sign';
+const cardW = U * (sign ? 84 : 72), cardH = U * (sign ? 40 : 96);
+let family = 'sans-serif';
+let paper = null;
+
+function makePaper() {
+  const layer = document.createElement('canvas');
+  layer.width = Math.ceil(cardW); layer.height = Math.ceil(cardH);
+  const c = layer.getContext('2d');
+  c.fillStyle = p.paper; c.fillRect(0, 0, layer.width, layer.height);
+  for (let i = 0; i < layer.width * layer.height / 90; i++) {
+    c.fillStyle = 'rgba(60, 40, 20, ' + (Math.random() * 0.07) + ')';
+    c.fillRect(Math.random() * layer.width, Math.random() * layer.height, 1 + Math.random() * 2, 1);
+  }
+  c.strokeStyle = p.ink; c.globalAlpha = 0.5; c.lineWidth = U * (sign ? 1 : 0.3);
+  c.strokeRect(U * 2, U * 2, layer.width - U * 4, layer.height - U * 4);
+  return layer;
+}
+
+function wrap(text, width) {
+  const lines = [];
+  for (const paragraph of text.split('\n')) {
+    let line = '';
+    for (const word of paragraph.split(' ')) {
+      const trial = line ? line + ' ' + word : word;
+      if (line && g.measureText(trial).width > width) { lines.push(line); line = word; } else line = trial;
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+
+window.__duration = p.duration;
+window.__ready = ffkit.loadFont().then((f) => { family = f; paper = makePaper(); });
+window.render = function (t) {
+  g.clearRect(0, 0, W, H);
+  const D = p.duration;
+  const inn = ease(t / 0.6), out = ease((t - (D - 0.5)) / 0.5);
+  const alpha = inn * (1 - out);
+  g.save();
+  g.globalAlpha = alpha;
+  g.translate(W / 2, H / 2 + U * 6 * (1 - inn) + U * 4 * out);
+  g.rotate(p.angle * Math.PI / 180);
+  g.shadowColor = 'rgba(0, 0, 0, 0.5)'; g.shadowBlur = U * 3; g.shadowOffsetY = U * 1.2;
+  g.drawImage(paper, -cardW / 2, -cardH / 2);
+  g.shadowColor = 'transparent';
+  g.fillStyle = p.ink; g.textAlign = sign ? 'center' : 'left'; g.textBaseline = 'top';
+  const left = sign ? 0 : -cardW / 2 + U * 6, width = cardW - U * 12;
+  g.font = '700 ' + U * (sign ? 9 : 5.2) + 'px ' + JSON.stringify(family) + ', sans-serif';
+  const heading = wrap(p.title, width);
+  const lines = wrap(p.lines.join('\n'), width);
+  const body = U * (sign ? 6 : 3.2);
+  const headStep = U * (sign ? 10.5 : 6.2), lineStep = body * 1.45;
+  let y = sign ? -((heading.length * headStep) + (p.lines.length ? lines.length * lineStep : 0)) / 2 : -cardH / 2 + U * 6;
+  for (const line of heading) { g.fillText(line, left, y); y += headStep; }
+  g.font = U * (sign ? 6 : 3.2) + 'px ' + JSON.stringify(family) + ', sans-serif';
+  y += U * 1.5;
+  for (const line of lines) { g.fillText(line, left, y); y += lineStep; }
+  if (p.stamp && t >= p.stamp_at) {
+    const s = 1 + 0.6 * (1 - ease((t - p.stamp_at) / 0.18));
+    g.translate(cardW * 0.12, cardH * 0.28); g.rotate(-0.22); g.scale(s, s);
+    g.globalAlpha = alpha * ease((t - p.stamp_at) / 0.1);
+    g.font = '800 ' + U * 8 + 'px ' + JSON.stringify(family) + ', sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.strokeStyle = g.fillStyle = '#B3261E'; g.lineWidth = U * 0.8;
+    const w = g.measureText(p.stamp).width + U * 4;
+    g.strokeRect(-w / 2, -U * 6, w, U * 12);
+    g.fillText(p.stamp, 0, 0);
+  }
+  g.restore();
+};
+</script></body></html>

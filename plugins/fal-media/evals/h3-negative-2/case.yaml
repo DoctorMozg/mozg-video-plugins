@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: h3-negative-2
+description: "Near-miss: a spoken line lip-synced on a Seedance clip belongs to fal-seedance."
+tags: [fal-h3, negative]
+runs: 3
+execution:
+  prompt: >-
+    Make the Seedance clip of the old fisherman lip-sync his one spoken line, 'the tide
+    waits for nobody', in English.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-h3"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-seedance"'

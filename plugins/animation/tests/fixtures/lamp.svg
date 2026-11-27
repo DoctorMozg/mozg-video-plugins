@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" width="320px" height="180px" viewBox="0 0 320 180">
+  <sodipodi:namedview id="view" inkscape:zoom="1"/>
+  <defs><linearGradient id="shade"><stop offset="0" stop-color="#ef8354"/><stop offset="1" stop-color="#d0643a"/></linearGradient></defs>
+  <rect id="floor" x="0" y="160" width="320" height="20" fill="#d8cfc0"/>
+  <g id="base" inkscape:label="Lamp Base" data-pivot="160,160">
+    <rect x="130" y="150" width="60" height="10" rx="3" fill="#2d3142" inkscape:label="foot"/>
+    <g id="arm">
+      <rect x="156" y="90" width="8" height="62" fill="#4f5d75"/>
+      <circle id="arm-pivot" cx="160" cy="150" r="2" fill="#ef8354"/>
+      <g id="shade-group" inkscape:label="Head">
+        <path d="M140,70 L180,70 L190,95 L130,95 Z" fill="url(#shade)"/>
+        <circle id="head-pivot" cx="160" cy="92" r="2" fill="#ef8354"/>
+        <g id="eyes_swaps">
+          <g id="eyes_open"><circle cx="152" cy="82" r="3" fill="#2d3142"/><circle cx="168" cy="82" r="3" fill="#2d3142"/></g>
+          <g id="eyes_closed"><rect x="148" y="81" width="24" height="2" fill="#2d3142"/></g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

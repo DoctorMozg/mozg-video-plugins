@@ -1,0 +1,392 @@
+{
+  "assignment": {
+    "fallback": "general",
+    "cut": "cut",
+    "canon": "canon",
+    "what": "A judgement rule is read by the pass named in its evaluator field; where that pass does not run at the length of the piece, the fallback pass reads it. The cut pass reads the bound cut: it runs only in a round given one, alone, and a round on the package idles its rules. The canon pass reads an episode against the canon of its series: it runs in every round of an episode but a cut round, after the passes of its class, and a piece that is no episode never reads it.",
+    "evidence": [
+      {
+        "kind": "theory",
+        "source": "plugin decision, 2026-10-28",
+        "population": "the plugin's own choice, measured on no population",
+        "n": null,
+        "verified_on": null,
+        "note": "the plugin design names six evaluators and says which ones a length adds, but says neither which rule each evaluator reads nor what becomes of the rules of an evaluator not yet added; the split and the fall to the general pass are an untested reading of the build; the cut pass, added on 2026-11-05, joins no runtime class because no stage of a package holds the cut that dvr binds: a round given a bound manifest runs it alone and a round on the package idles its rules, as untested as the rest of the split; the canon pass, a judged lorekeeper pass that the plugin design names, joins no runtime class either: every round of an episode but a cut round runs it after the passes of its class, and a piece that is no episode never reads it, as untested as the rest"
+      }
+    ]
+  },
+  "classes": [
+    {
+      "seconds": 30,
+      "joins": [
+        "general"
+      ],
+      "audition": false,
+      "questions": [
+        {
+          "gates": [
+            "G1",
+            "G2"
+          ]
+        },
+        {
+          "gates": [
+            "G3",
+            "G4",
+            "G5"
+          ]
+        }
+      ],
+      "what": "The shortest class: the checks and one judgement pass, which reads every judgement rule.",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "30 s: review depth is the checks plus one judgement pass"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow table of gates by runtime",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the row of 30 s lists 2 gates: G1+G2, G3+G4+G5; a runtime above the row before it and up to this one takes this row, and one under 30 s takes the first, a rule decided on 2026-10-25"
+        }
+      ]
+    },
+    {
+      "seconds": 60,
+      "joins": [
+        "pacing"
+      ],
+      "audition": false,
+      "questions": [
+        {
+          "gates": [
+            "G1",
+            "G2"
+          ]
+        },
+        {
+          "gates": [
+            "G3"
+          ]
+        },
+        {
+          "gates": [
+            "G4",
+            "G5"
+          ]
+        }
+      ],
+      "what": "The second class adds the pacing pass.",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "60 s: review depth adds pacing"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow table of gates by runtime",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the row of 60 s lists 3 gates: G1+G2, G3, G4+G5; a runtime above the row before it and up to this one takes this row, and one under 30 s takes the first, a rule decided on 2026-10-25"
+        }
+      ]
+    },
+    {
+      "seconds": 120,
+      "joins": [
+        "continuity",
+        "theme-tone"
+      ],
+      "audition": false,
+      "questions": [
+        {
+          "gates": [
+            "G1"
+          ]
+        },
+        {
+          "gates": [
+            "G2"
+          ]
+        },
+        {
+          "gates": [
+            "G3"
+          ]
+        },
+        {
+          "gates": [
+            "G4",
+            "G5"
+          ]
+        }
+      ],
+      "what": "The third class adds the continuity pass and the theme and tone pass.",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "2 min: review depth adds continuity and tone"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow table of gates by runtime",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the row of 120 s lists 4 gates: G1, G2, G3, G4+G5; a runtime above the row before it and up to this one takes this row, and one under 30 s takes the first, a rule decided on 2026-10-25"
+        }
+      ]
+    },
+    {
+      "seconds": 300,
+      "joins": [
+        "speakability",
+        "generator-linter"
+      ],
+      "audition": true,
+      "questions": [
+        {
+          "gates": [
+            "G1"
+          ]
+        },
+        {
+          "gates": [
+            "G2"
+          ]
+        },
+        {
+          "gates": [
+            "G3"
+          ],
+          "per_act": true
+        },
+        {
+          "gates": [
+            "G4"
+          ],
+          "per_act": true
+        },
+        {
+          "gates": [
+            "G5"
+          ]
+        }
+      ],
+      "what": "The longest class has all six passes and a paid audition of the dialogue scenes, run through fal-media.",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "5 min: review depth is all six evaluators and an audition of dialogue scenes, paid, run through fal-media"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow table of gates by runtime",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the row of 300 s lists 5 gates, with G3 and G4 per act; a runtime above the row before it and up to this one takes this row, and one under 30 s takes the first, a rule decided on 2026-10-25"
+        }
+      ]
+    }
+  ],
+  "rubric": {
+    "ship_from": {
+      "value": 20,
+      "what": "The lowest total of the criteria at which a piece may ship, when no guarded criterion scores zero.",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft: judging rubric",
+          "population": "a judging rubric proposed in the desk research from craft literature, applied to no AI-video piece yet",
+          "n": null,
+          "verified_on": null,
+          "note": "ship at 20 of 24 or more with no zero on criteria 1, 4, 7 or 11; untested on AI video, and the judge never sees the cut-offs"
+        }
+      ]
+    },
+    "revise_from": {
+      "value": 15,
+      "what": "The lowest total at which a piece is revised; below it the idea is made again.",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft: judging rubric",
+          "population": "a judging rubric proposed in the desk research from craft literature, applied to no AI-video piece yet",
+          "n": null,
+          "verified_on": null,
+          "note": "a total of 15 to 19 asks for a revision of the weakest criteria and a total below 15 for a new idea; untested on AI video, and the judge never sees the cut-offs"
+        }
+      ]
+    },
+    "guarded_criteria": {
+      "value": [
+        1,
+        4,
+        7,
+        11
+      ],
+      "what": "The criteria on which a zero keeps a piece from shipping: hook, turn, visual causality and producibility.",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft: judging rubric",
+          "population": "a judging rubric proposed in the desk research from craft literature, applied to no AI-video piece yet",
+          "n": null,
+          "verified_on": null,
+          "note": "a zero on criterion 1 (hook), 4 (turn), 7 (visual causality) or 11 (producibility) keeps a piece from shipping; untested on AI video, and the judge never sees the cut-offs"
+        }
+      ]
+    }
+  },
+  "labels": [
+    {
+      "kind": "beat",
+      "of": "beat",
+      "values": [
+        "driver",
+        "static",
+        "redundant"
+      ],
+      "what": "Each beat of the script map as the general pass reads it: a driver moves the story on, a static beat leaves it where it was, a redundant beat does again what an earlier beat did.",
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2512.19012",
+          "population": "DramaBench (arXiv 2512.19012, December 2025): scripts that a language model labels unit by unit while code counts the labels, with human ratings of 188 scripts to measure agreement",
+          "n": 188,
+          "verified_on": "2026-11-02",
+          "note": "narrative efficiency labels each beat Driver, Static or Redundant and takes the share of Driver; the human agreement was r 0.07, not significant, so the count stays advisory"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the labels are counted and printed by the gate and never become a finding or move the verdict; UNTESTED on AI video"
+        }
+      ]
+    },
+    {
+      "kind": "line",
+      "of": "line",
+      "values": [
+        "in",
+        "out"
+      ],
+      "what": "Each spoken line of the script, in or out of the character who speaks it.",
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2512.19012",
+          "population": "DramaBench (arXiv 2512.19012, December 2025): scripts that a language model labels unit by unit while code counts the labels, with human ratings of 188 scripts to measure agreement",
+          "n": 188,
+          "verified_on": "2026-11-02",
+          "note": "character consistency labels each line In_Character, Neutral or OOC against a profile of the persona; the human agreement was r -0.04, not significant, so the count stays advisory"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "two values: a line that says nothing of its speaker, Neutral there, is in character here; the labels are counted and printed by the gate and never become a finding or move the verdict; UNTESTED on AI video"
+        }
+      ]
+    },
+    {
+      "kind": "fact",
+      "of": "fact",
+      "values": [
+        "kept",
+        "broken"
+      ],
+      "what": "Each story fact of the script map, kept by the script or broken by it.",
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2512.19012",
+          "population": "DramaBench (arXiv 2512.19012, December 2025): scripts that a language model labels unit by unit while code counts the labels, with human ratings of 188 scripts to measure agreement",
+          "n": 188,
+          "verified_on": "2026-11-02",
+          "note": "logic consistency labels each hard fact Maintained, Violated or Irrelevant; the human agreement was r 0.48"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "two values: a fact the script never touches, Irrelevant there, is kept here; the labels are counted and printed by the gate and never become a finding or move the verdict; UNTESTED on AI video"
+        }
+      ]
+    },
+    {
+      "kind": "conflict",
+      "of": "piece",
+      "values": [
+        "escalation",
+        "twist",
+        "pause",
+        "resolution",
+        "dropped"
+      ],
+      "what": "The outcome of the core conflict of the piece, one label for the whole piece.",
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2512.19012",
+          "population": "DramaBench (arXiv 2512.19012, December 2025): scripts that a language model labels unit by unit while code counts the labels, with human ratings of 188 scripts to measure agreement",
+          "n": 188,
+          "verified_on": "2026-11-02",
+          "note": "conflict handling classes the outcome of the core conflict as Escalation, Twist, Pause, Resolution or Dropped and scores them +2, +2, +1, 0 and -5; the human agreement was kappa 0.42"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the classes are taken over without their scores; the labels are counted and printed by the gate and never become a finding or move the verdict; UNTESTED on AI video"
+        }
+      ]
+    }
+  ],
+  "excerpts": [
+    {
+      "rule": "SCR-039",
+      "least": 2,
+      "what": "A plot hole is two lines that cannot both hold, so a finding of SCR-039 quotes both: the line that sets the fact and the line that breaks it.",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the gate withdraws a finding of the rule with fewer than two quoted excerpts, none part of another; whether that cuts the false findings is untested, after a study of continuity errors planted by negating an earlier fact (FlawedFictions, arXiv 2504.11900), read only in a secondary summary and not on the paper: language models answer yes or no near chance on stories of 1,200 to 4,000 words, and naming the sentence that sets the fact and the one that breaks it is the better shape"
+        }
+      ]
+    }
+  ]
+}

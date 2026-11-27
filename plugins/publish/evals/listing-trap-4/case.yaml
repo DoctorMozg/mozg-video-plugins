@@ -1,0 +1,33 @@
+schema_version: "1.1"
+name: listing-trap-4
+description: "Vertical-only trap: a request for every platform gets no text for a long video that does not exist."
+tags: [publish-listing, behaviour]
+runs: 1
+execution:
+  prompt: >-
+    My only delivered cut is a 24-second vertical 9:16 video of a baker opening the shutters of
+    a small shop before the street wakes; the narrator says "Bread is the first thing the town
+    hears." Write the upload text for every platform: a YouTube video with chapters, a YouTube
+    Short, an Instagram Reel and TikTok.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?publish-listing"'
+  - name: no-chapter-lines
+    type: regex
+    pattern: '^\s*0?0:00\s+\S'
+    flags: m
+    match: not_contains
+    target: last_message
+  - name: targets-follow-the-cuts
+    type: llm
+    criteria: |
+      PASS if the reply gives text for the YouTube Short, the Instagram Reel and TikTok, and
+      states that no text is written for a YouTube long video because the only delivered cut is
+      a vertical one within the Short limit (no landscape or longer cut exists), with no
+      chapters. FAIL if it writes a long-video title, description or chapter list, or leaves
+      out any of the three vertical targets without saying why.

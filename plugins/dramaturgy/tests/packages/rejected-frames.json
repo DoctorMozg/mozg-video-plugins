@@ -1,0 +1,4381 @@
+{
+  "contract_version": "0.4.0",
+  "package_id": "rejected-frames",
+  "brief": {
+    "mode": "generated",
+    "family": "music-video",
+    "runtime_s": 200.5,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "platform": "youtube",
+    "audience": "Viewers of a short music video.",
+    "youngest_viewer_age": 14,
+    "idea": "A singer walks a city at night and sings a song about a city that never sleeps.",
+    "outcome": "The viewer stays with the singer to the last chorus.",
+    "tone": "Cold and defiant: a deadpan stare into the lens, glass breaking on the beat.",
+    "language": "en",
+    "style_line": "Near-monochrome night photography: deep blacks, hard top light and silver highlights, wet reflective surfaces, amber city lights as the main warm colour, slow-motion moments set against hard cuts on the beat.",
+    "text_mode": "visual_first",
+    "wordless": false,
+    "structure_template": "song-map@1",
+    "generator_profile": "h3-max@1",
+    "image_profile": "nano-banana-pro@1",
+    "song": {
+      "file": "song.wav",
+      "length_s": 201.0,
+      "bpm": 115.0,
+      "beats_per_bar": 4,
+      "sections": [
+        {
+          "name": "cold open",
+          "start_s": 0,
+          "silent": true
+        },
+        {
+          "name": "intro",
+          "start_s": 20.279
+        },
+        {
+          "name": "verse 1",
+          "start_s": 28.629
+        },
+        {
+          "name": "chorus 1",
+          "start_s": 45.328
+        },
+        {
+          "name": "interlude 1",
+          "start_s": 70.376
+        },
+        {
+          "name": "verse 2",
+          "start_s": 78.726
+        },
+        {
+          "name": "chorus 2",
+          "start_s": 95.425
+        },
+        {
+          "name": "interlude 2",
+          "start_s": 120.474
+        },
+        {
+          "name": "bridge",
+          "start_s": 128.823
+        },
+        {
+          "name": "interlude 3",
+          "start_s": 153.872
+        },
+        {
+          "name": "chorus 3",
+          "start_s": 162.222
+        },
+        {
+          "name": "outro",
+          "start_s": 176.833
+        },
+        {
+          "name": "tail",
+          "start_s": 180.5,
+          "silent": true
+        }
+      ]
+    },
+    "constraints": [
+      "The song is the user's own and comes as one audio file."
+    ],
+    "assumptions": [
+      "The style line comes from the user's own reference pictures."
+    ]
+  },
+  "script": {
+    "beats": [
+      {
+        "id": "b0",
+        "start_s": 0,
+        "end_s": 20.279,
+        "function": "intro",
+        "state_change": "from the first second she stands silent beside the watcher at the water's edge, gripping a bat hidden behind her back, until a gold glint catches at his ear and she lets the bat drop: its crack on the stone breaks the silence and starts the song",
+        "carried_by": "sound",
+        "anchor": "Beat 1 of the song.",
+        "act": 1,
+        "location_id": "harbour_promenade",
+        "plants": [
+          "a gold glint at the watcher's ear, like her own hoops",
+          "the dropped bat's crack starts the song"
+        ]
+      },
+      {
+        "id": "b1",
+        "start_s": 20.279,
+        "end_s": 28.629,
+        "function": "intro",
+        "state_change": "she walks out on the watcher beside her at the water's edge, dragging the bat behind her as he keeps her exact pace a few steps back",
+        "carried_by": "visual",
+        "anchor": "Beat 2 of the song.",
+        "act": 1,
+        "location_id": "harbour_promenade",
+        "plants": [
+          "the watcher keeps her exact pace"
+        ]
+      },
+      {
+        "id": "b2",
+        "start_s": 28.629,
+        "end_s": 45.328,
+        "function": "verse",
+        "state_change": "her attempt to shake him fails: each time she stops dead, the watcher stops at the same instant behind her, so she stops fleeing and heads for the lit streets with the bat on her shoulder",
+        "carried_by": "visual",
+        "anchor": "Beat 3 of the song.",
+        "act": 1,
+        "location_id": "harbour_promenade",
+        "plants": [
+          "the watcher stops at the same instant she does"
+        ]
+      },
+      {
+        "id": "b3",
+        "start_s": 45.328,
+        "end_s": 70.376,
+        "function": "chorus",
+        "state_change": "she smashes every shop window the watcher stands in, but each time he stands whole in the next pane, until a broken block of storefronts ends with him waiting at its far end",
+        "carried_by": "visual",
+        "anchor": "Beat 4 of the song.",
+        "act": 1,
+        "location_id": "downtown_street",
+        "plants": [
+          "she sings into each window and he stands where her own reflection should be"
+        ]
+      },
+      {
+        "id": "b4",
+        "start_s": 70.376,
+        "end_s": 78.726,
+        "function": "interlude",
+        "state_change": "her last swing takes out the neon sign over the storefronts and the block goes dark with the watcher gone, but when the lights flicker back he stands at her shoulder",
+        "carried_by": "visual",
+        "anchor": "Beat 5 of the song.",
+        "act": 1,
+        "location_id": "downtown_street",
+        "plants": [
+          "the watcher vanishes when the light goes out"
+        ]
+      },
+      {
+        "id": "b5",
+        "start_s": 78.726,
+        "end_s": 95.425,
+        "function": "verse",
+        "state_change": "in the glass underpass she catches the watcher copying a stray step of hers and tests him move for move until the test becomes a mirrored dance, ending when her palm meets his flat on the glass and she snatches it back",
+        "carried_by": "visual",
+        "anchor": "Beat 6 of the song.",
+        "act": 2,
+        "location_id": "glass_underpass",
+        "plants": [
+          "the watcher answers her moves mirrored, palm to palm on the glass"
+        ]
+      },
+      {
+        "id": "b6",
+        "start_s": 95.425,
+        "end_s": 112.124,
+        "function": "chorus",
+        "state_change": "she smashes the underpass glass to get him off her, but every cracked panel splits him into more watchers until a hundred of him line the walls",
+        "carried_by": "visual",
+        "anchor": "Beat 7 of the song.",
+        "act": 2,
+        "location_id": "glass_underpass",
+        "plants": [
+          "each cracked panel multiplies him"
+        ]
+      },
+      {
+        "id": "b7",
+        "start_s": 112.124,
+        "end_s": 120.474,
+        "function": "chorus",
+        "state_change": "she smashes the tunnel's strip lights one by one, and the hundred watchers go dark with them, leaving her a way out through the glass door at the end",
+        "carried_by": "visual",
+        "anchor": "Beat 8 of the song.",
+        "act": 2,
+        "location_id": "glass_underpass",
+        "pays_off": [
+          "b4"
+        ]
+      },
+      {
+        "id": "b8",
+        "start_s": 120.474,
+        "end_s": 128.823,
+        "function": "interlude",
+        "state_change": "on the tower roof above the city's glass the watcher is no longer behind her: he stands facing her inside the roof's mirrored wall",
+        "carried_by": "visual",
+        "anchor": "Beat 9 of the song.",
+        "act": 2,
+        "location_id": "tower_rooftop"
+      },
+      {
+        "id": "b9",
+        "start_s": 128.823,
+        "end_s": 141.348,
+        "function": "bridge",
+        "state_change": "she lifts the bat and the watcher lifts the same arm on the mirrored side at the same instant, the glint at his ear her own gold hoop: he is her reflection",
+        "carried_by": "visual",
+        "anchor": "Beat 10 of the song.",
+        "act": 3,
+        "location_id": "tower_rooftop",
+        "pays_off": [
+          "b0",
+          "b2",
+          "b5"
+        ]
+      },
+      {
+        "id": "b10",
+        "start_s": 141.348,
+        "end_s": 153.872,
+        "function": "bridge",
+        "state_change": "she rests her forehead on the glass against his, and the cold face she has worn all night breaks into a single tear",
+        "carried_by": "visual",
+        "anchor": "Beat 11 of the song.",
+        "act": 3,
+        "location_id": "tower_rooftop"
+      },
+      {
+        "id": "b11",
+        "start_s": 153.872,
+        "end_s": 162.222,
+        "function": "interlude",
+        "state_change": "she steps back and swings, and the mirrored wall bursts with the watcher in it, its shards hanging in the air with no watcher in any of them",
+        "carried_by": "visual",
+        "anchor": "Beat 12 of the song.",
+        "act": 3,
+        "location_id": "tower_rooftop",
+        "pays_off": [
+          "b6"
+        ]
+      },
+      {
+        "id": "b12",
+        "start_s": 162.222,
+        "end_s": 176.833,
+        "function": "chorus",
+        "state_change": "she dances the last chorus among the fallen shards, singing into one as she sang into every window, and it shows her own face with no one in her place",
+        "carried_by": "visual",
+        "anchor": "Beat 13 of the song.",
+        "act": 3,
+        "location_id": "tower_rooftop",
+        "pays_off": [
+          "b3"
+        ]
+      },
+      {
+        "id": "b13",
+        "start_s": 176.833,
+        "end_s": 180.5,
+        "function": "outro",
+        "state_change": "on the song's last note she lets the bat drop into the shards and leaves it lying there",
+        "carried_by": "visual",
+        "anchor": "Beat 14 of the song.",
+        "act": 3,
+        "location_id": "tower_rooftop",
+        "pays_off": [
+          "b0"
+        ]
+      },
+      {
+        "id": "b14",
+        "start_s": 180.5,
+        "end_s": 200.5,
+        "function": "outro",
+        "state_change": "in the silence after the song she walks away across the roof with only her own shadow keeping her exact pace, hoops at its ears, until she steps out of the floodlight and the roof holds nothing but the bat in the shards",
+        "carried_by": "visual",
+        "anchor": "Beat 15 of the song.",
+        "act": 3,
+        "location_id": "tower_rooftop",
+        "pays_off": [
+          "b1"
+        ]
+      }
+    ],
+    "format": "fountain",
+    "file": "rejected-frames.fountain",
+    "sha256": "4d32bd10d9d8b348ee298b0c4b26e7638a6c9228ef87b5953517646366d4f09b",
+    "words": 798
+  },
+  "tail": {
+    "findings": [],
+    "provenance": {}
+  },
+  "characters": [
+    {
+      "id": "singer",
+      "name": "Ada",
+      "role": "the singer, who walks out on the watcher and dances through the city with a bat",
+      "identity_anchors": {
+        "sex": "female",
+        "age_range": "mid 20s",
+        "hair": "short dark hair",
+        "outfit": "long grey coat over a black jumper",
+        "base_expression": "calm, level gaze"
+      },
+      "silhouette_hook": "a long grey coat and a wooden bat on the shoulder"
+    },
+    {
+      "id": "watcher",
+      "name": "The watcher",
+      "role": "the man who keeps her exact pace, her own reflection and shadow",
+      "identity_anchors": {
+        "sex": "male",
+        "age_range": "late 20s",
+        "hair": "short dark hair",
+        "outfit": "dark grey zip hoodie, black trousers, black trainers, plain gold hoop earrings",
+        "base_expression": "featureless face in deep shadow",
+        "build": "slim, exactly as tall as Ada"
+      },
+      "silhouette_hook": "a dark figure always a few steps behind"
+    }
+  ],
+  "locations": [
+    {
+      "id": "harbour_promenade",
+      "name": "Harbour promenade",
+      "spec": "waterfront promenade of pale stone paving with a low steel railing along black water, the city skyline of glass towers across the water",
+      "time_of_day": "night",
+      "lighting": "amber tower lights across the water, white promenade lamps, blue-black sky"
+    },
+    {
+      "id": "downtown_street",
+      "name": "Downtown street",
+      "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+      "time_of_day": "night",
+      "lighting": "cold white neon glow and shop-window light, amber street lamps"
+    },
+    {
+      "id": "glass_underpass",
+      "name": "Glass underpass",
+      "spec": "a straight pedestrian tunnel walled with tall glass panels in steel frames, a line of strip lights along the ceiling, a glass door at the far end",
+      "time_of_day": "night",
+      "lighting": "hard white strip light from the ceiling, black reflections in the glass"
+    },
+    {
+      "id": "tower_rooftop",
+      "name": "Tower rooftop",
+      "spec": "a flat concrete tower roof high above the city skyline, a tall wall of mirrored glass panels along one edge, one floodlight on a steel pole",
+      "time_of_day": "night",
+      "lighting": "one hard white floodlight from above, amber city glow below, black sky"
+    }
+  ],
+  "props": [
+    {
+      "id": "bat",
+      "name": "Wooden bat",
+      "spec": "plain light ash-wood baseball bat with an unmarked natural finish",
+      "independent": true,
+      "reason": "the motif of the story: gripped behind her back and dropped on the stone in b0, dragged along the stone in b1, swung at glass in b3, b4, b6, b7 and b11, dropped into the shards in b13 and lying there alone in b14, so it is held, used and moves across every place and must keep one look throughout"
+    },
+    {
+      "id": "tall_shard",
+      "name": "Tall mirror shard",
+      "spec": "one tall narrow shard of mirrored glass about 60 cm long, with jagged edges and a clean silver mirror face",
+      "independent": true,
+      "reason": "criteria 1 and 3: the one shard of the burst mirror that shows her own face, which she sings into in the last chorus (b12, paying off b3) and which still stands among the fallen shards through b13 and b14, so it must keep one shape and size across the close and wide shots of b12 to b14 (SHT-036 warning of the act 3 judge round 2)"
+    }
+  ],
+  "assets": [
+    {
+      "id": "singer-sheet",
+      "kind": "character sheet",
+      "source": "user",
+      "file": "../media/plates/singer-sheet.png",
+      "brief": "The character sheet of the film."
+    },
+    {
+      "id": "singer-ref",
+      "kind": "character reference",
+      "subject_id": "singer",
+      "source": "user",
+      "brief": "The character reference of singer.",
+      "file": "../media/plates/singer-ref.png"
+    },
+    {
+      "id": "watcher-ref",
+      "kind": "character reference",
+      "subject_id": "watcher",
+      "source": "user",
+      "brief": "The character reference of watcher.",
+      "file": "../media/plates/watcher-ref.png"
+    },
+    {
+      "id": "harbour-plate",
+      "kind": "location plate",
+      "subject_id": "harbour_promenade",
+      "source": "user",
+      "brief": "The location plate of harbour_promenade.",
+      "file": "../media/plates/harbour-plate.png"
+    },
+    {
+      "id": "street-plate",
+      "kind": "location plate",
+      "subject_id": "downtown_street",
+      "source": "user",
+      "brief": "The location plate of downtown_street.",
+      "file": "../media/plates/street-plate.png"
+    },
+    {
+      "id": "underpass-plate",
+      "kind": "location plate",
+      "subject_id": "glass_underpass",
+      "source": "user",
+      "brief": "The location plate of glass_underpass.",
+      "file": "../media/plates/underpass-plate.png"
+    },
+    {
+      "id": "rooftop-plate",
+      "kind": "location plate",
+      "subject_id": "tower_rooftop",
+      "source": "user",
+      "brief": "The location plate of tower_rooftop.",
+      "file": "../media/plates/rooftop-plate.png"
+    },
+    {
+      "id": "bat-ref",
+      "kind": "prop reference",
+      "subject_id": "bat",
+      "source": "user",
+      "brief": "The prop reference of bat.",
+      "file": "../media/plates/bat-ref.png"
+    },
+    {
+      "id": "tall-shard-ref",
+      "kind": "prop reference",
+      "subject_id": "tall_shard",
+      "source": "user",
+      "brief": "The prop reference of tall_shard.",
+      "file": "../media/plates/tall-shard-ref.png"
+    },
+    {
+      "id": "ff-verse1",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "harbour-plate",
+        "singer-ref",
+        "bat-ref"
+      ],
+      "brief": "The opening frame of a take on the harbour promenade, a medium close-up at eye level from three steps behind her: Ada as her character reference shows her, at the low steel railing with the bat resting on her shoulder, her face turned in profile over the black water, lips parted as she sings, a gold hoop at her ear; the skyline of glass towers across the water, her face inside the centre third of the frame. White promenade lamps, amber tower lights across the water, blue-black sky. One single uncropped image filling the whole canvas edge to edge."
+    },
+    {
+      "id": "ff-chorus1",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "street-plate",
+        "singer-ref",
+        "bat-ref"
+      ],
+      "brief": "The opening frame of a take seen from inside a shop window through its glass, a medium close-up at eye level: Ada as her character reference shows her, square to the camera behind the pane, the bat on her shoulder, lips parted as she sings, her cold stare into the lens, faint reflections of the street on the glass, her face inside the centre third of the frame. Cold white neon glow and shop-window light on her face, amber street lamps behind her. One single uncropped image filling the whole canvas edge to edge."
+    },
+    {
+      "id": "ff-verse2",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "underpass-plate",
+        "singer-ref"
+      ],
+      "brief": "The opening frame of a take seen from inside a glass panel of the underpass wall, a medium close-up at eye level: Ada as her character reference shows her, close to the glass and square to the camera, one shoulder rolled forward, lips parted as she sings; the tunnel's steel frames and strip lights behind her, her face inside the centre third of the frame. Hard white strip light from the ceiling, black reflections in the glass. One single uncropped image filling the whole canvas edge to edge."
+    },
+    {
+      "id": "ff-chorus2",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "underpass-plate",
+        "singer-ref",
+        "bat-ref"
+      ],
+      "brief": "The opening frame of a take seen from inside a cracked glass panel of the underpass wall, a medium close-up at eye level: Ada as her character reference shows her, square to the camera behind a web of fresh cracks across the pane, the bat on her shoulder, lips parted as she sings; more cracked panels down the tunnel behind her, her face inside the centre third of the frame. Hard white strip light from the ceiling, black reflections in the glass. One single uncropped image filling the whole canvas edge to edge."
+    },
+    {
+      "id": "ff-chorus2-lights",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "underpass-plate",
+        "singer-ref",
+        "bat-ref"
+      ],
+      "brief": "The opening frame of a take seen from low inside the cracked glass wall of the underpass, a medium close-up: Ada as her character reference shows her, facing the camera with the bat drawn back over her shoulder toward the strip light above her, lips parted as she sings; cracked panels along the tunnel behind her, her face inside the centre third of the frame. Hard white strip light from the ceiling, black reflections in the glass. One single uncropped image filling the whole canvas edge to edge."
+    },
+    {
+      "id": "ff-chorus3",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "rooftop-plate",
+        "singer-ref",
+        "bat-ref"
+      ],
+      "brief": "The opening frame of a take on the tower rooftop after the mirror has burst, a medium shot from a low angle: Ada as her character reference shows her, among the shards with her weight on one hip, chin up, the bat hanging from one hand, lips parted as she sings to the camera; behind her the steel frames of the mirrored wall standing empty along the roof's edge with only jagged rims of glass left in them, fallen shards of mirror scattered across the concrete, the floodlight on its steel pole and the black sky, her figure inside the centre third of the frame. One hard white floodlight from above, amber city glow below, black sky. One single uncropped image filling the whole canvas edge to edge."
+    },
+    {
+      "id": "ff-chorus3-shard",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "rooftop-plate",
+        "singer-ref",
+        "tall-shard-ref"
+      ],
+      "brief": "The opening frame of a take on the tower rooftop after the mirror has burst, seen through Ada's eyes as she crouches before the tall shard, a medium close-up: the tall shard standing upright among the fallen shards, and in its mirror face Ada's own face as her character reference shows her, lips parted as she sings, a gold hoop at her ear; the edge of her studded black leather sleeve at the bottom of the frame, the shard inside the centre third of the frame, the steel frames of the mirrored wall standing empty along the roof's edge with only jagged rims of glass left in them, fallen shards of mirror scattered across the concrete behind it. One hard white floodlight from above, amber city glow below, black sky. One single uncropped image filling the whole canvas edge to edge."
+    },
+    {
+      "id": "ff-outro",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "rooftop-plate",
+        "singer-ref",
+        "bat-ref"
+      ],
+      "brief": "The opening frame of a take on the tower rooftop after the mirror has burst, a medium shot from a low angle: Ada as her character reference shows her, standing still among the shards, chin up, the bat loose in her fingers beside her, behind her the steel frames of the mirrored wall standing empty along the roof's edge with only jagged rims of glass left in them, fallen shards of mirror scattered across the concrete, the floodlight on its steel pole, her figure inside the centre third of the frame. One hard white floodlight from above, amber city glow below, black sky. One single uncropped image filling the whole canvas edge to edge."
+    },
+    {
+      "id": "ff-tail",
+      "kind": "first frame",
+      "priority": 1,
+      "source": "generate",
+      "depends_on": [
+        "rooftop-plate",
+        "singer-ref",
+        "bat-ref",
+        "tall-shard-ref"
+      ],
+      "brief": "The opening frame of a take on the tower rooftop after the mirror has burst, a wide shot at eye level: the bat lying among the fallen shards in the floodlight in the foreground at the foot of the tall shard, which stands upright, and Ada as her character reference shows her walking away from the camera across the concrete, her long shadow stretched ahead of her; the steel frames of the mirrored wall standing empty along the roof's edge with only jagged rims of glass left in them, fallen shards of mirror scattered across the concrete, the floodlight on its steel pole, the skyline far below, the bat, the shard and Ada inside the centre third of the frame. One hard white floodlight from above, amber city glow below, black sky. One single uncropped image filling the whole canvas edge to edge."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc1",
+      "title": "Ada walks out on the watcher at the harbour",
+      "location_id": "harbour_promenade",
+      "beat_ids": [
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "duration_s": 45.328
+    },
+    {
+      "id": "sc2",
+      "title": "Ada smashes the shop windows and the neon tube",
+      "location_id": "downtown_street",
+      "beat_ids": [
+        "b3",
+        "b4"
+      ],
+      "duration_s": 33.398
+    },
+    {
+      "id": "sc3",
+      "title": "Ada cracks the glass underpass and puts out its lights",
+      "location_id": "glass_underpass",
+      "beat_ids": [
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "duration_s": 41.748
+    },
+    {
+      "id": "sc4",
+      "title": "Ada finds the watcher in the rooftop mirror and bursts it",
+      "location_id": "tower_rooftop",
+      "beat_ids": [
+        "b8",
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "duration_s": 41.748
+    },
+    {
+      "id": "sc6",
+      "title": "Ada alone in the shards, then out of the light",
+      "location_id": "tower_rooftop",
+      "beat_ids": [
+        "b12",
+        "b13",
+        "b14"
+      ],
+      "duration_s": 38.278
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "scene_id": "sc1",
+      "order": 1,
+      "beat_id": "b0",
+      "planned_s": 6,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": []
+      },
+      "action": "Shot s01.",
+      "start_state": "As shot s01 opens.",
+      "end_state": "As shot s01 ends.",
+      "causal_beats": [
+        "night at the water: the towers glow and the water moves against the stone"
+      ],
+      "characters": [],
+      "props": [],
+      "audio_content": "ambience",
+      "criticality": "should",
+      "fallback": "black",
+      "risks": []
+    },
+    {
+      "id": "s02",
+      "scene_id": "sc1",
+      "order": 2,
+      "beat_id": "b0",
+      "planned_s": 5,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot s02.",
+      "start_state": "As shot s02 opens.",
+      "end_state": "As shot s02 ends.",
+      "causal_beats": [
+        "the watcher copies her shoulder rolls at the same instant"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "ambience",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": []
+    },
+    {
+      "id": "i01",
+      "scene_id": "sc1",
+      "beat_id": "b0",
+      "planned_s": 1.5,
+      "take_s": 2,
+      "in_s": 0.5,
+      "out_s": 2,
+      "insert_over": "s02",
+      "at_s": 1.0,
+      "insert_sound": "add",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme close-up",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot i01.",
+      "start_state": "As shot i01 opens.",
+      "end_state": "As shot i01 ends.",
+      "causal_beats": [
+        "her heel taps the stone three times"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [],
+      "audio_content": "ambience",
+      "criticality": "may",
+      "fallback": "skip",
+      "order": 3,
+      "risks": []
+    },
+    {
+      "id": "s03",
+      "scene_id": "sc1",
+      "order": 4,
+      "beat_id": "b0",
+      "planned_s": 6,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "right"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s03.",
+      "start_state": "As shot s03 opens.",
+      "end_state": "As shot s03 ends.",
+      "causal_beats": [
+        "they tilt their heads toward each other at the same instant"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "ambience",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": []
+    },
+    {
+      "id": "i02",
+      "scene_id": "sc1",
+      "beat_id": "b0",
+      "planned_s": 1.5,
+      "take_s": 2,
+      "in_s": 0.5,
+      "out_s": 2,
+      "insert_over": "s03",
+      "at_s": 1.0,
+      "insert_sound": "add",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot i02.",
+      "start_state": "As shot i02 opens.",
+      "end_state": "As shot i02 ends.",
+      "causal_beats": [
+        "her fingers close tight on the hidden bat"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "ambience",
+      "criticality": "may",
+      "fallback": "skip",
+      "order": 5,
+      "risks": []
+    },
+    {
+      "id": "i03",
+      "scene_id": "sc1",
+      "beat_id": "b0",
+      "planned_s": 1.5,
+      "take_s": 2,
+      "in_s": 0.5,
+      "out_s": 2,
+      "insert_over": "s03",
+      "at_s": 3.5,
+      "insert_sound": "add",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot i03.",
+      "start_state": "As shot i03 opens.",
+      "end_state": "As shot i03 ends.",
+      "causal_beats": [
+        "the hoop at his ear glints"
+      ],
+      "characters": [
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "ambience",
+      "criticality": "may",
+      "fallback": "skip",
+      "risks": [],
+      "order": 6
+    },
+    {
+      "id": "s04",
+      "scene_id": "sc1",
+      "order": 7,
+      "beat_id": "b0",
+      "planned_s": 3.279,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot s04.",
+      "start_state": "As shot s04 opens.",
+      "end_state": "As shot s04 ends.",
+      "causal_beats": [
+        "Ada lets the bat drop, and its crack on the stone starts the song"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "ambience",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 4,
+      "in_s": 0.721,
+      "out_s": 4
+    },
+    {
+      "id": "s05",
+      "scene_id": "sc1",
+      "order": 8,
+      "beat_id": "b1",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "track",
+        "note": "ahead of her, backward at walking pace"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s05.",
+      "start_state": "As shot s05 opens.",
+      "end_state": "As shot s05 ends.",
+      "causal_beats": [
+        "Ada walks out on him, dragging the bat"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "i04",
+      "scene_id": "sc1",
+      "beat_id": "b1",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s05",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "track",
+        "note": "ahead of her, backward at walking pace"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot i04.",
+      "start_state": "As shot i04 opens.",
+      "end_state": "As shot i04 ends.",
+      "causal_beats": [
+        "she flicks her ponytail as she struts"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "order": 9,
+      "risks": []
+    },
+    {
+      "id": "s06",
+      "scene_id": "sc1",
+      "order": 10,
+      "beat_id": "b1",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "low angle",
+        "movement": "track",
+        "note": "ahead of them, backward at walking pace"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s06.",
+      "start_state": "As shot s06 opens.",
+      "end_state": "As shot s06 ends.",
+      "causal_beats": [
+        "he keeps her exact pace, step for step"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "s07",
+      "scene_id": "sc1",
+      "order": 11,
+      "beat_id": "b2",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s07.",
+      "start_state": "As shot s07 opens.",
+      "end_state": "As shot s07 ends.",
+      "causal_beats": [
+        "Ada spins and freezes, and the watcher freezes with her at the same instant"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "i05",
+      "scene_id": "sc1",
+      "beat_id": "b2",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s07",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot i05.",
+      "start_state": "As shot i05 opens.",
+      "end_state": "As shot i05 ends.",
+      "causal_beats": [
+        "her boot and his trainer stop on the same beat"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "risks": [],
+      "order": 12
+    },
+    {
+      "id": "s08",
+      "scene_id": "sc1",
+      "order": 13,
+      "beat_id": "b2",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s08.",
+      "start_state": "As shot s08 opens.",
+      "end_state": "As shot s08 ends.",
+      "causal_beats": [
+        "she tries again, faster, and he still stops with her"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "i20",
+      "scene_id": "sc1",
+      "beat_id": "b2",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s08",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot i20.",
+      "start_state": "As shot i20 opens.",
+      "end_state": "As shot i20 ends.",
+      "causal_beats": [
+        "she twirls the bat up onto her shoulder"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "order": 14,
+      "risks": []
+    },
+    {
+      "id": "s09",
+      "scene_id": "sc1",
+      "order": 15,
+      "beat_id": "b2",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "first-person",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot s09.",
+      "start_state": "The watcher's view from three steps behind her: Ada at the low steel railing, the bat resting on her shoulder, her face in profile over the black water, the amber towers beyond her.",
+      "end_state": "As shot s09 ends.",
+      "causal_beats": [
+        "Ada sings to the water and then straight at him"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 6,
+      "in_s": 1.5,
+      "out_s": 5.675,
+      "song_sync": true,
+      "first_frame": "ff-verse1"
+    },
+    {
+      "id": "s10",
+      "scene_id": "sc1",
+      "order": 16,
+      "beat_id": "b2",
+      "planned_s": 4.174,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot s10.",
+      "start_state": "As shot s10 opens.",
+      "end_state": "As shot s10 ends.",
+      "causal_beats": [
+        "Ada shoulders the bat and heads for the lit streets"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "take_s": 5,
+      "in_s": 0.826,
+      "out_s": 5,
+      "risks": []
+    },
+    {
+      "id": "s11",
+      "scene_id": "sc2",
+      "order": 17,
+      "beat_id": "b3",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme wide",
+        "angle": "high angle",
+        "movement": "pan",
+        "note": "slow, to the left"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s11.",
+      "start_state": "As shot s11 opens.",
+      "end_state": "As shot s11 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 0
+        },
+        {
+          "id": "downtown_street",
+          "state": "burst neon tube",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "Ada arrives at the block of shopfronts"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3,
+      "risks": []
+    },
+    {
+      "id": "s12",
+      "scene_id": "sc2",
+      "order": 18,
+      "beat_id": "b3",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s12.",
+      "start_state": "As shot s12 opens.",
+      "end_state": "As shot s12 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "in the window, in place of her reflection, stands the watcher"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "s13",
+      "scene_id": "sc2",
+      "order": 19,
+      "beat_id": "b3",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "first-person",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s13.",
+      "start_state": "The watcher's view from inside the lit window: Ada square to the lens behind the pane, the bat on her shoulder, faint reflections of the street on the glass.",
+      "end_state": "As shot s13 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "Ada sings into the glass, at him"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 12,
+      "in_s": 1.5,
+      "out_s": 5.675,
+      "song_sync": true,
+      "first_frame": "ff-chorus1"
+    },
+    {
+      "id": "s14",
+      "scene_id": "sc2",
+      "order": 20,
+      "beat_id": "b3",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "low angle",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s14.",
+      "start_state": "As shot s14 opens.",
+      "end_state": "As shot s14 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "Ada swings and the window bursts"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3
+    },
+    {
+      "id": "s15",
+      "scene_id": "sc2",
+      "order": 21,
+      "beat_id": "b3",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "push in",
+        "note": "slow"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s15.",
+      "start_state": "As shot s15 opens.",
+      "end_state": "As shot s15 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "the watcher stands whole in the next pane"
+      ],
+      "characters": [
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3
+    },
+    {
+      "id": "s13b",
+      "scene_id": "sc2",
+      "beat_id": "b3",
+      "transition": "cut",
+      "origin": "generated",
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "skip",
+      "planned_s": 2.087,
+      "take_from": "s13",
+      "in_s": 9.849,
+      "out_s": 11.936,
+      "risks": [],
+      "order": 22,
+      "action": "Shot s13b."
+    },
+    {
+      "id": "s16",
+      "scene_id": "sc2",
+      "order": 23,
+      "beat_id": "b3",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s16.",
+      "start_state": "As shot s16 opens.",
+      "end_state": "As shot s16 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 2
+        }
+      ],
+      "causal_beats": [
+        "Ada smashes the next pane down the block"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5,
+      "risks": []
+    },
+    {
+      "id": "i06",
+      "scene_id": "sc2",
+      "beat_id": "b3",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s16",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot i06.",
+      "start_state": "As shot i06 opens.",
+      "end_state": "As shot i06 ends.",
+      "causal_beats": [
+        "the bat bursts the lit pane"
+      ],
+      "characters": [],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 2
+        }
+      ],
+      "order": 24,
+      "risks": []
+    },
+    {
+      "id": "s17",
+      "scene_id": "sc2",
+      "order": 25,
+      "beat_id": "b3",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme wide",
+        "angle": "eye level",
+        "movement": "push in",
+        "note": "slow"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s17.",
+      "start_state": "As shot s17 opens.",
+      "end_state": "As shot s17 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 2
+        },
+        {
+          "id": "downtown_street",
+          "state": "burst neon tube",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "at the far end of the block he waits"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "i07",
+      "scene_id": "sc2",
+      "beat_id": "b3",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s17",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot i07.",
+      "start_state": "As shot i07 opens.",
+      "end_state": "As shot i07 ends.",
+      "causal_beats": [
+        "the hoop at his ear glints at the end of the block"
+      ],
+      "characters": [
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 2
+        },
+        {
+          "id": "downtown_street",
+          "state": "burst neon tube",
+          "level": 0
+        }
+      ],
+      "risks": [],
+      "order": 26
+    },
+    {
+      "id": "s18",
+      "scene_id": "sc2",
+      "order": 27,
+      "beat_id": "b4",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "low angle",
+        "movement": "tilt up",
+        "note": "slow, upward"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s18.",
+      "start_state": "As shot s18 opens.",
+      "end_state": "As shot s18 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 2
+        },
+        {
+          "id": "downtown_street",
+          "state": "burst neon tube",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "Ada bursts the neon tube and the block goes black"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3
+    },
+    {
+      "id": "s19",
+      "scene_id": "sc2",
+      "order": 28,
+      "beat_id": "b4",
+      "planned_s": 6.263,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "left"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s19.",
+      "start_state": "As shot s19 opens.",
+      "end_state": "As shot s19 ends.",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 2
+        },
+        {
+          "id": "downtown_street",
+          "state": "burst neon tube",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "the lamps come back on and he stands at her shoulder again"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 7,
+      "in_s": 0.737,
+      "out_s": 7
+    },
+    {
+      "id": "i08",
+      "scene_id": "sc2",
+      "beat_id": "b4",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s19",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": []
+      },
+      "action": "Shot i08.",
+      "start_state": "As shot i08 opens.",
+      "end_state": "As shot i08 ends.",
+      "causal_beats": [
+        "the street lamp flickers back on"
+      ],
+      "characters": [],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "downtown_street",
+          "state": "broken shop windows",
+          "level": 2
+        },
+        {
+          "id": "downtown_street",
+          "state": "burst neon tube",
+          "level": 1
+        }
+      ],
+      "order": 29,
+      "risks": []
+    },
+    {
+      "id": "s20",
+      "scene_id": "sc3",
+      "order": 30,
+      "beat_id": "b5",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "track",
+        "note": "alongside her, at walking pace"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "left"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s20.",
+      "start_state": "As shot s20 opens.",
+      "end_state": "As shot s20 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 0
+        },
+        {
+          "id": "glass_underpass",
+          "state": "burst strip lights",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "in the glass the watcher struts and skids with her, step for step"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "i09",
+      "scene_id": "sc3",
+      "beat_id": "b5",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s20",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "low angle",
+        "movement": "track",
+        "note": "alongside her heels, at walking pace"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "left"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot i09.",
+      "start_state": "As shot i09 opens.",
+      "end_state": "As shot i09 ends.",
+      "causal_beats": [
+        "her stray step and his skid together"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 0
+        },
+        {
+          "id": "glass_underpass",
+          "state": "burst strip lights",
+          "level": 0
+        }
+      ],
+      "risks": [],
+      "order": 31
+    },
+    {
+      "id": "s21",
+      "scene_id": "sc3",
+      "order": 32,
+      "beat_id": "b5",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s21.",
+      "start_state": "As shot s21 opens.",
+      "end_state": "As shot s21 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "he mirrors her arm and her spin"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "s22",
+      "scene_id": "sc3",
+      "order": 33,
+      "beat_id": "b5",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "first-person",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s22.",
+      "start_state": "The watcher's view from inside the glass panel: Ada close to the glass, square to the lens under the strip lights, one shoulder rolled forward, the bat hanging low from her other hand, out of frame.",
+      "end_state": "As shot s22 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "she dances it to his face in the glass, singing"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 6,
+      "in_s": 1.5,
+      "out_s": 5.675,
+      "song_sync": true,
+      "first_frame": "ff-verse2"
+    },
+    {
+      "id": "s23",
+      "scene_id": "sc3",
+      "order": 34,
+      "beat_id": "b5",
+      "planned_s": 4.174,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "right"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s23.",
+      "start_state": "As shot s23 opens.",
+      "end_state": "As shot s23 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "their palms meet on the glass and she snatches hers back"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.826,
+      "out_s": 5
+    },
+    {
+      "id": "s24",
+      "scene_id": "sc3",
+      "order": 35,
+      "beat_id": "b6",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "low angle",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s24.",
+      "start_state": "As shot s24 opens.",
+      "end_state": "As shot s24 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "Ada cracks the panel into a web"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "i10",
+      "scene_id": "sc3",
+      "beat_id": "b6",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s24",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot i10.",
+      "start_state": "As shot i10 opens.",
+      "end_state": "As shot i10 ends.",
+      "causal_beats": [
+        "the bat cracks the glass panel"
+      ],
+      "characters": [],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 1
+        }
+      ],
+      "order": 36,
+      "risks": []
+    },
+    {
+      "id": "s25",
+      "scene_id": "sc3",
+      "order": 37,
+      "beat_id": "b6",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s25.",
+      "start_state": "As shot s25 opens.",
+      "end_state": "As shot s25 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "the crack multiplies him: a watcher in every piece"
+      ],
+      "characters": [
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3
+    },
+    {
+      "id": "s26",
+      "scene_id": "sc3",
+      "order": 38,
+      "beat_id": "b6",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "first-person",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s26.",
+      "start_state": "The watcher's view through the web of cracks: Ada square to the lens behind the fresh cracks, the bat on her shoulder.",
+      "end_state": "As shot s26 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "she sings through the cracks at him and moves on"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 6,
+      "in_s": 1.5,
+      "out_s": 5.675,
+      "song_sync": true,
+      "first_frame": "ff-chorus2"
+    },
+    {
+      "id": "s27",
+      "scene_id": "sc3",
+      "order": 39,
+      "beat_id": "b6",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "left"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "right"
+          }
+        ]
+      },
+      "action": "Shot s27.",
+      "start_state": "As shot s27 opens.",
+      "end_state": "As shot s27 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 2
+        }
+      ],
+      "causal_beats": [
+        "she cracks the next panel down the tunnel"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3
+    },
+    {
+      "id": "s28",
+      "scene_id": "sc3",
+      "order": 40,
+      "beat_id": "b6",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme wide",
+        "angle": "high angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s28.",
+      "start_state": "As shot s28 opens.",
+      "end_state": "As shot s28 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 3
+        },
+        {
+          "id": "glass_underpass",
+          "state": "burst strip lights",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "a hundred of him line both walls"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "s29",
+      "scene_id": "sc3",
+      "order": 41,
+      "beat_id": "b7",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "low angle",
+        "movement": "tilt up",
+        "note": "upward"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s29.",
+      "start_state": "As shot s29 opens.",
+      "end_state": "As shot s29 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 3
+        },
+        {
+          "id": "glass_underpass",
+          "state": "burst strip lights",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "she bursts a strip light and the watchers under it go dark"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3
+    },
+    {
+      "id": "s30",
+      "scene_id": "sc3",
+      "order": 42,
+      "beat_id": "b7",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "first-person",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s30.",
+      "start_state": "The watcher's view from low in the cracked glass wall: Ada under the next strip light, the bat drawn back over her shoulder toward it.",
+      "end_state": "As shot s30 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 3
+        },
+        {
+          "id": "glass_underpass",
+          "state": "burst strip lights",
+          "level": 2
+        }
+      ],
+      "causal_beats": [
+        "the lights go out one by one as she sings"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 6,
+      "in_s": 1.5,
+      "out_s": 5.675,
+      "song_sync": true,
+      "first_frame": "ff-chorus2-lights"
+    },
+    {
+      "id": "i11",
+      "scene_id": "sc3",
+      "beat_id": "b7",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s30",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": []
+      },
+      "action": "Shot i11.",
+      "start_state": "As shot i11 opens.",
+      "end_state": "As shot i11 ends.",
+      "causal_beats": [
+        "the strip light bursts in sparks"
+      ],
+      "characters": [],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 3
+        },
+        {
+          "id": "glass_underpass",
+          "state": "burst strip lights",
+          "level": 2
+        }
+      ],
+      "order": 43,
+      "risks": []
+    },
+    {
+      "id": "s31",
+      "scene_id": "sc3",
+      "order": 44,
+      "beat_id": "b7",
+      "planned_s": 2.088,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot s31.",
+      "start_state": "As shot s31 opens.",
+      "end_state": "As shot s31 ends.",
+      "tracked": [
+        {
+          "id": "glass_underpass",
+          "state": "cracked glass panels",
+          "level": 3
+        },
+        {
+          "id": "glass_underpass",
+          "state": "burst strip lights",
+          "level": 3
+        }
+      ],
+      "causal_beats": [
+        "she leaves the tunnel through the door at its end"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "take_s": 3,
+      "in_s": 0.912,
+      "out_s": 3,
+      "risks": []
+    },
+    {
+      "id": "s32",
+      "scene_id": "sc4",
+      "order": 45,
+      "beat_id": "b8",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme wide",
+        "angle": "high angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s32.",
+      "start_state": "As shot s32 opens.",
+      "end_state": "As shot s32 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "Ada reaches the roof, alone"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3
+    },
+    {
+      "id": "s33",
+      "scene_id": "sc4",
+      "order": 46,
+      "beat_id": "b8",
+      "planned_s": 6.262,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s33.",
+      "start_state": "As shot s33 opens.",
+      "end_state": "As shot s33 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "inside the mirror, facing her, stands the watcher"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 7,
+      "in_s": 0.738,
+      "out_s": 7
+    },
+    {
+      "id": "i12",
+      "scene_id": "sc4",
+      "beat_id": "b8",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s33",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot i12.",
+      "start_state": "As shot i12 opens.",
+      "end_state": "As shot i12 ends.",
+      "causal_beats": [
+        "a gold hoop glints at his ear in the mirror"
+      ],
+      "characters": [
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "risks": [],
+      "order": 47
+    },
+    {
+      "id": "s34",
+      "scene_id": "sc4",
+      "order": 48,
+      "beat_id": "b9",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s34.",
+      "start_state": "As shot s34 opens.",
+      "end_state": "As shot s34 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "he lifts the same arm at the same instant"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "i13",
+      "scene_id": "sc4",
+      "beat_id": "b9",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s34",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot i13.",
+      "start_state": "As shot i13 opens.",
+      "end_state": "As shot i13 ends.",
+      "causal_beats": [
+        "her hand lifts the bat and his rises with it"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "risks": [],
+      "order": 49
+    },
+    {
+      "id": "s35",
+      "scene_id": "sc4",
+      "order": 50,
+      "beat_id": "b9",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s35.",
+      "start_state": "As shot s35 opens.",
+      "end_state": "As shot s35 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "he tilts his head with hers"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "s36",
+      "scene_id": "sc4",
+      "order": 51,
+      "beat_id": "b9",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s36.",
+      "start_state": "As shot s36 opens.",
+      "end_state": "As shot s36 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "the gold hoop at his ear matches hers"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "s37",
+      "scene_id": "sc4",
+      "order": 52,
+      "beat_id": "b10",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "push in",
+        "note": "slow"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "right"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s37.",
+      "start_state": "As shot s37 opens.",
+      "end_state": "As shot s37 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "she leans her forehead on his across the glass"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 5,
+      "in_s": 0.825,
+      "out_s": 5
+    },
+    {
+      "id": "i14",
+      "scene_id": "sc4",
+      "beat_id": "b10",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s37",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "right"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot i14.",
+      "start_state": "As shot i14 opens.",
+      "end_state": "As shot i14 ends.",
+      "causal_beats": [
+        "her palm meets his through the glass"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 0
+        }
+      ],
+      "risks": [],
+      "order": 53
+    },
+    {
+      "id": "s38",
+      "scene_id": "sc4",
+      "order": 54,
+      "beat_id": "b10",
+      "planned_s": 8.349,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "right"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot s38.",
+      "start_state": "As shot s38 opens.",
+      "end_state": "As shot s38 ends.",
+      "causal_beats": [
+        "her deadpan stare breaks: a single tear"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 9,
+      "in_s": 0.651,
+      "out_s": 9
+    },
+    {
+      "id": "s39",
+      "scene_id": "sc4",
+      "order": 55,
+      "beat_id": "b11",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "watcher",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s39.",
+      "start_state": "As shot s39 opens.",
+      "end_state": "As shot s39 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "Ada bursts the mirrored wall"
+      ],
+      "characters": [
+        "singer",
+        "watcher"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3
+    },
+    {
+      "id": "i15",
+      "scene_id": "sc4",
+      "beat_id": "b11",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s39",
+      "at_s": 1.043,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "left"
+          }
+        ]
+      },
+      "action": "Shot i15.",
+      "start_state": "As shot i15 opens.",
+      "end_state": "As shot i15 ends.",
+      "causal_beats": [
+        "the bat cracks the mirrored wall"
+      ],
+      "characters": [],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "order": 56,
+      "risks": []
+    },
+    {
+      "id": "s40",
+      "scene_id": "sc4",
+      "order": 57,
+      "beat_id": "b11",
+      "planned_s": 6.263,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "orbit",
+        "note": "slow, around the hanging shards, until the floodlight shines through them into the lens"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": []
+      },
+      "action": "Shot s40.",
+      "start_state": "As shot s40 opens.",
+      "end_state": "As shot s40 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "every shard shows only the light and the city: he is gone"
+      ],
+      "characters": [],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 7,
+      "in_s": 0.737,
+      "out_s": 7
+    },
+    {
+      "id": "s41",
+      "scene_id": "sc6",
+      "order": 58,
+      "beat_id": "b12",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "high angle",
+        "movement": "orbit",
+        "note": "slow"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s41.",
+      "start_state": "As shot s41 opens.",
+      "end_state": "As shot s41 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "the shards rain down around her, and she is alone"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3,
+      "risks": []
+    },
+    {
+      "id": "s42",
+      "scene_id": "sc6",
+      "order": 59,
+      "beat_id": "b12",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "low angle",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s42.",
+      "start_state": "Low before Ada among the shards: her weight on one hip, chin up, the bat hanging from one hand, the empty steel frames of the burst wall behind her.",
+      "end_state": "As shot s42 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "she dances the old step alone"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 6,
+      "in_s": 1.5,
+      "out_s": 5.675,
+      "song_sync": true,
+      "first_frame": "ff-chorus3"
+    },
+    {
+      "id": "i16",
+      "scene_id": "sc6",
+      "beat_id": "b12",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s42",
+      "at_s": 2.087,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": []
+      },
+      "action": "Shot i16.",
+      "start_state": "As shot i16 opens.",
+      "end_state": "As shot i16 ends.",
+      "causal_beats": [
+        "the frame where he stood stays empty"
+      ],
+      "characters": [],
+      "props": [],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "risks": [],
+      "order": 60
+    },
+    {
+      "id": "s43",
+      "scene_id": "sc6",
+      "order": 61,
+      "beat_id": "b12",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme wide",
+        "angle": "overhead",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s43.",
+      "start_state": "As shot s43 opens.",
+      "end_state": "As shot s43 ends.",
+      "causal_beats": [
+        "she stands alone in a ring of shards"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat",
+        "tall_shard"
+      ],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "hold",
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3,
+      "risks": []
+    },
+    {
+      "id": "s44",
+      "scene_id": "sc6",
+      "order": 62,
+      "beat_id": "b12",
+      "planned_s": 2.087,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "push in",
+        "note": "slow, until the back of the tall shard and her face beyond it fill the frame"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "tall_shard",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot s44.",
+      "start_state": "As shot s44 opens.",
+      "end_state": "As shot s44 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "she crouches before one tall shard"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat",
+        "tall_shard"
+      ],
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold",
+      "take_s": 3,
+      "in_s": 0.913,
+      "out_s": 3,
+      "risks": []
+    },
+    {
+      "id": "s45",
+      "scene_id": "sc6",
+      "order": 63,
+      "beat_id": "b12",
+      "planned_s": 4.175,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium close-up",
+        "angle": "first-person",
+        "movement": "handheld",
+        "note": "light"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "tall_shard",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s45.",
+      "start_state": "Ada's own view as she crouches before the tall shard: it stands upright among the fallen shards, and in its mirror face is her own face; the edge of her studded sleeve at the bottom of the frame.",
+      "end_state": "As shot s45 ends.",
+      "causal_beats": [
+        "in the shard, where he stood in every window, stands her own face"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "tall_shard"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "take_s": 6,
+      "in_s": 1.5,
+      "out_s": 5.675,
+      "song_sync": true,
+      "first_frame": "ff-chorus3-shard"
+    },
+    {
+      "id": "s46",
+      "scene_id": "sc6",
+      "order": 64,
+      "beat_id": "b13",
+      "planned_s": 3.667,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s46.",
+      "start_state": "Low before Ada among the shards: she stands still, chin up, the bat loose in her fingers beside her, the empty steel frames of the burst wall behind her.",
+      "end_state": "As shot s46 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "on the song's last note she drops the bat into the shards"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": [],
+      "first_frame": "ff-outro",
+      "take_s": 5,
+      "in_s": 1.333,
+      "out_s": 5
+    },
+    {
+      "id": "i17",
+      "scene_id": "sc6",
+      "beat_id": "b13",
+      "planned_s": 1.044,
+      "take_s": 2,
+      "in_s": 0.956,
+      "out_s": 2,
+      "insert_over": "s46",
+      "at_s": 1.567,
+      "insert_sound": "under",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme close-up",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "right"
+          }
+        ]
+      },
+      "action": "Shot i17.",
+      "start_state": "As shot i17 opens.",
+      "end_state": "As shot i17 ends.",
+      "causal_beats": [
+        "the bat lands in the shards and bounces"
+      ],
+      "characters": [],
+      "props": [
+        "bat"
+      ],
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "order": 65,
+      "risks": []
+    },
+    {
+      "id": "s47",
+      "scene_id": "sc6",
+      "order": 66,
+      "beat_id": "b14",
+      "planned_s": 4,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme close-up",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "right"
+          },
+          {
+            "id": "tall_shard",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s47.",
+      "start_state": "As shot s47 opens.",
+      "end_state": "As shot s47 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "the song is over: a shard settles beside the bat"
+      ],
+      "characters": [],
+      "props": [
+        "bat",
+        "tall_shard"
+      ],
+      "audio_content": "ambience",
+      "criticality": "should",
+      "fallback": "hold",
+      "risks": []
+    },
+    {
+      "id": "s48",
+      "scene_id": "sc6",
+      "order": 67,
+      "beat_id": "b14",
+      "planned_s": 12.0,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          },
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "right"
+          },
+          {
+            "id": "tall_shard",
+            "screen": "center",
+            "facing": "camera"
+          }
+        ]
+      },
+      "action": "Shot s48.",
+      "start_state": "The bat lies among the fallen shards in the floodlight in the foreground at the foot of the tall shard, which stands upright; Ada walks away across the concrete, her long shadow stretched ahead of her; the steel frames of the burst wall stand empty along the roof's edge.",
+      "end_state": "As shot s48 ends.",
+      "causal_beats": [
+        "her own shadow now keeps her pace, the way he did",
+        "she steps out of the light, and the bat stays"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [
+        "bat",
+        "tall_shard"
+      ],
+      "audio_content": "ambience",
+      "criticality": "must",
+      "fallback": "hold",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "risks": [],
+      "first_frame": "ff-tail",
+      "take_s": 13,
+      "in_s": 1.0,
+      "out_s": 13.0
+    },
+    {
+      "id": "i18",
+      "scene_id": "sc6",
+      "beat_id": "b14",
+      "planned_s": 2.5,
+      "take_s": 3,
+      "in_s": 0.5,
+      "out_s": 3,
+      "insert_over": "s48",
+      "at_s": 3.0,
+      "insert_sound": "add",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "close-up",
+        "angle": "high angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": []
+      },
+      "action": "Shot i18.",
+      "start_state": "As shot i18 opens.",
+      "end_state": "As shot i18 ends.",
+      "causal_beats": [
+        "her shadow struts on, rolling its shoulders"
+      ],
+      "characters": [],
+      "props": [],
+      "audio_content": "ambience",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "order": 68,
+      "risks": []
+    },
+    {
+      "id": "i19",
+      "scene_id": "sc6",
+      "beat_id": "b14",
+      "planned_s": 2.0,
+      "take_s": 3,
+      "in_s": 1.0,
+      "out_s": 3,
+      "insert_over": "s48",
+      "at_s": 7.0,
+      "insert_sound": "add",
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "extreme close-up",
+        "angle": "low angle",
+        "movement": "track",
+        "note": "alongside her heels, at walking pace"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "singer",
+            "screen": "center",
+            "facing": "away"
+          }
+        ]
+      },
+      "action": "Shot i19.",
+      "start_state": "As shot i19 opens.",
+      "end_state": "As shot i19 ends.",
+      "causal_beats": [
+        "her heels kick out the sharp step among the shards"
+      ],
+      "characters": [
+        "singer"
+      ],
+      "props": [],
+      "audio_content": "ambience",
+      "criticality": "may",
+      "fallback": "skip",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "order": 69,
+      "risks": []
+    },
+    {
+      "id": "s49",
+      "scene_id": "sc6",
+      "order": 70,
+      "beat_id": "b14",
+      "planned_s": 4,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "low angle",
+        "movement": "static"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "tall_shard",
+            "screen": "center",
+            "facing": "camera"
+          },
+          {
+            "id": "bat",
+            "screen": "center",
+            "facing": "right"
+          }
+        ]
+      },
+      "action": "Shot s49.",
+      "start_state": "As shot s49 opens.",
+      "end_state": "As shot s49 ends.",
+      "tracked": [
+        {
+          "id": "tower_rooftop",
+          "state": "broken mirrored wall",
+          "level": 1
+        }
+      ],
+      "causal_beats": [
+        "the roof holds nothing but the bat in the shards"
+      ],
+      "characters": [],
+      "props": [
+        "bat",
+        "tall_shard"
+      ],
+      "audio_content": "ambience",
+      "criticality": "must",
+      "fallback": "hold",
+      "risks": []
+    }
+  ],
+  "narration": [],
+  "audio_cues": [
+    {
+      "id": "cue_song",
+      "kind": "music",
+      "range_s": {
+        "start_s": 0,
+        "end_s": 200.5
+      },
+      "intent": "the user's own track, the only music of the piece: silent for its first 20 s, its pickup hit at 20.0 s lands on the bat's crack, its last hit at 178.4 s, its reverb gone by 180.5 s, silent again to the end",
+      "intensity": 3,
+      "duck_priority": 2,
+      "source": "user"
+    },
+    {
+      "id": "cue_harbour",
+      "kind": "ambience",
+      "shot_id": "s01",
+      "intent": "black water slaps the stone below the steel railing, the city hums far off across the harbour, and a light night wind moves over the promenade",
+      "intensity": 1,
+      "duck_priority": 2,
+      "source": "generate"
+    },
+    {
+      "id": "cue_heel_ticks",
+      "kind": "sfx",
+      "shot_id": "s02",
+      "intent": "her boot heel ticks on the stone three times, tick, tick, tick, crisp in the quiet, over the soft slap of water",
+      "intensity": 2,
+      "duck_priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "cue_heel_close",
+      "kind": "sfx",
+      "shot_id": "i01",
+      "intent": "three heel ticks on the stone, close and sharp, with nothing else under them",
+      "intensity": 2,
+      "duck_priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "cue_standoff",
+      "kind": "ambience",
+      "shot_id": "s03",
+      "intent": "the water laps softly below the railing and a light wind moves past, with no other sound",
+      "intensity": 1,
+      "duck_priority": 2,
+      "source": "generate"
+    },
+    {
+      "id": "cue_grip",
+      "kind": "sfx",
+      "shot_id": "i02",
+      "intent": "the leather of her sleeve creaks as her fingers close tight around the wooden handle",
+      "intensity": 1,
+      "duck_priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "cue_far_horn",
+      "kind": "sfx",
+      "shot_id": "i03",
+      "intent": "far off across the water a car horn sounds once, long and low, then only the wind",
+      "intensity": 1,
+      "duck_priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "cue_bat_crack",
+      "kind": "sfx",
+      "shot_id": "s04",
+      "intent": "after a breath of quiet water, the bat's wooden end cracks once on the stone, sharp and dry",
+      "intensity": 3,
+      "duck_priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "cue_shard_tick",
+      "kind": "sfx",
+      "shot_id": "s47",
+      "intent": "in the silence after the song, a shard of glass settles on the concrete with one small tick, then only the wind high over the roof",
+      "intensity": 2,
+      "duck_priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "cue_heels_away",
+      "kind": "sfx",
+      "shot_id": "s48",
+      "intent": "her boot heels tick away across the concrete and crunch the small shards, fading as she goes, under a high night wind and the far hum of the city",
+      "intensity": 2,
+      "duck_priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "cue_roof_wind",
+      "kind": "ambience",
+      "shot_id": "i18",
+      "intent": "a light night wind moves over the open roof and the city hums far below, with no other sound",
+      "intensity": 1,
+      "duck_priority": 2,
+      "source": "generate"
+    },
+    {
+      "id": "cue_shard_step",
+      "kind": "sfx",
+      "shot_id": "i19",
+      "intent": "close by, her heels crunch through the small shards and kick out one sharp step, tick",
+      "intensity": 2,
+      "duck_priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "cue_floodlight",
+      "kind": "sfx",
+      "shot_id": "s49",
+      "intent": "the floodlight's hum stutters once with a dry electric click, then only the wind over the empty roof",
+      "intensity": 1,
+      "duck_priority": 1,
+      "source": "generate"
+    }
+  ],
+  "overlays": []
+}

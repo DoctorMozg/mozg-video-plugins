@@ -1,0 +1,256 @@
+{
+  "contract_version": "0.7.0",
+  "series_id": "tide-songs",
+  "title": "Tide Songs",
+  "kind": "music",
+  "language": "en",
+  "premise": "Three songs of one album, each a music video in the same painted harbour town across one year.",
+  "format": {
+    "runtime_band": {
+      "min_s": 150,
+      "max_s": 240
+    },
+    "family": "music-video",
+    "structure_template": "song-map@1",
+    "platform": "youtube",
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "loudness_target": {
+      "integrated_lufs": -14,
+      "true_peak_dbtp": -1
+    }
+  },
+  "style": {
+    "style_line": "Watercolour harbour town, paper texture, colours that shift with the season.",
+    "palette": "colour",
+    "style_family": "painterly"
+  },
+  "rules": [
+    {
+      "id": "no-words",
+      "text": "No lyric is ever shown on screen."
+    }
+  ],
+  "cast": [
+    {
+      "id": "singer",
+      "name": "the singer",
+      "identity_anchors": {
+        "hair": "a short black bob",
+        "outfit": "a mustard raincoat"
+      },
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        },
+        {
+          "id": "swim",
+          "from_story_time": {
+            "day": 120,
+            "order": 1
+          },
+          "until": {
+            "day": 121
+          },
+          "episode": 2,
+          "parent": "base",
+          "changes": {
+            "marks": "a towel round her shoulders",
+            "drops": [
+              "outfit"
+            ]
+          },
+          "reason": "The summer song is shot at the water, and the raincoat stays on the quay."
+        },
+        {
+          "id": "winter",
+          "from_story_time": {
+            "day": 270
+          },
+          "episode": 3,
+          "parent": "base",
+          "changes": {
+            "outfit": "a mustard raincoat over a thick white jumper"
+          },
+          "reason": "The third song is set in winter, which lasts until the thaw of day 330.",
+          "until": {
+            "day": 330
+          }
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "town",
+      "name": "the harbour town",
+      "spec": "a painted town of steep roofs above a small harbour",
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "library": {
+    "plates": [
+      {
+        "id": "singer-base-front",
+        "subject": "singer",
+        "state": "base",
+        "view": "front",
+        "file": "../library/plates/singer/base/front.png",
+        "sha256": "3ba17db846c71170e4068bfeee545760bacabffc694152aadb349f5923393203"
+      },
+      {
+        "id": "singer-winter-front",
+        "subject": "singer",
+        "state": "winter",
+        "view": "front",
+        "file": "../library/plates/singer/winter/front.png",
+        "sha256": "dac4ad6e8abc3952ed370b7fe83fe336b448ea6de0a911b0ec10a92cecbad870",
+        "parent_plate": "singer-base-front"
+      },
+      {
+        "id": "town-base-wide",
+        "subject": "town",
+        "state": "base",
+        "view": "wide",
+        "file": "../library/plates/town/base/wide.png",
+        "sha256": "ee15e39910bac51b4c81736a6239ffd996a450614f9244e26ce01f4c583c7e8c"
+      }
+    ],
+    "look": {
+      "file": "../library/look/tide-songs.cube",
+      "sha256": "d9f8adddea92c13de81486d332536d185d8bebc15b1a5f9f395c5df94b7bc4e3",
+      "kind": "lut",
+      "made_by": "dvr-make-look"
+    },
+    "intro": {
+      "file": "../library/look/intro.mov",
+      "sha256": "ee26a41584dada8f8468dca3d124795b7623fa2677a78d5493dccef32d884e68",
+      "length_s": 2
+    },
+    "outro": {
+      "file": "../library/look/outro.mov",
+      "sha256": "37b8f046ea3f3a6e24c85cd0f7dfd218ed3789fad4c463329a97e47f94410f44",
+      "length_s": 3
+    }
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Spring Tide",
+      "status": "closed",
+      "story_time": {
+        "start": {
+          "day": 1
+        },
+        "end": {
+          "day": 1
+        }
+      },
+      "folder": "../episodes/e01-spring-tide",
+      "package": {
+        "file": "../episodes/e01-spring-tide/drama/package.json",
+        "sha256": "87f12c3d6a4dc7541c0ebcd0d10870f9362c6fce7994f02cc2a8624ff29f0a19"
+      }
+    },
+    {
+      "number": 2,
+      "title": "Summer Light",
+      "status": "released",
+      "story_time": {
+        "start": {
+          "day": 120
+        },
+        "end": {
+          "day": 121
+        }
+      },
+      "folder": "../episodes/e02-summer-light",
+      "package": {
+        "file": "../episodes/e02-summer-light/drama/package.json",
+        "sha256": "53645945089ef9140794e1e8d49df208de41a44fa2e9f4321a592162b818cc46"
+      }
+    },
+    {
+      "number": 3,
+      "title": "Winter Harbour",
+      "status": "open",
+      "story_time": {
+        "start": {
+          "day": 270
+        },
+        "end": {
+          "day": 270
+        }
+      },
+      "folder": "../episodes/e03-winter-harbour"
+    }
+  ],
+  "facts": [
+    {
+      "id": "singer-at-town",
+      "subject": "the singer",
+      "subject_id": "singer",
+      "kind": "at",
+      "value": "The singer lives above the harbour.",
+      "object_id": "town",
+      "story_time": {
+        "day": 1
+      },
+      "source": "bible"
+    }
+  ],
+  "rulings": [
+    {
+      "id": "ruling-1",
+      "log": 3,
+      "rule": "CAN-013",
+      "episode": 2,
+      "path": "script.beats[2]",
+      "quote": "The singer's walk to the pier contradicts the motive set in the first song."
+    }
+  ],
+  "edits": [
+    {
+      "id": "edit-1",
+      "log": 4,
+      "diff": [
+        "- style.style_line: Watercolour harbour town, paper texture.",
+        "+ style.style_line: Watercolour harbour town, paper texture, colours that shift with the season."
+      ]
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-03T11:00:00Z",
+      "command": "dramakit series init tide-songs --from draft.json",
+      "words": "Good, use this bible."
+    },
+    {
+      "at": "2026-11-04T12:00:00Z",
+      "command": "dramakit series close 1",
+      "words": "Close the first song."
+    },
+    {
+      "at": "2026-11-05T09:30:00Z",
+      "command": "dramakit series ruling record --rule CAN-013 --path script.beats[2] --quote-file quote.txt",
+      "words": "The walk is fine, she always goes there."
+    },
+    {
+      "at": "2026-11-05T09:40:00Z",
+      "command": "dramakit series edit --from edit.json",
+      "words": "Let the colours follow the seasons."
+    }
+  ]
+}

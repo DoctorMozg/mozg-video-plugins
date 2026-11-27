@@ -1,0 +1,511 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queue OpenAPI for mirelo-ai/sfx2.0/video-to-audio",
+    "version": "1.0.0",
+    "description": "The OpenAPI schema for the mirelo-ai/sfx2.0/video-to-audio queue.",
+    "x-fal-metadata": {
+      "endpointId": "mirelo-ai/sfx2.0/video-to-audio",
+      "category": "video-to-audio",
+      "thumbnailUrl": "https://v3b.fal.media/files/b/0aae55a4/q7jADwkMPCLTXP2PnzCYl.jpg",
+      "playgroundUrl": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio",
+      "documentationUrl": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/api",
+      "about": "Video To Audio"
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Fal Key"
+      }
+    },
+    "schemas": {
+      "QueueStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The request id."
+          },
+          "response_url": {
+            "type": "string",
+            "description": "The response url."
+          },
+          "status_url": {
+            "type": "string",
+            "description": "The status url."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "The cancel url."
+          },
+          "logs": {
+            "type": "object",
+            "description": "The logs.",
+            "additionalProperties": true
+          },
+          "metrics": {
+            "type": "object",
+            "description": "The metrics.",
+            "additionalProperties": true
+          },
+          "queue_position": {
+            "type": "integer",
+            "description": "The queue position."
+          }
+        },
+        "required": [
+          "status",
+          "request_id"
+        ]
+      },
+      "Sfx20VideoToAudioInput": {
+        "x-fal-order-properties": [
+          "video_url",
+          "text_prompt",
+          "negative_prompt",
+          "preserve_speech",
+          "duration",
+          "num_samples",
+          "seed",
+          "upload_audio_format",
+          "upload_audio_bitrate_kbps",
+          "return_speech"
+        ],
+        "type": "object",
+        "title": "VideoToAudioInput",
+        "required": [
+          "video_url"
+        ],
+        "properties": {
+          "upload_audio_format": {
+            "title": "Audio Format",
+            "type": "string",
+            "enum": [
+              "wav",
+              "mp3",
+              "aac",
+              "flac"
+            ],
+            "description": "Audio format of each file",
+            "default": "wav"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "minimum": -1,
+                "type": "integer",
+                "maximum": 18446744073709552000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Seed for generation. -1 or None for random.",
+            "title": "Seed"
+          },
+          "num_samples": {
+            "minimum": 1,
+            "title": "Number of Samples",
+            "type": "integer",
+            "description": "Number of variations to generate. Billed per sample.",
+            "maximum": 4,
+            "default": 2
+          },
+          "upload_audio_bitrate_kbps": {
+            "anyOf": [
+              {
+                "minimum": 32,
+                "type": "integer",
+                "maximum": 320
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Bitrate in kbps for an mp3 or aac upload. mp3 is written at exactly this constant rate, one of 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320. aac takes 32 to 256 as a target the encoder may undershoot on mono or sparse audio. Unset keeps the default: mp3 at LAME V0 VBR, aac at a 256 kbps target. Refused with a lossless upload_audio_format.",
+            "title": "Audio Bitrate (kbps)"
+          },
+          "video_url": {
+            "title": "Video Url",
+            "type": "string",
+            "description": "Video to add sound to: an http(s) URL, or a base64 data URI up to 8 MB.",
+            "examples": [
+              "https://di3otfzjg1gxa.cloudfront.net/chase.mp4"
+            ]
+          },
+          "duration": {
+            "minimum": 1,
+            "title": "Duration",
+            "type": "number",
+            "description": "Seconds of sound to generate, from 1 s to 600 s, clamped to the video's length. Over 10 s generates in 10 s windows. A video shorter than 1 s answers 400.",
+            "maximum": 600,
+            "default": 10
+          },
+          "return_speech": {
+            "title": "Return Speech",
+            "type": "boolean",
+            "description": "Also return the input's separated speech as its own audio file, in the response's speech. With preserve_speech false the soundtracks are sound effects only and the speech is separated while they generate. With preserve_speech true it is the speech separated from the input that the soundtracks were generated around, not the speech in them: the model renders that speech anew, so the file does not cancel or double it cleanly when layered onto a soundtrack. The file is mono, in upload_audio_format, and as long as the soundtracks. It is not billed.",
+            "default": false
+          },
+          "negative_prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Sounds to keep out of the result, as a short comma-separated list.",
+            "title": "Negative Prompt",
+            "examples": [
+              "music, crowd noise"
+            ]
+          },
+          "text_prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional text guiding the soundtrack. Name sounds the picture does not show, such as off-screen sounds or an ambience bed, to have them worked into it.",
+            "title": "Text Prompt",
+            "examples": [
+              "Distant police sirens, tires screeching on asphalt"
+            ]
+          },
+          "preserve_speech": {
+            "title": "Preserve Speech",
+            "type": "boolean",
+            "description": "Keep the speech in the input's audio and generate the rest of the soundtrack around it. False generates sound effects only and suppresses speech.",
+            "default": true
+          }
+        }
+      },
+      "Sfx20VideoToAudioOutput": {
+        "x-fal-order-properties": [
+          "model",
+          "audio",
+          "speech"
+        ],
+        "type": "object",
+        "title": "VideoToAudioOutput",
+        "required": [
+          "model",
+          "audio"
+        ],
+        "properties": {
+          "audio": {
+            "title": "Audio",
+            "type": "array",
+            "description": "Each generated soundtrack as an audio file, without the video",
+            "items": {
+              "$ref": "#/components/schemas/Audio"
+            },
+            "examples": [
+              [
+                {
+                  "file_name": "generated_audio_1.wav",
+                  "url": "https://di3otfzjg1gxa.cloudfront.net/chase_output_1.wav",
+                  "content_type": "audio/wav"
+                }
+              ]
+            ]
+          },
+          "speech": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReturnedSpeech"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The input's separated speech; null unless return_speech"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string",
+            "description": "The SFX model release that made the output",
+            "pattern": "^sfx-[0-9]+\\.[0-9]+$",
+            "examples": [
+              "sfx-2.0"
+            ]
+          }
+        }
+      },
+      "Audio": {
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size"
+        ],
+        "type": "object",
+        "title": "Audio",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "file_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name of the file. It will be auto-generated if not provided.",
+            "title": "File Name",
+            "examples": [
+              "z9RV14K95DvU.png"
+            ]
+          },
+          "url": {
+            "title": "Url",
+            "type": "string",
+            "description": "The URL where the file can be downloaded from."
+          },
+          "file_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The size of the file in bytes.",
+            "title": "File Size",
+            "examples": [
+              4404019
+            ]
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mime type of the file.",
+            "title": "Content Type",
+            "examples": [
+              "image/png"
+            ]
+          }
+        }
+      },
+      "ReturnedSpeech": {
+        "title": "ReturnedSpeech",
+        "type": "object",
+        "x-fal-order-properties": [
+          "outcome",
+          "windows",
+          "windows_with_speech",
+          "windows_failed",
+          "audio"
+        ],
+        "required": [
+          "outcome",
+          "windows",
+          "windows_with_speech",
+          "windows_failed"
+        ],
+        "description": "What a return_speech request found in the input's speech, and the file made of it.",
+        "properties": {
+          "windows_with_speech": {
+            "title": "Windows With Speech",
+            "type": "integer",
+            "description": "Windows that held speech"
+          },
+          "outcome": {
+            "enum": [
+              "speech",
+              "no_speech",
+              "failed"
+            ],
+            "type": "string",
+            "title": "Outcome",
+            "description": "speech when audio holds the file, no_speech when no window of the input has speech (or it has no audio), failed when separating a window or building the file failed. The soundtracks come back either way."
+          },
+          "audio": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Audio"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The separated speech as one audio file; null unless the outcome is speech"
+          },
+          "windows_failed": {
+            "title": "Windows Failed",
+            "type": "integer",
+            "description": "Windows whose separation failed, or whose stem could not be read"
+          },
+          "windows": {
+            "title": "Windows",
+            "type": "integer",
+            "description": "Windows the input was separated in"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/mirelo-ai/sfx2.0/video-to-audio/requests/{request_id}/status": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          },
+          {
+            "name": "logs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": "Whether to include logs (`1`) in the response or not (`0`)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mirelo-ai/sfx2.0/video-to-audio/requests/{request_id}/cancel": {
+      "put": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request was cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the request was cancelled successfully."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mirelo-ai/sfx2.0/video-to-audio": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sfx20VideoToAudioInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mirelo-ai/sfx2.0/video-to-audio/requests/{request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result of the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sfx20VideoToAudioOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://queue.fal.run"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ]
+}

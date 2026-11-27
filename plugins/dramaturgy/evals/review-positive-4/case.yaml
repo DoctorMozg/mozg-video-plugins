@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: review-positive-4
+description: "A critique of a finished shot list that may lose a character after a move."
+tags: [drama-review, positive]
+runs: 3
+execution:
+  prompt: >-
+    My shot list for the 60-second film is done. In one shot the old man climbs into the
+    boat and in the next ones the boat is on screen. Give me an honest critique of whether
+    the shots hold together. Do not change anything.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-review"'

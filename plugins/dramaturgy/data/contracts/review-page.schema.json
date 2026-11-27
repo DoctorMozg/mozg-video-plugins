@@ -1,0 +1,2075 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mozg-video:contract:review-page",
+  "title": "review-page",
+  "description": "One section of the review page of a film: the data file review/data/<section>.js, which holds 'window.REVIEW_DATA = window.REVIEW_DATA || {};' and then 'window.REVIEW_DATA.<section> = <this document>;', read by review/index.html. dramakit writes drama, falkit writes fal, animkit writes animation, the Resolve plugin writes resolve, and each writes only its own, so the page shows what exists and leaves a missing section out. Times are seconds from the start of the film. Every file path is relative to the review/ folder and uses forward slashes, so the page works opened from disk. Text is shown as text, never as markup.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "section",
+    "written_at",
+    "needs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.12.0"
+    },
+    "section": {
+      "enum": [
+        "drama",
+        "fal",
+        "animation",
+        "resolve"
+      ]
+    },
+    "written_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "writer": {
+      "$ref": "#/$defs/text",
+      "description": "The tool and its version, such as 'dramakit 0.5.0'."
+    },
+    "needs": {
+      "type": "array",
+      "description": "What the person at the gate must look at, most serious first.",
+      "items": {
+        "$ref": "#/$defs/need"
+      }
+    },
+    "qc": {
+      "type": "array",
+      "description": "QC rows of the shots, from take to master, in any order: the page groups them by shot, shows a blocker first and a closed row as closed. A section without the field has no rows to show; an empty list says that the checks ran and found nothing.",
+      "items": {
+        "$ref": "#/$defs/qcRow"
+      }
+    },
+    "gate": {
+      "$ref": "#/$defs/gate"
+    },
+    "film": {
+      "$ref": "#/$defs/film"
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/beat"
+      }
+    },
+    "song": {
+      "$ref": "#/$defs/song"
+    },
+    "shots": {
+      "type": "array",
+      "description": "Every shot in play order; inserts (track V2) follow the shot they cover.",
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    },
+    "audio": {
+      "type": "array",
+      "description": "The A1 lane: speech, music and sound cues with their place on the timeline.",
+      "items": {
+        "$ref": "#/$defs/cue"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "changes": {
+      "$ref": "#/$defs/changes"
+    },
+    "observed": {
+      "type": "array",
+      "description": "What the takes showed against what the package planned, one entry for each observed take and out point, in the order of the film, each with the one change it proposes; nothing in the package changes until the person accepts it. A section without the field had no take observed.",
+      "items": {
+        "$ref": "#/$defs/observedRow"
+      }
+    },
+    "canon": {
+      "type": "array",
+      "description": "The canon of a series episode as the canon round of the review left it, open entries first. Absent for a piece that is no episode of a series.",
+      "items": {
+        "$ref": "#/$defs/canonEntry"
+      }
+    },
+    "plan": {
+      "$ref": "#/$defs/plan"
+    },
+    "attempts": {
+      "type": "array",
+      "description": "Every submission of every step, refused and failed ones too.",
+      "items": {
+        "$ref": "#/$defs/attempt"
+      }
+    },
+    "pairs": {
+      "type": "array",
+      "description": "What the cut-pair judge found at each join of two takes, one entry for each judged join, in the order of the film. A section without the field had no join judged.",
+      "items": {
+        "$ref": "#/$defs/pair"
+      }
+    },
+    "drift": {
+      "type": "array",
+      "description": "The face identity of each person across the film, for the drift curve: one series per person, with a point for each take that holds a readable face of theirs, in film order (by shot, then by attempt). Display only, its bands UNTESTED. A section without the field had no face scored.",
+      "items": {
+        "$ref": "#/$defs/driftSeries"
+      }
+    },
+    "timeline": {
+      "$ref": "#/$defs/timeline"
+    },
+    "render": {
+      "$ref": "#/$defs/render"
+    },
+    "keep_out": {
+      "type": "array",
+      "description": "The things kept out of the pictures, each with where and what is there instead, so the owner can have one lifted. Absent when nothing is kept out.",
+      "items": {
+        "$ref": "#/$defs/keepOutEntry"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "drama"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "film",
+          "beats",
+          "shots",
+          "assets"
+        ],
+        "properties": {
+          "plan": false,
+          "attempts": false,
+          "timeline": false,
+          "render": false,
+          "pairs": false,
+          "drift": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "fal"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "plan",
+          "attempts"
+        ],
+        "properties": {
+          "film": false,
+          "beats": false,
+          "song": false,
+          "shots": false,
+          "audio": false,
+          "assets": false,
+          "changes": false,
+          "timeline": false,
+          "render": false,
+          "observed": false,
+          "canon": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "resolve"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "film": false,
+          "beats": false,
+          "song": false,
+          "shots": false,
+          "audio": false,
+          "assets": false,
+          "changes": false,
+          "plan": false,
+          "attempts": false,
+          "observed": false,
+          "pairs": false,
+          "drift": false,
+          "canon": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "animation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "attempts"
+        ],
+        "properties": {
+          "film": false,
+          "beats": false,
+          "song": false,
+          "shots": false,
+          "audio": false,
+          "assets": false,
+          "changes": false,
+          "plan": false,
+          "timeline": false,
+          "render": false,
+          "observed": false,
+          "pairs": false,
+          "drift": false,
+          "canon": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key": {
+      "type": "string",
+      "description": "An id of the package, the plan or the ledger, as written there.",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "path": {
+      "type": "string",
+      "description": "A file relative to the review/ folder, with forward slashes.",
+      "minLength": 1,
+      "pattern": "^[^/\\\\][^\\\\]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?(Z|[+-]([01]\\d|2[0-3]):[0-5]\\d)$"
+    },
+    "level": {
+      "enum": [
+        "error",
+        "warning",
+        "note"
+      ]
+    },
+    "need": {
+      "type": "object",
+      "description": "One thing to look at: a finding, a refused take, money past the estimate, a change.",
+      "required": [
+        "level",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/level"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "rule": {
+          "$ref": "#/$defs/text",
+          "description": "The rule or code that raised it, such as SHT-022."
+        },
+        "shot": {
+          "$ref": "#/$defs/key",
+          "description": "The shot it is about; the page links it to the card."
+        },
+        "where": {
+          "$ref": "#/$defs/text",
+          "description": "Where it stands, such as a field path of the package."
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "description": "A finding shown as a badge on the card of its shot.",
+      "required": [
+        "rule",
+        "level",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/text"
+        },
+        "level": {
+          "$ref": "#/$defs/level"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "qcRow": {
+      "type": "object",
+      "description": "One QC finding of a shot, from the take to the master: how serious it is, whether it is closed and who decided. The values are those of the QC record that the generation ledger and the assembly manifest carry.",
+      "required": [
+        "shot",
+        "code",
+        "severity",
+        "disposition",
+        "source",
+        "decided_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shot": {
+          "$ref": "#/$defs/key",
+          "description": "The shot it is about; the page groups the rows by shot and links the card."
+        },
+        "code": {
+          "$ref": "#/$defs/text",
+          "description": "The rule, question or check that raised it, such as freeze or SHT-022."
+        },
+        "severity": {
+          "enum": [
+            "fyi",
+            "issue",
+            "blocker"
+          ],
+          "description": "fyi: worth knowing. issue: to be fixed or accepted. blocker: only the user may clear it."
+        },
+        "disposition": {
+          "enum": [
+            "open",
+            "will_fix",
+            "best_possible",
+            "creative_intent"
+          ],
+          "description": "open: nobody has decided. will_fix: a fix or a redraw is to carry it. best_possible and creative_intent close the row: it is accepted as it is and is not flagged again."
+        },
+        "source": {
+          "enum": [
+            "judge",
+            "agent",
+            "user",
+            "check"
+          ],
+          "description": "What found it: the judge, the agent by looking, the user, or an automatic check."
+        },
+        "decided_by": {
+          "enum": [
+            "user",
+            "agent",
+            "none"
+          ],
+          "description": "Who set the disposition; none while the row is open and nobody has decided."
+        },
+        "attempt": {
+          "type": "object",
+          "description": "The attempt the finding was made on, as it stands in the fal section's attempts. The page ranks the rows of a shot by it: those of earlier attempts fold away. Absent where no attempt is named.",
+          "required": [
+            "step",
+            "n"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "step": {
+              "$ref": "#/$defs/key"
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "A short line on what was found or why the row is closed."
+        }
+      }
+    },
+    "film": {
+      "type": "object",
+      "description": "The film the page is built for.",
+      "required": [
+        "title",
+        "package_id",
+        "mode",
+        "runtime_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "package_id": {
+          "$ref": "#/$defs/key"
+        },
+        "mode": {
+          "enum": [
+            "generated",
+            "footage",
+            "mixed"
+          ]
+        },
+        "runtime_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "aspect_ratio": {
+          "$ref": "#/$defs/text"
+        },
+        "resolution": {
+          "$ref": "#/$defs/text"
+        },
+        "carried": {
+          "type": "array",
+          "description": "In an episode of a series: each state that an earlier episode started and that this episode starts in (carried) or that ended with its episode (reverted).",
+          "items": {
+            "type": "object",
+            "required": [
+              "subject",
+              "state",
+              "status",
+              "episode"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "$ref": "#/$defs/text"
+              },
+              "state": {
+                "$ref": "#/$defs/text"
+              },
+              "status": {
+                "enum": [
+                  "carried",
+                  "reverted"
+                ]
+              },
+              "episode": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The episode that started the state."
+              }
+            }
+          }
+        },
+        "brief": {
+          "type": "object",
+          "description": "What the brief asks for, as the person approved it at G1.",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "idea": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "$ref": "#/$defs/text"
+            },
+            "tone": {
+              "$ref": "#/$defs/text"
+            },
+            "audience": {
+              "$ref": "#/$defs/text"
+            },
+            "platform": {
+              "$ref": "#/$defs/text"
+            },
+            "language": {
+              "$ref": "#/$defs/text"
+            },
+            "style_line": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "description": "The gate a section was written for, as the skills name it (G1 to G5, fal-plan, a batch of takes, conform, render); the page shows the gate of the newest section that names one.",
+      "required": [
+        "id",
+        "asks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "asks": {
+          "$ref": "#/$defs/text",
+          "description": "What the person is asked to approve."
+        },
+        "message": {
+          "$ref": "#/$defs/text",
+          "description": "The whole gate message as the skill wrote it, line breaks kept; the chat then carries only a short summary and the path of the page."
+        }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "description": "A beat of the script with its place on the timeline.",
+      "required": [
+        "id",
+        "start_s",
+        "end_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "act": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "start_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "end_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "function": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text",
+          "description": "What changes in the beat."
+        }
+      }
+    },
+    "song": {
+      "type": "object",
+      "description": "The song the film is cut to.",
+      "required": [
+        "length_s",
+        "sections"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "length_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "bpm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "beats_per_bar": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "A section of the song.",
+            "required": [
+              "name",
+              "start_s",
+              "end_s",
+              "silent"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "start_s": {
+                "$ref": "#/$defs/seconds"
+              },
+              "end_s": {
+                "$ref": "#/$defs/seconds"
+              },
+              "silent": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "description": "A card of the storyboard and a clip of the strip.",
+      "required": [
+        "id",
+        "order",
+        "track",
+        "start_s",
+        "end_s",
+        "origin",
+        "text",
+        "characters",
+        "props",
+        "refs",
+        "findings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "scene_id": {
+          "$ref": "#/$defs/key"
+        },
+        "beat_id": {
+          "$ref": "#/$defs/key"
+        },
+        "act": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "track": {
+          "enum": [
+            "V1",
+            "V2"
+          ]
+        },
+        "start_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "end_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "insert_over": {
+          "$ref": "#/$defs/key",
+          "description": "On track V2: the shot this insert covers."
+        },
+        "states": {
+          "type": "array",
+          "description": "The states with a plate that the characters of the shot are in: the shot that starts one keeps the old plate, the shots after it are sent the state plate.",
+          "items": {
+            "type": "object",
+            "required": [
+              "subject",
+              "state",
+              "role"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "$ref": "#/$defs/text"
+              },
+              "state": {
+                "$ref": "#/$defs/text"
+              },
+              "role": {
+                "enum": [
+                  "starts",
+                  "holds"
+                ]
+              },
+              "plate": {
+                "$ref": "#/$defs/text",
+                "description": "On a shot that holds the state: the asset sent in place of the old plates."
+              }
+            }
+          }
+        },
+        "origin": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text",
+          "description": "What happens in the shot, as the package says it."
+        },
+        "camera": {
+          "type": "object",
+          "description": "The camera of the shot.",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "$ref": "#/$defs/text"
+            },
+            "angle": {
+              "$ref": "#/$defs/text"
+            },
+            "movement": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "line": {
+          "type": "object",
+          "description": "The line spoken in the shot.",
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "speaker": {
+              "$ref": "#/$defs/text"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "muted": {
+          "type": "boolean",
+          "description": "True when the take's own sound is switched off on the timeline (take_sound), so the page does not show it as playing. Absent means it plays."
+        },
+        "window": {
+          "type": "object",
+          "description": "The part of a take the shot shows, when it shows a window of a longer take.",
+          "required": [
+            "from",
+            "in_s",
+            "out_s"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/key"
+            },
+            "in_s": {
+              "$ref": "#/$defs/seconds"
+            },
+            "out_s": {
+              "$ref": "#/$defs/seconds"
+            }
+          }
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        },
+        "location": {
+          "$ref": "#/$defs/key"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "description": "The assets the shot is sent with, in sending order."
+        },
+        "sketch": {
+          "$ref": "#/$defs/path",
+          "description": "A review-only sketch of the shot; never sent to a generator."
+        },
+        "change": {
+          "enum": [
+            "new",
+            "changed"
+          ],
+          "description": "Against the last approved version; absent when unchanged or nothing was approved."
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        }
+      }
+    },
+    "cue": {
+      "type": "object",
+      "description": "A clip of the A1 lane.",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "start_s",
+        "end_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "kind": {
+          "enum": [
+            "speech",
+            "music",
+            "sound"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "start_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "end_s": {
+          "$ref": "#/$defs/seconds"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "description": "A plate, frame or file a shot is sent with.",
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "generated",
+        "used_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/key"
+        },
+        "kind": {
+          "$ref": "#/$defs/text"
+        },
+        "subject_id": {
+          "$ref": "#/$defs/key"
+        },
+        "source": {
+          "$ref": "#/$defs/text"
+        },
+        "generated": {
+          "type": "boolean"
+        },
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "brief": {
+          "$ref": "#/$defs/text"
+        },
+        "used_by": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "description": "The shots sent with it."
+        }
+      }
+    },
+    "changes": {
+      "type": "object",
+      "description": "What changed since the last approval stored in review/approved/.",
+      "required": [
+        "against",
+        "approved_at",
+        "new",
+        "changed",
+        "removed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "against": {
+          "$ref": "#/$defs/text",
+          "description": "The gate of the approved version."
+        },
+        "approved_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "new": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        },
+        "changed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        },
+        "removed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        }
+      }
+    },
+    "difference": {
+      "type": "object",
+      "description": "One way a take differs from what the package planned.",
+      "required": [
+        "about",
+        "planned",
+        "observed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "$ref": "#/$defs/text",
+          "description": "What differs: a subject or a prop and the part of it, such as 'fisherman: right hand', or the light or the time of day."
+        },
+        "planned": {
+          "$ref": "#/$defs/text",
+          "description": "What the package says."
+        },
+        "observed": {
+          "$ref": "#/$defs/text",
+          "description": "What the take shows."
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "description": "The one change a difference leads to, and whether the person took it.",
+      "required": [
+        "kind",
+        "text",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "start_state",
+            "carried_sentence",
+            "retake"
+          ],
+          "description": "start_state: the next shot starts from what the take shows. carried_sentence: a sentence carries the observed state into the next shot. retake: the take is drawn again to the plan."
+        },
+        "text": {
+          "$ref": "#/$defs/text",
+          "description": "The change in words: the new start state, the sentence to carry or what the retake must fix."
+        },
+        "target": {
+          "$ref": "#/$defs/key",
+          "description": "The shot the change edits: the next shot for start_state and carried_sentence, the observed shot for a retake; the page links it to the card."
+        },
+        "status": {
+          "enum": [
+            "open",
+            "accepted",
+            "rejected"
+          ],
+          "description": "open: the person has not answered. accepted: the person said yes, so the package is edited and exported again. rejected: the package stays as it is."
+        }
+      }
+    },
+    "observedRow": {
+      "type": "object",
+      "description": "One take compared with the shot it serves: what differs and what to do about it.",
+      "required": [
+        "shot",
+        "differences",
+        "proposal"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shot": {
+          "$ref": "#/$defs/key",
+          "description": "The shot whose take was observed; the page links it to the card."
+        },
+        "at_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "The frame compared, in seconds from the first frame of the take: the out point of the shot's window."
+        },
+        "differences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/difference"
+          }
+        },
+        "proposal": {
+          "$ref": "#/$defs/proposal"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "description": "The plan the takes come from and the money.",
+      "required": [
+        "plan_id",
+        "spent_usd"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": {
+          "$ref": "#/$defs/key"
+        },
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "estimate_usd": {
+          "$ref": "#/$defs/usd"
+        },
+        "spent_usd": {
+          "$ref": "#/$defs/usd",
+          "description": "Charged, plus reserved for submissions still open."
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "description": "One submission of a step of the plan.",
+      "required": [
+        "step",
+        "n",
+        "kind",
+        "state",
+        "chosen",
+        "endpoint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/key"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Which submission of the step: the N of <step>-tN."
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "video",
+            "speech",
+            "music",
+            "sound"
+          ]
+        },
+        "shot": {
+          "$ref": "#/$defs/key"
+        },
+        "asset": {
+          "$ref": "#/$defs/key"
+        },
+        "state": {
+          "enum": [
+            "reserved",
+            "pending",
+            "completed",
+            "fetched",
+            "verified",
+            "refused",
+            "failed",
+            "cancelled",
+            "orphaned",
+            "released"
+          ],
+          "description": "The state of the ledger entry."
+        },
+        "reason": {
+          "$ref": "#/$defs/text",
+          "description": "Why it was refused or failed, as the provider said it."
+        },
+        "usd": {
+          "$ref": "#/$defs/usd"
+        },
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "last_frame": {
+          "$ref": "#/$defs/path"
+        },
+        "verdict": {
+          "type": "object",
+          "description": "The review of the fetched file.",
+          "required": [
+            "ok",
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "repairs": {
+          "type": "object",
+          "description": "For a fix: the request whose picture it repaired, and that picture if it was fetched.",
+          "required": [
+            "step"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "step": {
+              "$ref": "#/$defs/key"
+            },
+            "file": {
+              "$ref": "#/$defs/path"
+            }
+          }
+        },
+        "redraws": {
+          "type": "object",
+          "description": "For a redraw: the request it draws again, and that request's file if it was fetched.",
+          "required": [
+            "step"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "step": {
+              "$ref": "#/$defs/key"
+            },
+            "file": {
+              "$ref": "#/$defs/path"
+            }
+          }
+        },
+        "judge": {
+          "$ref": "#/$defs/judge"
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "chosen": {
+          "type": "boolean",
+          "description": "The attempt the cut uses."
+        },
+        "pick": {
+          "$ref": "#/$defs/pick"
+        },
+        "endpoint": {
+          "$ref": "#/$defs/text"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "prompt": {
+          "type": "object",
+          "description": "Who wrote the prompt this attempt was made from: the code, or a writer agent. Absent when the plan does not say.",
+          "required": [
+            "by"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "enum": [
+                "code",
+                "agent"
+              ]
+            },
+            "agent": {
+              "$ref": "#/$defs/text",
+              "description": "The agent that wrote the prompt; set when by is agent."
+            }
+          }
+        }
+      }
+    },
+    "pick": {
+      "type": "object",
+      "description": "The take a pick agent chose over the other passed candidates of its step, asked once in each order. It is offered: only the user's word applies it, and until then the kept take stays.",
+      "required": [
+        "over",
+        "both_orders",
+        "applied"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "over": {
+          "type": "array",
+          "description": "The attempts of the same step it was picked over, by their n; none where the user kept the step's only take.",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "both_orders": {
+          "type": "boolean",
+          "description": "True when both orders named this take; false when only one did, so the pick does not hold."
+        },
+        "applied": {
+          "type": "boolean",
+          "description": "True once the user's word made it the kept take; false while it is only offered."
+        },
+        "why": {
+          "$ref": "#/$defs/text",
+          "description": "The reason the pick agent gave."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "applied": {
+                "const": true
+              }
+            },
+            "required": [
+              "applied"
+            ]
+          },
+          "then": {
+            "properties": {
+              "both_orders": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "judgeFinding": {
+      "type": "object",
+      "description": "One question the judge answered with a fault: what was asked, what it saw and, in a take, when.",
+      "required": [
+        "question",
+        "severity",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/text",
+          "description": "The question as the judge was asked it."
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "major",
+            "minor"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/text",
+          "description": "What is wrong and where, as the judge wrote it."
+        },
+        "from_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "Where in the take the fault starts, in seconds from its first frame."
+        },
+        "to_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "Where it ends, for a fault that lasts."
+        }
+      },
+      "dependentRequired": {
+        "to_s": [
+          "from_s"
+        ]
+      }
+    },
+    "judge": {
+      "type": "object",
+      "description": "What the judge found in the fetched file, read from the record beside it: the physical questions for a still, the physical and motion questions for a take. A flag is held for the person.",
+      "required": [
+        "decision",
+        "why"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "pass",
+            "fix",
+            "redraw",
+            "flag",
+            "relip"
+          ],
+          "description": "pass: no critical or major question failed. fix: a still with such a fault and an edit to spend. redraw: a still whose edits are spent, or a take with a critical fault, drawn again from its amended prompt while redraws are left. flag: a fault that only the person decides, a dark or garbled start of a take among them. relip: a take whose picture passed and whose lips missed the speech by more than the band, which the user chose to have its lips synced again; the judge never decides it alone."
+        },
+        "why": {
+          "$ref": "#/$defs/text"
+        },
+        "failed": {
+          "type": "array",
+          "description": "The critical and major questions that failed, each with its evidence, most serious first.",
+          "items": {
+            "$ref": "#/$defs/judgeFinding"
+          }
+        },
+        "minor": {
+          "type": "array",
+          "description": "Minor remarks, kept apart: they never change the decision.",
+          "items": {
+            "$ref": "#/$defs/judgeFinding"
+          }
+        },
+        "not_judged": {
+          "$ref": "#/$defs/text",
+          "description": "What the judge did not look at, such as the motion physics or the lip-sync of a take."
+        }
+      }
+    },
+    "pairSide": {
+      "type": "object",
+      "description": "One of the two takes of a judged join.",
+      "required": [
+        "step"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/key",
+          "description": "The request whose take was judged; a redraw names itself, not the request it draws again."
+        },
+        "shot": {
+          "$ref": "#/$defs/key",
+          "description": "The shot the take is cut into; the page links it to the card."
+        },
+        "file": {
+          "$ref": "#/$defs/path",
+          "description": "The take, once it was fetched."
+        },
+        "at_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "The frame the sheet showed, in seconds from the first frame of the take: the out point of the earlier take, the in point of the later one."
+        }
+      }
+    },
+    "pairQuestion": {
+      "type": "object",
+      "description": "One question of the pair sheet and the judge's answer to it.",
+      "required": [
+        "question",
+        "severity",
+        "answer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/text",
+          "description": "The question as the judge was asked it."
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "major",
+            "minor"
+          ],
+          "description": "The weight of the question on this kind of join; a continuous joint weighs most questions more than a cut does."
+        },
+        "answer": {
+          "enum": [
+            "pass",
+            "fail",
+            "unverified"
+          ],
+          "description": "pass: the two takes agree on it. fail: they do not. unverified: the frames do not show enough to tell."
+        },
+        "evidence": {
+          "$ref": "#/$defs/text",
+          "description": "What each frame shows, as the judge wrote it before answering; a fail carries it."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": "fail"
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence"
+            ]
+          }
+        }
+      ]
+    },
+    "pair": {
+      "type": "object",
+      "description": "What the cut-pair judge found at one join: the earlier take's frames at its out point beside the later take's at its in point, with the states the join carries.",
+      "required": [
+        "join",
+        "earlier",
+        "later",
+        "questions",
+        "decision",
+        "why"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "join": {
+          "$ref": "#/$defs/key",
+          "description": "The id of the join in the generation plan, which the joins of both requests carry."
+        },
+        "kind": {
+          "enum": [
+            "cut",
+            "continuous"
+          ],
+          "description": "The kind of the join, as the plan gives it."
+        },
+        "earlier": {
+          "$ref": "#/$defs/pairSide"
+        },
+        "later": {
+          "$ref": "#/$defs/pairSide"
+        },
+        "questions": {
+          "type": "array",
+          "description": "Every question of the sheet with its answer, in the order asked.",
+          "items": {
+            "$ref": "#/$defs/pairQuestion"
+          }
+        },
+        "decision": {
+          "enum": [
+            "pass",
+            "redraw",
+            "flag"
+          ],
+          "description": "pass: no critical or major question failed. redraw: the faulted take is drawn again from its prompt amended with the carried state, while redraws are left. flag: a critical or major fault that the person decides, because no redraw is left or the redraw was refused."
+        },
+        "why": {
+          "$ref": "#/$defs/text"
+        },
+        "faulted": {
+          "enum": [
+            "earlier",
+            "later"
+          ],
+          "description": "The take the fault goes to: the later one, unless the earlier one's own judge record shows that it broke its plan. Absent on a pass."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "faulted"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "faulted"
+            ]
+          }
+        }
+      ]
+    },
+    "timeline": {
+      "type": "object",
+      "description": "The conform plan as tracks.",
+      "required": [
+        "duration_s",
+        "tracks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "duration_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "One track of the timeline.",
+            "required": [
+              "name",
+              "clips"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[VA][1-9][0-9]*$"
+              },
+              "clips": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "description": "One clip, or a gap the conform fills.",
+                  "required": [
+                    "label",
+                    "start_s",
+                    "end_s",
+                    "state"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "shot": {
+                      "$ref": "#/$defs/key"
+                    },
+                    "start_s": {
+                      "$ref": "#/$defs/seconds"
+                    },
+                    "end_s": {
+                      "$ref": "#/$defs/seconds"
+                    },
+                    "file": {
+                      "$ref": "#/$defs/path"
+                    },
+                    "in_s": {
+                      "$ref": "#/$defs/seconds"
+                    },
+                    "state": {
+                      "enum": [
+                        "placed",
+                        "gap"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "render": {
+      "type": "object",
+      "description": "The render and its QC numbers.",
+      "required": [
+        "file",
+        "qc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "qc": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "One measured value.",
+            "required": [
+              "name",
+              "value",
+              "ok"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "value": {
+                "$ref": "#/$defs/text"
+              },
+              "ok": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "What falkit measured in the attempt's file, as the generation ledger holds it. Display only: the page draws the values and decides nothing from them, and their bands are UNTESTED. A measure that was not run is absent; one that ran and could not tell says readable false, which is no fail.",
+      "additionalProperties": false,
+      "properties": {
+        "faces": {
+          "type": "array",
+          "description": "One item for each face the scan followed through the file, in the order of the request's shows.people, then the faces that match nobody. Absent when no face was scanned; an empty list says that the scan found none.",
+          "items": {
+            "$ref": "#/$defs/faceMetric"
+          }
+        },
+        "audio_follow": {
+          "$ref": "#/$defs/audioFollow"
+        },
+        "lip_offset": {
+          "$ref": "#/$defs/lipOffset"
+        },
+        "speaker": {
+          "type": "array",
+          "description": "One item for each person the request's shows.people says speaks, in that order: how close the voice in the file is to the person's voice line. Absent when the measure was not run.",
+          "items": {
+            "$ref": "#/$defs/speakerMetric"
+          }
+        },
+        "prefilter": {
+          "$ref": "#/$defs/prefilter"
+        },
+        "method": {
+          "type": "array",
+          "description": "The models and tools the measures ran on, each with its version, so that values of two versions are not compared unawares. A model fetched from a hub gives the revision of its repository as its version.",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/metricModel"
+          }
+        }
+      }
+    },
+    "faceMetric": {
+      "type": "object",
+      "description": "One face through the file. A face with no person matches nobody the request shows: it is an extra face.",
+      "required": [
+        "readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the person of the request's shows.people the face is scored as."
+        },
+        "readable": {
+          "type": "boolean",
+          "description": "False when the face could not be scored: too small, turned away, blurred, or never found."
+        },
+        "similarity": {
+          "type": "object",
+          "description": "The cosine similarity of the face's samples to every face in the person's references and accepted takes.",
+          "required": [
+            "median",
+            "min"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "median": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "min": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "skin": {
+          "type": "object",
+          "description": "The skin of the face box in CIELAB: its median a* and b* through the file, how far it drifted in the file, and how far it lies from the face sheet.",
+          "required": [
+            "a",
+            "b"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "drift": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The largest a*/b* distance of a sample from the skin of the file's own first faces; absent on a still."
+            },
+            "sheet_drift": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The a*/b* distance of the file's skin from the skin of the person's face-sheet crops; absent when no crop was compared."
+            }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "description": "reflection: the face copies one in view, so it is the person seen in a mirror or glass and stays off the drift curve. copy_paste: the face is too close to one reference pose to be a new picture of the person.",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "reflection",
+              "copy_paste"
+            ]
+          }
+        }
+      }
+    },
+    "audioFollow": {
+      "type": "object",
+      "description": "How closely the file's sound follows the vocal or the voice line the request gave it: the peak of their envelope correlation over a lag search of one second either way.",
+      "required": [
+        "readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "readable": {
+          "type": "boolean",
+          "description": "False when the peak is under the floor of a reading."
+        },
+        "peak": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "lag_s": {
+          "type": "number",
+          "description": "The lag at the peak, in seconds; positive when the file's sound comes late."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "readable": {
+                "const": true
+              }
+            },
+            "required": [
+              "readable"
+            ]
+          },
+          "then": {
+            "required": [
+              "peak",
+              "lag_s"
+            ]
+          }
+        }
+      ]
+    },
+    "lipOffset": {
+      "type": "object",
+      "description": "How far the speech is from the mouth that says it: the peak of the correlation of the mouth's opening with the speech envelope.",
+      "required": [
+        "readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "readable": {
+          "type": "boolean",
+          "description": "False when the peak is under the floor of a reading, or no mouth could be named; see follows for a mouth that does not follow the speech."
+        },
+        "ms": {
+          "type": "number",
+          "description": "The offset at the peak, in milliseconds; positive when the sound comes first."
+        },
+        "peak": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "person": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Whose mouth was read: the person shows.people says speaks, else the only face."
+        },
+        "follows": {
+          "const": false,
+          "description": "Optional, from 0.11.0. False when the mouth was read over at least 3 s of speech and seen in most frames, yet moved with the speech at no offset within 300 ms either way: the peak lies under the not-following floor of fal-media's data/lip_sync.json (UNTESTED). Only on a reading that is not readable and keeps its peak; absent otherwise."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "readable": {
+                "const": true
+              }
+            },
+            "required": [
+              "readable"
+            ]
+          },
+          "then": {
+            "required": [
+              "ms",
+              "peak",
+              "person"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "follows"
+            ]
+          },
+          "then": {
+            "required": [
+              "peak"
+            ],
+            "properties": {
+              "readable": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "speakerMetric": {
+      "type": "object",
+      "description": "One speaking person through the file: the cosine similarity of the speaker embedding of their speech to that of their voice line. It cannot tell when two people speak in the file, when there is too little speech, or when the person has no voice line.",
+      "required": [
+        "person",
+        "readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the person of the request's shows.people."
+        },
+        "readable": {
+          "type": "boolean",
+          "description": "False when the measure could not tell."
+        },
+        "similarity": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "speech_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "The seconds of speech the measure read in the file."
+        },
+        "reference": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The voice-line file the speech was compared with, by its sha256, as the generation ledger holds it."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "readable": {
+                "const": true
+              }
+            },
+            "required": [
+              "readable"
+            ]
+          },
+          "then": {
+            "required": [
+              "similarity",
+              "speech_s",
+              "reference"
+            ]
+          }
+        }
+      ]
+    },
+    "prefilter": {
+      "type": "object",
+      "description": "The cheap picture measures taken before the judge looks.",
+      "required": [
+        "exposure",
+        "blur",
+        "hash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "exposure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The mean luma of the sampled frames, from 0 for black to 1 for white."
+        },
+        "blur": {
+          "type": "number",
+          "minimum": 0,
+          "description": "How blurred the sampled frames are; 0 is sharp."
+        },
+        "warm_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The share of warm pixels in the sampled frames; display only."
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "The 64-bit difference hash of the grey picture, in hex."
+        },
+        "duplicate_of": {
+          "$ref": "#/$defs/path",
+          "description": "The file of the take of another shot whose hash is so near to this one's that the file may repeat it."
+        }
+      }
+    },
+    "metricModel": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "driftSeries": {
+      "type": "object",
+      "required": [
+        "person",
+        "points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "$ref": "#/$defs/text",
+          "description": "The name the plan's shows.people gives the person."
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/driftPoint"
+          }
+        }
+      }
+    },
+    "driftPoint": {
+      "type": "object",
+      "description": "One take of the person, named as its attempt is.",
+      "required": [
+        "step",
+        "n",
+        "similarity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/key"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "similarity": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1,
+          "description": "The median similarity of the person's face in the take to their references and accepted takes; a reflection is left out."
+        },
+        "outlier": {
+          "type": "boolean",
+          "description": "True on a take the writer found far from the person's other takes; the page draws it apart."
+        }
+      }
+    },
+    "canonEntry": {
+      "type": "object",
+      "description": "A rule of canon an episode of a series breaks or broke against its series bible. One without cleared_by is open, and the writer lists it among the needs too.",
+      "required": [
+        "rule",
+        "kind",
+        "level",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/text",
+          "description": "The rule, such as CAN-001."
+        },
+        "kind": {
+          "enum": [
+            "scripted",
+            "judged"
+          ],
+          "description": "scripted when a check found it in the files, judged when a judge read it in the script."
+        },
+        "level": {
+          "$ref": "#/$defs/level"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "path": {
+          "$ref": "#/$defs/text",
+          "description": "Where it stands, such as a field path of the package."
+        },
+        "fix": {
+          "$ref": "#/$defs/text",
+          "description": "What would mend it."
+        },
+        "cleared_by": {
+          "$ref": "#/$defs/text",
+          "description": "What cleared it, such as a ruling of the bible or a check run again after a retcon; absent while it is open."
+        }
+      }
+    },
+    "keepOutEntry": {
+      "type": "object",
+      "required": [
+        "scope",
+        "id",
+        "what",
+        "instead"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "place",
+            "scene",
+            "shot"
+          ],
+          "description": "What the entry is kept out of."
+        },
+        "id": {
+          "$ref": "#/$defs/text",
+          "description": "The id of that place, scene or shot."
+        },
+        "what": {
+          "$ref": "#/$defs/text"
+        },
+        "instead": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETED",
+  "has_result": false,
+  "next_action": {
+    "tool": null,
+    "reason": "fal confirmed this job failed. Tell the user what failed. Don't read the job again, and don't submit another job unless the user asks."
+  },
+  "request_id": "764cabcf-b745-4b3e-ae38-1200304cf45b",
+  "error": "The model rejected this job: value_error. No output was produced.",
+  "http_status": 422,
+  "error_detail_shape": "validation_array",
+  "validation_issues": [
+    {
+      "field": "other",
+      "code": "value_error"
+    }
+  ],
+  "validation_issue_count": 1,
+  "upstream_reason": "unknown",
+  "upstream_response_type": "json",
+  "field_error_codes": [
+    "value_error"
+  ],
+  "job_outcome": "failed",
+  "retryable": false,
+  "rejection": "input_validation",
+  "field_errors": [
+    {
+      "path": [
+        "body"
+      ],
+      "message": "Value error, seed cannot be used with prompt, only with composition_plan",
+      "type": "value_error"
+    }
+  ],
+  "input_hint": "Check these exact field paths against get_model_schema. Correct only the reported inputs; do not guess shared parameters or automatically submit another paid job.",
+  "endpoint_id": "elevenlabs/music/v2.5",
+  "hint": "The model rejected the reported fields. Re-reading this job cannot correct them. Check these exact field paths against get_model_schema and correct only the reported inputs; do not guess shared parameters. A new submission is a new billable job: ask the user first.",
+  "job_presentation": {
+    "state": "failed"
+  }
+}

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: assemble-ai-media-positive-2
+description: "Refused shots and the gap policy."
+tags: [resolve-assemble-ai-media, positive]
+runs: 3
+execution:
+  prompt: >-
+    Conform the takes from my generation run into a Resolve timeline. A couple of shots
+    were refused by the model, so there will be gaps. How should those be handled?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-assemble-ai-media"'

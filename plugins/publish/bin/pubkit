@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# pubkit: the offline tools of the publish plugin (listing targets, check, view, judge sheet).
+# No time limit: pubkit makes no network call, and ffprobe, its one child, has its own.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "pubkit: python3 is not on PATH" >&2
+  exit 2
+fi
+
+# -B: a run from a checkout or the plugin cache leaves no __pycache__ beside the sources.
+exec python3 -I -B "$here/_pubkit_run.py" "$@"

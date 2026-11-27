@@ -1,0 +1,138 @@
+{
+  "kind": "image",
+  "name": "nano-banana-2.1",
+  "revision": 1,
+  "what": "Nano Banana 2.1 image generation and editing as served by fal.ai, the model that draws the reference plates of characters, locations and props at about a third of the price of Nano Banana Pro.",
+  "facts": {
+    "endpoints": {
+      "what": "The fal endpoint that draws a plate from words alone and the one that draws it from words and pictures to start from.",
+      "value": {
+        "generate": "google/nano-banana-2.1",
+        "edit": "google/nano-banana-2.1/edit"
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/google/nano-banana-2.1/edit/api",
+          "population": "fal.ai page of the Nano Banana 2.1 edit endpoint, read 2026-11-09 through the desk research of the same date; the page shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "the edit endpoint is google/nano-banana-2.1/edit and takes image_urls; the plain endpoint google/nano-banana-2.1 takes a prompt alone and is the one the sketch plan already uses"
+        }
+      ]
+    },
+    "aspect_ratios": {
+      "what": "The aspect ratios a plate can be drawn in besides auto; a plan names one.",
+      "value": [
+        "21:9",
+        "16:9",
+        "3:2",
+        "4:3",
+        "5:4",
+        "1:1",
+        "4:5",
+        "3:4",
+        "2:3",
+        "9:16",
+        "4:1",
+        "1:4",
+        "8:1",
+        "1:8"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/google/nano-banana-2.1/edit/api",
+          "population": "fal.ai page of the Nano Banana 2.1 edit endpoint, read 2026-11-09 through the desk research of the same date; the page shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "aspect_ratio defaults to auto on the edit endpoint, which follows the input picture, and takes the same fourteen ratios as Nano Banana Pro besides the extreme ones the page lists for this model"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://aistudio.google.com/docs/image-generation",
+          "population": "Google AI Studio image-generation documentation, API revision 2026-05-20, read 2026-11-09 through the desk research of the same date",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "the output size follows the input picture when no ratio is asked for and is 1:1 otherwise, so a plan names its ratio on every request; 9:16 is 768 by 1376 at 1K by design"
+        }
+      ]
+    },
+    "plate_resolution": {
+      "what": "The resolution tier a plate is drawn at.",
+      "value": "2K",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/google/nano-banana-2.1/edit",
+          "population": "fal.ai page of the Nano Banana 2.1 edit endpoint, read 2026-11-09 through the desk research of the same date; the page shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "a request with two 1K input pictures costs 0.044 dollars at 1K, 0.063 at 2K and 0.138 at 4K, against 0.15 dollars for Nano Banana Pro at 1K or 2K"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://aistudio.google.com/docs/image-generation",
+          "population": "Google AI Studio image-generation documentation, API revision 2026-05-20, read 2026-11-09 through the desk research of the same date",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "the sizes of both models are tabled for 1K, 2K and 4K, and small text is blurry at 1K"
+        }
+      ]
+    },
+    "prompt_parts": {
+      "what": "The sentences of a plate prompt in order: the pictures it starts from (for a last frame that edits the first frame of its shot, with a line that keeps that picture), the description of the asset, for a first or last frame that shows a face how tight the frame is, for a first or last frame at a medium close-up or closer that starts from a plate of its place a sentence that gives the camera and calls that picture the background, who is in it, the style line and, for a character, a look of a character or a prop, a line that lights it evenly, or for a location a line that holds the place empty, or for a first or last frame that shows a face a line that lights the face, and for a picture that shows a prop of a stated size a sentence that gives its size and the body it is measured by.",
+      "value": [
+        "inputs",
+        "brief",
+        "scale",
+        "framing",
+        "backdrop",
+        "identity",
+        "style",
+        "light"
+      ],
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-09",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "the parts and their order are those of nano-banana-pro@1, which were written from the recorded requests of a finished film; the wording of each part is the one the plugin writes for both models and is UNTESTED on this one"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/how-to-use-nano-banana-2-1",
+          "population": "fal.ai guide on Nano Banana 2.1, read 2026-11-09 through the desk research of the same date",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "pictures are referred to by position and what stays the same is named, and thinking_level high is the setting for work with several references"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "reference_images": {
+      "what": "How many pictures an edit request can start from.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://aistudio.google.com/docs/image-generation",
+          "population": "Google AI Studio image-generation documentation, API revision 2026-05-20, read 2026-11-09 through the desk research of the same date",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "the model takes up to 10 object pictures and 4 character pictures in one request; the export sends the plates of the parents of one asset, a handful"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/google/nano-banana-2.1/edit/api",
+          "population": "fal.ai page of the Nano Banana 2.1 edit endpoint, read 2026-11-09 through the desk research of the same date; the page shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-09",
+          "note": "thinking_level takes minimal, medium or high with medium as the default; the export asks for high on a request with two or more pictures, which the guide advises for work with several references"
+        }
+      ]
+    }
+  }
+}

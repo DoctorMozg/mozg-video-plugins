@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: media-pool-negative-3
+description: "Near-miss: importing a batch of AI takes to build the cut belongs to resolve-assemble-ai-media."
+tags: [resolve-media-pool, negative]
+runs: 3
+execution:
+  prompt: >-
+    Import the generated clips from my Seedance run into Resolve, one take per shot, so
+    that they become the first cut.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-media-pool"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-assemble-ai-media"'

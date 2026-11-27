@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: listing-positive-1
+description: "The text under a long video, described by its parts."
+tags: [publish-listing, positive]
+runs: 3
+execution:
+  prompt: >-
+    My two-minute film is finished and exported. Write what I paste under it on YouTube:
+    the title, the text below it with chapters, and the search words worked into it.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?publish-listing"'

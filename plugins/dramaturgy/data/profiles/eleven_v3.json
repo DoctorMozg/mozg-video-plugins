@@ -1,0 +1,168 @@
+{
+  "kind": "voice",
+  "name": "eleven_v3",
+  "revision": 1,
+  "what": "ElevenLabs Eleven v3 text to speech, the model that voices narration and lip-sync lines.",
+  "facts": {
+    "ssml_breaks": {
+      "what": "Whether the voice model understands SSML break tags in its text; false means pauses come from audio tags, ellipses and text structure.",
+      "value": false,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+          "population": "ElevenLabs documentation page 'Best practices' for text to speech, fetched 2026-10-24; the page shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "Eleven v4 and Eleven v3 do not support SSML break tags; pauses are written with audio tags, ellipses and text structure"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: narration writer prompt",
+          "population": "prompt doctrine of the narration writer of the earlier pipeline (English voice text for eleven_v3), written by the author; a statement of intent, not a measurement; the text is English apart from 14 of its 266 lines, in two blocks (checked 2026-10-28), and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "an SSML break does not work in v3 and is never emitted; [short pause] and [long pause], dashes and ellipses stand in for it"
+        }
+      ]
+    },
+    "tags_per_segment": {
+      "what": "The number of bracketed audio tags a voiced segment carries, as the lowest and the highest count.",
+      "value": {
+        "low": 1,
+        "high": 3
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: narration writer prompt",
+          "population": "prompt doctrine of the narration writer of the earlier pipeline (English voice text for eleven_v3), written by the author; a statement of intent, not a measurement; the text is English apart from 14 of its 266 lines, in two blocks (checked 2026-10-28), and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "every segment carries at least one audio tag and 1-3 in total because more destabilizes the take; a tag must not contradict the voice or the line; on lip-sync lines tone tags are preferred over sound-event tags because non-speech vocalizations add audio the lips cannot articulate"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+          "population": "ElevenLabs documentation page 'Best practices' for text to speech, fetched 2026-10-24; the page shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the page names no numeric cap on audio tags and says tags can be combined; a tag can occasionally be read as a request for a sound effect, so voice-quality tags such as [low, gravelly voice] are suggested; the cap of three is therefore a project doctrine and not a vendor figure"
+        }
+      ]
+    },
+    "endpoint": {
+      "what": "The fal endpoint that speaks a line with Eleven v3.",
+      "value": "fal-ai/elevenlabs/tts/eleven-v3",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3/llms.txt",
+          "population": "fal.ai machine-readable page of the ElevenLabs Eleven v3 text-to-speech endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the model id is fal-ai/elevenlabs/tts/eleven-v3 and the price is 0.1 USD per 1000 characters"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/tts/eleven-v3",
+          "population": "fal.ai OpenAPI schema of the Eleven v3 text-to-speech endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "text is the only required field and runs 1 to 5000 characters"
+        }
+      ]
+    },
+    "default_voice": {
+      "what": "The voice name the endpoint uses when a request names none, and the one a line without a speaker is voiced with.",
+      "value": "Rachel",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3/llms.txt",
+          "population": "fal.ai machine-readable page of the ElevenLabs Eleven v3 text-to-speech endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "voice defaults to Rachel"
+        }
+      ]
+    },
+    "takes_speed": {
+      "what": "Whether the route that voices a line can play it faster than the natural tempo: the endpoint has a speed input and the plan sends one; false means every line is played at the natural tempo, whatever speed range the model documents.",
+      "value": false,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/tts/eleven-v3",
+          "population": "fal.ai OpenAPI schema of the Eleven v3 text-to-speech endpoint, pinned in plugins/fal-media/data/schemas/fal-ai__elevenlabs__tts__eleven-v3.openapi.json (fetched 2026-10-24, body sha256 9c495b7746b5599b608cae358ef942e804ba29dea4c650af8d902d0aaf2a6d7d); the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the input holds apply_text_normalization, language_code, stability, text, timestamps and voice, and no speed; the multilingual-v2 and turbo-v2.5 endpoints of the same vendor do have a speed input"
+        },
+        {
+          "kind": "definition",
+          "source": "dramakit.export_speech, the speech request of the generation plan",
+          "population": "the plugin's own export code, read on 2026-10-28",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "a speech request carries text, voice and language_code and nothing else, so a line is played at the natural tempo of the voice even where an endpoint takes a speed"
+        }
+      ]
+    },
+    "speech_request": {
+      "what": "The input fields of a speech request: the voice, the optional speaker embedding file, the language and the limit on the sound a request may return.",
+      "value": {
+        "voice_field": "voice",
+        "embedding_field": null,
+        "language_field": "language_code",
+        "language_names": null,
+        "tokens": null
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/tts/eleven-v3",
+          "population": "fal.ai OpenAPI schema of the Eleven v3 text-to-speech endpoint, pinned in plugins/fal-media/data/schemas/fal-ai__elevenlabs__tts__eleven-v3.openapi.json (fetched 2026-10-24, body sha256 9c495b7746b5599b608cae358ef942e804ba29dea4c650af8d902d0aaf2a6d7d); the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-06",
+          "note": "the input holds text, voice and language_code, takes the voice by name, has no field for a speaker embedding and no limit on new tokens"
+        },
+        {
+          "kind": "definition",
+          "source": "dramakit.export_speech, the speech request of the generation plan",
+          "population": "the plugin's own export code, read on 2026-11-06",
+          "n": null,
+          "verified_on": "2026-11-06",
+          "note": "a request carries text, voice and the two-letter language_code of the brief"
+        }
+      ]
+    }
+  },
+  "rates": {
+    "tempo": "tempo.eleven_v3",
+    "speed": "speed.elevenlabs_setting"
+  },
+  "notes": {
+    "voice_field": {
+      "what": "What the voice field of the endpoint accepts.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3/llms.txt",
+          "population": "fal.ai machine-readable page of the ElevenLabs Eleven v3 text-to-speech endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "voice is a free string; its examples are twenty preset names, Aria, Roger, Sarah, Laura, Charlie, George, Callum, River, Liam, Charlotte, Alice, Matilda, Will, Jessica, Eric, Chris, Brian, Daniel, Lily and Bill"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-10-25",
+          "population": "no vendor statement and no generation run for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "no vendor page says that a raw ElevenLabs voice id is accepted in the voice field; the export passes the voice_id of a character as written, so an id that is not a preset name is untested"
+        }
+      ]
+    }
+  }
+}

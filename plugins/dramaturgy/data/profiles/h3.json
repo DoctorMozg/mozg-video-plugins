@@ -1,0 +1,1128 @@
+{
+  "kind": "generator",
+  "name": "h3",
+  "revision": 1,
+  "what": "MiniMax H3, the base model that fal's H3 Max is post-trained from, as served by fal.ai through its text-to-video, image-to-video and reference-to-video endpoints; a brief gets it only by naming it, never as the default generator.",
+  "facts": {
+    "clip_window": {
+      "what": "The lowest and the highest length of one clip, in whole seconds.",
+      "value": {
+        "low": 5,
+        "high": 15
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "duration is an integer from 5 to 15 seconds with 5 as the default; the image-to-video and reference-to-video schemas pinned the same day say the same"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the plain H3 text-to-video endpoint, read 2026-11-02 and quoted in the price data of the fal-media plugin (plugins/fal-media/data/models.json, model h3)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the page gives the range of duration as 5 to 15 with 5 as the default (duration_min_seconds, duration_max_seconds and default_duration_seconds of the price data)"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "a plan carries whole seconds, and the window is the one of the endpoints: a take is asked for at 5 s at least, so a shorter shot shows part of a longer take, and the 2 s floor of the H3 Max profile does not hold here"
+        }
+      ]
+    },
+    "speech_audio": {
+      "what": "Whether the generator produces speech audio with the picture, lip-synced speech included.",
+      "value": false,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the input has no audio switch; target_audio_url replaces the soundtrack of the output, and the schema does not say whether a take carries sound of its own"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "false, as on the H3 Max profile: the plugin plans no speech that the generator makes from a quoted line, a line of voice goes to the voice model, and a lip-sync shot is planned only where that voice rides as the target audio of a text-to-video or image-to-video request (SHT-014)"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "whether plain H3 lip-syncs a quoted line or a given voice file is open until a probe on fal answers it; a pass turns this value to true"
+        }
+      ]
+    },
+    "lipsync_cap_s": {
+      "what": "The longest voice, in seconds, that a lip-sync shot takes as an audio reference, as one file or as all audio files together.",
+      "value": 15,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "reference audio clips run 2 to 15 seconds each and 15 seconds combined, and count toward the 12 files in all"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/image-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 image-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__image-to-video.openapi.json (fetched 2026-11-02, body sha256 fb7e9368e07545d123b7a56c185f55e614e723537616db22af0cc23e742bdc74)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "target_audio_url takes a clip of at least 2 seconds and at most 15 MB, and a longer clip is trimmed to the length of the video, keeping the beginning"
+        }
+      ]
+    },
+    "continuation_tail_s": {
+      "what": "The seconds of the previous clip that a continuation sends along as the video reference.",
+      "value": 3,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "reference video clips run 2 to 15 seconds each and 15 seconds combined, so a tail of 3 s is inside the limits"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "whether plain H3 continues well from the last 3 s of a clip is not stated and not tried; the 3 s is the tail the Seedance 2.5 and H3 Max profiles send"
+        }
+      ]
+    },
+    "handle_s": {
+      "what": "The whole seconds a request asks before and after the stretch of the take a shot plans to use, so that a trim can choose its cut points; 0 asks for none.",
+      "value": 1,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-07",
+          "population": "the plugin's own choice after a film whose takes were trimmed to a held first second and an idle last second; no take of plain H3 was measured for how much of either it holds",
+          "n": null,
+          "verified_on": null,
+          "note": "one second on each side is the working default and UNTESTED; a request that is pinned on a side (a first frame, a last frame, a continuation, a voice that starts the take) asks none there, and the handles shrink first when the clip window is short"
+        }
+      ]
+    },
+    "scene_limit_s": {
+      "what": "The longest scene, in seconds, that is planned as one scene; a longer event is cut into scenes joined by continuous transitions.",
+      "value": 60,
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "a pacing rule of the plugin, not a property of the generator: the ceiling is the same 60 s as in the Seedance 2.5 and H3 Max profiles"
+        }
+      ]
+    },
+    "internal_cut_min_s": {
+      "what": "The shortest shot, in seconds, that may cut between set-ups inside one generation; null for a generator that documents no internal cuts.",
+      "value": null,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the input has no multi-shot setting, and nothing in the schema speaks of a cut inside one generation"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the guide advises timed shot lists inside a prompt but says nothing about how many cuts a clip holds or from which length; no figure is given"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "whether a 10 to 15 s plain H3 clip holds a planned cut between set-ups is not tried; until a probe gives a threshold, every shot holds one set-up"
+        }
+      ]
+    },
+    "beat_price_s": {
+      "what": "The seconds a causal beat costs at least inside one shot; a shot holds at most the length of its take divided by this price, rounded down, and always one.",
+      "value": 4,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the beat price is carried over from the Seedance 2.5 profile, as on the H3 Max profile, as the plugin's working default; nothing was calibrated on plain H3, so the value is UNTESTED here"
+        }
+      ]
+    },
+    "arc_floor_s": {
+      "what": "The seconds that a pair of short adjacent links of a continuous chain reach together when they split one arc.",
+      "value": 13,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the arc floor is carried over from the Seedance 2.5 profile, as on the H3 Max profile, as the plugin's working default; nothing was calibrated on plain H3, so the value is UNTESTED here; the rule that reads it is bound to seedance-2.5 and does not run on a plain H3 package"
+        }
+      ]
+    },
+    "arc_link_max_s": {
+      "what": "The longest link, in seconds, that counts as a short shot when the pairs of a continuous chain are held against the arc floor.",
+      "value": 10,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the short link is carried over from the Seedance 2.5 profile, as on the H3 Max profile, as the plugin's working default; nothing was calibrated on plain H3, so the value is UNTESTED here; the rule that reads it is bound to seedance-2.5 and does not run on a plain H3 package"
+        }
+      ]
+    },
+    "characters_in_frame_max": {
+      "what": "The most characters that one shot keeps in frame before the generator stops telling them apart.",
+      "value": 3,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the limit of three characters is carried over from the Seedance 2.5 profile, as on the H3 Max profile, as the plugin's working default; nothing was calibrated on plain H3, so the value is UNTESTED here"
+        }
+      ]
+    },
+    "in_frame_text_max_words": {
+      "what": "The most words of text that must be legible inside a generated frame; longer text is an overlay added in post.",
+      "value": 5,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the guide gives an example that forbids Chinese text, garbled characters and misspellings, which suggests that written text can go wrong; it states no limit"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the limit of five words is carried over from the Seedance 2.5 profile, as on the H3 Max profile, as the plugin's working default; nothing was calibrated on plain H3, so the value is UNTESTED here"
+        }
+      ]
+    },
+    "camera_slot": {
+      "what": "Where the generator is told about the camera: in the prompt text, or by a parameter of the endpoint.",
+      "value": "text",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the guide says the model reads cinematography vocabulary directly and shows camera words inside the prompt text"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the input schema lists no camera or motion parameter, so the camera goes in the prompt"
+        }
+      ]
+    },
+    "endpoints": {
+      "what": "The fal endpoint of each of the three tasks of the model; a shot with any reference goes to reference-to-video and a shot without one to text-to-video.",
+      "value": {
+        "text_to_video": "minimax/h3/text-to-video",
+        "image_to_video": "minimax/h3/image-to-video",
+        "reference_to_video": "minimax/h3/reference-to-video"
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the endpoint id is minimax/h3/text-to-video; the prompt is the only required input and there is no reference field"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/image-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 image-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__image-to-video.openapi.json (fetched 2026-11-02, body sha256 fb7e9368e07545d123b7a56c185f55e614e723537616db22af0cc23e742bdc74)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the endpoint id is minimax/h3/image-to-video; it takes an optional first frame and an optional last frame and has no aspect_ratio field, the canvas follows the image"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the endpoint id is minimax/h3/reference-to-video; the input takes reference_image_urls, reference_video_urls and reference_audio_urls"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the exporter writes text-to-video and reference-to-video requests, and an image-to-video request for a shot that opens on a first frame, as for H3 Max; fal-media pins and prices the three endpoints beside those of H3 Max"
+        }
+      ]
+    },
+    "output_fps": {
+      "what": "The frame rate, in frames per second, of the video the generator returns.",
+      "value": 24,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the guide says that every endpoint returns its clips at 24 FPS, in the same sentence that names 5 to 15 seconds and 2K, which the pinned schemas of plain H3 match"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "no plain H3 file was measured, at any tier; fal-media compares the frame rate of a fetched file with the plan within 1 percent"
+        }
+      ]
+    },
+    "resolutions": {
+      "what": "The resolution tiers the endpoints accept; the request spells them with a capital P.",
+      "value": [
+        "480p",
+        "768p"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "resolution takes 480P, 768P, 2K or 4K with 2K as the default; 480P and 768P are native generation modes, and 2K and 4K upscale a 768P base result; the other two schemas say the same"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the plain H3 text-to-video endpoint, read 2026-11-02 and quoted in the price data of the fal-media plugin (plugins/fal-media/data/models.json, model h3)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the default resolution is 2K (default_resolution of the price data), so a request that names none gets an upscale"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the profile lists the two native tiers only: the tier of a plan is written like 768p, which cannot spell 2K or 4K, and every video request the exporter writes names its tier, so the default of 2K never applies; the tiers are written in lower case as in the other profiles, and the request row gives the spelling the endpoint takes"
+        }
+      ]
+    },
+    "aspect_ratios": {
+      "what": "The aspect ratios the endpoints accept besides adaptive; a plan names one and never sends adaptive.",
+      "value": [
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "aspect_ratio takes 21:9, 16:9, 4:3, 1:1, 3:4 or 9:16 and defaults to 16:9"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "aspect_ratio takes adaptive and the same six ratios and defaults to adaptive"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/image-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 image-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__image-to-video.openapi.json (fetched 2026-11-02, body sha256 fb7e9368e07545d123b7a56c185f55e614e723537616db22af0cc23e742bdc74)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the input has no aspect_ratio field; the canvas follows the first frame, or the last frame where only that is given"
+        }
+      ]
+    },
+    "reference_counts": {
+      "what": "How many references of each kind one reference-to-video request takes, and how many files all together.",
+      "value": {
+        "images": 9,
+        "videos": 3,
+        "audios": 3,
+        "files": 12
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "reference_image_urls holds at most 9 items and reference_video_urls and reference_audio_urls at most 3 each, and all references together make at most 12 files"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "reference to video accepts up to nine images, three video clips and three audio clips, with 12 files as the overall cap, as the pinned schema says"
+        }
+      ]
+    },
+    "audio_min_s": {
+      "what": "The shortest voice file, in seconds, that the endpoint takes as an audio reference.",
+      "value": 2,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "each reference audio clip runs 2 to 15 seconds"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "target_audio_url takes a clip of at least 2 seconds"
+        }
+      ]
+    },
+    "target_audio_min_s": {
+      "what": "The shortest clip, in seconds, that an endpoint takes as the target audio of a take; null for a generator whose endpoints take none.",
+      "value": 2,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/image-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 image-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__image-to-video.openapi.json (fetched 2026-11-02, body sha256 fb7e9368e07545d123b7a56c185f55e614e723537616db22af0cc23e742bdc74)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "target_audio_url is an optional clip at least 2 seconds long and at most 15 MB; a longer clip is trimmed to the length of the generated video, keeping its beginning; the clip replaces the soundtrack, padded with silence when it is shorter than the video"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the plain H3 text-to-video endpoint, read 2026-11-02 and quoted in the price data of the fal-media plugin (plugins/fal-media/data/models.json, model h3)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "target_audio_url takes a clip of at least 2 seconds on text-to-video and image-to-video (target_audio_min_seconds of the price data)"
+        }
+      ]
+    },
+    "audio_needs_reference": {
+      "what": "Whether an audio reference has to come with at least one image or video reference.",
+      "value": true,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the schema says that images, videos and audio can be provided individually or together, so it asks for no picture beside a voice"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/how-to-use-minimax-h3-max",
+          "population": "fal.ai guide 'How To Use MiniMax H3 Max by fal [2026]', fetched 2026-10-31; the page is dated Sep 2, 2026; it covers H3 Max, the variant fal post-trained from this model, not plain H3",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the guide says that audio cannot travel on its own and that reference audio needs at least one reference image or video"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "true, the stricter reading, as on the H3 Max profile, so that a lip-sync shot is planned alike on both and a request never goes out in a form one of the two sources refuses"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "whether plain H3 renders a reference voice sent with no picture or video beside it is not tried; fal-media states no price for a reference audio clip of plain H3"
+        }
+      ]
+    },
+    "voice_reference": {
+      "what": "Whether a request that sends the voices of its lip-sync lines as references also sends the first voiced line of each speaking character that the shot does not speak, as a sample of that voice.",
+      "value": false,
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-05",
+          "note": "false: fal-media has no price for reference audio on plain H3, and its guard refuses a request that holds it"
+        }
+      ]
+    },
+    "prompt_parts": {
+      "what": "The sentences of a video prompt in the order the generator is asked; the exporter makes each from the package and leaves out a part its shot has no matter for, and for a shot that shows a prop of a stated size a sentence that gives its size and the body it is measured by; and for a shot whose face sings against the song, how the mouth follows the sung line and how the singer is framed.",
+      "value": [
+        "continuation",
+        "style",
+        "location",
+        "characters",
+        "props",
+        "scale",
+        "staging",
+        "start_state",
+        "action",
+        "camera",
+        "audio",
+        "singing",
+        "end_state"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the guide gives no fixed template; its advice is to give every reference an explicit job, to write timed shot lists and to direct the sound as deliberately as the picture"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the order is the one of the H3 Max and Seedance 2.5 profiles, so that a package is prompted alike on every generator; nothing was tried to show that another order suits plain H3 better"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "whether another order of the parts changes what plain H3 makes is not tried"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the size sentence stands right after the props, so that the person and the prop it measures are both named before it, and ahead of the staging; a shot on a first frame leaves it out of the plain H3 prompt, because its picture already carries the size"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "that a size stated in centimetres brings the drawn size of a prop nearer to the stated one in a take is UNTESTED on plain H3: the paper cited for the image profile tested image models only, and no take was made with and without the sentence"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-05",
+          "note": "the singing sentences of the plain H3 prompt stand after the audio and before the ending state, and are said only of a shot made against the song that shows a person: the mouth sings only while the voice is heard and keeps time with each phrase, and the singer is framed: nearer than wide, the head fills at least a third of the frame height; wide, a singer whom the staging turns from the lens, shows in profile or keeps in shadow sings from behind, in profile or in silhouette, and a face the staging turns to the lens is given no turn"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-05",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "that the singing sentences bring the lips nearer to the sung line, or keep a singer seen wide from turning the face to the lens, is UNTESTED on plain H3: no take has been made with and without them"
+        }
+      ]
+    },
+    "prompt_parts_on_frame": {
+      "what": "The sentences of the prompt of a shot that opens on a first frame, in order: a short look line for each person, the starting state, the action, the camera, the sound, the singing of a face that sings against the song and the ending state; the picture shows the setting, the people and the style already, so the prompt describes the motion, and the look line only says who is who where the action shows more of a person than the frame does. An ordered subset of prompt_parts, but for the cast line, which only this list has.",
+      "value": [
+        "cast",
+        "start_state",
+        "action",
+        "camera",
+        "audio",
+        "singing",
+        "end_state"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', read 2026-11-01; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the guide takes 'one image as the opening frame, or two for the opening and closing frames'"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://kling.ai/quickstart/image-to-video-guide",
+          "population": "Kling image-to-video quickstart, read 2026-11-01; the guide covers the Kling models, not plain H3",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the guide tells the writer of an image-to-video prompt to describe the motion and not the image"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/kling-o1-prompt-guide",
+          "population": "fal.ai guide to prompting Kling O1, read 2026-11-01; the guide covers Kling O1, not plain H3",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the guide gives 50 to 150 words as the length of a prompt"
+        },
+        {
+          "kind": "community",
+          "source": "https://invideo.io/faq/how-do-you-write-ai-video-prompts-differently-for-runway/",
+          "population": "invideo FAQ on writing video prompts for Runway, read 2026-11-01; a third-party answer about another model, not about plain H3 and not a measurement",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the answer says that with an image to start from, the prompt describes the motion and the camera and does not describe the image again"
+        },
+        {
+          "kind": "measured",
+          "source": "one film made with the suite, judged by a reviewer on 2026-11-01",
+          "population": "8 H3 Max image-to-video takes that started from approved first frames, judged by eye by a reviewer; a count of takes, not a rate",
+          "n": 8,
+          "verified_on": "2026-11-01",
+          "note": "the takes were made on H3 Max, the variant fal post-trained from this model, and nothing was seen on plain H3; there 6 of the 8 pulled out of their close-up within 1 to 3 s and 2 held, a wide and a medium shot, after prompts that described the whole cast"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the same list as the H3 Max profile, so that a shot on a first frame is prompted alike on every generator; a shot on no frame keeps the full list of prompt_parts"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "that the motion-only prompt cures the pull-out of a close-up on plain H3 is UNTESTED: no take of plain H3 has been made at all; until then the list is the plugin's reading of the guides and of the film"
+        },
+        {
+          "kind": "measured",
+          "source": "one film made with the suite, judged by a reviewer on 2026-11-01",
+          "population": "14 H3 Max image-to-video takes that started from approved first frames with the motion-only prompt, judged by eye by a reviewer; a count of takes, not a rate",
+          "n": 14,
+          "verified_on": "2026-11-01",
+          "note": "the takes were made on H3 Max, the variant fal post-trained from this model, and nothing was seen on plain H3; 11 passed; 2 takes of one shot, whose frame showed only a forearm and a hand at the left edge, each grew a different person's face in the left fifth of the frame between 1.5 and 4.5 s, one of them after a prompt that said the head, the shoulders and the other hand stay out of the frame; 1 take of another shot, whose prompt said the face of a figure is a black shadow, turned a lit, female-looking face to the camera by 3.4 s; in the 4 takes whose frame already showed the person the look held; the prompts described no person"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "a shot on a first frame also gets, in the plain H3 prompt, one short look line for each character the shot lists, the placed ones coming first, and the lines stand first, ahead of the starting state, as the people stand ahead of the action in the full prompt: the sex, the hair (the hair of the look in force where it sets one) and the base expression of the anchors, and for a face the staging hides the words 'face hidden in deep shadow' in place of the expression; the outfit, the age and the build are left out, because none of the cases above concerned them and the frame shows the outfit"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "that the look line keeps a person who comes into view, or turns to the lens, to the look of the anchors is UNTESTED on plain H3: no take has been made with it; the case above is one film and 3 takes, and its place before the starting state was tried against no other"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-05",
+          "note": "a shot on a first frame keeps, in the plain H3 prompt, the singing sentences after the sound, as the full prompt does, because the picture shows the singer but not how the mouth is to follow the song"
+        }
+      ]
+    },
+    "request": {
+      "what": "How a video request of this generator is written: the input field of each kind of reference, the token a prompt calls a reference by, the spelling of the clip length and of the resolution tier, the aspect field of each endpoint a plan sends, the field that takes the song or the voice a clip is made against, the fields of image-to-video that take the first and the last frame, the audio switch and the inputs sent as they stand.",
+      "value": {
+        "references": {
+          "image": "reference_image_urls",
+          "video": "reference_video_urls",
+          "audio": "reference_audio_urls"
+        },
+        "token": "{kind} {n}",
+        "duration": "number",
+        "tier": "{short}P",
+        "aspects": {
+          "text_to_video": "aspect_ratio",
+          "image_to_video": null,
+          "reference_to_video": "aspect_ratio"
+        },
+        "audio_flag": null,
+        "fixed": {
+          "prompt_expansion_mode": "disabled"
+        },
+        "target_audio": {
+          "text_to_video": "target_audio_url",
+          "image_to_video": "target_audio_url",
+          "reference_to_video": null
+        },
+        "first_frame": "image_url",
+        "last_frame": "end_image_url"
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the references go in reference_image_urls, reference_video_urls and reference_audio_urls and the prompt names them Image 1, Video 1 and Audio 1; duration is an integer; resolution takes 480P, 768P, 2K or 4K; aspect_ratio takes adaptive and six ratios; the input has no audio switch; the field names, the enums and the types of this row match the schema"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the input takes prompt, prompt_expansion_mode, duration as an integer, resolution, aspect_ratio and target_audio_url, and has no reference field and no audio switch; only prompt is required"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/image-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 image-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__image-to-video.openapi.json (fetched 2026-11-02, body sha256 fb7e9368e07545d123b7a56c185f55e614e723537616db22af0cc23e742bdc74)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the input takes image_url, an optional first frame whose picture the output canvas follows, and end_image_url, an optional last frame that may also be given alone, together with prompt, prompt_expansion_mode, duration as an integer, resolution and target_audio_url; it has no aspect_ratio field, no reference field and no audio switch"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the row is the one of the H3 Max profile, since the field names match; the clip length is written as a number, and a plan always asks for whole seconds, which the integer field takes; prompt_expansion_mode is optional here, with balanced as its default, and is sent as disabled so that the model works from the prompt as the exporter composed it; the plugin never sets enable_safety_checker"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "whether balanced or quality gives better plain H3 clips than disabled is not tried"
+        }
+      ]
+    },
+    "output_lengths": {
+      "what": "The frames a take of each asked length comes back with, at output_fps; null where no take of the generator was measured.",
+      "value": null,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "no plain H3 take has had its frames counted against the length asked, so the export cuts no window from a take that runs longer; the pinned schemas state no overrun, where those of H3 Max state up to about 0.7 s"
+        }
+      ]
+    },
+    "output_audio": {
+      "what": "The sound track a take comes back with: codec, sample rate and channels; null where no take of the generator was measured.",
+      "value": null,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the sound track of a plain H3 take has not been probed here; what the measured H3 Max takes carried says nothing certain of plain H3"
+        }
+      ]
+    },
+    "output_sizes": {
+      "what": "The pixel size a take of each tier and aspect ratio comes back with; null where no take of the generator was measured.",
+      "value": null,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-06",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the pixel size of a plain H3 take has not been probed here; what the measured H3 Max takes returned says nothing certain of it"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "reference_limits": {
+      "what": "What the reference-to-video endpoint accepts as references: counts, lengths, sizes and formats per kind.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "reference video and audio clips run 2 to 15 seconds each and 15 seconds combined, images go up to 9 and videos and audio clips up to 3 each, all references together make at most 12 files, and the schema states no file size and no format"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "up to nine images, three video clips and three audio clips, 12 files in all"
+        }
+      ]
+    },
+    "frame_size": {
+      "what": "The pixel size of the video the generator returns for a resolution tier and an aspect ratio.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the schema gives no pixel size for any tier; it says that 2K and 4K upscale a 768P base result"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "no plain H3 take was measured, so the export leaves width and height out of the expect of a video request; fal-media compares both exactly when it fetches a file"
+        }
+      ]
+    },
+    "reference_syntax": {
+      "what": "How a prompt points at a reference: the token and the number it carries.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the prompt refers to reference assets by their modality and their order in the reference lists: Image 1, Image 2, Video 1, Audio 1 and so on"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "most examples write Image 1, Video 1 and Audio 1; one example writes @Image 1, and the page does not say which form is preferred"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "a token is the 1-based position in the list of its kind, written with a space as in the schema, the same as for H3 Max"
+        }
+      ]
+    },
+    "prompt_length": {
+      "what": "How long a prompt may or should be.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the prompt is a string of 1 to 50,000 characters, on all three endpoints"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "prompts can run up to 7,000 characters"
+        }
+      ]
+    },
+    "audio_markup": {
+      "what": "How speech is marked in a prompt so that it is voiced; the vendor pages show one markup.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/how-to-use-minimax-h3-max",
+          "population": "fal.ai guide 'How To Use MiniMax H3 Max by fal [2026]', fetched 2026-10-31; the page is dated Sep 2, 2026; it covers H3 Max, the variant fal post-trained from this model, not plain H3",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "dialogue is written inside double quotes in the prompt"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the plugin writes no spoken line into the prompt of a plain H3 shot while speech_audio is false"
+        }
+      ]
+    },
+    "audio_reference_lipsync": {
+      "what": "Whether a voice file given as an audio reference drives the lips of the generated person, and how the prompt asks for it.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "an example says 'Match the voice in Audio 1' and another asks a subject to sing along to a track; the page does not use the word lip sync"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/image-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 image-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__image-to-video.openapi.json (fetched 2026-11-02, body sha256 fb7e9368e07545d123b7a56c185f55e614e723537616db22af0cc23e742bdc74)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "target_audio_url replaces the output soundtrack; the schema does not say that the lips follow the file"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "whether a voice file drives the mouth on plain H3 is the question of the lip-sync probe that decides speech_audio"
+        }
+      ]
+    },
+    "camera_terms": {
+      "what": "The camera words that the vendor's guides use; examples, not a closed list.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the guide says that the model reads cinematography vocabulary directly, with rack focus, shallow depth of field, a locked-off wide camera and subtle handheld shake as examples, and advises describing a transition as a physical event"
+        }
+      ]
+    },
+    "negated_camera_phrases": {
+      "what": "What the vendor says of negated direction in a prompt.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', fetched 2026-10-31; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model, the model of this profile",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "negative direction is unusually effective here, and exclusions are written inside the prompt; the page names no separate negative-prompt field"
+        }
+      ]
+    },
+    "likeness_filter": {
+      "what": "What is known of the likeness filter of the generator, with dates; the filter moves, so no statement outlives its date.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the three pinned schemas state no policy on faces, real people or likeness; the only safety input is enable_safety_checker, which defaults to true and is described in one sentence"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "what the checker in front of plain H3 refuses is unknown, so the first shot with a person goes alone as a probe, and a refusal is reported as it stands and not worked around"
+        }
+      ]
+    },
+    "content_filter": {
+      "what": "What is known of the content filters in front of the generator beyond likeness, with dates; what they refuse is published as policy, not as a list, and it moves, so a flag names a risk, not a certainty.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/legal/acceptable-use-policy",
+          "population": "fal.ai acceptable use policy, fetched 2026-10-31; the page shows no effective date; it covers every model fal serves, plain H3 among them",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the policy covers inputs and outputs and bars gratuitous violence and gore, torture and mutilation, sexualisation or harm of minors, sexual content, hate speech, promotion of self-injury, impersonation and deepfakes that use a person's name, image or voice without consent, and breaches of copyright and trademark; it adds that a model provider's own safeguards leave the user bound by it"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/docs/documentation/model-apis/errors.md",
+          "population": "fal.ai model errors reference, fetched 2026-10-31; the page shows no date; it covers every model fal serves, plain H3 among them",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "a flagged input is refused with content_policy_violation, status 422, which is not retryable; the checker labels are harassment, hate, illicit, self-harm, sexual and violence, and a model's own moderation appends model_moderated to the labels"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the checker in front of plain H3 is not described by its schemas, so what it refuses beyond the policy is unknown"
+        }
+      ]
+    },
+    "reference_light": {
+      "what": "Whether the light of a reference plate travels into the clips that use it.",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "not tried on plain H3; the exporter tells the generator not to copy the light of a plate, as it does for Seedance 2.5 and H3 Max, and a probe of a plate in even light against one in strong light would decide"
+        }
+      ]
+    },
+    "prompt_expansion": {
+      "what": "What the endpoint does to a prompt before generation.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "prompt_expansion_mode is optional and defaults to balanced; disabled skips the expansion, fast returns in about a second, balanced picks per request and quality spends up to about 30 s on a richer prompt; the output carries the expanded prompt beside the video"
+        }
+      ]
+    },
+    "target_audio_url": {
+      "what": "The input that pins an audio file to the soundtrack of a text-to-video or image-to-video clip; a reference-to-video endpoint has none.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/image-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 image-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__image-to-video.openapi.json (fetched 2026-11-02, body sha256 fb7e9368e07545d123b7a56c185f55e614e723537616db22af0cc23e742bdc74)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "an audio clip of at least 2 seconds and at most 15 MB, as an HTTP(S) URL; a longer clip is trimmed to the video keeping the beginning, a shorter one is padded with silence, and it replaces the output soundtrack without changing the playback speed"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 text-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__text-to-video.openapi.json (fetched 2026-11-02, body sha256 4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the same field with the same limits"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+          "population": "fal.ai OpenAPI schema of the plain H3 reference-to-video endpoint, pinned in plugins/fal-media/data/schemas/minimax__h3__reference-to-video.openapi.json (fetched 2026-11-02, body sha256 a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the input has no target_audio_url; its reference_audio_urls are references to the prompt, not a soundtrack, so a clip made against a song cannot carry references"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the exporter sends it as for H3 Max: for a take made to follow a slice of the song, a line of the shot or the sound its anchor plays, through text-to-video or, when the shot opens on a first frame, through image-to-video"
+        }
+      ]
+    },
+    "pricing": {
+      "what": "What a second of plain H3 costs on fal and what its reference images cost; fal-media holds the figures it quotes from.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/minimax/h3/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the plain H3 text-to-video endpoint, read 2026-11-02 and quoted in the price data of the fal-media plugin (plugins/fal-media/data/models.json, model h3)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "billing is per second at 0.05, 0.06, 0.13 and 0.16 dollars for 480p, 768p, 2K and 4K, on all three endpoints; the page does not say whether the requested or the generated seconds are billed"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/minimax/h3/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the plain H3 reference-to-video endpoint, read 2026-11-02 and quoted in the price data of the fal-media plugin (plugins/fal-media/data/models.json, model h3)",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "the first 5 reference images are free and each further one costs 0.08 dollars; the page names no charge for a first or last frame or for target_audio_url, and no price for a reference video or audio clip"
+        }
+      ]
+    }
+  },
+  "rates": {
+    "lipsync_words": "lipsync.words_per_15s"
+  }
+}

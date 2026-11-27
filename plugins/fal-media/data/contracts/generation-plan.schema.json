@@ -1,0 +1,948 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mozg-video:contract:generation-plan",
+  "title": "generation-plan",
+  "description": "Ordered generation requests for fal-media. Six string forms inside a request's input stand for media: \"@ref:<request id>\", the output file of an earlier request; \"@tail:<request id>:<seconds>\", the last seconds of the video output of an earlier request, cut from its fetched file; \"@file:<path>\", a local file, a relative path counting from the folder of the plan file; \"@slice:<path>:<from>:<to>\", the seconds from to to of a local sound file, the path read as for @file:; \"@part:<request id>:<from>:<to>\", the seconds from to to of the sound of the output of an earlier request, cut from its fetched file; \"@frame:<request id>:<seconds>\", the frame at that second of the video output of an earlier request, cut from its fetched file as a picture, which a take sends as its first frame to open where the take before it ended. falkit resolves them and checks the order; the five cut or local forms go out as uploads, public to anyone with the URL, and a request waits until its uploads are recorded. Unique ids, existing dependencies and cycles are checked by falkit plan check, and the pairing of joins by the falkit plan reader, which JSON Schema cannot express. Where the files of a request go is named by film_folder and the out of the request; falkit fetch reads both.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "plan_id",
+    "project",
+    "requests"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.19.0"
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output_dir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Superseded by film_folder and requests[].out. Kept so that older plans still load: no command reads it, and dramakit never writes it."
+    },
+    "film_folder": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The folder of the film, relative to the folder of the plan file: a plan in the film's drama/export/r1 folder writes '../../..', and an absolute path is read as it stands. It is the base of every request's out. Absent in a plan written before 0.2, whose files falkit fetch puts where --out says."
+    },
+    "series": {
+      "type": "object",
+      "required": [
+        "series_id",
+        "bible"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "series_id": {
+          "$ref": "#/$defs/id"
+        },
+        "bible": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The series bible file, relative to the folder of the plan file; an absolute path is read as it stands."
+        }
+      },
+      "description": "Present when the plan makes an episode of a series, copied by the exporter from the package's brief.series, so that the spend of its calls can be summed for the series. Absent, the plan stands alone, as every plan written before 0.10 does."
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resolution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generate_audio": {
+          "type": "boolean"
+        }
+      }
+    },
+    "requests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/request"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "light": {
+      "type": "object",
+      "required": [
+        "source",
+        "side"
+      ],
+      "additionalProperties": false,
+      "description": "One source of light and the side it comes from, as the camera of the request sees it. The package names sides from camera side a of the scene's line of action; for a shot on side b the exporter swaps left and right, and front and back, while above stays; a picture with no camera side is seen from side a.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What gives the light, as the package words it, such as the low sun or a paraffin lamp."
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "front",
+            "back",
+            "above"
+          ],
+          "description": "Where the light comes from: the left or right of the frame, front from behind the camera, back from behind the subjects toward the lens, above from overhead."
+        }
+      }
+    },
+    "join": {
+      "type": "object",
+      "required": [
+        "id",
+        "with",
+        "shot",
+        "with_shot",
+        "side",
+        "kind",
+        "at_s"
+      ],
+      "additionalProperties": false,
+      "description": "One side of a joint between two takes, as the request on that side carries it. The request named by with carries the other side under the same id, naming this request, with shot and with_shot swapped, the other side, the same kind and the same carried.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "The id of the joint, shared by its two entries and by no other entry of the plan."
+        },
+        "with": {
+          "$ref": "#/$defs/id",
+          "description": "The request on the other side of the joint."
+        },
+        "shot": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The shot of this request at the joint. A take that serves several shots has one entry for each joint of each of them, told apart by shot."
+        },
+        "with_shot": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The shot of the request on the other side."
+        },
+        "side": {
+          "enum": [
+            "before",
+            "after"
+          ],
+          "description": "Where the shot of this request stands: before, it ends at the joint; after, it starts there."
+        },
+        "kind": {
+          "enum": [
+            "cut",
+            "continuous"
+          ],
+          "description": "How the later shot joins the earlier one, as its transition says: a cut, or continuous, the later take going on from the end of the earlier one. The cut into and out of an insert is a cut."
+        },
+        "at_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The point of the joint inside the take of this request, in seconds from its start: the out point of the shot when side is before, its in point when side is after. A shot that shows its whole take ends at the end of the take and starts at 0."
+        },
+        "scene": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The scene of the shot of this request, as the package names it. A continuous joint can carry over into the next scene, so the two entries of one joint may name different scenes."
+        },
+        "carried": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What must carry across the joint, in the words of the package: the tracked states in scope, the look or the clothes of each person, the props and the hand that holds each, and the end state of the earlier shot."
+        },
+        "axis": {
+          "enum": [
+            "a",
+            "b"
+          ],
+          "description": "The side of the scene's line of action that the camera of this shot stands on, as the package names it."
+        },
+        "light": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/light"
+          },
+          "description": "The light of this shot at the joint, its sides as the camera of this shot sees them."
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "endpoint",
+        "input"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "video",
+            "image",
+            "speech",
+            "music",
+            "sound"
+          ],
+          "description": "What the request makes: a take (video), a picture (image), a voice line (speech), a music cue (music), or a sound that is neither, such as an ambience bed or a sound effect (sound)."
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input": {
+          "type": "object"
+        },
+        "depends_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "expect": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "duration_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fps": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "has_audio": {
+              "type": "boolean"
+            },
+            "window": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "in_s",
+                "out_s"
+              ],
+              "description": "The part of the take the shot plans to use, in seconds from the first frame of the file, out_s after in_s and inside the length the request asks. The rest is handle: seconds asked for the trim to choose from. Only a video request carries it.",
+              "properties": {
+                "in_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "out_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "shot_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "narration_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cue_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "What the shot asked of the generator, written by the exporter for the generation journal. Apart from prompt_literals, which a check holds against the prompt, fal-media copies it into the journal and does not read it. It carries no shot id, because links.shot_id already holds that. Every key is optional: a key the exporter has nothing to say for is left out.",
+          "properties": {
+            "size": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The camera size of the shot, as the package says it."
+            },
+            "angle": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The camera angle of the shot, as the package says it."
+            },
+            "movement": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The camera movement of the shot, as the package says it."
+            },
+            "on_frame": {
+              "type": "boolean",
+              "description": "True when the take opens on a first frame, that is, when the request goes to an image-to-video endpoint."
+            },
+            "last_frame": {
+              "enum": [
+                "edit",
+                "next_shot",
+                "plates"
+              ],
+              "description": "How the picture the take ends on was made: edit is an edit of the first frame, next_shot is the first frame of the shot that follows, plates is a picture drawn from the plates like a first frame. Absent when the take has no last frame."
+            },
+            "prompt_parts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "The names of the parts the prompt was made of, in the order they stand in it."
+            },
+            "prompt_words": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The number of words of the prompt."
+            },
+            "prompt_chars": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The number of characters of the prompt, the unit the budgets of the exporter and the limits of the generators are counted in."
+            },
+            "prompt_literals": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "The sentences the prompt must keep word for word, such as the one-take sentence, the locked-off camera line, a quoted spoken line and the size sentence. Only the exporter knows what the prompt was made to carry, so it writes them, and a check can refuse a prompt that lost one after an edit. prompt_parts names parts and holds no sentence."
+            }
+          }
+        },
+        "out": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The folder for the files of this request, relative to film_folder: media/plates, media/frames, media/takes/<shot>, media/audio/voice, media/audio/music or media/audio/ambience. It stays inside the film folder: no absolute path and no '..' part. A request with out needs film_folder in the plan; JSON Schema cannot say so, so falkit plan check does. falkit fetch --plan --step ID puts the files in <plan folder>/<film_folder>/<out> when no --out is given."
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "est_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "shows": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "What the picture or the take is to show, written by the exporter for the judges of fal-media, which build their questions from it. A request without it is judged by the general questions alone. Every key is optional.",
+          "properties": {
+            "people": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "height_cm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100000,
+                    "description": "The standing height in centimetres, when the package gives one."
+                  },
+                  "wears": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What the person wears in this picture: the outfit of the look in force, else of the identity anchors."
+                  },
+                  "face": {
+                    "enum": [
+                      "out_of_frame",
+                      "hidden",
+                      "in_frame"
+                    ],
+                    "description": "Whether the face is to be seen: out_of_frame when the frame cuts it off, hidden when it is kept from view, in_frame, from 0.18.0, when it is seen, as a speaking or lip-synced face is. Absent, the face is seen, as with in_frame."
+                  },
+                  "eyes": {
+                    "enum": [
+                      "lens",
+                      "off_lens"
+                    ],
+                    "description": "Optional, from 0.19.0. Where the eyes of a seen face go: lens when the person looks into the camera on purpose, as one who addresses the viewer does, off_lens when they look anywhere but into it. The physical judge faults an off_lens face that looks into the lens. Absent, nothing is said of the eyes."
+                  },
+                  "references": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true,
+                    "description": "The pictures that show this person (a character sheet, a face sheet or view, a look plate), written as an input holds them, such as `@file:...` or `@ref:<id>`: those of the request's own input, or, for a take that starts from a first frame and so sends no plate, those the first frame was drawn from. A frame never counts. The physical judge compares the face of the person with them; the model need not have seen them. Absent when no such picture exists."
+                  },
+                  "identity": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The one picture that fixes this person's face (the identity master, such as a signature photo or a face sheet made from it), written as an input holds it, such as `@file:...` or `@ref:<id>`. The face check compares the faces of a picture or a first frame with it instead of with `references`, so a look plate drawn off-model is caught whatever the request sends. Absent, the check compares with `references`."
+                  },
+                  "seen_in": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The mirror, glass or screen in which the picture shows this person on purpose, as the package words it, so that a question about reflections expects the person there. Absent, the person stands in view."
+                  },
+                  "speaks": {
+                    "type": "boolean",
+                    "description": "True when the person speaks in the take: a line lip-synced to a voice, or speech in the take's own sound. The sound measures follow the mouth of this person. Absent, the person does not speak."
+                  },
+                  "voice": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The voice of the person, written as an input holds a sound, such as `@ref:<id>` of the speech request of their first line: what the measures compare the sound of a take with, and the voice a model that takes one is given. Absent when the person has no line."
+                  },
+                  "placed": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Where the person is in this picture when the package places them, such as inside the booth: the position in force at the shot. The physical judge asks whether the picture shows it. Absent, nothing is said of it."
+                  }
+                }
+              },
+              "description": "Every person the picture shows. A person who is not listed is a fault unless the prompt asks for one, and an empty list says that nobody is in the picture."
+            },
+            "extras": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Optional, from 0.18.0. People the prompt asks for beyond the named ones, such as patients in a waiting room or diners behind the couple: how many and where. The physical judge counts them as asked for, not as extra people. Absent, the picture shows only the people listed.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "count",
+                  "where"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "How many such people at most."
+                  },
+                  "where": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Where they are, in the prompt's words, such as on the bench by the window."
+                  },
+                  "who": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Who they are, such as patients waiting; absent, people in the background."
+                  }
+                }
+              }
+            },
+            "props": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "size_cm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100000,
+                    "description": "The size in centimetres along size_axis, when the package gives one."
+                  },
+                  "size_axis": {
+                    "enum": [
+                      "height",
+                      "length",
+                      "width"
+                    ]
+                  },
+                  "placed": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Where the prop is in this picture when the package places it, such as on the desk: the position in force at the shot. Absent, nothing is said of it."
+                  },
+                  "held_by": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The name of the person of this picture's people who holds the prop in a hand. The physical judge follows the prop in that hand frame by frame, and a prop that leaves an empty hand with nothing seen to take it is a fault. Absent, the prop is not held."
+                  }
+                },
+                "dependentRequired": {
+                  "size_cm": [
+                    "size_axis"
+                  ],
+                  "size_axis": [
+                    "size_cm"
+                  ]
+                }
+              },
+              "description": "The props of the package that the picture shows, with their sizes where the package gives them."
+            },
+            "place": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "spec": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time_of_day": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "lighting": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "view": {
+                  "type": "object",
+                  "required": [
+                    "side",
+                    "size",
+                    "angle"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Set when the picture is a view of the place (an image request that draws one) or the shot is staged from one (a video request whose setting reference is a view): the side of the scene's line of action, the size and the angle of that view, as the production package words them. Absent, the picture shows the base plate of the place or no view in particular.",
+                  "properties": {
+                    "side": {
+                      "enum": [
+                        "a",
+                        "b"
+                      ]
+                    },
+                    "size": {
+                      "enum": [
+                        "wide",
+                        "medium",
+                        "close"
+                      ]
+                    },
+                    "angle": {
+                      "enum": [
+                        "eye",
+                        "high",
+                        "low"
+                      ]
+                    }
+                  }
+                },
+                "blockouts": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "description": "Optional, from 0.19.0. The grey-box pictures of the set drawn from the floor plan of the place, written as an input holds them, such as `@file:...`: iso, the whole floor seen from above at an angle, and camera, the floor from the plan camera the picture is drawn or staged from. The physical judge compares the furniture, fittings, doors and windows of the picture with them; the model need not have seen them. Absent, the place has no floor plan or no picture of it is drawn.",
+                  "properties": {
+                    "iso": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "camera": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "description": "The place of the picture as the package describes it. Nothing in the picture may contradict it, the skyline and its landmarks included."
+            },
+            "motion": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "What a take is to do from its first frame to its last, as the shot says it, for the motion judge. Only a video request carries it. Every key is optional.",
+              "properties": {
+                "start_state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "How the shot opens."
+                },
+                "action": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "What happens in the shot."
+                },
+                "end_state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "How the shot ends."
+                },
+                "camera": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The camera as the package words it.",
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "angle": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "movement": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "static": {
+                  "type": "boolean",
+                  "description": "True when the movement of the shot is one the package counts as still, so that a pull-out, a push-in or a drift of the camera is a fault. Absent, the camera may move."
+                },
+                "hold_required": {
+                  "type": "boolean",
+                  "description": "Written with static: true when the cut depends on the framing holding (an insert or a graphic over the shot, a match cut, a split screen); false when the shot is planned still but needs no fixed frame, so a drift is a minor finding and the take may be trimmed to its steady part. Absent beside static: true, the hold is required."
+                }
+              }
+            },
+            "palette": {
+              "enum": [
+                "colour",
+                "monochrome"
+              ],
+              "description": "The palette of the film, copied by the exporter from the brief, so that the checks of fal-media read it without the package. monochrome says that a lack of colour is the film's own choice; colour, or the key left out, says that colour is expected."
+            },
+            "light": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/light"
+              },
+              "description": "The sources that light the place of the picture, with their sides, from the structured light of the place in the package. The judges compare the light on the people and the place with it. Absent, place.lighting is the only word on the light."
+            },
+            "medium": {
+              "type": "object",
+              "required": [
+                "family"
+              ],
+              "additionalProperties": false,
+              "description": "The medium of the film, copied by the exporter from the brief, so that the judge of the medium reads it without the package.",
+              "properties": {
+                "family": {
+                  "enum": [
+                    "live_action",
+                    "animation_2d",
+                    "animation_3d",
+                    "stop_motion",
+                    "painterly",
+                    "mixed"
+                  ],
+                  "description": "The style family of the brief: what the pictures are made to look like."
+                }
+              }
+            },
+            "cover": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Set when the picture is a cover for the film, a 9:16 image the platforms show before it plays. The judge asks whether the subject sits inside the central 3:4 band that a grid crops to, whether the open space at the top is free for a title, and whether the title reads as written. Absent, the picture is no cover.",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The words drawn on the cover, exactly as they are to be spelled. Absent, the cover carries no text at all."
+                }
+              }
+            }
+          }
+        },
+        "premise": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "reflection",
+              "one_becomes_many",
+              "strike_break",
+              "body_part_closeup"
+            ]
+          },
+          "description": "The premise classes of the shot, copied by the exporter from the package: a reflection in a mirror, glass or screen, one figure becoming many, a strike that breaks something, a close-up of a part of the body. Generators fail them in known ways, so fal-media reads them to probe each class before the batch and to tell a premise from a fault. Absent, the shot has none."
+        },
+        "key": {
+          "enum": [
+            "opening",
+            "turn",
+            "ending"
+          ],
+          "description": "The key of the request's shot, copied by the exporter from the package: the opening image, the turn or the ending image. fal-media makes candidate takes of a key request and offers the user a pick between them. Only a video request carries it; absent, the shot is no key shot."
+        },
+        "joins": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/join"
+          },
+          "description": "The joints of a take with its neighbours, one entry for each joint of each shot the take serves: a cut within a scene and a continuous joint have one, a footage, still or title neighbour none. Each joint is written on both of its requests under one id; the falkit plan reader refuses an entry whose partner is missing or disagrees, and a join id written more than twice. Both sides sit on one request when two windows of its take meet. Only a video request carries joins."
+        },
+        "fills": {
+          "type": "object",
+          "required": [
+            "after",
+            "kind",
+            "seconds"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "$ref": "#/$defs/id",
+              "description": "The id of the video request whose kept picture runs short; this take plays right after it."
+            },
+            "kind": {
+              "enum": [
+                "continue",
+                "cutback"
+              ],
+              "description": "continue opens on the last kept frame of the request it fills after; cutback opens on a frame of an earlier request."
+            },
+            "seconds": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "The seconds of the gap this take is to fill, which the cut plays; the request asks a trim margin on top."
+            }
+          },
+          "description": "Marks the request as a generated shot that fills a gap: the kept picture of the request named in after runs shorter than its planned use or than the voice line over it, and a hold, a slow-down or a push-in is not what the owner wants there. Written by falkit plan fill, which keeps links.shot_id of the request it fills after, or by the dramakit export from the fills of a package shot, where links.shot_id is the fill's own shot. The take goes through the same judge, gate and trim as any other, and bind lays it after its shot. Only a video request carries it."
+        },
+        "fixes": {
+          "$ref": "#/$defs/id",
+          "description": "The id of the image request whose picture this request edits to repair what the physical judge found. Written by falkit judge fix: the request takes that picture as its first image, and the requests that used it and have not run yet are pointed at this one."
+        },
+        "redraws": {
+          "$ref": "#/$defs/id",
+          "description": "The id of the image or video request that this request draws again, from its own prompt amended with what the judge found. Written by falkit judge redraw: the requests that used that output and have not run yet are pointed at this one."
+        },
+        "repairs": {
+          "type": "object",
+          "required": [
+            "kind",
+            "of"
+          ],
+          "additionalProperties": false,
+          "description": "The take this request mends in place, and how. Written by falkit when the user accepts a repair: the requests that used the take and have not run yet are pointed at this one. Only a video request carries it.",
+          "properties": {
+            "kind": {
+              "enum": [
+                "relip",
+                "insert",
+                "extend"
+              ],
+              "description": "relip syncs the lips of the take again to its voice; insert makes new seconds inside the take; extend continues the take past its end."
+            },
+            "of": {
+              "$ref": "#/$defs/id",
+              "description": "The id of the video request whose take is mended."
+            }
+          }
+        },
+        "insert": {
+          "type": "object",
+          "required": [
+            "over",
+            "at_s",
+            "seconds"
+          ],
+          "additionalProperties": false,
+          "description": "Where the take of this request plays when it is an insert: laid over the picture of another shot, at_s after that shot starts, for seconds. It adds no time to the piece. Written by the dramaturgy exporter from the insert_over, at_s and planned_s of the shot, so the manifest row of the shot says the same, and by falkit plan cutins for an insert planned after a first pass over the takes. Only a video request carries it.",
+          "properties": {
+            "over": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The id of the shot the insert covers, which is not itself an insert. It is the links.shot_id of the request that makes that shot's take."
+            },
+            "at_s": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Seconds after the start of the shot it covers where the insert starts."
+            },
+            "seconds": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "How long the insert plays, which may be less than the take it is cut from."
+            }
+          }
+        },
+        "keep_out": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Things that must not appear in the picture or take, each with the sentence that says what is there instead; copied from the package. A prompt that names one is refused before any call, and a redraw says the sentence in place of the thing.",
+          "items": {
+            "type": "object",
+            "required": [
+              "what",
+              "instead"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "what": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The thing that must not appear, as a prompt would name it."
+              },
+              "instead": {
+                "type": "string",
+                "minLength": 1,
+                "description": "One sentence that says what is there in its place, without naming the thing."
+              }
+            }
+          }
+        },
+        "prompt_source": {
+          "type": "object",
+          "required": [
+            "by",
+            "draft_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "by": {
+              "enum": [
+                "code",
+                "agent"
+              ],
+              "description": "Who wrote the prompt: the code (the exporter, or a redraw's amendment) or a writer agent."
+            },
+            "agent": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The agent that wrote the prompt; set when by is agent."
+            },
+            "draft_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "The sha256 of the code's draft of the prompt that the writer was given, as UTF-8 text."
+            },
+            "attempt": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The writer's try that gave the prompt; set when by is agent."
+            }
+          },
+          "description": "Who wrote this request's prompt, written by `falkit write freeze`. Absent while the prompt is the one the exporter or a redraw made."
+        }
+      },
+      "not": {
+        "required": [
+          "fixes",
+          "redraws"
+        ],
+        "description": "A redraw is never edited, so a request does not both fix and redraw."
+      },
+      "if": {
+        "required": [
+          "joins"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "video"
+          }
+        },
+        "description": "Only a take joins another, so joins sit on a video request alone."
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "repairs"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "video"
+              }
+            },
+            "description": "Only a take is mended in place, so repairs sit on a video request alone."
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "video"
+              }
+            },
+            "description": "Candidates are takes, so a key sits on a video request alone."
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "insert"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "video"
+              }
+            },
+            "description": "Only a take is laid over another, so insert sits on a video request alone."
+          }
+        }
+      ]
+    }
+  }
+}

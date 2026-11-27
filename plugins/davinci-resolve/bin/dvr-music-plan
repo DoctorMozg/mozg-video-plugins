@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# dvr-music-plan: writes the request for a text-to-music model that plans by sections and prints
+# the minutes it will bill. The tool only computes; the time limit is a last resort.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint=
+dvr_exec dvrkit.music_plan_cli "${DVR_MUSIC_PLAN_TIMEOUT:-30}" "$@"
+exit $?

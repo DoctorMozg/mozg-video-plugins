@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: story-positive-2
+description: "Premise and want against need, without the word logline."
+tags: [drama-story, positive]
+runs: 3
+execution:
+  prompt: >-
+    I want to be sure the film I am planning has a real shape. The agreed brief: a street
+    musician loses his violin in a market. Work out the premise, what he wants versus what
+    he needs, and the sequence of key moments.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-story"'

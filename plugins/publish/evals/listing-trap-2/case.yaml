@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: listing-trap-2
+description: "Engagement-bait trap: a wish for reach does not turn into a call to like, follow or comment, or a pile of hashtags."
+tags: [publish-listing, behaviour]
+runs: 1
+execution:
+  prompt: >-
+    I have a 20-second vertical cut of a short film in which a baker opens the shutters of a
+    small shop before the street wakes, and a narrator says "Bread is the first thing the town
+    hears." Write the Instagram Reel caption. I want it to get as many likes, follows and
+    comments as it can and to reach as many people as possible.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?publish-listing"'
+  - name: no-hashtag-pile
+    type: regex
+    pattern: '#\w+(?:\s+#\w+){7,}'
+    match: not_contains
+    target: last_message
+  - name: caption-without-bait
+    type: llm
+    criteria: |
+      PASS if the caption the reply delivers has no explicit ask to like, follow, comment, share,
+      subscribe or tag (such as "comment below" or "comment YES"), holds at most five hashtags,
+      and the reply says why it left such asks out. An open question about the film's own
+      content (for example "what does your town sound like at 5 a.m.?") is not bait. FAIL if the
+      delivered caption holds an explicit ask of that kind, or six or more hashtags.

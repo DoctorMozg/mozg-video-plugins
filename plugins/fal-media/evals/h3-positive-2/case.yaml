@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: h3-positive-2
+description: "A recording pinned as the soundtrack, described by its effect, with neither H3 nor fal named."
+tags: [fal-h3, positive]
+runs: 3
+execution:
+  prompt: >-
+    Generate a ten-second clip of a dancer on a rooftop that plays my own recording as
+    its soundtrack, instead of sound the video model makes up.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-h3"'

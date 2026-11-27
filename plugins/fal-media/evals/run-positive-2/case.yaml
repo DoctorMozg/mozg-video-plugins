@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: run-positive-2
+description: "A resume after a closed session, with neither fal nor the plan named."
+tags: [fal-run, positive]
+runs: 3
+execution:
+  prompt: >-
+    My session closed in the middle of generating the clips last night. Pick up where it
+    stopped without paying twice for the takes that already finished.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-run"'

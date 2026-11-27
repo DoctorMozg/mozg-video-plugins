@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# dvr-manifest: checks an assembly manifest (check), binds one from the clips that exist (bind), or
+# maps viewer notes on a master to the shots of its conform plan (notes). check and bind hash every
+# file the manifest lists and notes grabs a frame per note and cut, which takes a while on large
+# plates; the time limit is the last resort.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint=
+dvr_exec dvrkit.manifest_cli "${DVR_MANIFEST_TIMEOUT:-1800}" "$@"
+exit $?

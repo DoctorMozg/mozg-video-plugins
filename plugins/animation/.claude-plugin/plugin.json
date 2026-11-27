@@ -1,0 +1,17 @@
+{
+  "name": "animation",
+  "version": "0.44.2",
+  "description": "2D animation and 3D stage takes without generative video: rigged cutout characters, motion graphics, multiplane parallax, frame-by-frame drawing and three.js stages of GLB set pieces, rendered as takes for planned shots",
+  "author": {
+    "name": "Stanislav Gonorovskii"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/DoctorMozg/mozg-video-plugins",
+  "repository": "https://github.com/DoctorMozg/mozg-video-plugins",
+  "keywords": [
+    "animation",
+    "cartoon",
+    "cutout",
+    "lip-sync"
+  ]
+}

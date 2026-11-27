@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: anim-render-positive-2
+description: "Export animated takes to the edit."
+tags: [anim-render, positive]
+runs: 3
+execution:
+  prompt: >-
+    Export the animated takes for shots 1 and 4 so they bind beside the fal clips and show on the review page.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?anim-render"'

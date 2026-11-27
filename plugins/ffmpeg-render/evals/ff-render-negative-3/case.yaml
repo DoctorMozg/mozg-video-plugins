@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: ff-render-negative-3
+description: "Near-miss: a shot plan belongs to drama-shots (another plugin, so only silence is graded)."
+tags: [ff-render, negative]
+runs: 3
+execution:
+  prompt: >-
+    Split my finished screenplay into scenes and shots with seconds and camera for each shot.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ff-render"'
+    min: 0
+    max: 0
+    arm: both

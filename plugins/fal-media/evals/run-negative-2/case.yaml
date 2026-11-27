@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: run-negative-2
+description: "Near-miss: one picture outside any plan belongs to fal-assets."
+tags: [fal-run, negative]
+runs: 3
+execution:
+  prompt: >-
+    No plan, just one quick picture on fal: a lighthouse in fog at dawn, wide, as a
+    still I can look at before I settle on the style.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-run"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-assets"'

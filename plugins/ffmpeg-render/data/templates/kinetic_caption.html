@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>kinetic caption</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+:root { --u: calc(min(100vw, 100vh) / 100); }
+body { display: flex; justify-content: center; padding: 0 8vmin; box-sizing: border-box; }
+.phrase { position: absolute; left: 8vmin; right: 8vmin; text-align: center; font-weight: 800;
+  line-height: 1.2; text-shadow: 0 calc(var(--u) * 0.4) calc(var(--u) * 1.4) rgba(0, 0, 0, 0.75);
+  opacity: 0; }
+.word { display: inline-block; margin: 0 0.18em; opacity: 0; }
+</style></head><body>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script>
+const p = ffkit.params;
+const spots = { top: '14%', center: '45%', bottom: '70%' };
+const words = p.words;
+const phrases = [];
+for (const word of words) {
+  const last = phrases[phrases.length - 1];
+  const gap = last ? word.start - last[last.length - 1].end : 0;
+  if (last && last.length < p.max_words && gap <= p.gap) last.push(word);
+  else phrases.push([word]);
+}
+const tail = 0.3, pop = 0.18;
+window.__duration = p.duration || words[words.length - 1].end + tail;
+window.__ready = ffkit.loadFont().then((family) => {
+  for (const group of phrases) {
+    const node = document.createElement('div');
+    node.className = 'phrase';
+    node.style.top = spots[p.position];
+    node.style.fontFamily = family;
+    node.style.color = p.color;
+    node.style.fontSize = 'calc(var(--u) * ' + p.size + ')';
+    const from = group[0].start, to = group[group.length - 1].end + tail;
+    node.animate([{ opacity: 1 }, { opacity: 1 }], { delay: from * 1000, duration: (to - from) * 1000, fill: 'none' });
+    for (const word of group) {
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.textContent = word.text;
+      node.appendChild(span);
+      span.animate([
+        { opacity: 0, transform: 'scale(0.6) translateY(0.2em)' },
+        { opacity: 1, transform: 'none' },
+      ], { delay: word.start * 1000, duration: pop * 1000, easing: 'cubic-bezier(.2,1.4,.4,1)', fill: 'forwards' });
+      span.animate([{ color: p.highlight }, { color: p.highlight }],
+        { delay: word.start * 1000, duration: (word.end - word.start) * 1000, fill: 'none' });
+    }
+    document.body.appendChild(node);
+  }
+});
+</script></body></html>

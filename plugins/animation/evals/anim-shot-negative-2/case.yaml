@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: anim-shot-negative-2
+description: "Near-miss: a photoreal clip belongs to fal-seedance (another plugin, so only silence is graded)."
+tags: [anim-shot, negative]
+runs: 3
+execution:
+  prompt: >-
+    Make a realistic eight second clip of waves breaking on a rocky shore at sunset from my first frame.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?anim-shot"'
+    min: 0
+    max: 0
+    arm: both

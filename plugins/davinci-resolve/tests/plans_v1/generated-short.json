@@ -1,0 +1,271 @@
+{
+  "conform_plan_version": 1,
+  "created_at": "2027-01-15T08:00:00Z",
+  "manifest": {
+    "path": "{root}/generated-short/manifest.json",
+    "sha256": "4aeb0d72614c3d6d064ac4c9211695b9e56858126dd5ee0a4592f785c956e66c",
+    "manifest_id": "harbour-morning-bound-1"
+  },
+  "prepared": null,
+  "project": {
+    "name": "Harbour Morning",
+    "timeline_fps": 24,
+    "width": 720,
+    "height": 1280,
+    "audio_rate": 48000,
+    "fit": "fill",
+    "take_sound": "by_content"
+  },
+  "settings": [
+    [
+      "useCustomSettings",
+      "1"
+    ],
+    [
+      "timelineResolutionWidth",
+      "720"
+    ],
+    [
+      "timelineResolutionHeight",
+      "1280"
+    ],
+    [
+      "timelineFrameRate",
+      "24"
+    ],
+    [
+      "timelineInputResMismatchBehavior",
+      "scaleToCrop"
+    ]
+  ],
+  "media": [
+    {
+      "key": "shot:s01",
+      "path": "{root}/generated-short/media/shots/s01.mov",
+      "sha256": "713358c05c29848579ac83c2b201a31056526a4212a371b5a47f51691e0b27be",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 720,
+      "height": 1280,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "shot:s02",
+      "path": "{root}/generated-short/media/shots/s02_a2.mov",
+      "sha256": "13430ca7e836518dbc7ea4ac736932c11ce7a7ede1403d18d0e63a2776ada436",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 720,
+      "height": 1280,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "shot:s03",
+      "path": "{root}/generated-short/media/shots/s03.mov",
+      "sha256": "54a8be251221a4d4d5e750d18d98a000716b3f2880e649f810668adf18129465",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 720,
+      "height": 1280,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "shot:s04",
+      "path": "{root}/generated-short/media/shots/s04.mov",
+      "sha256": "0fdae84b85428b83e6c64dc6c453866b3a7607f1675edc47925e6781362bdbcb",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 720,
+      "height": 1280,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "stem:narration_s01",
+      "path": "{root}/generated-short/media/audio/narration_s01.wav",
+      "sha256": "843a6b026e44d07c7bb60ff071510b914f7bfc1f77b34a98c2371c6f6de042a1",
+      "bytes": 1000,
+      "kind": "audio",
+      "frames": null,
+      "fps": null,
+      "width": null,
+      "height": null,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "stem:cue_bed",
+      "path": "{root}/generated-short/media/audio/cue_bed.wav",
+      "sha256": "c5052532c2206140dfdc3b0d756cce0831ac00fd978f2bfd150858e7ee217a8c",
+      "bytes": 1000,
+      "kind": "audio",
+      "frames": null,
+      "fps": null,
+      "width": null,
+      "height": null,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    }
+  ],
+  "segments": [
+    {
+      "kind": "shot",
+      "shot_id": "s01",
+      "scene_id": "sc1",
+      "media_key": "shot:s01",
+      "start_frame": 0,
+      "frames": 96,
+      "source_in": 0,
+      "source_out": 96,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": "opening"
+    },
+    {
+      "kind": "shot",
+      "shot_id": "s02",
+      "scene_id": "sc1",
+      "media_key": "shot:s02",
+      "start_frame": 96,
+      "frames": 96,
+      "source_in": 0,
+      "source_out": 96,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "shot",
+      "shot_id": "s03",
+      "scene_id": "sc2",
+      "media_key": "shot:s03",
+      "start_frame": 192,
+      "frames": 96,
+      "source_in": 0,
+      "source_out": 96,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": true,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "shot",
+      "shot_id": "s04",
+      "scene_id": "sc2",
+      "media_key": "shot:s04",
+      "start_frame": 288,
+      "frames": 96,
+      "source_in": 0,
+      "source_out": 96,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": "ending"
+    }
+  ],
+  "skipped": [],
+  "audio_tracks": [
+    {
+      "index": 2,
+      "kind": "voice",
+      "lane": 0
+    },
+    {
+      "index": 3,
+      "kind": "music",
+      "lane": 0
+    }
+  ],
+  "stems": [
+    {
+      "stem_id": "narration_s01",
+      "kind": "voice",
+      "media_key": "stem:narration_s01",
+      "track": 2,
+      "start_frame": 10,
+      "source_in": 0,
+      "source_out": 77,
+      "gain_db": 0.0,
+      "duck_priority": 2,
+      "ducked": false
+    },
+    {
+      "stem_id": "cue_bed",
+      "kind": "music",
+      "media_key": "stem:cue_bed",
+      "track": 3,
+      "start_frame": 0,
+      "source_in": 0,
+      "source_out": 384,
+      "gain_db": -14.0,
+      "duck_priority": 1,
+      "ducked": false
+    }
+  ],
+  "captions": [
+    {
+      "cue_id": "line_s01",
+      "start_frame": 10,
+      "end_frame": 86,
+      "text": "The harbour wakes before the town does."
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "color": "Yellow",
+      "name": "TEXT title",
+      "note": "HARBOUR MORNING",
+      "duration": 36
+    }
+  ],
+  "findings": [
+    {
+      "level": "warn",
+      "code": "transition_not_applied",
+      "path": "/shots/1/transition_in",
+      "message": "shot s02 asks for a dissolve and the conform cuts: the takes hold 0 frame(s) before the window of s02 and 1 after the window of s01, too few to dissolve over"
+    }
+  ],
+  "blocked": false,
+  "totals": {
+    "frames": 384,
+    "seconds": 16.0,
+    "placed": 4,
+    "gaps": 0,
+    "skipped": 0
+  }
+}

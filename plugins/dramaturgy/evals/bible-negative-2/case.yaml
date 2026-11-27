@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: bible-negative-2
+description: "Near-miss: who does what in each moment is the story, which belongs to drama-story."
+tags: [drama-bible, negative]
+runs: 3
+execution:
+  prompt: >-
+    In my film the baker's apprentice should save the day, not the baker. Rework who does
+    what in each key moment.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-bible"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-story"'

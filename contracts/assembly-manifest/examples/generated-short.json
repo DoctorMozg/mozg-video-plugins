@@ -1,0 +1,221 @@
+{
+  "contract_version": "1.8.0",
+  "manifest_id": "harbour-morning-bound-1",
+  "created_at": "2026-10-19T09:30:00Z",
+  "sources": {
+    "package_id": "harbour-morning",
+    "plan_id": "harbour-morning-plan",
+    "ledger_ids": [
+      "harbour-morning-ledger-3"
+    ]
+  },
+  "project": {
+    "name": "Harbour Morning",
+    "timeline_fps": 24,
+    "fps_reason": "every clip of the batch is 24 fps",
+    "width": 720,
+    "height": 1280,
+    "audio_rate": 48000,
+    "language": "en",
+    "loudness_target": {
+      "integrated_lufs": -14,
+      "true_peak_dbtp": -1
+    },
+    "disclosure": {
+      "ai_generated": true,
+      "markers": true
+    },
+    "gap_policy": "black",
+    "media_root": "media",
+    "series": {
+      "series_id": "harbour-mornings",
+      "episode": 2,
+      "look": {
+        "file": "series/harbour.cube",
+        "sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+        "kind": "lut"
+      },
+      "intro": {
+        "file": "series/intro.mov",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "length_s": 2.5
+      },
+      "outro": {
+        "file": "series/outro.mov",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "length_s": 3
+      }
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "s01",
+      "scene_id": "sc1",
+      "order": 1,
+      "origin": "generated",
+      "status": "ok",
+      "planned_s": 4,
+      "attempt": 1,
+      "file": "shots/s01.mov",
+      "sha256": "713358c05c29848579ac83c2b201a31056526a4212a371b5a47f51691e0b27be",
+      "transition_in": "cut",
+      "audio_content": "ambience",
+      "key": "opening",
+      "criticality": "must",
+      "generation": {
+        "provider": "fal",
+        "model": "fal-ai/example-video-model",
+        "seed": 1021,
+        "prompt": "Wide shot of a fishing harbour at dawn, slow push-in over still water.",
+        "reference_ids": [
+          "harbour-plate"
+        ],
+        "request_id": "req-0001",
+        "ledger_tool_use_id": "toolu_example_01"
+      }
+    },
+    {
+      "shot_id": "s02",
+      "scene_id": "sc1",
+      "order": 2,
+      "origin": "generated",
+      "status": "ok",
+      "planned_s": 4,
+      "attempt": 2,
+      "file": "shots/s02_a2.mov",
+      "sha256": "13430ca7e836518dbc7ea4ac736932c11ce7a7ede1403d18d0e63a2776ada436",
+      "transition_in": "dissolve",
+      "audio_content": "sync_sfx",
+      "generation": {
+        "provider": "fal",
+        "model": "fal-ai/example-video-model",
+        "seed": 2043,
+        "prompt": "A fisherman coils a rope on the pier, soft side light, shallow focus.",
+        "reference_ids": [
+          "harbour-plate",
+          "fisherman-ref"
+        ],
+        "request_id": "req-0004",
+        "ledger_tool_use_id": "toolu_example_04"
+      },
+      "qc": [
+        {
+          "code": "frame_rate_drift",
+          "category": "technical",
+          "severity": "issue",
+          "disposition": "open",
+          "evidence": "average frame rate 23.94 differs from the declared 24",
+          "source": "check",
+          "decided_by": "none"
+        }
+      ],
+      "note": "Attempt 1 was passed over: the rope changed shape mid-shot."
+    },
+    {
+      "shot_id": "s03",
+      "scene_id": "sc2",
+      "order": 3,
+      "origin": "generated",
+      "status": "ok",
+      "planned_s": 4,
+      "attempt": 1,
+      "file": "shots/s03.mov",
+      "sha256": "54a8be251221a4d4d5e750d18d98a000716b3f2880e649f810668adf18129465",
+      "transition_in": "continuous",
+      "continuity_from": "s02",
+      "audio_content": "none",
+      "generation": {
+        "provider": "fal",
+        "model": "fal-ai/example-video-model",
+        "seed": 3099,
+        "prompt": "Same pier, the fisherman steps into a small boat and pushes off.",
+        "reference_ids": [
+          "harbour-plate",
+          "fisherman-ref"
+        ],
+        "request_id": "req-0006",
+        "ledger_tool_use_id": "toolu_example_06"
+      }
+    },
+    {
+      "shot_id": "s04",
+      "scene_id": "sc2",
+      "order": 4,
+      "origin": "generated",
+      "status": "ok",
+      "planned_s": 4,
+      "attempt": 1,
+      "file": "shots/s04.mov",
+      "sha256": "0fdae84b85428b83e6c64dc6c453866b3a7607f1675edc47925e6781362bdbcb",
+      "audio_content": "ambience",
+      "key": "ending",
+      "criticality": "should",
+      "fallback": "hold",
+      "generation": {
+        "provider": "fal",
+        "model": "fal-ai/example-video-model",
+        "seed": 4150,
+        "prompt": "The boat drifts out of the harbour mouth into low mist, wide and still.",
+        "reference_ids": [
+          "harbour-plate"
+        ],
+        "request_id": "req-0008",
+        "ledger_tool_use_id": "toolu_example_08"
+      }
+    }
+  ],
+  "stems": [
+    {
+      "stem_id": "narration_s01",
+      "kind": "voice",
+      "status": "ok",
+      "file": "audio/narration_s01.wav",
+      "sha256": "843a6b026e44d07c7bb60ff071510b914f7bfc1f77b34a98c2371c6f6de042a1",
+      "shot_id": "s01",
+      "offset_s": 0.4,
+      "duration_s": 3.2,
+      "gain_db": 0,
+      "duck_priority": 2,
+      "voice": {
+        "speaker_id": "narrator",
+        "text": "The harbour wakes before the town does.",
+        "language": "en",
+        "voice_id": "narrator-warm",
+        "model": "example-tts",
+        "alignment_file": "audio/narration_s01.alignment.json"
+      }
+    },
+    {
+      "stem_id": "cue_bed",
+      "kind": "music",
+      "status": "ok",
+      "file": "audio/cue_bed.wav",
+      "sha256": "c5052532c2206140dfdc3b0d756cce0831ac00fd978f2bfd150858e7ee217a8c",
+      "offset_s": 0,
+      "duration_s": 16,
+      "gain_db": -14,
+      "duck_priority": 1
+    }
+  ],
+  "cues": [
+    {
+      "cue_id": "title",
+      "kind": "title",
+      "text": "HARBOUR MORNING",
+      "start_s": 0,
+      "end_s": 1.5,
+      "timing_source": "manual"
+    },
+    {
+      "cue_id": "line_s01",
+      "kind": "caption",
+      "text": "The harbour wakes before the town does.",
+      "shot_id": "s01",
+      "stem_id": "narration_s01",
+      "start_s": 0.4,
+      "end_s": 3.6,
+      "timing_source": "alignment",
+      "speaker_id": "narrator"
+    }
+  ]
+}

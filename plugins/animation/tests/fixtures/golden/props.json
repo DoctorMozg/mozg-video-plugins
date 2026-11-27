@@ -1,0 +1,273 @@
+{
+  "stage_version": 1,
+  "size": [
+    320,
+    180
+  ],
+  "fps": 24,
+  "duration_s": 2,
+  "look": "miniature",
+  "background": "#f4efe6",
+  "camera": {
+    "intent": "medium",
+    "fov_y": 38,
+    "position": [
+      0,
+      1.6,
+      6
+    ],
+    "target": "table",
+    "keys": [
+      {
+        "t": 2,
+        "position": [
+          1,
+          1.4,
+          5
+        ]
+      }
+    ]
+  },
+  "lights": [
+    {
+      "id": "key",
+      "kind": "sun",
+      "azimuth": 35,
+      "elevation": 40,
+      "intensity": 3
+    }
+  ],
+  "objects": [
+    {
+      "id": "table",
+      "kind": "box",
+      "size": [
+        1.6,
+        0.75,
+        0.9
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "keys": [
+        {
+          "t": 1,
+          "at": [
+            0.5,
+            -0.2
+          ]
+        },
+        {
+          "t": 2,
+          "at": [
+            0.5,
+            0
+          ],
+          "ease": "cubic-out"
+        }
+      ]
+    },
+    {
+      "id": "tray",
+      "kind": "box",
+      "size": [
+        0.5,
+        0.04,
+        0.35
+      ],
+      "on": "table",
+      "offset": [
+        -0.3,
+        0.1
+      ],
+      "keys": [
+        {
+          "t": 1.5,
+          "offset": [
+            0.3,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cup",
+      "kind": "cylinder",
+      "size": [
+        0.08,
+        0.1,
+        0.08
+      ],
+      "on": "tray",
+      "offset": [
+        0.05,
+        0
+      ],
+      "faces": 30,
+      "keys": [
+        {
+          "t": 1,
+          "faces": 90,
+          "scale": 1.5
+        }
+      ]
+    },
+    {
+      "id": "chair",
+      "kind": "box",
+      "size": [
+        0.45,
+        0.9,
+        0.45
+      ],
+      "against": "table",
+      "side": "front",
+      "offset": [
+        0.2,
+        0.1
+      ],
+      "keys": [
+        {
+          "t": 0.8,
+          "offset": [
+            -0.2,
+            0.3
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "id": "crate",
+      "kind": "box",
+      "size": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "against": "table",
+      "side": "left",
+      "faces": 25
+    },
+    {
+      "id": "lamp",
+      "kind": "cylinder",
+      "size": [
+        0.1,
+        0.4,
+        0.1
+      ],
+      "on": "chair",
+      "lift": 0.02,
+      "keys": [
+        {
+          "t": 0.5,
+          "lift": 0.1
+        },
+        {
+          "t": 1.0,
+          "lift": 0.02,
+          "ease": "back-out"
+        }
+      ]
+    },
+    {
+      "id": "shelf",
+      "kind": "box",
+      "size": [
+        0.6,
+        1.2,
+        0.3
+      ],
+      "against": "table",
+      "side": "back",
+      "offset": [
+        0,
+        0.4
+      ]
+    },
+    {
+      "id": "book",
+      "kind": "box",
+      "size": [
+        0.2,
+        0.05,
+        0.15
+      ],
+      "against": "table",
+      "side": "right",
+      "pitch": 20,
+      "roll": -10,
+      "pivot": [
+        0.5,
+        0,
+        0
+      ],
+      "keys": [
+        {
+          "t": 1,
+          "pitch": 60,
+          "roll": 0
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "kind": "sphere",
+      "size": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "at": [
+        -1.5,
+        1
+      ],
+      "scale": 0.5,
+      "opacity": 0,
+      "keys": [
+        {
+          "t": 0.5,
+          "opacity": 1,
+          "scale": 1
+        },
+        {
+          "t": 1.5,
+          "at": [
+            -1,
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marker",
+      "kind": "box",
+      "size": [
+        0.1,
+        0.3,
+        0.1
+      ],
+      "at": [
+        1.5,
+        1
+      ],
+      "faces": "camera"
+    },
+    {
+      "id": "pointer",
+      "kind": "box",
+      "size": [
+        0.05,
+        0.2,
+        0.3
+      ],
+      "at": [
+        -1,
+        -1
+      ],
+      "faces": "table"
+    }
+  ]
+}

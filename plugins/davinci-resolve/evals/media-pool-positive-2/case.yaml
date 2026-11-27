@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: media-pool-positive-2
+description: "The 'no sound after import' symptom."
+tags: [resolve-media-pool, positive]
+runs: 3
+execution:
+  prompt: >-
+    I imported my generated clips into DaVinci and they have no sound, although the
+    files play fine in a normal player. Why?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-media-pool"'

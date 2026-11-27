@@ -1,0 +1,528 @@
+{
+  "contract_version": "0.19.0",
+  "plan_id": "night-market-plan",
+  "project": "night-market",
+  "film_folder": "../../..",
+  "series": {
+    "series_id": "night-markets",
+    "bible": "../../../../../series/bible.json"
+  },
+  "defaults": {
+    "resolution": "720p",
+    "aspect_ratio": "9:16",
+    "generate_audio": true
+  },
+  "requests": [
+    {
+      "id": "market-plate",
+      "kind": "image",
+      "endpoint": "fal-ai/nano-banana-2",
+      "input": {
+        "prompt": "Narrow night market alley, strings of lanterns, wet cobbles, steam from the food stalls, no people.",
+        "aspect_ratio": "9:16",
+        "resolution": "1K"
+      },
+      "links": {
+        "asset_id": "market-plate"
+      },
+      "shows": {
+        "people": [],
+        "props": [],
+        "place": {
+          "name": "Night market alley",
+          "spec": "narrow, wet cobbles, food stalls",
+          "time_of_day": "night",
+          "lighting": "strings of paper lanterns"
+        },
+        "palette": "colour"
+      },
+      "out": "media/plates",
+      "est_usd": 0.08
+    },
+    {
+      "id": "stage-plate",
+      "kind": "image",
+      "endpoint": "fal-ai/nano-banana-pro",
+      "input": {
+        "prompt": "Small open-air stage at a night market, paper lanterns overhead, empty, warm light.",
+        "aspect_ratio": "9:16",
+        "resolution": "1K"
+      },
+      "links": {
+        "asset_id": "stage-plate"
+      },
+      "out": "media/plates",
+      "est_usd": 0.15
+    },
+    {
+      "id": "g01",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/text-to-video",
+      "input": {
+        "prompt": "A fruit vendor in a lantern-lit alley calls out to passers-by: \"Three for ten, fresh tonight!\" Handheld, shallow focus.",
+        "duration": "5"
+      },
+      "expect": {
+        "duration_s": 5,
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "has_audio": true
+      },
+      "links": {
+        "shot_id": "g01"
+      },
+      "key": "opening",
+      "joins": [
+        {
+          "id": "alley-cut",
+          "with": "g02",
+          "shot": "g01",
+          "with_shot": "g02",
+          "side": "before",
+          "kind": "cut",
+          "at_s": 5,
+          "scene": "alley",
+          "carried": [
+            "the striped apron of the fruit vendor",
+            "the oranges on the stall"
+          ],
+          "axis": "a",
+          "light": [
+            {
+              "source": "strings of paper lanterns",
+              "side": "above"
+            }
+          ]
+        }
+      ],
+      "out": "media/takes/g01",
+      "est_usd": 2.365
+    },
+    {
+      "id": "g01-fill1",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/image-to-video",
+      "input": {
+        "prompt": "The vendor bags the oranges and hands them over with a grin, handheld, shallow focus.",
+        "image_url": "@frame:g01:3.2",
+        "duration": "4",
+        "aspect_ratio": "auto"
+      },
+      "depends_on": [
+        "g01"
+      ],
+      "expect": {
+        "duration_s": 4,
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "has_audio": true,
+        "window": {
+          "in_s": 0,
+          "out_s": 1.8
+        }
+      },
+      "links": {
+        "shot_id": "g01"
+      },
+      "fills": {
+        "after": "g01",
+        "kind": "continue",
+        "seconds": 1.8
+      },
+      "out": "media/takes/g01-fill1"
+    },
+    {
+      "id": "g02",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input": {
+        "prompt": "Close on a hand weighing oranges on an old brass scale, the buyer's face caught in the polished pan, lantern bokeh behind.",
+        "image_urls": [
+          "@ref:market-plate"
+        ],
+        "duration": "4"
+      },
+      "depends_on": [
+        "market-plate"
+      ],
+      "expect": {
+        "duration_s": 4,
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "has_audio": true,
+        "window": {
+          "in_s": 0.5,
+          "out_s": 3.5
+        }
+      },
+      "links": {
+        "shot_id": "g02"
+      },
+      "shows": {
+        "people": [
+          {
+            "name": "The fruit vendor",
+            "height_cm": 172,
+            "wears": "a striped apron",
+            "face": "out_of_frame"
+          },
+          {
+            "name": "The buyer",
+            "identity": "@file:media/images/buyer-faces.png",
+            "face": "in_frame",
+            "eyes": "off_lens",
+            "seen_in": "the polished pan of the scale",
+            "placed": "behind the scale, at the counter"
+          }
+        ],
+        "extras": [
+          {
+            "count": 6,
+            "where": "along the stalls behind the counter",
+            "who": "shoppers"
+          }
+        ],
+        "props": [
+          {
+            "name": "The brass scale",
+            "size_cm": 45,
+            "size_axis": "height",
+            "placed": "on the counter"
+          },
+          {
+            "name": "The oranges",
+            "held_by": "The fruit vendor"
+          }
+        ],
+        "place": {
+          "name": "Night market alley",
+          "time_of_day": "night",
+          "view": {
+            "side": "a",
+            "size": "medium",
+            "angle": "eye"
+          },
+          "blockouts": {
+            "iso": "@file:blockouts/alley/iso.png",
+            "camera": "@file:blockouts/alley/stall-front.png"
+          }
+        },
+        "light": [
+          {
+            "source": "strings of paper lanterns",
+            "side": "above"
+          }
+        ],
+        "medium": {
+          "family": "live_action"
+        }
+      },
+      "premise": [
+        "body_part_closeup",
+        "reflection"
+      ],
+      "joins": [
+        {
+          "id": "alley-cut",
+          "with": "g01",
+          "shot": "g02",
+          "with_shot": "g01",
+          "side": "after",
+          "kind": "cut",
+          "at_s": 0,
+          "scene": "alley",
+          "carried": [
+            "the striped apron of the fruit vendor",
+            "the oranges on the stall"
+          ],
+          "axis": "a",
+          "light": [
+            {
+              "source": "strings of paper lanterns",
+              "side": "above"
+            }
+          ]
+        }
+      ],
+      "insert": {
+        "over": "g01",
+        "at_s": 1,
+        "seconds": 3
+      },
+      "out": "media/takes/g02",
+      "est_usd": 1.892
+    },
+    {
+      "id": "g03",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/image-to-video",
+      "input": {
+        "prompt": "Slow push along the alley, steam drifting between the stalls.",
+        "image_url": "@ref:market-plate",
+        "duration": "4",
+        "aspect_ratio": "auto"
+      },
+      "depends_on": [
+        "market-plate"
+      ],
+      "expect": {
+        "duration_s": 4,
+        "fps": 24,
+        "has_audio": true
+      },
+      "links": {
+        "shot_id": "g03"
+      },
+      "context": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "slow push",
+        "on_frame": true,
+        "prompt_parts": [
+          "camera",
+          "action"
+        ],
+        "prompt_words": 10,
+        "prompt_literals": [
+          "Slow push along the alley, steam drifting between the stalls."
+        ]
+      },
+      "out": "media/takes/g03",
+      "est_usd": 1.892,
+      "keep_out": [
+        {
+          "what": "crowd",
+          "instead": "The alley is empty between the stalls."
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input": {
+        "prompt": "A band tunes up on the small stage, lanterns swaying, wide shot.",
+        "image_urls": [
+          "@ref:stage-plate"
+        ],
+        "duration": "5"
+      },
+      "depends_on": [
+        "stage-plate"
+      ],
+      "expect": {
+        "duration_s": 5,
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "has_audio": true
+      },
+      "links": {
+        "shot_id": "g04"
+      },
+      "joins": [
+        {
+          "id": "stage-glide",
+          "with": "g05",
+          "shot": "g04",
+          "with_shot": "g05",
+          "side": "before",
+          "kind": "continuous",
+          "at_s": 5,
+          "scene": "stage",
+          "carried": [
+            "the band tuned and ready on the small stage",
+            "the lanterns swaying"
+          ],
+          "axis": "a",
+          "light": [
+            {
+              "source": "the lanterns over the stage",
+              "side": "left"
+            }
+          ]
+        }
+      ],
+      "out": "media/takes/g04",
+      "est_usd": 2.365
+    },
+    {
+      "id": "g05",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input": {
+        "prompt": "The band starts to play, the camera glides closer to the drummer.",
+        "image_urls": [
+          "@ref:stage-plate"
+        ],
+        "video_urls": [
+          "@ref:g04"
+        ],
+        "duration": "4"
+      },
+      "depends_on": [
+        "stage-plate",
+        "g04"
+      ],
+      "expect": {
+        "duration_s": 4,
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "has_audio": true
+      },
+      "links": {
+        "shot_id": "g05"
+      },
+      "joins": [
+        {
+          "id": "stage-glide",
+          "with": "g04",
+          "shot": "g05",
+          "with_shot": "g04",
+          "side": "after",
+          "kind": "continuous",
+          "at_s": 0,
+          "scene": "stage",
+          "carried": [
+            "the band tuned and ready on the small stage",
+            "the lanterns swaying"
+          ],
+          "axis": "a",
+          "light": [
+            {
+              "source": "the lanterns over the stage",
+              "side": "left"
+            }
+          ]
+        }
+      ],
+      "out": "media/takes/g05"
+    },
+    {
+      "id": "g06",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input": {
+        "prompt": "The lanterns lift off one by one into the night sky, wide and slow.",
+        "image_urls": [
+          "@ref:stage-plate"
+        ],
+        "duration": "6"
+      },
+      "depends_on": [
+        "stage-plate"
+      ],
+      "expect": {
+        "duration_s": 6,
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "has_audio": true
+      },
+      "links": {
+        "shot_id": "g06"
+      },
+      "out": "media/takes/g06",
+      "est_usd": 2.838,
+      "keep_out": [
+        {
+          "what": "paper kite",
+          "instead": "The sky above the stage is clear."
+        }
+      ]
+    },
+    {
+      "id": "stage-announcer",
+      "kind": "speech",
+      "endpoint": "fal-ai/elevenlabs/tts/eleven-v4",
+      "input": {
+        "text": "Ladies and gentlemen, the lantern parade begins in five minutes.",
+        "voice": "Aria",
+        "language_code": "en"
+      },
+      "expect": {
+        "has_audio": true
+      },
+      "links": {
+        "narration_id": "narration_stage"
+      },
+      "out": "media/audio/voice",
+      "est_usd": 0.00512
+    },
+    {
+      "id": "crowd-bed",
+      "kind": "music",
+      "endpoint": "elevenlabs/music/v2.5",
+      "input": {
+        "prompt": "Warm night-market ambience under a playful folk tune, hand percussion, no vocals.",
+        "music_length_ms": 28000
+      },
+      "expect": {
+        "duration_s": 28,
+        "has_audio": true
+      },
+      "links": {
+        "cue_id": "cue_crowd"
+      },
+      "out": "media/audio/music",
+      "est_usd": 0.8
+    },
+    {
+      "id": "alley-bed",
+      "kind": "sound",
+      "endpoint": "fal-ai/stable-audio-25/text-to-audio",
+      "input": {
+        "prompt": "A narrow night-market alley at night: crowd murmur, sizzling stalls, footsteps on wet cobbles. No voices, no music.",
+        "seconds_total": 30
+      },
+      "expect": {
+        "duration_s": 30,
+        "has_audio": true
+      },
+      "links": {
+        "cue_id": "cue_alley"
+      },
+      "out": "media/audio/ambience"
+    },
+    {
+      "id": "cover-1",
+      "kind": "image",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "input": {
+        "prompt": "Medium close shot, eye level, the camera straight on. The subject of the first picture stands inside the central 3:4 band of the vertical frame, with open space across the top. Keep the place, the light and the look of the first picture. Draw the title Night Market in the open space at the top, spelled exactly Night Market, and no other text.",
+        "image_urls": [
+          "@frame:g02:2.50",
+          "@ref:market-plate"
+        ],
+        "aspect_ratio": "9:16",
+        "resolution": "1K",
+        "num_images": 1
+      },
+      "depends_on": [
+        "g02",
+        "market-plate"
+      ],
+      "shows": {
+        "people": [],
+        "place": {
+          "name": "Night market alley"
+        },
+        "cover": {
+          "title": "Night Market"
+        }
+      },
+      "out": "media/covers",
+      "est_usd": 0.044,
+      "prompt_source": {
+        "by": "agent",
+        "agent": "stills-writer",
+        "draft_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "attempt": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# dvr-prepare: makes media safe for Resolve before import (plan, then apply). It runs ffmpeg once
+# per file that needs it, so the time limit is the last resort; ffmpeg has its own per-file limit.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint=
+dvr_exec dvrkit.prepare_cli "${DVR_PREPARE_TIMEOUT:-14400}" "$@"
+exit $?

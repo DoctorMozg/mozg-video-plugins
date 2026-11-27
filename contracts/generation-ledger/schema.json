@@ -1,0 +1,1166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mozg-video:contract:generation-ledger",
+  "title": "generation-ledger",
+  "description": "Plan-scoped export of the fal-media ledger (falkit ledger export): one entry per submission, folded from the append-only event rows, which stay internal to fal-media. step_id, plan_id and links are filled when an entry matches a plan step by (endpoint, input_sha256), or stands for it by an adoption recorded for that plan file. Costs follow the ledger charge rules and are not invoices.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "ledger_id",
+    "created_at",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.13.0"
+    },
+    "ledger_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?(Z|[+-]([01]\\d|2[0-3]):[0-5]\\d)$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "tool_use_id",
+        "endpoint",
+        "input_sha256",
+        "state",
+        "usd_reserved",
+        "usd_charged",
+        "started_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tool_use_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "series_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+          "description": "The series whose episode the call was made for, copied from the series of its plan, so that the spend of a series can be summed over its plans. Absent for a call outside a series, and in every export before 0.6."
+        },
+        "provider": {
+          "enum": [
+            "fal",
+            "animation"
+          ],
+          "description": "What made the files: fal for a call to fal.ai, animation for a take animkit rendered on this machine at no cost. Absent means fal, as in every export before 0.13."
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "marker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cancel_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "reserved",
+            "pending",
+            "completed",
+            "fetched",
+            "verified",
+            "refused",
+            "failed",
+            "cancelled",
+            "orphaned",
+            "released"
+          ]
+        },
+        "usd_reserved": {
+          "type": "number",
+          "minimum": 0
+        },
+        "usd_charged": {
+          "type": "number",
+          "minimum": 0
+        },
+        "started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message_redacted": {
+              "type": "string"
+            },
+            "loc": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "minLength": 1,
+                "minimum": 0
+              }
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "links": {
+          "$ref": "#/$defs/links"
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narration_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The id of the narration line of the production package that this submission speaks, as the plan step it matched wrote it. dvr-manifest bind gives the file of the entry to the voice stem whose stem_id is this id."
+        },
+        "cue_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The id of the audio cue of the production package that this submission makes, as the plan step it matched wrote it. dvr-manifest bind gives the file of the entry to the music, sfx or ambience stem whose stem_id is this id."
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "probe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "duration_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "frames": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fps": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "has_audio": {
+              "type": "boolean"
+            },
+            "video_codec": {
+              "type": "string",
+              "minLength": 1
+            },
+            "audio_codec": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "description": "The verdict on this file after the agent opened it, written by falkit review and tied to the file by its sha256. pass: the file may be used. redo: the file is not to be used and a retake is expected; reason says what is wrong with it. Absent when nobody judged the file.",
+          "required": [
+            "verdict"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "verdict": {
+              "enum": [
+                "pass",
+                "redo"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "verdict": {
+                    "const": "redo"
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "then": {
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          ]
+        },
+        "qc": {
+          "type": "array",
+          "description": "The findings of the quality checks on this file, one record each, so that a later check does not raise again what was decided. A record is about these bytes: a file with other bytes has its own. Absent when nobody wrote a finding for the file. review stays the plain verdict of the agent on the file.",
+          "items": {
+            "$ref": "#/$defs/qc_record"
+          }
+        },
+        "observed": {
+          "type": "array",
+          "description": "What the take shows at the out point of each window it serves, one entry per at_s in time order, from the end-state block of its judge record: a take that serves several windows of the package (take_from) has an entry for each. Absent when nobody described the take.",
+          "items": {
+            "$ref": "#/$defs/observation"
+          }
+        },
+        "usable": {
+          "type": "array",
+          "description": "The stretches of the file that may be cut into the film. Absent when nobody set one; an empty list says that no stretch of the file is usable.",
+          "items": {
+            "$ref": "#/$defs/usable_span"
+          }
+        },
+        "impacts": {
+          "type": "array",
+          "description": "The onsets of the impacts the motion scan found in the file, in time order; an insert may lock its in point to one. Absent when the scan did not look for them; an empty list says that it found none.",
+          "items": {
+            "$ref": "#/$defs/impact"
+          }
+        },
+        "under_insert": {
+          "type": "object",
+          "description": "Set when the user or the agent passed this file because an insert plays over its fault (falkit review --covered-by): the shot of the insert and the span of this file, in seconds from its first frame, that the insert covers. A reader that lays this file in a cut lays the insert over exactly that span, or holds the file back, since the fault would play bare. Absent when the pass rests on no insert.",
+          "required": [
+            "insert",
+            "from_s",
+            "to_s"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "insert": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The shot_id of the insert request."
+            },
+            "from_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "to_s": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "cover": {
+          "type": "object",
+          "description": "Set on a file made for a cover request (falkit plan cover), so that a reader that lays the cover on a platform's file finds it. The cover a cut is to use is the file with kept true, one for each cover request. Absent on every other file, except that a call made with another input than its request planned carries it, with the box alone, when the judge placed one. A cover the judge sent back is not kept, but keeps its box and its decision.",
+          "additionalProperties": false,
+          "properties": {
+            "decision": {
+              "type": "object",
+              "description": "What the judge decided about this cover, from the record beside the file, kept or not, so that a cover sent back is never delivered without its reasons. Absent when no judge record names a decision. name is the decision (pass, fix, redraw, flag or relip); codes are the tags of the findings that acted on it, absent when there were none.",
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "codes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The words the cover was asked to carry, as the plan wrote them. Absent when it was asked for no text."
+            },
+            "subject_box": {
+              "type": "object",
+              "description": "The box the subject fills, in pixels of this file from its top left corner, as the judge placed it. A reader that crops the cover checks the crop against it; absent, the judge gave none and the crop is not checked.",
+              "required": [
+                "x",
+                "y",
+                "w",
+                "h"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "w": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "h": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "kept": {
+          "type": "boolean",
+          "description": "True on the file the user kept for its shot, the take the cut is to use, so that a reader need not work the take out again. A shot has at most one kept file; false or absent on every other file."
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "derived_from": {
+          "type": "object",
+          "required": [
+            "sha256",
+            "how"
+          ],
+          "additionalProperties": false,
+          "description": "Optional, from 0.11.0. Set on a file made on this machine from another file of the same entry rather than by fal, such as a crop of a take: the file it was made from and how. Its request is the entry's own, so a reader that binds it can trace it to the take. Absent on a file fal made.",
+          "properties": {
+            "sha256": {
+              "$ref": "#/$defs/sha256",
+              "description": "The file it was made from, one of the files of the same entry."
+            },
+            "how": {
+              "enum": [
+                "crop",
+                "trim",
+                "scale",
+                "retime"
+              ],
+              "description": "What was done to the source: a crop or a reframe of the picture, a trim of its time, a change of its size, or a change of its speed."
+            }
+          }
+        }
+      }
+    },
+    "qc_record": {
+      "type": "object",
+      "required": [
+        "code",
+        "category",
+        "severity",
+        "disposition",
+        "source",
+        "decided_by"
+      ],
+      "additionalProperties": false,
+      "description": "One QC finding and what became of it. severity: fyi is a note, issue is to be fixed or decided, blocker keeps the take from being used. disposition: open is undecided, will_fix awaits a retake or a fix, best_possible accepts the take as the best the generator gives, creative_intent accepts it as meant. decided_by names who set the disposition, none while it is open.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "picture",
+            "motion",
+            "continuity",
+            "sound",
+            "speech",
+            "technical"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "fyi",
+            "issue",
+            "blocker"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "open",
+            "will_fix",
+            "best_possible",
+            "creative_intent"
+          ]
+        },
+        "from_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "to_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "judge",
+            "agent",
+            "user",
+            "check"
+          ]
+        },
+        "decided_by": {
+          "enum": [
+            "user",
+            "agent",
+            "none"
+          ]
+        },
+        "decided_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "observation": {
+      "type": "object",
+      "description": "What one frame of a take shows of its tracked subjects and props, its light and its time of day, in words, except the position of a subject, which uses the staging words of the production package.",
+      "required": [
+        "at_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "at_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "The frame described, in seconds from the first frame of the file: the out point of a window the take serves."
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Every tracked subject the frame shows. A figure in a mirror or in glass that copies someone in view is a reflection, not a subject. An empty list says that the frame shows none.",
+          "items": {
+            "$ref": "#/$defs/observed_subject"
+          }
+        },
+        "props": {
+          "type": "array",
+          "description": "Every prop of the plan's shows.props that the frame shows.",
+          "items": {
+            "$ref": "#/$defs/observed_prop"
+          }
+        },
+        "light": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the light comes from and how it falls, such as 'low sun from the right through mist'."
+        },
+        "time_of_day": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The time of day the frame reads as, such as 'dawn'."
+        }
+      }
+    },
+    "observed_subject": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name the judge saw the subject under: a name of the plan's shows.people."
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The id of the character in the production package, when the writer knows it."
+        },
+        "wears": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the subject wears in the frame."
+        },
+        "holds": {
+          "type": "object",
+          "description": "What each hand holds; left and right are the subject's own hands, not sides of the screen. A hand left out was not seen.",
+          "additionalProperties": false,
+          "properties": {
+            "left": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What the left hand holds, or 'nothing'."
+            },
+            "right": {
+              "type": "string",
+              "minLength": 1,
+              "description": "What the right hand holds, or 'nothing'."
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "left"
+              ]
+            },
+            {
+              "required": [
+                "right"
+              ]
+            }
+          ]
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The state the subject is in, such as 'seated, wet to the knees'."
+        },
+        "position": {
+          "type": "object",
+          "description": "Where the subject is in the frame, in the words of shots[].staging.subjects of the production package, so that the two compare word for word.",
+          "required": [
+            "screen"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "screen": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
+            "facing": {
+              "enum": [
+                "left",
+                "right",
+                "camera",
+                "away"
+              ],
+              "description": "Left and right are on the screen, not the subject's own sides."
+            }
+          }
+        }
+      }
+    },
+    "observed_prop": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name the judge saw the prop under: a name of the plan's shows.props."
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The state the prop is in, such as 'coiled' or 'cracked across the bow'."
+        },
+        "where": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the prop is, or who holds it."
+        }
+      }
+    },
+    "window_metric": {
+      "type": "object",
+      "description": "Where a take is padded or drifts, measured from its frames, and the window that is clean of its padding. Drift is recorded but does not cut the window. A key that is absent says the measure found nothing there. The limits it ran on were read on 72 takes of 6 films (2026-11-19): a held head in 29 percent and an idle tail in 28 percent; 6 of 6 tails and 3 of 6 heads checked by eye were right, the other 3 heads held a small movement under the whole-frame limit. The drift read is UNTESTED.",
+      "additionalProperties": false,
+      "properties": {
+        "held_head_until_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "The first second the picture moved against the first frame: before it the take only holds its first frame."
+        },
+        "idle_tail_from_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "The second the picture stopped moving for good: from it to the end the take holds its last frame."
+        },
+        "drift_from_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "On a shot planned locked, the first second the picture had left the first frame for good, such as a camera that pulls back or a subject that moves across a still frame; the measure cannot tell the two apart, so it does not end the window."
+        },
+        "window": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from_s",
+            "to_s"
+          ],
+          "description": "The window proposed: inside the clean stretch nearest the plan's expect.window, as long as the plan's window where the stretch allows. Absent when no clean stretch is left.",
+          "properties": {
+            "from_s": {
+              "$ref": "#/$defs/seconds"
+            },
+            "to_s": {
+              "$ref": "#/$defs/seconds"
+            }
+          }
+        }
+      }
+    },
+    "usable_span": {
+      "type": "object",
+      "description": "A stretch of the file that may be cut into the film, in seconds from its first frame, to_s after from_s.",
+      "required": [
+        "from_s",
+        "to_s",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "to_s": {
+          "$ref": "#/$defs/seconds"
+        },
+        "source": {
+          "enum": [
+            "scan",
+            "judge",
+            "measure",
+            "kept",
+            "agent",
+            "user"
+          ],
+          "description": "Who set the span: scan from the events of the motion scan, judge from the from_s and to_s of the judge's findings, measure from the window that falkit measure window found clean of a held head and an idle tail, kept from the whole take the user kept without naming a stretch (falkit review --no-trim), agent from the stretch the agent named on its own pass (falkit review --by agent --use), user from the stretch the user chose. A reader lays a user span at its own length and fits the planned length inside any other."
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "description": "The onset of a local break, such as a hit, a knock or a crack: the first frame the scan saw it in.",
+      "required": [
+        "at_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "at_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "In seconds from the first frame of the file."
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "What falkit measured in the file, tied to it by its sha256 and copied from the metrics file beside it. Display only: no reader decides anything from these values, and their bands are UNTESTED. A measure that was not run is absent; one that ran and could not tell says readable false, which is no fail.",
+      "additionalProperties": false,
+      "properties": {
+        "faces": {
+          "type": "array",
+          "description": "One item for each face the scan followed through the file, in the order of the request's shows.people, then the faces that match nobody. Absent when no face was scanned; an empty list says that the scan found none.",
+          "items": {
+            "$ref": "#/$defs/face_metric"
+          }
+        },
+        "audio_follow": {
+          "$ref": "#/$defs/audio_follow"
+        },
+        "lip_offset": {
+          "$ref": "#/$defs/lip_offset"
+        },
+        "speaker": {
+          "type": "array",
+          "description": "One item for each person the request's shows.people says speaks, in that order: how close the voice in the file is to the person's voice line. Absent when the measure was not run.",
+          "items": {
+            "$ref": "#/$defs/speaker_metric"
+          }
+        },
+        "prefilter": {
+          "$ref": "#/$defs/prefilter"
+        },
+        "window": {
+          "$ref": "#/$defs/window_metric"
+        },
+        "speech": {
+          "$ref": "#/$defs/speech_metric"
+        },
+        "method": {
+          "type": "array",
+          "description": "The models and tools the measures ran on, each with its version, so that values of two versions are not compared unawares. A model fetched from a hub gives the revision of its repository as its version.",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/metric_model"
+          }
+        }
+      }
+    },
+    "face_metric": {
+      "type": "object",
+      "description": "One face through the file. A face with no person matches nobody the request shows: it is an extra face.",
+      "required": [
+        "readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the person of the request's shows.people the face is scored as."
+        },
+        "readable": {
+          "type": "boolean",
+          "description": "False when the face could not be scored: too small, turned away, blurred, or never found."
+        },
+        "similarity": {
+          "type": "object",
+          "description": "The cosine similarity of the face's samples to every face in the person's references and accepted takes.",
+          "required": [
+            "median",
+            "min"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "median": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "min": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "skin": {
+          "type": "object",
+          "description": "The skin of the face box in CIELAB: its median a* and b* through the file, how far it drifted in the file, and how far it lies from the face sheet.",
+          "required": [
+            "a",
+            "b"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "drift": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The largest a*/b* distance of a sample from the skin of the file's own first faces; absent on a still."
+            },
+            "sheet_drift": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The a*/b* distance of the file's skin from the skin of the person's face-sheet crops; absent when no crop was compared."
+            }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "description": "reflection: the face copies one in view, so it is the person seen in a mirror or glass and stays off the drift curve. copy_paste: the face is too close to one reference pose to be a new picture of the person.",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "reflection",
+              "copy_paste"
+            ]
+          }
+        }
+      }
+    },
+    "audio_follow": {
+      "type": "object",
+      "description": "How closely the file's sound follows the vocal or the voice line the request gave it: the peak of their envelope correlation over a lag search of one second either way.",
+      "required": [
+        "readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "readable": {
+          "type": "boolean",
+          "description": "False when the peak is under the floor of a reading."
+        },
+        "peak": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "lag_s": {
+          "type": "number",
+          "description": "The lag at the peak, in seconds; positive when the file's sound comes late."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "readable": {
+                "const": true
+              }
+            },
+            "required": [
+              "readable"
+            ]
+          },
+          "then": {
+            "required": [
+              "peak",
+              "lag_s"
+            ]
+          }
+        }
+      ]
+    },
+    "lip_offset": {
+      "type": "object",
+      "description": "How far the speech is from the mouth that says it: the peak of the correlation of the mouth's opening with the speech envelope.",
+      "required": [
+        "readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "readable": {
+          "type": "boolean",
+          "description": "False when the peak is under the floor of a reading, or no mouth could be named; see follows for a mouth that does not follow the speech."
+        },
+        "ms": {
+          "type": "number",
+          "description": "The offset at the peak, in milliseconds; positive when the sound comes first."
+        },
+        "peak": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "person": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Whose mouth was read: the person shows.people says speaks, else the only face."
+        },
+        "follows": {
+          "const": false,
+          "description": "Optional, from 0.12.0. False when the mouth was read over at least 3 s of speech and seen in most frames, yet moved with the speech at no offset within 300 ms either way: the peak lies under the not-following floor of fal-media's data/lip_sync.json (UNTESTED). Only on a reading that is not readable and keeps its peak; absent otherwise."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "readable": {
+                "const": true
+              }
+            },
+            "required": [
+              "readable"
+            ]
+          },
+          "then": {
+            "required": [
+              "ms",
+              "peak",
+              "person"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "follows"
+            ]
+          },
+          "then": {
+            "required": [
+              "peak"
+            ],
+            "properties": {
+              "readable": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "speaker_metric": {
+      "type": "object",
+      "description": "One speaking person through the file: the cosine similarity of the speaker embedding of their speech to that of their voice line. It cannot tell when two people speak in the file, when there is too little speech, or when the person has no voice line.",
+      "required": [
+        "person",
+        "readable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the person of the request's shows.people."
+        },
+        "readable": {
+          "type": "boolean",
+          "description": "False when the measure could not tell."
+        },
+        "similarity": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "speech_s": {
+          "$ref": "#/$defs/seconds",
+          "description": "The seconds of speech the measure read in the file."
+        },
+        "reference": {
+          "$ref": "#/$defs/sha256",
+          "description": "The voice-line file the speech was compared with, by its sha256."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "readable": {
+                "const": true
+              }
+            },
+            "required": [
+              "readable"
+            ]
+          },
+          "then": {
+            "required": [
+              "similarity",
+              "speech_s",
+              "reference"
+            ]
+          }
+        }
+      ]
+    },
+    "prefilter": {
+      "type": "object",
+      "description": "The cheap picture measures taken before the judge looks.",
+      "required": [
+        "exposure",
+        "blur",
+        "hash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "exposure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The mean luma of the sampled frames, from 0 for black to 1 for white."
+        },
+        "blur": {
+          "type": "number",
+          "minimum": 0,
+          "description": "How blurred the sampled frames are; 0 is sharp."
+        },
+        "warm_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The share of warm pixels in the sampled frames; display only."
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "The 64-bit difference hash of the grey picture, in hex."
+        },
+        "duplicate_of": {
+          "$ref": "#/$defs/sha256",
+          "description": "The take of another shot whose hash is so near to this one's that the file may repeat it."
+        }
+      }
+    },
+    "metric_model": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "speech_metric": {
+      "type": "object",
+      "description": "Talk in the file's own sound, read by YAMNet in windows of about a second. `planned` says why the request plans speech, and is absent where it plans none; `windows` lists the windows whose top sound class is speech at or over the measure's floor, which is UNTESTED. An empty list says no speech was heard.",
+      "required": [
+        "readable",
+        "windows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "readable": {
+          "type": "boolean",
+          "description": "False when the file has no sound to read."
+        },
+        "planned": {
+          "type": "string",
+          "minLength": 1
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from_s",
+              "to_s",
+              "class",
+              "score"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "from_s": {
+                "$ref": "#/$defs/seconds"
+              },
+              "to_s": {
+                "$ref": "#/$defs/seconds"
+              },
+              "class": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The AudioSet class of talk that scored highest, such as Speech or Babbling."
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

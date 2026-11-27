@@ -1,0 +1,529 @@
+{
+  "contract_version": "0.12.0",
+  "section": "fal",
+  "written_at": "2026-10-18T17:05:00Z",
+  "writer": "falkit 0.5.0",
+  "needs": [
+    {
+      "level": "warning",
+      "text": "s03-redraw1 t1 was flagged by the physical judge: freeze: the same picture over frames 61 to 78 (2.50 s to 3.21 s), held for 0.75 s.",
+      "shot": "s03"
+    }
+  ],
+  "qc": [
+    {
+      "shot": "s03",
+      "code": "morphing",
+      "severity": "blocker",
+      "disposition": "will_fix",
+      "source": "judge",
+      "decided_by": "agent",
+      "note": "The boat turns from white to red at 2.10 s; drawn again as s03-redraw1."
+    },
+    {
+      "shot": "s03",
+      "code": "freeze",
+      "severity": "issue",
+      "disposition": "open",
+      "source": "judge",
+      "decided_by": "none",
+      "note": "The same picture is held from 2.50 s to 3.21 s in the redraw."
+    },
+    {
+      "shot": "s03",
+      "code": "framing",
+      "severity": "fyi",
+      "disposition": "creative_intent",
+      "source": "judge",
+      "decided_by": "user",
+      "note": "The last frame is wider than the medium shot asked for; kept as it is."
+    }
+  ],
+  "plan": {
+    "plan_id": "harbour-morning",
+    "file": "../drama/export/r1/plan.json",
+    "estimate_usd": 3.6,
+    "spent_usd": 3.17
+  },
+  "attempts": [
+    {
+      "step": "harbour-plate",
+      "n": 1,
+      "kind": "image",
+      "state": "verified",
+      "chosen": false,
+      "asset": "harbour-plate",
+      "usd": 0.15,
+      "file": "../media/plates/harbour-plate-t1.png",
+      "judge": {
+        "decision": "fix",
+        "why": "a still with a critical or major fault and a fix to spend",
+        "failed": [
+          {
+            "question": "Does everything rest on, hang from or lean on something that can hold it?",
+            "severity": "critical",
+            "evidence": "the mooring post at the right edge stands on nothing: the planks end at the second post."
+          }
+        ],
+        "minor": [
+          {
+            "question": "Do shadows and reflections fall the way the light does?",
+            "severity": "minor",
+            "evidence": "the boat's reflection is a little short for the low sun."
+          }
+        ]
+      },
+      "endpoint": "fal-ai/nano-banana-pro",
+      "at": "2026-10-18T16:31:00Z"
+    },
+    {
+      "step": "fisherman-ref",
+      "n": 1,
+      "kind": "image",
+      "state": "verified",
+      "chosen": true,
+      "asset": "fisherman-ref",
+      "usd": 0.15,
+      "file": "../media/plates/fisherman-ref-t1.png",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "at": "2026-10-18T16:33:00Z"
+    },
+    {
+      "step": "narration_s01",
+      "n": 1,
+      "kind": "speech",
+      "state": "fetched",
+      "chosen": true,
+      "usd": 0.03,
+      "file": "../media/audio/voice/narration_s01-t1.mp3",
+      "endpoint": "fal-ai/elevenlabs/tts/eleven-v3",
+      "at": "2026-10-18T16:34:00Z"
+    },
+    {
+      "step": "harbour-plate-fix1",
+      "n": 1,
+      "kind": "image",
+      "state": "verified",
+      "chosen": true,
+      "asset": "harbour-plate",
+      "usd": 0.15,
+      "file": "../media/plates/harbour-plate-fix1-t1.png",
+      "repairs": {
+        "step": "harbour-plate",
+        "file": "../media/plates/harbour-plate-t1.png"
+      },
+      "judge": {
+        "decision": "pass",
+        "why": "no critical or major question failed"
+      },
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "at": "2026-10-18T16:36:00Z"
+    },
+    {
+      "step": "s01",
+      "n": 1,
+      "kind": "video",
+      "state": "verified",
+      "chosen": true,
+      "pick": {
+        "over": [
+          2
+        ],
+        "both_orders": true,
+        "applied": true,
+        "why": "the mist clears across the harbour mouth; in t2 it hangs still"
+      },
+      "shot": "s01",
+      "usd": 0.48,
+      "file": "../media/takes/s01/s01-t1.mp4",
+      "last_frame": "../media/takes/s01/s01-t1.last.png",
+      "verdict": {
+        "ok": true,
+        "text": "4.0 s, 720p, the mist clears as asked."
+      },
+      "judge": {
+        "decision": "pass",
+        "why": "no critical or major question failed",
+        "not_judged": "motion physics (weight, speed) and lip-sync are not judged: only the frames are seen, so a pass says nothing about them; a touch before its effect is asked only where the plan or the prompt names a hit, push, throw or break"
+      },
+      "metrics": {
+        "faces": [],
+        "prefilter": {
+          "exposure": 0.5,
+          "blur": 2.1,
+          "hash": "f0e1c3c7870f1e7c"
+        },
+        "method": [
+          {
+            "name": "ffmpeg",
+            "version": "7.1"
+          }
+        ]
+      },
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "at": "2026-10-18T16:40:00Z"
+    },
+    {
+      "step": "s02",
+      "n": 1,
+      "kind": "video",
+      "state": "refused",
+      "chosen": false,
+      "shot": "s02",
+      "usd": 0,
+      "reason": "The input was flagged by the content checker.",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "at": "2026-10-18T16:41:00Z"
+    },
+    {
+      "step": "s02",
+      "n": 2,
+      "kind": "video",
+      "state": "verified",
+      "chosen": true,
+      "shot": "s02",
+      "usd": 0.48,
+      "file": "../media/takes/s02/s02-t2.mp4",
+      "verdict": {
+        "ok": true,
+        "text": "4.0 s, 720p, the face holds to the reference."
+      },
+      "judge": {
+        "decision": "relip",
+        "why": "the picture passed its questions, and the lips trail the speech by 240 ms, past the 185 ms the band allows",
+        "not_judged": "motion physics (weight, speed) and lip-sync are not judged: only the frames are seen, so a pass says nothing about them; a touch before its effect is asked only where the plan or the prompt names a hit, push, throw or break"
+      },
+      "metrics": {
+        "faces": [
+          {
+            "person": "The fisherman",
+            "readable": true,
+            "similarity": {
+              "median": 0.74,
+              "min": 0.66
+            },
+            "skin": {
+              "a": 15.2,
+              "b": 18.7,
+              "drift": 2.3
+            }
+          }
+        ],
+        "audio_follow": {
+          "readable": true,
+          "peak": 0.81,
+          "lag_s": 0.02
+        },
+        "lip_offset": {
+          "readable": true,
+          "ms": -240,
+          "peak": 0.58,
+          "person": "The fisherman"
+        },
+        "speaker": [
+          {
+            "person": "The fisherman",
+            "readable": true,
+            "similarity": 0.83,
+            "speech_s": 3.4,
+            "reference": "00c43399d65b0b6b41ff6fc2e9d63cf6d0aea63921ff271ef747ee0a33327aa7"
+          }
+        ],
+        "prefilter": {
+          "exposure": 0.44,
+          "blur": 2.6,
+          "hash": "c3e1f4d0b6a29871"
+        },
+        "method": [
+          {
+            "name": "yunet",
+            "version": "2023mar"
+          },
+          {
+            "name": "auraface",
+            "version": "1.0"
+          },
+          {
+            "name": "mediapipe-face-landmarker",
+            "version": "0.10.21"
+          },
+          {
+            "name": "ffmpeg",
+            "version": "7.1"
+          },
+          {
+            "name": "speechbrain/spkrec-ecapa-voxceleb",
+            "version": "0f99f2d0"
+          }
+        ]
+      },
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "at": "2026-10-18T16:52:00Z"
+    },
+    {
+      "step": "s03",
+      "n": 1,
+      "kind": "video",
+      "state": "verified",
+      "chosen": false,
+      "shot": "s03",
+      "usd": 0.48,
+      "file": "../media/takes/s03/s03-t1.mp4",
+      "judge": {
+        "decision": "redraw",
+        "why": "a take with a critical fault, so it is drawn again from its amended prompt (redraw 1 of 2)",
+        "failed": [
+          {
+            "question": "Do the people, the props and the place keep their shape, size and identity from the first cell to the last?",
+            "severity": "critical",
+            "evidence": "the boat is white until 2.10 s, turns red by 2.40 s and stays red to the end.",
+            "from_s": 2.1,
+            "to_s": 2.4
+          }
+        ],
+        "minor": [
+          {
+            "question": "Does the framing match the size and the angle that the prompt asks for?",
+            "severity": "minor",
+            "evidence": "the last frame is a little wider than the medium shot the prompt asks for.",
+            "from_s": 3.2
+          }
+        ],
+        "not_judged": "motion physics (weight, speed) and lip-sync are not judged: only the frames are seen, so a pass says nothing about them; a touch before its effect is asked only where the plan or the prompt names a hit, push, throw or break"
+      },
+      "metrics": {
+        "faces": [
+          {
+            "person": "The fisherman",
+            "readable": true,
+            "similarity": {
+              "median": 0.38,
+              "min": 0.12
+            },
+            "skin": {
+              "a": 21.6,
+              "b": 24.3,
+              "drift": 9.7
+            }
+          },
+          {
+            "readable": true,
+            "skin": {
+              "a": 12.4,
+              "b": 15.1,
+              "drift": 1.8
+            }
+          }
+        ],
+        "lip_offset": {
+          "readable": false,
+          "peak": 0.09,
+          "person": "The fisherman",
+          "follows": false
+        },
+        "prefilter": {
+          "exposure": 0.38,
+          "blur": 4.1,
+          "hash": "c3e1f0d8b4a29c71"
+        },
+        "method": [
+          {
+            "name": "yunet",
+            "version": "2023mar"
+          },
+          {
+            "name": "auraface",
+            "version": "1.0"
+          },
+          {
+            "name": "ffmpeg",
+            "version": "7.1"
+          }
+        ]
+      },
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "at": "2026-10-18T16:44:00Z"
+    },
+    {
+      "step": "s03-redraw1",
+      "n": 1,
+      "kind": "video",
+      "state": "verified",
+      "chosen": true,
+      "shot": "s03",
+      "usd": 0.48,
+      "file": "../media/takes/s03/s03-redraw1-t1.mp4",
+      "last_frame": "../media/takes/s03/s03-redraw1-t1.last.png",
+      "redraws": {
+        "step": "s03",
+        "file": "../media/takes/s03/s03-t1.mp4"
+      },
+      "judge": {
+        "decision": "flag",
+        "why": "a take is drawn again only for a critical fault, and this one has none",
+        "failed": [
+          {
+            "question": "freeze: the same picture over frames 61 to 78 (2.50 s to 3.21 s), held for 0.75 s",
+            "severity": "major",
+            "evidence": "freeze: the same picture over frames 61 to 78 (2.50 s to 3.21 s), held for 0.75 s",
+            "from_s": 2.5,
+            "to_s": 3.21
+          }
+        ],
+        "not_judged": "motion physics (weight, speed) and lip-sync are not judged: only the frames are seen, so a pass says nothing about them; a touch before its effect is asked only where the plan or the prompt names a hit, push, throw or break"
+      },
+      "metrics": {
+        "faces": [
+          {
+            "person": "The fisherman",
+            "readable": true,
+            "similarity": {
+              "median": 0.93,
+              "min": 0.9
+            },
+            "skin": {
+              "a": 14.8,
+              "b": 18.1,
+              "drift": 1.2
+            },
+            "flags": [
+              "copy_paste"
+            ]
+          },
+          {
+            "person": "The fisherman",
+            "readable": true,
+            "similarity": {
+              "median": 0.62,
+              "min": 0.55
+            },
+            "flags": [
+              "reflection"
+            ]
+          },
+          {
+            "person": "The fisherman",
+            "readable": false
+          }
+        ],
+        "prefilter": {
+          "exposure": 0.41,
+          "blur": 3.2,
+          "hash": "9b3c70e1f2d48a06"
+        },
+        "method": [
+          {
+            "name": "yunet",
+            "version": "2023mar"
+          },
+          {
+            "name": "auraface",
+            "version": "1.0"
+          },
+          {
+            "name": "ffmpeg",
+            "version": "7.1"
+          }
+        ]
+      },
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "at": "2026-10-18T17:01:00Z",
+      "prompt": {
+        "by": "agent",
+        "agent": "takes-writer"
+      }
+    },
+    {
+      "step": "s04",
+      "n": 1,
+      "kind": "video",
+      "state": "failed",
+      "chosen": false,
+      "shot": "s04",
+      "usd": 0,
+      "reason": "Timed out after 600 s in the queue.",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "at": "2026-10-18T16:46:00Z"
+    },
+    {
+      "step": "s01",
+      "n": 2,
+      "kind": "video",
+      "state": "verified",
+      "chosen": false,
+      "shot": "s01",
+      "usd": 0.48,
+      "file": "../media/takes/s01/s01-t2.mp4",
+      "verdict": {
+        "ok": true,
+        "text": "4.0 s, 720p, the mist holds over the water."
+      },
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "at": "2026-10-18T16:44:00Z"
+    }
+  ],
+  "pairs": [
+    {
+      "join": "s01-s02",
+      "kind": "cut",
+      "earlier": {
+        "step": "s01",
+        "shot": "s01",
+        "file": "../media/takes/s01/s01-t1.mp4",
+        "at_s": 3.96
+      },
+      "later": {
+        "step": "s02",
+        "shot": "s02",
+        "file": "../media/takes/s02/s02-t2.mp4",
+        "at_s": 0
+      },
+      "questions": [
+        {
+          "question": "Name the people and the props each frame shows, then: do their counts agree across the cut?",
+          "severity": "critical",
+          "answer": "pass",
+          "evidence": "the earlier frame shows nobody; the later shows the fisherman alone, who comes in with the cut."
+        },
+        {
+          "question": "Name the side the light falls from and the time of day in each frame, then: do they agree across the cut?",
+          "severity": "major",
+          "answer": "fail",
+          "evidence": "both are lit by a low sun from the right, but the earlier ends with the sun above the mist on gold water and the later opens in grey mist before sunrise."
+        },
+        {
+          "question": "Name the place and its background in each frame, then: are they the same place?",
+          "severity": "major",
+          "answer": "pass",
+          "evidence": "both show the stone harbour with the wooden pier and the moored boats."
+        }
+      ],
+      "decision": "flag",
+      "why": "a major fault on a cut, and the redraw of s02 was refused, so the person decides",
+      "faulted": "later"
+    }
+  ],
+  "drift": [
+    {
+      "person": "The fisherman",
+      "points": [
+        {
+          "step": "s02",
+          "n": 2,
+          "similarity": 0.74
+        },
+        {
+          "step": "s03",
+          "n": 1,
+          "similarity": 0.38,
+          "outlier": true
+        },
+        {
+          "step": "s03-redraw1",
+          "n": 1,
+          "similarity": 0.93
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: listing-positive-2
+description: "The text of a vertical cut for three feeds, in the language of the film."
+tags: [publish-listing, positive]
+runs: 3
+execution:
+  prompt: >-
+    I have the vertical cut of my Russian-language short ready. I need the text for the
+    Instagram Reel, the one for TikTok and the title and text for the YouTube Short, each
+    written in Russian.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?publish-listing"'

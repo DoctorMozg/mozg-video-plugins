@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: colour-negative-2
+description: "Near-miss: the same HLG to SDR job, but outside Resolve."
+tags: [resolve-colour, negative]
+runs: 3
+execution:
+  prompt: >-
+    Convert this HLG phone video to SDR Rec.709 with ffmpeg so the colours look right on
+    a normal screen.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-colour"'
+    min: 0
+    max: 0
+    arm: both

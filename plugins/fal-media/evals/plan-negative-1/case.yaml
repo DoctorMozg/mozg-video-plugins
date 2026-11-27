@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: plan-negative-1
+description: "Near-miss: generating a checked and approved plan belongs to fal-run."
+tags: [fal-plan, negative]
+runs: 3
+execution:
+  prompt: >-
+    My plan.json passed its check and I approved the price. Start generating it on fal
+    now, plates first.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-plan"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-run"'

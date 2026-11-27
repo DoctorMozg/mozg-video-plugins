@@ -1,0 +1,554 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queue OpenAPI for fal-ai/qwen-3-tts/voice-design/1.7b",
+    "version": "1.0.0",
+    "description": "The OpenAPI schema for the fal-ai/qwen-3-tts/voice-design/1.7b queue.",
+    "x-fal-metadata": {
+      "endpointId": "fal-ai/qwen-3-tts/voice-design/1.7b",
+      "category": "text-to-speech",
+      "thumbnailUrl": "https://v3b.fal.media/files/b/0a8bf564/hAR_lGabCTI37uWDVwiAp_64495f3b4ba447e7912cfd327b2cd0f1.jpg",
+      "playgroundUrl": "https://fal.ai/models/fal-ai/qwen-3-tts/voice-design/1.7b",
+      "documentationUrl": "https://fal.ai/models/fal-ai/qwen-3-tts/voice-design/1.7b/api",
+      "about": "Design Voice 17B"
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Fal Key"
+      }
+    },
+    "schemas": {
+      "QueueStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The request id."
+          },
+          "response_url": {
+            "type": "string",
+            "description": "The response url."
+          },
+          "status_url": {
+            "type": "string",
+            "description": "The status url."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "The cancel url."
+          },
+          "logs": {
+            "type": "object",
+            "description": "The logs.",
+            "additionalProperties": true
+          },
+          "metrics": {
+            "type": "object",
+            "description": "The metrics.",
+            "additionalProperties": true
+          },
+          "queue_position": {
+            "type": "integer",
+            "description": "The queue position."
+          }
+        },
+        "required": [
+          "status",
+          "request_id"
+        ]
+      },
+      "Qwen3TtsVoiceDesign17bInput": {
+        "required": [
+          "text",
+          "prompt"
+        ],
+        "properties": {
+          "top_k": {
+            "default": 50,
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top K",
+            "description": "Top-k sampling parameter."
+          },
+          "top_p": {
+            "default": 1,
+            "anyOf": [
+              {
+                "minimum": 0,
+                "maximum": 1,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top P",
+            "description": "Top-p sampling parameter."
+          },
+          "subtalker_top_k": {
+            "default": 50,
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtalker Top K",
+            "description": "Top-k for sub-talker sampling."
+          },
+          "subtalker_top_p": {
+            "default": 1,
+            "anyOf": [
+              {
+                "minimum": 0,
+                "maximum": 1,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtalker Top P",
+            "description": "Top-p for sub-talker sampling."
+          },
+          "temperature": {
+            "default": 0.9,
+            "anyOf": [
+              {
+                "maximum": 1,
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature",
+            "description": "Sampling temperature; higher => more random."
+          },
+          "language": {
+            "default": "Auto",
+            "enum": [
+              "Auto",
+              "English",
+              "Chinese",
+              "Spanish",
+              "French",
+              "German",
+              "Italian",
+              "Japanese",
+              "Korean",
+              "Portuguese",
+              "Russian"
+            ],
+            "title": "Language",
+            "description": "The language of the voice to be designed.",
+            "examples": [
+              "English"
+            ],
+            "type": "string"
+          },
+          "max_new_tokens": {
+            "default": 200,
+            "anyOf": [
+              {
+                "minimum": 1,
+                "maximum": 8192,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max New Tokens",
+            "description": "Maximum number of new codec tokens to generate."
+          },
+          "text": {
+            "description": "The text to be converted to speech.",
+            "title": "Text",
+            "examples": [
+              "It's in the top drawer... wait, it's empty? No way, that's impossible! I'm sure I put it there!"
+            ],
+            "type": "string"
+          },
+          "enable_safety_checker": {
+            "default": true,
+            "description": "Authorized callers may set false to request relaxed screening.",
+            "title": "Enable Safety Checker",
+            "type": "boolean"
+          },
+          "repetition_penalty": {
+            "default": 1.05,
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repetition Penalty",
+            "description": "Penalty to reduce repeated tokens/codes."
+          },
+          "subtalker_dosample": {
+            "default": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtalker Dosample",
+            "description": "Sampling switch for the sub-talker."
+          },
+          "prompt": {
+            "description": "Optional prompt to guide the style of the generated speech.",
+            "title": "Prompt",
+            "examples": [
+              "Speak in an incredulous tone, but with a hint of panic beginning to creep into your voice."
+            ],
+            "type": "string"
+          },
+          "subtalker_temperature": {
+            "default": 0.9,
+            "anyOf": [
+              {
+                "minimum": 0,
+                "maximum": 1,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtalker Temperature",
+            "description": "Temperature for sub-talker sampling."
+          }
+        },
+        "title": "Qwen3DesignVoiceInput",
+        "x-fal-order-properties": [
+          "text",
+          "language",
+          "prompt",
+          "top_k",
+          "top_p",
+          "temperature",
+          "repetition_penalty",
+          "subtalker_dosample",
+          "subtalker_top_k",
+          "subtalker_top_p",
+          "subtalker_temperature",
+          "max_new_tokens",
+          "enable_safety_checker"
+        ],
+        "type": "object"
+      },
+      "Qwen3TtsVoiceDesign17bOutput": {
+        "required": [
+          "audio"
+        ],
+        "properties": {
+          "audio": {
+            "description": "The generated speech audio file.",
+            "examples": [
+              {
+                "sample_rate": 24000,
+                "url": "https://storage.googleapis.com/falserverless/example_outputs/qwen3-tts/design_out.mp3",
+                "content_type": "audio/mpeg",
+                "duration": 7.736875,
+                "file_name": "rHFLVApz9Rdenm20UvnGf_FtjmMLBV.mp3",
+                "channels": 1
+              }
+            ],
+            "$ref": "#/components/schemas/AudioFile"
+          }
+        },
+        "title": "Qwen3DesignVoiceOutput",
+        "x-fal-order-properties": [
+          "audio"
+        ],
+        "type": "object"
+      },
+      "AudioFile": {
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "file_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Name",
+            "examples": [
+              "z9RV14K95DvU.png"
+            ],
+            "description": "The name of the file. It will be auto-generated if not provided."
+          },
+          "url": {
+            "title": "Url",
+            "description": "The URL where the file can be downloaded from.",
+            "type": "string"
+          },
+          "bitrate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bitrate",
+            "description": "The bitrate of the audio (e.g., '192k' or 192000)"
+          },
+          "file_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Size",
+            "examples": [
+              4404019
+            ],
+            "description": "The size of the file in bytes."
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Type",
+            "examples": [
+              "image/png"
+            ],
+            "description": "The mime type of the file."
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration",
+            "description": "The duration of the audio"
+          },
+          "sample_rate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Rate",
+            "description": "The sample rate of the audio"
+          },
+          "channels": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channels",
+            "description": "The number of channels in the audio"
+          }
+        },
+        "title": "AudioFile",
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size",
+          "duration",
+          "channels",
+          "sample_rate",
+          "bitrate"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "paths": {
+    "/fal-ai/qwen-3-tts/voice-design/1.7b/requests/{request_id}/status": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          },
+          {
+            "name": "logs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": "Whether to include logs (`1`) in the response or not (`0`)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/qwen-3-tts/voice-design/1.7b/requests/{request_id}/cancel": {
+      "put": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request was cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the request was cancelled successfully."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/qwen-3-tts/voice-design/1.7b": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Qwen3TtsVoiceDesign17bInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/qwen-3-tts/voice-design/1.7b/requests/{request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result of the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Qwen3TtsVoiceDesign17bOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://queue.fal.run"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ]
+}

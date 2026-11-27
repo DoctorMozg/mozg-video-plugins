@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "version": "start-1",
+  "decided_on": "2026-11-05",
+  "source": "UNTESTED against takes labelled by hand. Checked on 2026-11-19: 0 of 516 recorded prefilters fail, the 60 takes measured again have a darkest brightest frame of 0.113 and a flattest spread of 0.180 (5.6 and 9 times the thresholds), and synthetic black and flat clips are flagged; no take was labelled by hand. Measured on 2026-11-05 with ffmpeg 6.1.1 on 139 takes and 92 stills of one generated film with a night palette: the darkest take's brightest frame read 0.119 and the flattest take's widest spread 0.302 (stills: 0.132 and 0.110, a reference sheet on a plain ground). Across the 9,467 pairs of takes of different shots, the hash came as close as 2 bits, so the hash alone does not tell a repeat; their sampled frames differed by 8.3 grey levels or more. Two copies of one take made again by ffmpeg (x264 at CRF 30, and at 720p with CRF 23) kept the hash and differed by 0.58 grey levels or less.",
+  "what": "The thresholds of the prefilter, the cheap measures of a fetched file before the judge looks at it. Each one decides a fail that leaves nothing for the judge to see: a black file, a flat one, or a take that repeats a take of another shot. Exposure, blur and the warm-pixel share are shown and decide nothing.",
+  "thresholds": {
+    "black_brightest": {
+      "value": 0.02,
+      "unit": "mean grey of the brightest sampled frame, from 0 for black to 1 for white",
+      "means": "A file whose brightest sampled frame is this dark or darker is black from start to end."
+    },
+    "flat_spread": {
+      "value": 0.02,
+      "unit": "the grey from the 10th to the 90th percentile of the frame's pixels, as a share of the scale, in the sampled frame that spreads widest",
+      "means": "A file in which no sampled frame spreads wider than this is one tone all over: white, grey or one colour, with nothing in it to judge."
+    },
+    "candidate_bits": {
+      "value": 8,
+      "unit": "bits of the 64-bit hash that differ",
+      "means": "A take of another shot whose hash differs by this many bits or fewer is compared frame by frame. Takes of different shots of one film came this close, so a near hash alone fails nothing."
+    },
+    "duplicate_levels": {
+      "value": 2.0,
+      "unit": "grey levels of 255, the mean difference over the pixels of two frames at one place in the takes, shrunk to 64x36",
+      "means": "A take whose every sampled frame differs from the frame at the same place in a take of another shot by this much or less, with as many frames sampled, repeats that take."
+    }
+  }
+}

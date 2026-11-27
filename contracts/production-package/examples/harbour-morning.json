@@ -1,0 +1,518 @@
+{
+  "contract_version": "0.26.0",
+  "package_id": "harbour-morning",
+  "brief": {
+    "mode": "generated",
+    "family": "social",
+    "runtime_s": 16,
+    "aspect_ratio": "9:16",
+    "resolution": "720p",
+    "platform": "instagram_reels",
+    "audience": "people who watch quiet, observational shorts",
+    "idea": "A quiet morning at a small harbour: a fisherman coils his rope, steps into his blue boat and slips out through the mist.",
+    "outcome": "The viewer should feel the calm of a day that starts slowly and belongs to someone else.",
+    "tone": "calm, warm, unhurried",
+    "language": "en",
+    "style_line": "Soft dawn light and low mist, muted blues with one yellow accent, photographed like a calm documentary.",
+    "text_mode": "visual_first",
+    "structure_template": "one-act@1",
+    "generator_profile": "seedance-2.5@1",
+    "voice_profile": "eleven_v3@1",
+    "image_profile": "nano-banana-pro@1",
+    "music_profile": "eleven_music_v2.5@1",
+    "claims": [
+      "The harbour is generic; no real place is named."
+    ],
+    "constraints": [
+      "No face closer than a medium shot.",
+      "One voice only: the narrator."
+    ],
+    "assumptions": [
+      "The video is posted as a vertical 16 second short."
+    ],
+    "disclosure": "AI-generated video.",
+    "film_folder": ".",
+    "inserts": "none"
+  },
+  "script": {
+    "format": "fountain",
+    "file": "harbour-morning.fountain",
+    "sha256": "051e3593fe8485383e472614a131ba8a22c6eaf0254838e57bf9e44bf3d75bde",
+    "words": 81,
+    "beats": [
+      {
+        "id": "b1",
+        "start_s": 0,
+        "end_s": 8,
+        "function": "hook",
+        "state_change": "an empty misty harbour becomes a working morning",
+        "carried_by": "visual",
+        "anchor": "Mist lies on flat water",
+        "location_id": "harbour"
+      },
+      {
+        "id": "b2",
+        "start_s": 8,
+        "end_s": 16,
+        "function": "ending",
+        "state_change": "the fisherman leaves the harbour for open water",
+        "carried_by": "visual",
+        "anchor": "He steps into a small blue boat",
+        "location_id": "harbour"
+      }
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "beat_id": "b1",
+        "subject": "the fisherman",
+        "subject_id": "fisherman",
+        "kind": "at",
+        "value": "the fisherman is on the pier",
+        "superseded_by": "f2"
+      },
+      {
+        "id": "f2",
+        "beat_id": "b2",
+        "subject": "the fisherman",
+        "subject_id": "fisherman",
+        "kind": "exited",
+        "value": "the fisherman has left the harbour for open water"
+      },
+      {
+        "id": "f3",
+        "beat_id": "b2",
+        "subject": "the small blue boat",
+        "subject_id": "boat",
+        "kind": "at",
+        "value": "the boat is out through the harbour mouth"
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "fisherman",
+      "name": "The fisherman",
+      "role": "protagonist",
+      "identity_anchors": {
+        "sex": "male",
+        "age_range": "late 50s",
+        "hair": "short grey hair under a dark wool cap",
+        "outfit": "yellow oilskin coat, dark trousers, rubber boots",
+        "base_expression": "calm and weathered"
+      },
+      "silhouette_hook": "yellow oilskin coat against grey mist",
+      "height_cm": 178
+    },
+    {
+      "id": "narrator",
+      "name": "The narrator",
+      "role": "voice-over, never on screen",
+      "voice": {
+        "profile": "eleven_v3@1",
+        "voice_id": "Rachel",
+        "description": "warm, low and unhurried"
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "harbour",
+      "name": "Fishing harbour",
+      "spec": "small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth",
+      "time_of_day": "dawn",
+      "lighting": "low sun through thin mist, cool shadows, warm highlights",
+      "floor_plan": {
+        "width_m": 30,
+        "depth_m": 20,
+        "pieces": [
+          {
+            "id": "pier",
+            "kind": "fitting",
+            "x_m": 15,
+            "y_m": 6,
+            "width_m": 3,
+            "depth_m": 12,
+            "height_m": 0.6
+          },
+          {
+            "id": "harbour-wall",
+            "kind": "wall",
+            "x_m": 15,
+            "y_m": 19.5,
+            "width_m": 30,
+            "depth_m": 1,
+            "height_m": 2.5
+          },
+          {
+            "id": "dinghy",
+            "kind": "furniture",
+            "of": "boat",
+            "x_m": 18,
+            "y_m": 9,
+            "width_m": 1.4,
+            "depth_m": 3.6,
+            "height_m": 0.7
+          },
+          {
+            "id": "fisherman-at-pier",
+            "kind": "person",
+            "of": "fisherman",
+            "x_m": 15.5,
+            "y_m": 9,
+            "z_m": 0.6,
+            "width_m": 0.5,
+            "depth_m": 0.3,
+            "height_m": 1.78,
+            "facing_deg": 90
+          }
+        ],
+        "cameras": [
+          {
+            "id": "pier-west",
+            "at": {
+              "x_m": 11,
+              "y_m": 8,
+              "z_m": 1.6
+            },
+            "looks_at": {
+              "x_m": 17,
+              "y_m": 9,
+              "z_m": 1.2
+            },
+            "lens_mm": 35
+          }
+        ]
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "boat",
+      "name": "Small blue boat",
+      "spec": "weathered clinker-built dinghy, faded blue, a coil of rope in the bow",
+      "independent": true,
+      "reason": "the fisherman steps into it and it carries him out of the harbour, so it changes place across two shots",
+      "size_cm": 360,
+      "size_axis": "length"
+    }
+  ],
+  "assets": [
+    {
+      "id": "harbour-plate",
+      "kind": "location plate",
+      "subject_id": "harbour",
+      "brief": "Wide view of the empty harbour at dawn, flat water: small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth. Low sun through thin mist, cool shadows, warm highlights.",
+      "priority": 1,
+      "source": "generate"
+    },
+    {
+      "id": "fisherman-ref",
+      "kind": "character reference",
+      "subject_id": "fisherman",
+      "brief": "The fisherman on the same pier, full figure: male, late 50s, short grey hair under a dark wool cap, yellow oilskin coat, dark trousers, rubber boots, calm and weathered.",
+      "priority": 1,
+      "depends_on": [
+        "harbour-plate"
+      ],
+      "source": "generate"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc1",
+      "title": "The pier at dawn",
+      "location_id": "harbour",
+      "beat_ids": [
+        "b1"
+      ],
+      "duration_s": 8
+    },
+    {
+      "id": "sc2",
+      "title": "The boat leaves",
+      "location_id": "harbour",
+      "beat_ids": [
+        "b2"
+      ],
+      "duration_s": 8
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "scene_id": "sc1",
+      "order": 1,
+      "beat_id": "b1",
+      "planned_s": 4,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "push in",
+        "note": "slow, until the nearest boat fills the lower third"
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": []
+      },
+      "action": "Mist lies on flat water and the sun clears it; moored fishing boats rock gently, nobody in frame.",
+      "start_state": "grey mist, water the colour of slate",
+      "end_state": "the sun is above the mist and the water turns gold",
+      "causal_beats": [
+        "the sun clears the mist and the water turns from grey to gold"
+      ],
+      "audio_content": "ambience",
+      "criticality": "must",
+      "fallback": "black"
+    },
+    {
+      "id": "s02",
+      "scene_id": "sc1",
+      "order": 2,
+      "beat_id": "b1",
+      "planned_s": 4,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "static",
+        "hold_required": true
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "fisherman",
+            "screen": "left",
+            "facing": "right"
+          }
+        ]
+      },
+      "action": "A fisherman in a yellow oilskin coat coils a wet rope on the pier.",
+      "start_state": "the rope lies in a loose heap at his feet",
+      "end_state": "the rope is coiled and he turns toward the boat",
+      "causal_beats": [
+        "he finishes coiling the rope and turns toward the boat"
+      ],
+      "characters": [
+        "fisherman"
+      ],
+      "audio_content": "ambience",
+      "criticality": "should",
+      "fallback": "black",
+      "positions": [
+        {
+          "id": "fisherman",
+          "at": "on the pier, beside the coil of rope"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "scene_id": "sc2",
+      "order": 3,
+      "beat_id": "b2",
+      "planned_s": 4,
+      "transition": "continuous",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static",
+        "hold_required": true
+      },
+      "staging": {
+        "camera_side": "a",
+        "subjects": [
+          {
+            "id": "fisherman",
+            "screen": "left",
+            "facing": "right",
+            "eyes": "off_lens",
+            "looks_at": "boat"
+          },
+          {
+            "id": "boat",
+            "screen": "right",
+            "facing": "right"
+          }
+        ]
+      },
+      "action": "The fisherman steps into the small blue boat and pushes off from the pier.",
+      "start_state": "the fisherman stands beside the boat with the coiled rope",
+      "end_state": "the boat is a body length from the pier and he is seated",
+      "tracked": [
+        {
+          "id": "boat",
+          "state": "condition",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "he steps into the boat and pushes off from the pier"
+      ],
+      "characters": [
+        "fisherman"
+      ],
+      "props": [
+        "boat"
+      ],
+      "audio_content": "none",
+      "continuity_from": "s02",
+      "criticality": "should",
+      "fallback": "black",
+      "risks": [
+        "Stepping into a boat is a contact action that generators often botch; a retake is likely."
+      ]
+    },
+    {
+      "id": "s04",
+      "scene_id": "sc2",
+      "order": 4,
+      "beat_id": "b2",
+      "planned_s": 4,
+      "transition": "cut",
+      "origin": "generated",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static",
+        "hold_required": true
+      },
+      "staging": {
+        "camera_side": "b",
+        "subjects": [
+          {
+            "id": "boat",
+            "screen": "center",
+            "facing": "left"
+          }
+        ],
+        "reason": "The boat swings round the pier end, so the camera now watches it from the open-water side."
+      },
+      "action": "The boat drifts out through the harbour mouth into low mist.",
+      "start_state": "the boat is at the harbour mouth",
+      "end_state": "the boat is a small shape in the mist",
+      "tracked": [
+        {
+          "id": "boat",
+          "state": "condition",
+          "level": 0
+        }
+      ],
+      "causal_beats": [
+        "the boat passes the harbour mouth and the mist closes behind it"
+      ],
+      "props": [
+        "boat"
+      ],
+      "audio_content": "ambience",
+      "criticality": "should",
+      "fallback": "hold"
+    }
+  ],
+  "narration": [
+    {
+      "id": "narration_s01",
+      "shot_id": "s01",
+      "scene_id": "sc1",
+      "speaker_ref": "narrator",
+      "text": "The harbour wakes before the town does.",
+      "tts_text": "[calm] The harbour wakes before the town does.",
+      "delivery_mode": "voice_over",
+      "est_duration_s": 3.2
+    }
+  ],
+  "audio_cues": [
+    {
+      "id": "cue_bed",
+      "kind": "music",
+      "range_s": {
+        "start_s": 0,
+        "end_s": 16
+      },
+      "intent": "slow acoustic morning bed under the whole piece",
+      "intensity": 1,
+      "duck_priority": 1,
+      "source": "generate"
+    }
+  ],
+  "overlays": [
+    {
+      "id": "line_s01",
+      "kind": "caption",
+      "text": "The harbour wakes before the town does.",
+      "shot_id": "s01",
+      "rendered_in": "post"
+    }
+  ],
+  "tail": {
+    "findings": [
+      {
+        "rule": "SHT-011",
+        "tier": "craft_default",
+        "severity": "warning",
+        "message": "All four shots are planned at the same length.",
+        "quote": "shots[].planned_s is 4, 4, 4, 4, so no length was chosen for its beat",
+        "skill": "drama-shots",
+        "path": "shots",
+        "fix_kind": "creative",
+        "suggested_fix": "Give the shot with the most to show a longer window and keep every other shot at the 4 second floor.",
+        "status": "verified",
+        "refs": [
+          "s01",
+          "s02",
+          "s03",
+          "s04"
+        ],
+        "waiver": {
+          "reason": "A 16 second piece at the 4 second floor holds four shots, and no beat needs more than one.",
+          "on": "2026-10-24"
+        }
+      },
+      {
+        "rule": "TIM-020",
+        "tier": "reviewed_invariant",
+        "severity": "error",
+        "message": "From s02 at 4 s to s03 at 12 s the picture plays 8 s with no cut, over the 4 s a stretch may last.",
+        "quote": "shots[].planned_s and shots[].transition put 8 s between two cuts, from 4 s to 12 s of the piece; the limit of the family table is 4 s",
+        "skill": "drama-shots",
+        "path": "shots[1].planned_s",
+        "fix_kind": "creative",
+        "suggested_fix": "Add an insert over s02 to break the stretch, or split s02 into two shots of different sizes cut together. Or set the transition of s03 to a cut.",
+        "status": "verified",
+        "refs": [
+          "s02",
+          "s03"
+        ],
+        "waiver": {
+          "reason": "The second and third shot are one continued take of the fisherman and the boat, and the quiet piece keeps it on screen as one moment.",
+          "on": "2026-11-07",
+          "by": "user"
+        }
+      }
+    ],
+    "provenance": {
+      "doctrine_hash": "3dd9fb7775ae881d0519c5d17fc5d6d3557604085ff832aebcad479c8ab3dc92",
+      "profile_revs": {
+        "structure_template": "one-act@1",
+        "generator_profile": "seedance-2.5@1",
+        "voice_profile": "eleven_v3@1",
+        "image_profile": "nano-banana-pro@1",
+        "music_profile": "eleven_music_v2.5@1"
+      },
+      "tool_versions": {
+        "dramakit": "0.1.0"
+      },
+      "input_hashes": {
+        "brief": "619dc580b86551d939745fc15c685357105ce0ad5b237c50cc4ecbcfe134293b",
+        "beats": "5b4e5e125a5f983a4bac4d5bb02c5ce9556460baf4bc382920eab624fb5cb513",
+        "script": "051e3593fe8485383e472614a131ba8a22c6eaf0254838e57bf9e44bf3d75bde",
+        "shots": "6a42c2606cff3b2b6148a112eb6e2304ce11cfa472f732251cfda6272aa739e0"
+      }
+    }
+  }
+}

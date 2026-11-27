@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# falkit: the offline tools of the fal-media plugin (estimates, plans, ledger reports, downloads).
+# The time limit is the last resort: a download that stalls would otherwise never come back.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+limit=${FALKIT_TIMEOUT:-1800}
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "falkit: python3 is not on PATH" >&2
+  exit 2
+fi
+
+# -B: a run from a checkout or the plugin cache leaves no __pycache__ beside the sources.
+run=(python3 -I -B "$here/_falkit_run.py" "$@")
+# macOS has no timeout(1) unless coreutils is installed; the tool then runs without the limit.
+if command -v timeout >/dev/null 2>&1; then
+  timeout -k 5 "$limit" "${run[@]}"
+else
+  "${run[@]}"
+fi
+status=$?
+if [[ $status -eq 124 ]]; then
+  echo "falkit: no result within $limit s" >&2
+fi
+exit "$status"

@@ -1,0 +1,121 @@
+{
+  "contract_version": "1.8.0",
+  "manifest_id": "night-market-bound-2",
+  "created_at": "2026-10-19T14:05:00Z",
+  "sources": {
+    "plan_id": "night-market-plan",
+    "ledger_ids": [
+      "night-market-ledger-1"
+    ]
+  },
+  "project": {
+    "name": "Night Market",
+    "timeline_fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "language": "en",
+    "disclosure": {
+      "ai_generated": true
+    },
+    "gap_policy": "hold",
+    "media_root": "media"
+  },
+  "shots": [
+    {
+      "shot_id": "g01",
+      "scene_id": "market",
+      "order": 1,
+      "origin": "generated",
+      "status": "ok",
+      "planned_s": 5,
+      "attempt": 1,
+      "file": "g01.mp4",
+      "sha256": "739b3a6005b7900988d641b5e46947a2fe7a54f6546586abf004997b22d91d27",
+      "audio_content": "speech_lipsync",
+      "note": "The vendor calls out a price in the clip itself."
+    },
+    {
+      "shot_id": "g02",
+      "scene_id": "market",
+      "order": 2,
+      "origin": "generated",
+      "status": "missing",
+      "planned_s": 4,
+      "criticality": "may",
+      "fallback": "skip",
+      "note": "The provider timed out twice and the shot was not retried."
+    },
+    {
+      "shot_id": "g03",
+      "scene_id": "market",
+      "order": 3,
+      "origin": "generated",
+      "status": "refused",
+      "planned_s": 4,
+      "criticality": "should",
+      "fallback": "hold",
+      "generation": {
+        "provider": "fal",
+        "model": "fal-ai/example-video-model",
+        "request_id": "req-0113"
+      },
+      "qc": [
+        {
+          "code": "provider_refused",
+          "category": "technical",
+          "severity": "blocker",
+          "disposition": "open",
+          "evidence": "the provider refused the request (content policy)",
+          "source": "check",
+          "decided_by": "none"
+        }
+      ]
+    },
+    {
+      "shot_id": "g04",
+      "scene_id": "stage",
+      "order": 4,
+      "origin": "generated",
+      "status": "stale",
+      "planned_s": 5,
+      "attempt": 1,
+      "file": "g04.mp4",
+      "sha256": "40a1241cdc384a1daabd33f0f68e4554df33708d7b9cfe3ecfec2504e122cd93",
+      "criticality": "should",
+      "note": "The prompt was edited after this take; keep it or regenerate."
+    },
+    {
+      "shot_id": "g05",
+      "scene_id": "stage",
+      "order": 5,
+      "origin": "generated",
+      "status": "planned",
+      "planned_s": 4,
+      "criticality": "may",
+      "fallback": "black",
+      "note": "Not generated yet: nothing has been asked for."
+    },
+    {
+      "shot_id": "g06",
+      "scene_id": "stage",
+      "order": 6,
+      "origin": "generated",
+      "status": "refused",
+      "planned_s": 6,
+      "criticality": "must",
+      "fallback": "title",
+      "qc": [
+        {
+          "code": "provider_refused",
+          "category": "technical",
+          "severity": "blocker",
+          "disposition": "open",
+          "evidence": "the provider refused the request (content policy)",
+          "source": "check",
+          "decided_by": "none"
+        }
+      ],
+      "note": "The closing shot. A must shot that failed stops the conform until a person decides."
+    }
+  ]
+}

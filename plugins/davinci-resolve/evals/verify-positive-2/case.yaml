@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: verify-positive-2
+description: "Sound and frame rate of an export."
+tags: [resolve-verify, positive]
+runs: 3
+execution:
+  prompt: >-
+    Check that the MP4 I exported from Resolve really has sound and the right frame rate
+    before I send it to the client.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-verify"'

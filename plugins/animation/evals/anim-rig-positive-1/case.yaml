@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: anim-rig-positive-1
+description: "Rig a character from layered art."
+tags: [anim-rig, positive]
+runs: 3
+execution:
+  prompt: >-
+    I drew my cat mascot in Krita with the head, body, legs and tail on separate layers. Turn the PSD into a puppet I can animate.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?anim-rig"'

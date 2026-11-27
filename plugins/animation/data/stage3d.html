@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>animkit stage3d</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+canvas { display: block; }
+</style>
+<script type="importmap">
+{"imports": {"three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/", "three-mesh-bvh": "./vendor/three-mesh-bvh/index.module.js"}}
+</script>
+</head><body>
+<canvas id="stage"></canvas>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="/__ffkit/ffkit-motion.js"></script>
+<script src="/__ffkit/animkit-stage3d.js"></script>
+<script>
+// Set before the module runs, which may be after the load event the renderer waits for.
+window.__duration = ffkit.params.stage.duration_s;
+window.__ready = new Promise((resolve, reject) => { window.__stage3d = { resolve, reject }; });
+</script>
+<script type="module" onerror="window.__stage3d.reject(new Error('the stage module or three.js did not load'))">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { MeshBVH } from 'three-mesh-bvh';
+
+const view = animkitStage3d.mount(
+  {
+    THREE, GLTFLoader, HDRLoader, RoomEnvironment, GTAOPass, ShaderPass, mergeVertices, MeshBVH,
+  },
+  document.getElementById('stage'), ffkit.params.stage, ffkitMotion,
+);
+window.__stage3d.view = view;
+window.render = (t) => view.draw(t);
+view.ready.then(window.__stage3d.resolve, window.__stage3d.reject);
+</script></body></html>

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: python-positive-1
+description: "Connect and run a script: the core trigger."
+tags: [resolve-python, positive]
+runs: 3
+execution:
+  prompt: >-
+    Connect to my running Resolve Studio with a Python script and print the names of
+    every timeline in the open project.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-python"'

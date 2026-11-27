@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: interchange-positive-3
+description: "Hand-over to a sound editor, no format named (AAF)."
+tags: [resolve-interchange, positive]
+runs: 3
+execution:
+  prompt: >-
+    Our sound editor works in Pro Tools. What should I send them from Resolve, and what
+    gets lost on the way?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-interchange"'

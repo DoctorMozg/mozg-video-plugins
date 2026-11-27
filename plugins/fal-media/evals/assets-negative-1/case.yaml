@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: assets-negative-1
+description: "Near-miss: a plate animated into a video clip belongs to fal-seedance."
+tags: [fal-assets, negative]
+runs: 3
+execution:
+  prompt: >-
+    My reference plate of the harbour is ready. Turn it into a five-second Seedance
+    image-to-video clip where the waves roll in slowly and the camera stays still.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-assets"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-seedance"'

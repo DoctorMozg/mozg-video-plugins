@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: bible-positive-5
+description: "An ad's product with a photo from the user."
+tags: [drama-bible, positive]
+runs: 3
+execution:
+  prompt: >-
+    Design the cast and props for my 30-second ad. The product is a tin of Harbour Tea with a
+    blue label that reads "HARBOUR TEA - Smoked Black", and I have a photo of the tin. It sits
+    on a kitchen table, then in a hand, then alone at the end.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-bible"'

@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "schemas": {
+    "bytedance/seedance-2.5/image-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seedance-2.5/image-to-video",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 7575,
+      "body_sha256": "149492bb11c661695119b16e1edc3b3dd6a05df85e04c5f6c49c3d65774cae88",
+      "file_bytes": 13612,
+      "file_sha256": "881605e9d0156313c7e0a9e653e02ad183d2244a3a3a0bc208e7ab6c6314a856"
+    },
+    "bytedance/seedance-2.5/reference-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seedance-2.5/reference-to-video",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 9078,
+      "body_sha256": "e051742c7535f5ff964f70fcfa187af4cda8dc667137e079e0cd629067e812ac",
+      "file_bytes": 15725,
+      "file_sha256": "2c1e81b1eee2ffeeb5a769dfbeef87aedcf296c973408c1a4b48a4d67424648a"
+    },
+    "bytedance/seedance-2.5/text-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seedance-2.5/text-to-video",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 6972,
+      "body_sha256": "2fd4b9aea4edce381cd4a2f77caa5c57dda7913c1b1c5a434d22d7ad8d28d61c",
+      "file_bytes": 12715,
+      "file_sha256": "497316b83c0c43c0672215007b2320245026075dc35d207e28015a1374f63dee"
+    },
+    "bytedance/seedream/v5/pro/edit": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seedream/v5/pro/edit",
+      "fetched_on": "2026-11-10",
+      "body_bytes": 7881,
+      "body_sha256": "813374c39e9d38af52cf3abdf1c7d720ddd40931f5857c0bca4df482af3f99aa",
+      "file_bytes": 14156,
+      "file_sha256": "35dc41b7545a4c74dea517df88c361b3168e3c5bb179833cf13de8b5b7444422"
+    },
+    "bytedance/seedream/v5/pro/text-to-image": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seedream/v5/pro/text-to-image",
+      "fetched_on": "2026-11-10",
+      "body_bytes": 7302,
+      "body_sha256": "8791af8197f4f12105f4d4e19dd8b791b75eaeca8fbb0056fd4cb06c6dbed072",
+      "file_bytes": 13192,
+      "file_sha256": "deb9b71ab7e4e8a8bc8de2d1a09a0f2e14717d5841c16e18aef22ed6c039426c"
+    },
+    "elevenlabs/music/v2.5": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=elevenlabs/music/v2.5",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 11043,
+      "body_sha256": "cb74dc5f25db3277e517c4efa83cdf7a9171b618dab4939a03794189c3c6f035",
+      "file_bytes": 18425,
+      "file_sha256": "6d001c737acf14ab57caf55e396e956833e53f70a8e357ede4234588d8daa98e"
+    },
+    "elevenlabs/sound-effects/v3": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=elevenlabs/sound-effects/v3",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 5768,
+      "body_sha256": "fe7a9f1eb5681790f19213ae3cc75711655f76ff780865ca02a6a9b0d9e1e08c",
+      "file_bytes": 10448,
+      "file_sha256": "a3738c6e163fc43fac86dcb3ce0e88568fb08afe0675584e30a115fdb69a6c79"
+    },
+    "fal-ai/bytedance-upscaler/upscale/video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/bytedance-upscaler/upscale/video",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 7018,
+      "body_sha256": "cc94abc9853133ceaf0efb2fc671d8178d811173921bbfdb8820ed1c4788355d",
+      "file_bytes": 12019,
+      "file_sha256": "a8c321bcf81652909db4b6fa08794b00614052483728fd47c89d118cdd7aaa23"
+    },
+    "fal-ai/demucs": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/demucs",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 6537,
+      "body_sha256": "fac4704cef2a6c4d6819dcebfb0d7f22eee1db69e740d94ce35fbd951cd5dc69",
+      "file_bytes": 12704,
+      "file_sha256": "bef9764907d3fe9874788f09e4496c2eef4f4eedfb1c507ec662cba29f738d4a"
+    },
+    "fal-ai/elevenlabs/music": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/music",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 8658,
+      "body_sha256": "48feabc08091ae5ca3a6a2b785dba35d26a296bfce40136f0759b334e97f8d84",
+      "file_bytes": 14693,
+      "file_sha256": "eeee0c1cf9180382391070be3e6d25976e3a18b1c63089c0da99d1a690c3975c"
+    },
+    "fal-ai/elevenlabs/sound-effects/v2": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/sound-effects/v2",
+      "fetched_on": "2026-11-23",
+      "body_bytes": 6018,
+      "body_sha256": "dc88a9417c77b4440544a28c5916f684daafc487fcc003c65a1d4590c40e88f1",
+      "file_bytes": 10698,
+      "file_sha256": "b6c068287fb7c7da8b4bef2d5f3a6fb115bd25bfa4e183446bff89e4e3608049"
+    },
+    "fal-ai/elevenlabs/text-to-dialogue/eleven-v3": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/text-to-dialogue/eleven-v3",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 7529,
+      "body_sha256": "34e6d4f904e4bc860ff7ca3c3e9709853f77136e75b1756b5b372b0ff85b1e2e",
+      "file_bytes": 13487,
+      "file_sha256": "0e5bba7b498cd617bd4092b9a2bc1c94f656e5963c163358e0903be4ff88c749"
+    },
+    "fal-ai/elevenlabs/tts/eleven-v3": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/tts/eleven-v3",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 6004,
+      "body_sha256": "9c495b7746b5599b608cae358ef942e804ba29dea4c650af8d902d0aaf2a6d7d",
+      "file_bytes": 10937,
+      "file_sha256": "c5dc92c357bad9fb597a4a98596b27931a2d2627c226bcd51842f83964bf9b4f"
+    },
+    "fal-ai/elevenlabs/tts/eleven-v4": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/tts/eleven-v4",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 6628,
+      "body_sha256": "75fb27cc959a21b2598e14cea2081d232dae3af4576d97d45dcb2a5de7c37758",
+      "file_bytes": 12276,
+      "file_sha256": "29640a4e0891400f2b76335f1974f98984597fbeb25a974f3b689c5b5ebdec3a"
+    },
+    "fal-ai/elevenlabs/tts/multilingual-v2": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/tts/multilingual-v2",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 7416,
+      "body_sha256": "9a935ca6a25cb5e0aab66478bbe9febcf1142a188a0a58fe47002ac3d43d9ef0",
+      "file_bytes": 13049,
+      "file_sha256": "87387b2b8d0c30a46b8a1cdf12c1043d695788d23b48767bf8ad357f070d2fcf"
+    },
+    "fal-ai/elevenlabs/tts/turbo-v2.5": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/elevenlabs/tts/turbo-v2.5",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 7367,
+      "body_sha256": "20c451b1f7e12c7108031c0ee269b1e54284ba8ed1bb980ddee893827d954a25",
+      "file_bytes": 13000,
+      "file_sha256": "20822b4b5cce9926c8f76db29692c3716cff629e7b604f9e548ddd9a416b65ff"
+    },
+    "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+      "fetched_on": "2026-11-10",
+      "body_bytes": 9070,
+      "body_sha256": "b72bbafcf89b81c4ced43a1d7ded568a259d56f8d076d4faae54d6fb64732f7e",
+      "file_bytes": 17075,
+      "file_sha256": "3eddb6b0c608fc9d01b470a74d847cf5781121bfe74ff6987d920246cda1acf6"
+    },
+    "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d",
+      "fetched_on": "2026-11-22",
+      "body_bytes": 7877,
+      "body_sha256": "431fd4caceebb6bd2a62fb55a0244e0b00483e8ddfa367745a64d7a57dc4f54f",
+      "file_bytes": 14434,
+      "file_sha256": "4bbecb64767814c3b301c6bcab0d5f2eeb1f766c4800bba4f2476919f6e68627"
+    },
+    "fal-ai/kling-video/v2.6/pro/motion-control": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/kling-video/v2.6/pro/motion-control",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 7867,
+      "body_sha256": "1d964b43cf41adf502cfc8caf8a8f594fe5c812939e53c0a45a159d93180db3a",
+      "file_bytes": 12711,
+      "file_sha256": "7e59d811b9ad8a93cd81cd5ecb42c04de564e84011b695973d4043a2ca86e826"
+    },
+    "fal-ai/kling-video/v2.6/standard/motion-control": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/kling-video/v2.6/standard/motion-control",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 7931,
+      "body_sha256": "0693a8c2714462dcf48d2d3d312379cacc8abb33ad6cb2ef52e0fec1686de5da",
+      "file_bytes": 12775,
+      "file_sha256": "0129631c907df20ea6d676f13af31eddc0530a14730f9b9732d9e0870c4d055c"
+    },
+    "fal-ai/kling-video/v3/pro/motion-control": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/kling-video/v3/pro/motion-control",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 9325,
+      "body_sha256": "fb94cdb0b3a5c5ec7dd2a63db84b61f4f23bed972c8845ddf8a5fb126e950fa2",
+      "file_bytes": 15417,
+      "file_sha256": "7bbc66b762fa519e28b39fc89acb6103c7cf552e84e77ecfe7033e6408e20827"
+    },
+    "fal-ai/kling-video/v3/standard/motion-control": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/kling-video/v3/standard/motion-control",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 9354,
+      "body_sha256": "9aea1c761f39481d64be2c7b293481dcdc75517929a5cae14afe0b580f6fe3ff",
+      "file_bytes": 15446,
+      "file_sha256": "c1c3ae58d48af6ccc31c7a7f1cd8821454c472bb1c304a80c9c28a087abd8ebe"
+    },
+    "fal-ai/meshy/rigging": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/meshy/rigging",
+      "fetched_on": "2026-11-10",
+      "body_bytes": 7910,
+      "body_sha256": "5d85473a5be9d6e8f6afd74199d75ce3bc2dc193529afc06dd127d7e80d02b66",
+      "file_bytes": 14068,
+      "file_sha256": "c1f5b67ad797a0880c0098ca5ea19a1b2d2eaeb09c1fff4195e9009b39443913"
+    },
+    "fal-ai/minimax/voice-design": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/minimax/voice-design",
+      "fetched_on": "2026-11-06",
+      "body_bytes": 5513,
+      "body_sha256": "0af88ffa789afc24fbf7383965669a5f1f789f56746473ca4cb3c13223fb69c1",
+      "file_bytes": 9581,
+      "file_sha256": "32970c504a44e8e38ae58d24101414bc87ac8be9e97bbb8c1912e503a1ab241c"
+    },
+    "fal-ai/moge-3": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/moge-3",
+      "fetched_on": "2026-11-22",
+      "body_bytes": 8293,
+      "body_sha256": "9f28ad9c17b1500cf134956d27d97ba5a86f924f4be4c6354c8b3586b3ca16fc",
+      "file_bytes": 15022,
+      "file_sha256": "e8694cc7939a839399c2c3c3997916dc94ab4d0bf2b658b083d6ce0c9e2fbb29"
+    },
+    "fal-ai/nano-banana-2": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/nano-banana-2",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 18148,
+      "body_sha256": "da467d6be542a458b8a3342e78791534deef49528217600587bd008b66fe9bcb",
+      "file_bytes": 31727,
+      "file_sha256": "b1648338e9ed19dea46027d21aae9cdcd41c86a3df52953740e8900d3f5685f9"
+    },
+    "fal-ai/nano-banana-2/edit": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/nano-banana-2/edit",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 19130,
+      "body_sha256": "7f069b57442e0acd2b46bd3cc9131e0501132c07144c44ad45ece9c6e4054ce3",
+      "file_bytes": 33474,
+      "file_sha256": "c4b04749f764e1fa1a292fbe2220d086a45e475331cded2d60dd31696e20202b"
+    },
+    "fal-ai/nano-banana-pro": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/nano-banana-pro",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 18480,
+      "body_sha256": "4d9c0c6ce51c3e83cb62f480a4e61c9167b75d83334d4e770543b3ced59843cb",
+      "file_bytes": 32610,
+      "file_sha256": "01a0f9cdd6b9a0620abe710b3cdc996a323630781275a44fbd431ff6e8f8a21f"
+    },
+    "fal-ai/nano-banana-pro/edit": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/nano-banana-pro/edit",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 19211,
+      "body_sha256": "e0d87a3d7ff610ed0b684a0523fd500ab8ac8e5c79c9a22fd1f341760f0ea124",
+      "file_bytes": 33554,
+      "file_sha256": "d8e54af6eee2a8e17805e402d74afc9658f8dcede26fdbcddf499423078c5086"
+    },
+    "fal-ai/qwen-3-tts/clone-voice/1.7b": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/qwen-3-tts/clone-voice/1.7b",
+      "fetched_on": "2026-11-06",
+      "body_bytes": 5397,
+      "body_sha256": "6cdab015af4003c9fdc2150694f93c358b7a51e964e1ca413f1b233b4b38d670",
+      "file_bytes": 9502,
+      "file_sha256": "cf94a26746ca9524c60149d7e74c271db5de790cf9d258a1c16722dd66e1f94a"
+    },
+    "fal-ai/qwen-3-tts/text-to-speech/1.7b": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/qwen-3-tts/text-to-speech/1.7b",
+      "fetched_on": "2026-11-06",
+      "body_bytes": 9061,
+      "body_sha256": "cea7ec721f92f2f723d8915fe479b4f9f7d678245bfe208ffd06400d07d21f93",
+      "file_bytes": 17304,
+      "file_sha256": "468a2b1cd721996746a60fb3b72dbf29becae8595918cd4bd6926aaa4476692b"
+    },
+    "fal-ai/qwen-3-tts/voice-design/1.7b": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/qwen-3-tts/voice-design/1.7b",
+      "fetched_on": "2026-11-06",
+      "body_bytes": 7641,
+      "body_sha256": "10569f195f30dac03eac070d816a6a2c40096f2d9503539730ff211fe3fd4e5b",
+      "file_bytes": 14807,
+      "file_sha256": "693064cde44c3ba405be523bc7388b2165e024fc40a7e5fa338a8dee986667d0"
+    },
+    "fal-ai/sam-3/3d-objects": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/sam-3/3d-objects",
+      "fetched_on": "2026-11-22",
+      "body_bytes": 9956,
+      "body_sha256": "13a90ad5b6a26d57968767494135c19a205a334dae1c2ceecc9df4ddcdcef0bd",
+      "file_bytes": 19227,
+      "file_sha256": "aa459d262ae81caa1d7a9f7bf32334173551950e88d9d8136f4d88d6c1935052"
+    },
+    "fal-ai/sam-audio/separate": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/sam-audio/separate",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 6632,
+      "body_sha256": "edb5809e45aa60dde7bcf986172f5350c553caa2bbacd7e7d23236dc87589add",
+      "file_bytes": 11657,
+      "file_sha256": "4da00af75b99cb74bd826c8fe4a80da1f8b230c7c94b7f8662f31b335d1bb383"
+    },
+    "fal-ai/stable-audio-25/text-to-audio": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/stable-audio-25/text-to-audio",
+      "fetched_on": "2026-11-05",
+      "body_bytes": 5641,
+      "body_sha256": "2446dab89857528a2a7f25a02a931aeb56d196e877def8b47ecc454951e41ff4",
+      "file_bytes": 10120,
+      "file_sha256": "4aba4d6c44e6a652083509da028b425d6dfdeb042eff3ea69b7bbb304c0b7466"
+    },
+    "fal-ai/sync-lipsync/v2/pro": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/sync-lipsync/v2/pro",
+      "fetched_on": "2026-11-05",
+      "body_bytes": 4908,
+      "body_sha256": "952c56f53b10aa55a8e9644b743da276cc56acbae46ead67acd330cb52c4d894",
+      "file_bytes": 9025,
+      "file_sha256": "812c23daff1ef3497a622e07289ade0343f95337d55954f8421bd6b469156dfa"
+    },
+    "fal-ai/trellis-2": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/trellis-2",
+      "fetched_on": "2026-11-15",
+      "body_bytes": 12481,
+      "body_sha256": "e0fdac5d69b88959ff1d895574604c204c8793f95e3bca83a83264b22f2b8e53",
+      "file_bytes": 19750,
+      "file_sha256": "4ec8300c24d006708d87610cb07395a6ea31532b186c767552b41668a579544e"
+    },
+    "google/nano-banana-2.1": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-2.1",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 7935,
+      "body_sha256": "1c5ec483eb4aa2e6efbd59994755d1afaea973d23cda42c6269f43cd0772253b",
+      "file_bytes": 14291,
+      "file_sha256": "bf72b052886c5601743644bf09e2808c51effbbdb23b0dcf689e6e09946b2437"
+    },
+    "google/nano-banana-2.1/edit": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=google/nano-banana-2.1/edit",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 8673,
+      "body_sha256": "05484a53bb030d157a1f2afd93122309b94d686760de0cdb76359562a9a1c462",
+      "file_bytes": 15609,
+      "file_sha256": "bc741542b77d44fe34fe978123e92cdf7220a00670c2fd65ade600d59d4e4ba5"
+    },
+    "lightricks/ltx-2.5/alpha-gen": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=lightricks/ltx-2.5/alpha-gen",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 4736,
+      "body_sha256": "1b23f1006e6c4755035cc698614ac887fe3250ee87df3d33590e53466306dadb",
+      "file_bytes": 8488,
+      "file_sha256": "c4c9b7c0ffa8c0df94f34fd2ddaf1d65efc2a3c04f1ed5ae73b2ea6b4a56279a"
+    },
+    "meshy/t2.5/image-to-3d": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meshy/t2.5/image-to-3d",
+      "fetched_on": "2026-11-22",
+      "body_bytes": 13934,
+      "body_sha256": "83a5eddb786b7dc377ebb171ddb94fb528fef63705e850f5950b34aa67032770",
+      "file_bytes": 25251,
+      "file_sha256": "c68120710a31ae1c91c3abb6c94d413ceb054f1707857eb4dbb7b9eb3fc562fe"
+    },
+    "meshy/t2/image-to-3d": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meshy/t2/image-to-3d",
+      "fetched_on": "2026-11-10",
+      "body_bytes": 13141,
+      "body_sha256": "8cf9bb84d1913a9d9b81e21d98cde50e33906f370832523f6e00888f8c3cf61e",
+      "file_bytes": 23977,
+      "file_sha256": "c96561e0e12062d59c1ec912065a2f0bbfac11b3ce75be0f91e1acacc2c1ffd1"
+    },
+    "meshy/v7.1/multi-image-to-3d": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=meshy/v7.1/multi-image-to-3d",
+      "fetched_on": "2026-11-10",
+      "body_bytes": 15350,
+      "body_sha256": "3c87de667ae14bfc4ba7de580342d4ea8c4a0c9b0087cc914e477ad728a21e56",
+      "file_bytes": 27556,
+      "file_sha256": "dfe6179c32781fc8478688ea656eda71576ae777b8b71b29462a0e7814aabfed"
+    },
+    "minimax/h3-max/extend-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/extend-video",
+      "fetched_on": "2026-11-05",
+      "body_bytes": 7576,
+      "body_sha256": "8f8fb44b6ad0fef50996b9ad65a5a810642b7a58bb1e4967ac999cb73723c70a",
+      "file_bytes": 13118,
+      "file_sha256": "17d59268a96bc3888da695a765a4714a034f891a81df11c40668a176079a13cd"
+    },
+    "minimax/h3-max/image-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/image-to-video",
+      "fetched_on": "2026-10-31",
+      "body_bytes": 7671,
+      "body_sha256": "f5c420a62b328918d37a0ef6c7543290e99b0c174b3c16279a72e464be733ed4",
+      "file_bytes": 13220,
+      "file_sha256": "de346996963b2d6074068d38af47eb6b2ff6a7ff17295f2404bd73dc21913986"
+    },
+    "minimax/h3-max/insert-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/insert-video",
+      "fetched_on": "2026-11-05",
+      "body_bytes": 6983,
+      "body_sha256": "eb867f1d24f9d2d5ddc2d8cf18fcf471ff02d522dbba84e587cd447410f57df8",
+      "file_bytes": 13694,
+      "file_sha256": "5971456bb8a7aeb7aa8548c886e211eb88522c8429ffb262b0c902e3cb72518d"
+    },
+    "minimax/h3-max/recast": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/recast",
+      "fetched_on": "2026-11-01",
+      "body_bytes": 6054,
+      "body_sha256": "c50bdee4a58760784b6c77ff178511d316723378b802e7d9cc378be6cf0977b3",
+      "file_bytes": 10789,
+      "file_sha256": "88f5746bbb4863c81df20056eaeb53a877a8e2f50aa03fb1c4ce3782bfdd62be"
+    },
+    "minimax/h3-max/reference-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/reference-to-video",
+      "fetched_on": "2026-10-31",
+      "body_bytes": 10257,
+      "body_sha256": "e37b509cc7a1d1d9d59f214bd2f101f75c221170f1626fbfd3a777c59ec1ec25",
+      "file_bytes": 17507,
+      "file_sha256": "aa0daaf46360ffda9ce802089b5b0b390773e501fd82b45959f907881b4c48ba"
+    },
+    "minimax/h3-max/text-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3-max/text-to-video",
+      "fetched_on": "2026-10-31",
+      "body_bytes": 7333,
+      "body_sha256": "502dd102025bc4cbea5861b7aee7718a54d0370b0aedba31734a04bc03f4bef9",
+      "file_bytes": 12816,
+      "file_sha256": "a2693249fc4edfa7ddd5a13ea4619c91eb823ed06ed81b6dc30596c391bf936e"
+    },
+    "minimax/h3/image-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/image-to-video",
+      "fetched_on": "2026-11-02",
+      "body_bytes": 7314,
+      "body_sha256": "fb7e9368e07545d123b7a56c185f55e614e723537616db22af0cc23e742bdc74",
+      "file_bytes": 12751,
+      "file_sha256": "2138f43487578905aafa617832afe1ba561bb093e12dd11d45c36a9eeca4b7d4"
+    },
+    "minimax/h3/reference-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/reference-to-video",
+      "fetched_on": "2026-11-02",
+      "body_bytes": 7615,
+      "body_sha256": "a0aa5c3bddb96fa477faa48de80dedc4eeb8c434090ee27a3172592be426fc40",
+      "file_bytes": 13114,
+      "file_sha256": "1b8b603fb8f75398c17ea1a8cf5e150210a91017b7187b6546a62fc8da227ab6"
+    },
+    "minimax/h3/text-to-video": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=minimax/h3/text-to-video",
+      "fetched_on": "2026-11-02",
+      "body_bytes": 6896,
+      "body_sha256": "4f5b82ac0c8a35b99a3e463ce55ac439b54f02bff2b9421655d6f9f26b16c664",
+      "file_bytes": 12257,
+      "file_sha256": "423cae63c5568f5793f98b265557fe4d6a9375df14b1bb753f877936e3513b49"
+    },
+    "mirelo-ai/sfx2.0/video-to-audio": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=mirelo-ai/sfx2.0/video-to-audio",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 8874,
+      "body_sha256": "6a2647b9fcf521169e3faeb40eba2bbe19ecbede9fb41884d60795568fed3988",
+      "file_bytes": 15259,
+      "file_sha256": "bb64bc8ed9cf6461201c563e9c848a84b778929261b6c6be2c502ebde90fc45c"
+    },
+    "openai/gpt-image-2": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 7574,
+      "body_sha256": "346fbddccb5fe9f216d3c7a8f207f97c737f29861051c554ce2cf48449eee800",
+      "file_bytes": 13713,
+      "file_sha256": "29d283adb8afaf46808ad00e028b9b8ab5d3d942b18dee220fcda7fbc3cf4963"
+    },
+    "openai/gpt-image-2/edit": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=openai/gpt-image-2/edit",
+      "fetched_on": "2026-10-24",
+      "body_bytes": 8242,
+      "body_sha256": "7085bd07e4c1ebb31c2b49ae579d25884bd0e3e28e3fe2264153dd63f5c85856",
+      "file_bytes": 14764,
+      "file_sha256": "b78b891e096881c56c37dd62191f3d5a68a8677498b5d4bf1a667645b7cdadde"
+    },
+    "topaz/upscale/video/precision": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=topaz/upscale/video/precision",
+      "fetched_on": "2026-11-12",
+      "body_bytes": 7593,
+      "body_sha256": "0d4a92ef9bb69367e676e10ccc1c1e23c31bcd96f29176dd0da6007d49d57e5c",
+      "file_bytes": 13388,
+      "file_sha256": "31efe6375113613937420bdcbab0bd9c44df1bd2692d551cfd20a861d14fffdb"
+    },
+    "tripo3d/h3.1/image-to-3d": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=tripo3d/h3.1/image-to-3d",
+      "fetched_on": "2026-11-22",
+      "body_bytes": 7937,
+      "body_sha256": "541a1b854f59975c721d8d9f83c6c041ed3f2196002e4d365379508aaf423210",
+      "file_bytes": 14483,
+      "file_sha256": "af2dd937984cfc935c0cef226c3b5522517a6d759d3484391ea3339104caf923"
+    },
+    "tripo3d/p2/image-to-3d": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=tripo3d/p2/image-to-3d",
+      "fetched_on": "2026-11-10",
+      "body_bytes": 7782,
+      "body_sha256": "e9ca5d8786146aef0111ca4b1fc0b722572c0c364ba7d2682ba6a51d83196caf",
+      "file_bytes": 14670,
+      "file_sha256": "036e941e72ed5adf93d72c8a5ec7b965374eb2651d3064c34c525cd046a87714"
+    }
+  }
+}

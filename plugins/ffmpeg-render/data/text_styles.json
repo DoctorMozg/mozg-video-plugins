@@ -1,0 +1,148 @@
+{
+  "schema": "ffkit-text-styles/1",
+  "about": "Named ASS styles at one PlayRes. Fonts are family names that libass finds in the fonts folder passed to the burn step. Colours are #RRGGBB, or #RRGGBBAA where AA is opacity (ff opaque). size, outline and shadow are PlayRes units; margin_v is the distance of the baseline box from the edge the alignment points at. highlight, pop_from (percent), pop_ms and card (max_words, max_chars: default card limits, which the cards flags override) are read by the caption cards only. A style with a zone takes margin_v and margin_h from that entry of safe_zones unless it sets them. text_case is upper (default) or keep. The roster presets are named by look and were judged by eye on one vertical video: UNTESTED on other footage and languages.",
+  "play_res": [
+    1080,
+    1920
+  ],
+  "styles": {
+    "caption": {
+      "font": "Montserrat Black",
+      "size": 112,
+      "primary": "#FFFFFF",
+      "outline_colour": "#000000",
+      "back": "#0000006F",
+      "outline": 7,
+      "shadow": 5,
+      "spacing": 1,
+      "alignment": 2,
+      "zone": "caption_default",
+      "highlight": "#FF4FA3",
+      "pop_from": 88,
+      "pop_ms": 90
+    },
+    "caption_heavy_caps": {
+      "font": "Montserrat Black",
+      "size": 100,
+      "primary": "#FFFFFF",
+      "outline_colour": "#000000",
+      "back": "#0000006F",
+      "outline": 7,
+      "shadow": 5,
+      "spacing": 1,
+      "alignment": 2,
+      "zone": "caption_default",
+      "highlight": "#F7C204",
+      "pop_from": 88,
+      "pop_ms": 90
+    },
+    "caption_heavy_caps_ad_safe": {
+      "font": "Montserrat Black",
+      "size": 100,
+      "primary": "#FFFFFF",
+      "outline_colour": "#000000",
+      "back": "#0000006F",
+      "outline": 7,
+      "shadow": 5,
+      "spacing": 1,
+      "alignment": 2,
+      "zone": "caption_ad_safe",
+      "highlight": "#F7C204",
+      "pop_from": 88,
+      "pop_ms": 90
+    },
+    "caption_clean": {
+      "font": "Inter Bold",
+      "size": 78,
+      "primary": "#FFFFFF",
+      "outline_colour": "#000000",
+      "back": "#0000006F",
+      "outline": 4,
+      "shadow": 2,
+      "spacing": 0,
+      "alignment": 2,
+      "zone": "caption_default",
+      "highlight": "#FFD60A",
+      "text_case": "keep"
+    },
+    "caption_comic": {
+      "font": "Rubik Black",
+      "size": 108,
+      "primary": "#FFFFFF",
+      "outline_colour": "#000000",
+      "back": "#0000006F",
+      "outline": 8,
+      "shadow": 6,
+      "spacing": 1,
+      "alignment": 2,
+      "zone": "caption_default",
+      "highlight": "#FFE600",
+      "card": {
+        "max_words": 2
+      },
+      "pop_from": 85,
+      "pop_ms": 90
+    },
+    "title_box": {
+      "font": "Montserrat ExtraBold",
+      "size": 84,
+      "primary": "#FFFFFF",
+      "outline_colour": "#000000D9",
+      "back": "#00000000",
+      "outline": 16,
+      "shadow": 0,
+      "spacing": 0,
+      "alignment": 8,
+      "zone": "title_top_third",
+      "border_style": 3
+    },
+    "label_handwritten": {
+      "font": "Caveat Bold",
+      "size": 96,
+      "primary": "#FFFFFF",
+      "outline_colour": "#000000",
+      "back": "#0000006F",
+      "outline": 5,
+      "shadow": 2,
+      "spacing": 0,
+      "alignment": 8,
+      "zone": "title_top_third",
+      "margin_v": 330
+    },
+    "accent_line": {
+      "font": "Oswald Bold",
+      "size": 64,
+      "primary": "#FFD60A",
+      "outline_colour": "#000000",
+      "back": "#0000006F",
+      "outline": 4,
+      "shadow": 2,
+      "spacing": 2,
+      "alignment": 2,
+      "margin_v": 700,
+      "margin_h": 90
+    }
+  },
+  "safe_zones": {
+    "status": "UNTESTED: third-party figures that disagree with each other; the presets are one synthesis, judged by eye on one vertical video",
+    "sources": [
+      "Meta Reels ad guidance (third-party summaries): top 14 percent, bottom 35 percent, sides 6 percent, about 269, 672 and 65 px at 1080x1920",
+      "A 2026 third-party safe-zone guide: TikTok top 130 to 250 px, bottom 250 to 320 px, right 120 px; Reels bottom 320 px or more, right 84 px or more; Shorts top and bottom 380 px or more",
+      "Broadcast caption guidance (16:9, secondary): about 8 percent of the frame height per caption line"
+    ],
+    "presets": {
+      "caption_default": {
+        "margin_v": 600,
+        "margin_h": 90
+      },
+      "caption_ad_safe": {
+        "margin_v": 680,
+        "margin_h": 90
+      },
+      "title_top_third": {
+        "margin_v": 270,
+        "margin_h": 90
+      }
+    }
+  }
+}

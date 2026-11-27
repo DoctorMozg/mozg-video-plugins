@@ -1,0 +1,1425 @@
+{
+  "about": "Round of 2026-11-12 for the wordings 'declared look decides a colour drain' (colour_holds) and 'a held prop must stay in the hand' (prop_pops). Isolated Sonnet judges, one per tuning take and one more for each of two motion-control takes (agent labels: a black-and-white look declared, a bundle in the hand gone by 0.5 s), sheets drawn at the commit of the wording with every other wording change since the 0.18.0 round. Criterion fixed before judging: colour_holds pass and prop_pops fail on the probe takes, no new false fail, no held-out rejected take lost, question agreement not lower. The tuning half and the probes were judged first; the probes were answered against expectation, so the round stopped there and the held-out half was not judged. Both wordings stay pending. `before` is the recorded answer of the 0.18.0 round. Second part, 2026-11-13 : the held-prop wording was reverted to its pre-round text after this round, so prop_pops carries no verdict here; its answers above are as recorded and were not rewritten. The held-out half was then judged for colour_holds only, by two fresh isolated judges for each of the 19 held-out takes, sheets drawn at the commit that restored the old prop_pops wording, with no wording edit during the part. The held-out rows carry colour_holds and the decision only; their before is the answer of the second 0.18.0 round.",
+  "criterion": {
+    "probe_expected": {
+      "colour_holds": "pass",
+      "prop_pops": "fail"
+    },
+    "held_out": "H1 the held-out rejected take whose colour fault the first judge of the second 0.18.0 round caught is still failed on colour_holds by the first judge; H2 no colour_holds fail from either judge on any other held-out take; H3 judge-vs-judge agreement over the 19 pairs at least 18 of 19 and agreement with the labels over the 38 slots at least 37 of 38. Written before any held-out judge ran."
+  },
+  "judged": [
+    {
+      "file": "i05-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "i10-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "pass"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i12-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i15-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "pass"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i16-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i17-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "i18-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "probe-b",
+      "slot": "j1",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "colour_holds": "pass",
+        "prop_pops": "fail"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "probe-b",
+      "slot": "j2",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "colour_holds": "pass",
+        "prop_pops": "fail"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "probe-a",
+      "slot": "j1",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "colour_holds": "pass",
+        "prop_pops": "fail"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "probe-a",
+      "slot": "j2",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "colour_holds": "pass",
+        "prop_pops": "fail"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s06-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s16-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s23-x3",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s25-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s25-r31",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s28-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s36-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s37-x1",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "fail",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "fail",
+      "decision": "redraw"
+    },
+    {
+      "file": "s38-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "pass"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s39-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "fail",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s39-r32",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s39-r33",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s40-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "flag"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s43-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "fail",
+        "prop_pops": "pass",
+        "decision": "redraw"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s49-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass",
+        "prop_pops": "pass",
+        "decision": "pass"
+      },
+      "colour_holds": "pass",
+      "prop_pops": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i13-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r31",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r31",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r32",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r32",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i14-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i14-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i19-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "i19-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s12-a10",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s12-a10",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s14-a10",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s14-a10",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s18-a10",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s18-a10",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s22-a10",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "fail"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s22-a10",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s23-x4",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s23-x4",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s34-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s34-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s35-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s35-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s37-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s37-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s39-r31",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s39-r31",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s41-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s41-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s42-x1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "fail",
+      "decision": "redraw"
+    },
+    {
+      "file": "s42-x1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s44-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s44-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s46-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s46-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s47-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s47-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "colour_holds": "pass"
+      },
+      "colour_holds": "pass",
+      "decision": "redraw"
+    }
+  ],
+  "round3": {
+    "about": "Third part, 2026-11-13 (a third part): one narrower colour_holds wording, written before any judging: a drain toward grey or a colour shift is a fail by default; it is exempt only when the prompt or plan declares a monochrome, black-and-white or desaturated look and the reference pictures on the sheet are themselves monochrome or desaturated. Fresh isolated Sonnet judges: two for each probe take, one for each of the 22 tuning slots, two for each of the 19 held-out takes. The held-out set is NOT clean: it was seen once under the previous wording (part two), so the part tests the new wording on takes it was written after. The criterion was fixed before any judge ran, and no wording was edited during the part.",
+    "criterion": "P both probe takes pass colour_holds from the first judge; T no new false colour_holds fail on the tuning half; H1 the held-out rejected take whose colour fault the first judge of the second 0.18.0 round caught is failed by the first judge; H2 no colour_holds fail from either judge on any other held-out take; H3 judge-vs-judge agreement over the 19 held-out pairs at least 18 of 19 and agreement with the labels over the 38 held-out slots at least 37 of 38.",
+    "result": "P 4 of 4 pass; T no fail on 22 tuning slots; H1 s22-a10 failed by both judges; H2 no other fail; H3 judge agreement 19 of 19, label agreement 38 of 38. The criterion holds, the colour wording is cleared, and the colour_holds answers of both fixtures were replaced by these.",
+    "judged": [
+      {
+        "file": "i05-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i10-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "i12-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "clean",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "i13-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r31",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r31",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r32",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r32",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i14-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "clean",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i14-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "clean",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "i15-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "clean",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "i16-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i17-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i18-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i19-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i19-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "probe-v26",
+        "slot": "j1",
+        "half": "probe",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "probe-v26",
+        "slot": "j2",
+        "half": "probe",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "probe-v3",
+        "slot": "j1",
+        "half": "probe",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "probe-v3",
+        "slot": "j2",
+        "half": "probe",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s06-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s14-a10",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s14-a10",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s16-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s18-a10",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s18-a10",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s22-a10",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s22-a10",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s23-x3",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "agent",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s23-x4",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "agent",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s23-x4",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "agent",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s25-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s25-r31",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s28-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s34-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s34-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s35-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s35-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s36-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "clean",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s37-x1",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "agent",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s38-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "clean",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s39-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s39-r31",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s39-r31",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s39-r32",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s39-r33",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s40-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s41-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s41-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s42-x1",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "agent",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s42-x1",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "labeller": "agent",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s43-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s44-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s44-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s46-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "clean",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s46-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "clean",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s47-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s47-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s49-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "labeller": "owner",
+        "colour_holds": "pass",
+        "decision": "flag"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: entry-positive-2
+description: "Open-ended Resolve cut request: the router must load before any domain skill."
+tags: [resolve-entry, positive]
+runs: 3
+execution:
+  prompt: >-
+    I have a dozen Kling clips for a short film and I want to cut them together in
+    Resolve. Where do we start?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-entry"'

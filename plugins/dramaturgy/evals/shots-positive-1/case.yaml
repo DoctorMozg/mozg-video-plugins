@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: shots-positive-1
+description: "A final screenplay turned into shots, described by what a shot holds."
+tags: [drama-shots, positive]
+runs: 3
+execution:
+  prompt: >-
+    The screenplay of my 90-second film is final. Turn it into a list of shots: how long
+    each lasts, where the camera stands, what is in the frame and how one flows into the
+    next.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-shots"'

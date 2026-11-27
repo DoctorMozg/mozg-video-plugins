@@ -1,0 +1,114 @@
+{
+  "contract_version": "1.8.0",
+  "manifest_id": "harbour-morning-skeleton",
+  "created_at": "2026-10-18T16:20:00Z",
+  "sources": {
+    "package_id": "harbour-morning",
+    "plan_id": "harbour-morning-plan"
+  },
+  "film_folder": "../..",
+  "project": {
+    "name": "Harbour Morning",
+    "timeline_fps": 24,
+    "fps_reason": "the generator renders at 24 fps",
+    "width": 720,
+    "height": 1280,
+    "language": "en",
+    "disclosure": {
+      "ai_generated": true
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "s01",
+      "scene_id": "sc1",
+      "order": 1,
+      "origin": "generated",
+      "status": "planned",
+      "planned_s": 4,
+      "in_s": 1,
+      "out_s": 5,
+      "audio_content": "ambience",
+      "criticality": "must",
+      "fallback": "black"
+    },
+    {
+      "shot_id": "s02",
+      "scene_id": "sc1",
+      "order": 2,
+      "origin": "generated",
+      "status": "planned",
+      "planned_s": 4,
+      "in_s": 1,
+      "out_s": 5,
+      "transition_in": "cut",
+      "audio_content": "ambience",
+      "criticality": "should",
+      "fallback": "black"
+    },
+    {
+      "shot_id": "s03",
+      "scene_id": "sc2",
+      "order": 3,
+      "origin": "generated",
+      "status": "planned",
+      "planned_s": 4,
+      "in_s": 0,
+      "out_s": 4,
+      "transition_in": "continuous",
+      "continuity_from": "s02",
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "black"
+    },
+    {
+      "shot_id": "s04",
+      "scene_id": "sc2",
+      "order": 4,
+      "origin": "generated",
+      "status": "planned",
+      "planned_s": 4,
+      "in_s": 1,
+      "out_s": 5,
+      "transition_in": "cut",
+      "audio_content": "ambience",
+      "criticality": "should",
+      "fallback": "hold"
+    }
+  ],
+  "stems": [
+    {
+      "stem_id": "narration_s01",
+      "kind": "voice",
+      "status": "planned",
+      "shot_id": "s01",
+      "duration_s": 3.2,
+      "duck_priority": 2,
+      "voice": {
+        "speaker_id": "narrator",
+        "text": "The harbour wakes before the town does."
+      }
+    },
+    {
+      "stem_id": "cue_bed",
+      "kind": "music",
+      "status": "planned",
+      "duration_s": 16,
+      "duck_priority": 1,
+      "note": "slow acoustic morning bed under the whole piece"
+    }
+  ],
+  "cues": [
+    {
+      "cue_id": "line_s01",
+      "kind": "caption",
+      "text": "The harbour wakes before the town does.",
+      "shot_id": "s01",
+      "stem_id": "narration_s01",
+      "speaker_id": "narrator",
+      "start_s": 0,
+      "end_s": 3.2,
+      "timing_source": "estimate"
+    }
+  ]
+}

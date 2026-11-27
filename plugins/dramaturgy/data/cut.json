@@ -1,0 +1,16 @@
+{
+  "motion": {
+    "near_static": 0.4,
+    "unit": "the mean absolute difference of grey levels (0 to 255) between frames 1/6 s apart, at 64 by 36 pixels, over the bound window of a shot",
+    "evidence": [
+      {
+        "kind": "measured",
+        "source": "plugin measurement of 2026-11-05: ffmpeg 6.1.1, whole takes at 6 frames a second, 64 by 36 grey",
+        "population": "139 generated takes of one night-time film, 16:9 at 24 fps, most of them dark",
+        "n": 139,
+        "verified_on": null,
+        "note": "UNTESTED as a threshold: no take was labelled still or moving by a person. Values ran from 0.24 to 22.4. Three takes under 0.4 looked still on frames at 5, 50 and 95 % of the take; the next one, at 0.44, holds a small action (an object falls), so the value sits under it. A whole-frame mean reads a small move in a large still frame as near-static, and a dark film reads lower than a bright one"
+      }
+    ]
+  }
+}

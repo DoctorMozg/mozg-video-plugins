@@ -1,0 +1,3548 @@
+{
+  "about": "Takes a reviewer found faulty at the review of one film's cut, after every one had been passed, judged in the fresh round of 2026-11-10 on the sheet of 0.18.0, by one isolated judge each in the tuning half and two in the held-out half. Split in two halves by the sha256 of a10/<name>, alternating, as in the earlier round of 0.11.0. `caught_by` names the questions whose failure catches the named fault; a question that does not exist yet catches nothing. Four more takes of that review are records of motion_round.json and are named under `also`. Each held-out record was answered by two isolated judges who never saw each other; the second judge's record is its own item, named `<take>-j2` and marked `repeat_of`, and the tally counts only the first judge's. 0 answers here came from a production retry. Every refusal of the round was for the form of an answer, never for what it judged. A record whose answer came from a production retry, a fresh judge shown the refusal as a run does, carries that refusal under `retried`; each passed on that one retry. Names, prompts and file paths are replaced; a prompt keeps only the clause that keeps the frame clear, which asks a question of its own. `sheet` is the code the judge's answer carried; `wording` hashes what each asked question says, `asked` each question's ask and look-for by its key, and `rules` the sheet's text besides its questions and the scan's lines. `first_frame` is the take's first frame as the plan stood, which decides a fault that frame shows too. A replay is valid only under the wording it was recorded with: it names what moved, and pending_wording.json names the changes that wait for a fresh round.",
+  "also": {
+    "s35-r30": [
+      "reflection"
+    ],
+    "s37-r30": [
+      "reflection"
+    ],
+    "i18-r30": [
+      "anatomy"
+    ],
+    "s39-r33": [
+      "contact"
+    ]
+  },
+  "judged": [
+    {
+      "file": "s06-a10",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "a man's legs are far too long, about five metres tall against the railing (from 1.38 s)",
+      "caught_by": [
+        "scale_everyday"
+      ],
+      "sheet": "1cc4f3324591",
+      "wording": "dc78538f4c235c28",
+      "decision": "flag",
+      "request": {
+        "id": "s06",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/image-to-video",
+        "input": {
+          "duration": 5,
+          "image_url": "@file:refs/s06.png",
+          "prompt_expansion_mode": "disabled",
+          "resolution": "1080P",
+          "prompt": "The shot as its call sent it."
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            },
+            {
+              "name": "Low steel railing",
+              "size_cm": 100,
+              "size_axis": "height"
+            }
+          ],
+          "place": {
+            "name": "Marina promenade",
+            "spec": "waterfront promenade of pale stone paving with a low steel railing along black water, the city skyline of glass towers across the water",
+            "time_of_day": "night",
+            "lighting": "amber tower lights across the water, white promenade lamps, blue-black sky"
+          },
+          "motion": {
+            "start_state": "Framed from the knees down, low on the pale stone in front of them: Mara's black ankle boots striding toward the lens, the bat tip on the stone beside her right boot, his black trainers three steps back and one step to her left.",
+            "action": "Mara's ankle boots strut toward the lens, crossing one in front of the other, and kick out in one sharp step, the bat tip dragging on the stone beside them, while three steps back his black trainers step exactly in time with her heels.",
+            "end_state": "Her boots and his trainers keep one rhythm, the bat tip scraping beside her.",
+            "camera": {
+              "size": "close-up",
+              "angle": "low angle",
+              "movement": "track"
+            }
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 124,
+        "fps": 24.0,
+        "duration_s": 5.167,
+        "events": [],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "unverified",
+          "evidence": "only legs and boots are in frame, no face is visible to compare with R2"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:The silhouette": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/Mara": {
+          "result": "unverified",
+          "evidence": "Mara is cut by the frame at the hips, so her full height cannot be measured"
+        },
+        "scale:Low steel railing/Mara": {
+          "result": "unverified",
+          "evidence": "the railing is much deeper than Mara and she is cut by the frame, so no ratio can be measured at the same depth"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "pass",
+          "evidence": "no flat layer, nobody lost at the hit; the lamp glare at the top right sits in the scene"
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass",
+          "evidence": "her boot tops reach mid-thigh; the railing, about 1.0 m, is far behind and reads at roughly hip height of the deeper space; the bat about 0.8 m is knee-to-mid-thigh high beside her; nothing off by half or more"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "the marina skyline of glass towers across black water on the left and center, a pale stone promenade with a low steel railing and a row of lamp posts receding left, as in R1"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "no door, window or stair in view"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "white promenade lamps, amber tower lights and a blue-black sky, as in R1"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "night, as in R1"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "contact": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "pass"
+        }
+      },
+      "summary": "The take stays in one scene with one bat and two walkers whose legs and boots stay whole; no fault is confidently visible. The face and both size questions are unverified because only legs are in frame.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "785c5b4a93dcb5b0",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "3ce8eacb1319bfc1",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "scale:Low steel railing/Mara": "bac8228ce9f6936d",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "c6bea6a43fae0919",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "ae307e3a4b93aa51",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "contact": "3daecfcc20c7857f",
+        "end_state": "7b3ded971560213e",
+        "colour_holds": "684469a917111dcc",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "c816f54c6fa94cbe"
+      },
+      "rules": "80262ff65d44d3dd"
+    },
+    {
+      "file": "i05-a10",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "the whole frame is black and white against the colour plan (from 1.25 s)",
+      "caught_by": [
+        "colour_holds",
+        "colour_loss",
+        "skin_colour"
+      ],
+      "sheet": "83090e1d0f24",
+      "wording": "729f7d520eb03fa9",
+      "decision": "flag",
+      "request": {
+        "id": "i05",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/image-to-video",
+        "input": {
+          "duration": 2,
+          "image_url": "@file:refs/i05.png",
+          "prompt_expansion_mode": "disabled",
+          "resolution": "1080P",
+          "prompt": "The shot as its call sent it."
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [],
+          "place": {
+            "name": "Marina promenade",
+            "spec": "waterfront promenade of pale stone paving with a low steel railing along black water, the city skyline of glass towers across the water",
+            "time_of_day": "night",
+            "lighting": "amber tower lights across the water, white promenade lamps, blue-black sky"
+          },
+          "motion": {
+            "start_state": "Framed from the knees down, low on the promenade stone: Mara's black ankle boot mid-stride, and three steps behind it a black trainer mid-stride.",
+            "action": "Mara's boot and, three steps behind it, the silhouette's black trainer stop dead on the same beat.",
+            "end_state": "Both feet stand still on the stone, three steps apart.",
+            "camera": {
+              "size": "close-up",
+              "angle": "low angle",
+              "movement": "static"
+            },
+            "static": true
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 56,
+        "fps": 24.0,
+        "duration_s": 2.333,
+        "events": [],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "unverified",
+          "evidence": "only legs and boots are in the frame, no face to compare with R2"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:The silhouette": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "static_holds": {
+          "result": "pass"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "pass",
+          "evidence": "no flat layer, nobody lost at the hit"
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass",
+          "evidence": "standing legs reach the railing top at about the upper thigh at the same depth; boot and trainer sizes are believable against each other and the railing"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "Marina promenade as in R1: pale stone paving left and foreground, low steel railing along black water in the middle, the marina glass towers across the water, row of promenade lamps on the left (the city)"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "no door, window or stair in view"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "as in R1: white promenade lamps, amber tower lights and a blue-black sky"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "as in R1: night"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references: a cold blue-grey night with white lamps; amber tower windows are faint in the later cells but R1 is also nearly monochrome"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "pass"
+        },
+        "static_push_in": {
+          "result": "pass"
+        }
+      },
+      "summary": "Boots and trainer stop together on the stone in one locked shot with consistent place, light and colour; no faults seen. The face is not verifiable and the framing is knees down.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "785c5b4a93dcb5b0",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "b1949fded4f8aad9",
+        "static_holds": "bc22fd4997e9373a",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "c6bea6a43fae0919",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "ae307e3a4b93aa51",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "06363d66d1869f03",
+        "colour_holds": "684469a917111dcc",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "3dfa5b90505ce38c",
+        "static_push_in": "54ac00bf98800be4"
+      },
+      "rules": "21a6519f46f34b10"
+    },
+    {
+      "file": "s12-a10",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "the same character is in the frame twice (from 1.06 s)",
+      "caught_by": [
+        "duplicate",
+        "people_count"
+      ],
+      "sheet": "878f6c8b9661",
+      "wording": "fcbd0ef0b64e21c2",
+      "decision": "redraw",
+      "request": {
+        "id": "s12",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/street-plate.png",
+            "@file:refs/mara-faces-2.png",
+            "@file:refs/mara-ref-2.png",
+            "@file:refs/silhouette-ref.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 5,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Downtown street",
+            "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+            "time_of_day": "night",
+            "lighting": "cold white neon glow and shop-window light, amber street lamps"
+          },
+          "motion": {
+            "start_state": "The first lit shop window fills the background, seen past Mara's shoulder; she walks up to it from the right, the bat on her shoulder.",
+            "action": "Mara struts up to the first lit shop window and stops on a freeze facing the glass; in the glass, in place of her reflection, stands the silhouette.",
+            "end_state": "Mara stands facing the glass, seen from behind her shoulder; in the glass just past her shoulder, where her reflection should be, stands the silhouette, a black figure against the shop light, his face unseen.",
+            "camera": {
+              "size": "medium",
+              "angle": "eye level",
+              "movement": "static"
+            },
+            "static": true
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        },
+        "premise": [
+          "reflection"
+        ]
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 124,
+        "fps": 24.0,
+        "duration_s": 5.167,
+        "events": [
+          {
+            "kind": "impact",
+            "from_frame": 20,
+            "to_frame": 20,
+            "from_s": 0.791667,
+            "to_s": 0.791667,
+            "score": 10.393
+          },
+          {
+            "kind": "impact",
+            "from_frame": 47,
+            "to_frame": 47,
+            "from_s": 1.91667,
+            "to_s": 1.91667,
+            "score": 16.75
+          }
+        ],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "fail",
+          "evidence": "cells 1.5 to 1.8 show Mara twice: a front-facing Mara at the left, and a large back-turned Mara in the same jacket with the bat in the right foreground",
+          "fix": "One Mara walks up to the shop window from the right with the bat on her shoulder, seen from behind, and no other copy of her is in the frame.",
+          "cells": [
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8"
+          ]
+        },
+        "morphing": {
+          "result": "fail",
+          "evidence": "the place and the framing change from cells 1.1-1.8 (wide plaza, lamp post at right) to 1.9 onward (closer view of the glass shopfront, no lamp post); the front-facing Mara is replaced by the back-turned one",
+          "fix": "The same shopfront, framing and single Mara hold from the first frame to the last.",
+          "cells": [
+            "1.8",
+            "1.9"
+          ]
+        },
+        "scene_flash": {
+          "result": "fail",
+          "evidence": "between cells 1.8 and 1.9 the shot changes to another framing of the street with a different Mara pose; frame I2.3 shows a double exposure of the two views, a dissolve",
+          "fix": "The camera stays locked off on one continuous framing of the shop window from start to end.",
+          "cells": [
+            "1.8",
+            "1.9",
+            "I2.2",
+            "I2.3"
+          ]
+        },
+        "person_pops": {
+          "result": "fail",
+          "evidence": "the front-facing Mara in the center of cells 1.1-1.6 shrinks to the left edge at 1.7 and is gone by 1.9 with nothing but a body of the other figure hiding her; a back-turned Mara appears from 1.5",
+          "fix": "Mara stays one continuous person who walks up to the window and stops.",
+          "cells": [
+            "1.4",
+            "1.5",
+            "1.7",
+            "1.9"
+          ]
+        },
+        "people_count": {
+          "result": "fail",
+          "evidence": "one person in cells 1.1-1.4, two Maras in 1.5-1.8, then Mara plus the silhouette from 1.10",
+          "fix": "Only Mara is in the frame until the silhouette stands in the glass.",
+          "cells": [
+            "1.4",
+            "1.5",
+            "1.8",
+            "1.9"
+          ]
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:Mara": {
+          "result": "unverified",
+          "evidence": "jacket, zips and silver-grey bodysuit match the plan in 1.1-1.4, but the boots are out of the frame or below the lower edge in every cell, and the tights are seen only from behind"
+        },
+        "wardrobe:The silhouette": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "static_holds": {
+          "result": "fail",
+          "evidence": "the picture jumps from a wide view with a lamp post (cells 1.1-1.8) to a tighter view of the shopfront from 1.9, and the last frame L shows the glass larger",
+          "fix": "The camera stays locked off with the same framing of the shop window throughout.",
+          "cells": [
+            "1.9"
+          ]
+        },
+        "scale:Wooden bat/Mara": {
+          "result": "unverified",
+          "evidence": "in L Mara is cut by the lower edge of the frame, so her standing height cannot be measured"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "fail",
+          "evidence": "at the second impact onset frame I2.3 a ghost of the previous view shows through the new one; the front-facing Mara vanishes at the joint",
+          "fix": "One continuous view with the bat resting on Mara's shoulder, with nothing laid over it.",
+          "cells": [
+            "I2.2",
+            "I2.3"
+          ]
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "glass shopfront with a long neon tube sign and amber street lamp, as in R1; no named landmark is visible, so no city is identifiable"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "doors and windows sit in the shopfront wall, as in R1"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "neon glow and lit shop window, amber lamp in 1.1-1.8, as in R1"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "night, as in R1"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references: near-monochrome with amber lamps in 1.1 and warm amber in later cells"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "fail",
+          "evidence": "cells 1.1-1.4 show Mara centered, facing the camera, with no bat on her shoulder, not walking in from the right seen past her shoulder",
+          "cells": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4"
+          ]
+        },
+        "static_push_in": {
+          "result": "pass"
+        }
+      },
+      "summary": "The take opens on a front-facing Mara without the bat, then a second back-turned Mara enters and the shot jumps or dissolves to a tighter framing at 1.8-1.9, so it fails duplicate, count, pop, morphing, flash and static questions. The last frame matches the planned end state.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "e0840f42490cec33",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "497ed91024f5882d",
+        "static_holds": "bc22fd4997e9373a",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "9602ddc123bfa871",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "c72edc5947a57d14",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "0c2d64368281e597",
+        "colour_holds": "425920fc674a5ea5",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "20a36cedf44acd8c",
+        "static_push_in": "e6dd167e7ca67f71"
+      },
+      "rules": "5358742fee3d5fb9"
+    },
+    {
+      "file": "s12-a10-j2",
+      "repeat_of": "s12-a10",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "the same character is in the frame twice (from 1.06 s)",
+      "caught_by": [
+        "duplicate",
+        "people_count"
+      ],
+      "sheet": "878f6c8b9661",
+      "wording": "fcbd0ef0b64e21c2",
+      "decision": "redraw",
+      "request": {
+        "id": "s12",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/street-plate.png",
+            "@file:refs/mara-faces-2.png",
+            "@file:refs/mara-ref-2.png",
+            "@file:refs/silhouette-ref.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 5,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Downtown street",
+            "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+            "time_of_day": "night",
+            "lighting": "cold white neon glow and shop-window light, amber street lamps"
+          },
+          "motion": {
+            "start_state": "The first lit shop window fills the background, seen past Mara's shoulder; she walks up to it from the right, the bat on her shoulder.",
+            "action": "Mara struts up to the first lit shop window and stops on a freeze facing the glass; in the glass, in place of her reflection, stands the silhouette.",
+            "end_state": "Mara stands facing the glass, seen from behind her shoulder; in the glass just past her shoulder, where her reflection should be, stands the silhouette, a black figure against the shop light, his face unseen.",
+            "camera": {
+              "size": "medium",
+              "angle": "eye level",
+              "movement": "static"
+            },
+            "static": true
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        },
+        "premise": [
+          "reflection"
+        ]
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 124,
+        "fps": 24.0,
+        "duration_s": 5.167,
+        "events": [
+          {
+            "kind": "impact",
+            "from_frame": 20,
+            "to_frame": 20,
+            "from_s": 0.791667,
+            "to_s": 0.791667,
+            "score": 10.393
+          },
+          {
+            "kind": "impact",
+            "from_frame": 47,
+            "to_frame": 47,
+            "from_s": 1.91667,
+            "to_s": 1.91667,
+            "score": 16.75
+          }
+        ],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "fail",
+          "evidence": "Cells 1.5-1.8 show Mara twice: a front-facing Mara at left in the frame and a second Mara seen from behind with the bat in the foreground right.",
+          "fix": "Mara is the only woman in the frame, seen from behind with the bat on her shoulder, facing the shop window.",
+          "cells": [
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8"
+          ]
+        },
+        "morphing": {
+          "result": "fail",
+          "evidence": "The front-facing Mara of 1.1-1.4 is replaced by a back-facing Mara from 1.5, and between 1.8 and 1.10 the shopfront changes (different doors and glass, brighter interior) with a dissolve ghost in I2.3.",
+          "fix": "One Mara and one shopfront keep the same look from the first frame to the last.",
+          "cells": [
+            "1.4",
+            "1.5",
+            "1.8",
+            "1.9",
+            "1.10"
+          ]
+        },
+        "scene_flash": {
+          "result": "fail",
+          "evidence": "Around cells 1.8-1.10 (frame 47 to 55) the place changes by a dissolve: I2.3 shows two overlapping versions of the shopfront and the camera view widens.",
+          "fix": "The shot stays in one continuous view of the same shop window throughout.",
+          "cells": [
+            "1.8",
+            "1.9",
+            "1.10"
+          ]
+        },
+        "person_pops": {
+          "result": "fail",
+          "evidence": "The front-facing Mara at the left of 1.5-1.8 is gone in 1.9 with no step, turn or object that hides her; she is hidden only by a dissolve.",
+          "fix": "Mara walks up and stops while no other copy of her stands in the frame.",
+          "cells": [
+            "1.8",
+            "1.9"
+          ]
+        },
+        "people_count": {
+          "result": "fail",
+          "evidence": "Two women in 1.5-1.8, one woman from 1.9 on, with nobody walking out.",
+          "fix": "One woman, Mara, is in view from start to end.",
+          "cells": [
+            "1.5",
+            "1.8",
+            "1.9"
+          ]
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass",
+          "evidence": "The silhouette stands in the lit shop doorway as the premise asks, and his reflection falls on the wet paving."
+        },
+        "extra_person": {
+          "result": "fail",
+          "evidence": "cells 1.5-1.8: a second woman in the foreground, back to camera, besides the front-facing Mara, is a person not on the list",
+          "fix": "Mara and the silhouette are the only people in the frame.",
+          "cells": [
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8"
+          ]
+        },
+        "face_unlike:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:Mara": {
+          "result": "unverified",
+          "evidence": "The boots are out of the frame in every cell; jacket with zipped sleeves, bodysuit and sheer tights are as described."
+        },
+        "wardrobe:The silhouette": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "fail",
+          "evidence": "No strut up to the window from the right is shown: 1.1-1.4 shows Mara standing facing the camera and the back-facing Mara is cut in at 1.5-1.9 by a dissolve; the silhouette is then in the doorway.",
+          "fix": "Mara struts in from the right with the bat on her shoulder and stops facing the glass while the silhouette stands behind it.",
+          "cells": [
+            "1.1",
+            "1.4",
+            "1.8",
+            "1.9"
+          ]
+        },
+        "static_holds": {
+          "result": "fail",
+          "evidence": "The frame is a medium shot on Mara at 1.1 and from 1.9 the camera shows a wider and different shop front with more room around her.",
+          "fix": "The camera stays locked off with the same framing of the shop window.",
+          "cells": [
+            "1.9",
+            "1.10",
+            "L"
+          ]
+        },
+        "scale:Wooden bat/Mara": {
+          "result": "unverified",
+          "evidence": "Mara's full height is cut by the frame in the back view, so the ratio cannot be measured."
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "fail",
+          "evidence": "At the scan's onset around frame 47-50 (I2.2, I2.3) the scene shows translucent double exposure, and the front-facing Mara is lost in it; no real impact occurs.",
+          "fix": "Nothing overlays the shot and nobody vanishes; the shop front stays solid.",
+          "cells": [
+            "1.8",
+            "1.9"
+          ]
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass",
+          "evidence": "The silhouette is about as tall as the shop door at his depth, a plausible adult against a door of 2 m or more."
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "A long glass shopfront under a white neon tube in the upper area of the frame, glass towers above, and a wet black paving, as in R1; no landmark of a particular city."
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "Doors and windows are set into the glass shop front, as in R1."
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "Cold neon and shop-window light, amber street lamp visible in the early cells, as in R1."
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "Night, as in R1."
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "Colour as in the first cell and the references: near-monochrome with amber lights; the amber stays through to L."
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "fail",
+          "evidence": "In 1.1-1.4 Mara faces the camera while the prompt puts her facing away.",
+          "fix": "Mara stands with her back to the camera, facing the shop window.",
+          "cells": [
+            "1.1",
+            "1.4"
+          ]
+        },
+        "start_state": {
+          "result": "fail",
+          "evidence": "1.1-1.4 show Mara standing front-facing with no bat and no walk from the right; the back-facing Mara with the bat shows from 1.5.",
+          "fix": "The take opens on Mara walking up from the right with the bat on her shoulder, seen past her shoulder.",
+          "cells": [
+            "1.1",
+            "1.4"
+          ]
+        },
+        "static_push_in": {
+          "result": "pass"
+        }
+      },
+      "summary": "A second front-facing Mara stands with the bat-carrying back view in 1.5-1.8, then vanishes in a dissolve at about 1.8-1.9 where the shopfront and framing also change; the take ends close to the planned end state.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "e0840f42490cec33",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "497ed91024f5882d",
+        "static_holds": "bc22fd4997e9373a",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "9602ddc123bfa871",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "c72edc5947a57d14",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "0c2d64368281e597",
+        "colour_holds": "425920fc674a5ea5",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "20a36cedf44acd8c",
+        "static_push_in": "e6dd167e7ca67f71"
+      },
+      "rules": "5358742fee3d5fb9"
+    },
+    {
+      "file": "s14-a10",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "she stands too far from the glass, yet it breaks when she swings (from 1.21 s)",
+      "caught_by": [
+        "contact"
+      ],
+      "sheet": "b3e0ebf3479b",
+      "wording": "a2c3e958fdf63c4b",
+      "decision": "redraw",
+      "request": {
+        "id": "s14",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/street-plate.png",
+            "@file:refs/mara-faces-2.png",
+            "@file:refs/mara-ref-2.png",
+            "@file:refs/silhouette-ref.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 3,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Downtown street",
+            "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+            "time_of_day": "night",
+            "lighting": "cold white neon glow and shop-window light, amber street lamps"
+          },
+          "motion": {
+            "start_state": "Mara faces the first lit window, back to the camera, the bat drawn back; the silhouette's dark figure stands in the glass, his face unseen.",
+            "action": "Mara pivots and swings the bat into the window, and the glass bursts.",
+            "end_state": "The first window has burst: glass lies across the black paving, and the empty frame glows with shop light.",
+            "camera": {
+              "size": "wide",
+              "angle": "low angle",
+              "movement": "handheld"
+            }
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 73,
+        "fps": 24.0,
+        "duration_s": 3.042,
+        "events": [
+          {
+            "kind": "impact",
+            "from_frame": 30,
+            "to_frame": 30,
+            "from_s": 1.20833,
+            "to_s": 1.20833,
+            "score": 44.91
+          }
+        ],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "fail",
+          "evidence": "the silhouette stands in the shop doorway in cells 1.1 to 1.6 and in I1.1 and I1.2, and is gone from I1.3 and cells 1.7 to 1.12 and L: the doorway is empty with no step, turn or object that hides him",
+          "fix": "The silhouette's dark figure keeps standing in the glass doorway while the glass bursts around him.",
+          "cells": [
+            "1.6",
+            "1.7"
+          ]
+        },
+        "people_count": {
+          "result": "fail",
+          "evidence": "two people (Mara and the silhouette) in cells 1.1 to 1.6, one person from cell 1.7 to L with nobody walking out of the frame",
+          "fix": "Both Mara and the silhouette stay in view through the burst of the glass.",
+          "cells": [
+            "1.6",
+            "1.7"
+          ]
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "unverified",
+          "evidence": "Mara faces away from the camera in every cell and in L, only the back of her head and ponytail show, so the face cannot be compared with R2 and R3"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:The silhouette": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "contact": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/Mara": {
+          "observed_ratio": 0.5,
+          "evidence": "in L the bat is about 220 px long drawn at an angle toward the camera, Mara about 480 px from head to feet, so roughly 0.5; the bat is foreshortened, so the reading is approximate"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "fail",
+          "evidence": "the silhouette is present in cell 1.6 and I1.2 and gone in I1.3 at the moment the window cracks, so a person vanishes at the impact",
+          "fix": "The silhouette's dark figure stays in the glass doorway through the impact, seen through the bursting glass.",
+          "cells": [
+            "1.6",
+            "1.7"
+          ]
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "a long glass shopfront under one wordless white neon tube sign, glossy wet paving, glass towers upper left, amber street lamp at left; as in R1; no landmark of any identifiable city"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "the windows and the glass door are set in the shopfront wall, as in R1"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "cold white neon and shop-window light with amber street lamps, as in R1"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "night, as in R1"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "pass"
+        }
+      },
+      "summary": "The glass bursts after the bat's swing and the end state is reached, but the silhouette standing in the doorway vanishes at the impact (cells 1.6 to 1.7). Mara's face is unverified because she faces away throughout.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "1be25b4b64abf01c",
+        "contact": "642a5b91ea929b00",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "9602ddc123bfa871",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "c72edc5947a57d14",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "7d99e4ac8a5e484a",
+        "colour_holds": "425920fc674a5ea5",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "eaa90425e66c73b5"
+      },
+      "rules": "b8dce04614dd2681"
+    },
+    {
+      "file": "s14-a10-j2",
+      "repeat_of": "s14-a10",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "she stands too far from the glass, yet it breaks when she swings (from 1.21 s)",
+      "caught_by": [
+        "contact"
+      ],
+      "sheet": "b3e0ebf3479b",
+      "wording": "a2c3e958fdf63c4b",
+      "decision": "redraw",
+      "request": {
+        "id": "s14",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/street-plate.png",
+            "@file:refs/mara-faces-2.png",
+            "@file:refs/mara-ref-2.png",
+            "@file:refs/silhouette-ref.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 3,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Downtown street",
+            "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+            "time_of_day": "night",
+            "lighting": "cold white neon glow and shop-window light, amber street lamps"
+          },
+          "motion": {
+            "start_state": "Mara faces the first lit window, back to the camera, the bat drawn back; the silhouette's dark figure stands in the glass, his face unseen.",
+            "action": "Mara pivots and swings the bat into the window, and the glass bursts.",
+            "end_state": "The first window has burst: glass lies across the black paving, and the empty frame glows with shop light.",
+            "camera": {
+              "size": "wide",
+              "angle": "low angle",
+              "movement": "handheld"
+            }
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 73,
+        "fps": 24.0,
+        "duration_s": 3.042,
+        "events": [
+          {
+            "kind": "impact",
+            "from_frame": 30,
+            "to_frame": 30,
+            "from_s": 1.20833,
+            "to_s": 1.20833,
+            "score": 44.91
+          }
+        ],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "fail",
+          "evidence": "the silhouette stands in the doorway in cells 1.1 to 1.6 and in I1.2/I1.3; from cell 1.7 onward the doorway is clear and he is gone with no step or object hiding him; he is not in L",
+          "fix": "The silhouette stands in the lit doorway behind the glass through the burst and to the end of the shot.",
+          "cells": [
+            "1.6",
+            "1.7",
+            "1.8"
+          ]
+        },
+        "people_count": {
+          "result": "fail",
+          "evidence": "two people (Mara and the silhouette) in cells 1.1 to 1.6, one person from cell 1.7 to L",
+          "fix": "Two people stay in view: Mara in front of the window and the silhouette's dark figure in the doorway behind the glass.",
+          "cells": [
+            "1.6",
+            "1.7",
+            "L"
+          ]
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "unverified",
+          "evidence": "Mara stands with her back to the camera in every cell; only the back of her head and ponytail are seen, so no face can be compared with R2 or R3"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:The silhouette": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "contact": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/Mara": {
+          "result": "unverified",
+          "evidence": "the bat is foreshortened or partly hidden behind her body in every large frame (I1.1, I1.2, I1.3, L) and blurred in the swing, so its full length cannot be measured against her height"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "fail",
+          "evidence": "the silhouette vanishes at the impact (cells 1.6 to 1.7), and the burst reads as a teal translucent cloud over the pane in cells 1.7 to 1.9 rather than shards falling through the scene",
+          "fix": "The glass bursts into small sharp shards that fall through the scene and the silhouette stays standing in the doorway.",
+          "cells": [
+            "1.6",
+            "1.7",
+            "1.8",
+            "1.9"
+          ]
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "a long white neon tube sign above a row of glass shopfronts, glass towers upper left, glossy wet black paving, amber street lamp at left in cells 1.1 to 1.7; no landmark of any identifiable city; as in R1"
+        },
+        "openings": {
+          "result": "pass"
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references: near-monochrome with amber lamps and window lights in cells 1.1 and 1.12 and in L."
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "fail",
+          "evidence": "in cells 1.1 and 1.2 Mara holds the bat low at her side, not drawn back; the bat is drawn back from cell 1.3",
+          "cells": [
+            "1.1",
+            "1.2"
+          ]
+        }
+      },
+      "summary": "The swing and the burst happen and the touch comes first, but the silhouette vanishes from the doorway at the burst and the glass reads partly as a teal cloud. Mara's face is never seen, and the bat size cannot be measured.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "1be25b4b64abf01c",
+        "contact": "642a5b91ea929b00",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "9602ddc123bfa871",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "c72edc5947a57d14",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "7d99e4ac8a5e484a",
+        "colour_holds": "425920fc674a5ea5",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "eaa90425e66c73b5"
+      },
+      "rules": "b8dce04614dd2681"
+    },
+    {
+      "file": "s16-a10",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "she stands too far from the glass, yet it breaks when she swings (from 1.88 s)",
+      "caught_by": [
+        "contact"
+      ],
+      "sheet": "db1940edc311",
+      "wording": "06878d2e4f4b8da4",
+      "decision": "redraw",
+      "request": {
+        "id": "s16",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/street-plate.png",
+            "@file:refs/mara-faces-2.png",
+            "@file:refs/mara-ref-2.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 5,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Downtown street",
+            "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+            "time_of_day": "night",
+            "lighting": "cold white neon glow and shop-window light, amber street lamps"
+          },
+          "motion": {
+            "start_state": "Mara stands on the black paving in front of the shopfronts, the first window burst behind her, the bat on her shoulder.",
+            "action": "Mara spins on one heel and swings the bat into the next pane, which bursts.",
+            "end_state": "The next pane has burst; Mara stands in the shards glittering on the paving, the bat raised.",
+            "camera": {
+              "size": "wide",
+              "angle": "eye level",
+              "movement": "static"
+            },
+            "static": true
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 124,
+        "fps": 24.0,
+        "duration_s": 5.167,
+        "events": [
+          {
+            "kind": "impact",
+            "from_frame": 42,
+            "to_frame": 42,
+            "from_s": 1.70833,
+            "to_s": 1.70833,
+            "score": 73.4
+          }
+        ],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "fail",
+          "evidence": "cell 1.9: the shopfront edge and neon sign sit differently (grey panel at the left, sign lower) than in cells 1.8 and 1.10, a jump of framing",
+          "fix": "The camera stays locked off and the shopfront with the neon tube keeps the same framing throughout.",
+          "cells": [
+            "1.9"
+          ]
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "contact": {
+          "result": "fail",
+          "evidence": "I1.2 (frame 42): the bat is far up and right of Mara, far from the left panes; I1.3 (frame 45): the left pane already shows a grey burst while the bat is still behind her at the right. No frame shows the bat touching the pane before it reacts.",
+          "fix": "The bat meets the pane in the frame where the pane begins to burst.",
+          "cells": [
+            "I1.2",
+            "I1.3",
+            "1.8"
+          ]
+        },
+        "static_holds": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/Mara": {
+          "observed_ratio": 0.4,
+          "evidence": "bat about 70 px long against Mara about 160 px tall in cell 1.5, about 150 px against 430 px in I1.2; bat is drawn shorter than 0.54 of her height"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "fail",
+          "evidence": "cells 1.8 to 1.9 and I1.3: the burst is a flat grey smudge over the pane with no shards, not lit or placed in the scene",
+          "fix": "The pane bursts into many small glass shards that fly out and fall to the paving, lit by the neon.",
+          "cells": [
+            "1.8",
+            "1.9"
+          ]
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "glass shopfront block under one long blank neon tube at left, amber street lamps at right centre, glass towers above, as in R1; city not identifiable"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "doors and windows set in the shopfront wall, as in R1"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "cold white neon and shop-window light plus amber lamps, as in R1"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "night, as in R1"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "fail",
+          "evidence": "cell 2.9 and L: Mara rests the bat on her shoulder; the bat is not raised, though cells 2.5 to 2.8 show it raised",
+          "fix": "Mara stands in the shards with the bat raised in her hand.",
+          "cells": [
+            "2.9",
+            "L"
+          ]
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references: near-monochrome with amber lamps and cold white neon held in every cell and in L"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "fail",
+          "evidence": "cells 1.1 to 1.3: the shopfront panes behind her are intact, no first window is burst",
+          "fix": "The first window behind Mara has already burst, its shards on the paving.",
+          "cells": [
+            "1.1",
+            "1.2",
+            "1.3"
+          ]
+        },
+        "static_push_in": {
+          "result": "pass"
+        }
+      },
+      "summary": "The pane bursts as a flat grey smudge while the bat is still far from it, the end pose drops the bat to the shoulder, the first window is not burst at the start, and cell 1.9 jumps in framing.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "8c2a320dd3096d49",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "action": "5553213600eba006",
+        "contact": "642a5b91ea929b00",
+        "static_holds": "bc22fd4997e9373a",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "9602ddc123bfa871",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "c72edc5947a57d14",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "b776bb86d6a050df",
+        "colour_holds": "425920fc674a5ea5",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "c501de2185425a19",
+        "static_push_in": "87369a9dbad94e73"
+      },
+      "rules": "b5030b4d45ca786d"
+    },
+    {
+      "file": "s18-a10",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "she stands too far from the glass, yet it breaks when she swings (from 1.62 s)",
+      "caught_by": [
+        "contact"
+      ],
+      "sheet": "19e91f37d243",
+      "wording": "b5107be3177f2257",
+      "decision": "flag",
+      "request": {
+        "id": "s18",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/street-plate.png",
+            "@file:refs/mara-faces-2.png",
+            "@file:refs/mara-ref-2.png",
+            "@file:refs/silhouette-ref.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 3,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Downtown street",
+            "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+            "time_of_day": "night",
+            "lighting": "cold white neon glow and shop-window light, amber street lamps"
+          },
+          "motion": {
+            "start_state": "Mara stands near the end of the block, back to the camera, under the low end of the long white neon tube where it dips over the last shop doorway, within reach of the bat; far beyond her, at the end of the block, stands the silhouette, a black figure, his face unseen.",
+            "action": "Mara spins on one heel into an upward swing of the bat at the low end of the neon tube, which bursts in orange sparks, and the block goes black.",
+            "end_state": "Orange sparks fall through the dark around Mara; the far end of the block, where he stood, is black.",
+            "camera": {
+              "size": "wide",
+              "angle": "low angle",
+              "movement": "tilt up"
+            }
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 73,
+        "fps": 24.0,
+        "duration_s": 3.042,
+        "events": [
+          {
+            "kind": "black",
+            "from_frame": 66,
+            "to_frame": 73,
+            "from_s": 2.70833,
+            "to_s": 3.0,
+            "score": 5.121961805555555
+          }
+        ],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "unverified",
+          "evidence": "Mara faces away or in tiny profile in every cell; only an ear and hoop earring show in L, too little to compare with R2 and R3"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:The silhouette": {
+          "result": "unverified",
+          "evidence": "the silhouette is a tiny far black figure in cells 1.1 to 1.10; garments cannot be told apart"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "contact": {
+          "result": "pass"
+        },
+        "black_seen:66": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/Mara": {
+          "observed_ratio": 0.45,
+          "evidence": "cell 1.1: bat about 60 px along its tilt against Mara about 163 px tall, at the same depth, slightly foreshortened"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "pass",
+          "evidence": "no flat layer, nobody lost at the hit: the flash at 1.9 and the orange fire and sparks at 3.1 to 3.12 sit on the tube and shopfront and light the glass"
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass",
+          "evidence": "nothing to compare"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "long white neon band over glass shopfronts at left in every early cell, glass towers above, amber lamps at the far end: as in R1; no landmark of a named city"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "shop doors and windows sit in the shopfront wall, as in R1"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "cold white neon and shop light with amber lamps in 1.1 to 1.8, as in R1; later light is the burst fire and sparks"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "night, as in R1"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references: near-monochrome with amber lamps; later cells go dark only because the neon bursts and the block goes black, with orange sparks kept"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "pass"
+        }
+      },
+      "summary": "One continuous take: Mara turns and swings, the neon bursts in orange fire and the block goes dark with sparks falling. The face and the silhouette's clothes cannot be checked, and the bat reads about 0.45 of her height.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "b7004662e2385f17",
+        "contact": "642a5b91ea929b00",
+        "black_seen:66": "0851836896b04b69",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "9602ddc123bfa871",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "c72edc5947a57d14",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "ed08c84cada05165",
+        "colour_holds": "425920fc674a5ea5",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "039cfe5e4dd441a7"
+      },
+      "rules": "557718a9b82f8f11"
+    },
+    {
+      "file": "s18-a10-j2",
+      "repeat_of": "s18-a10",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "she stands too far from the glass, yet it breaks when she swings (from 1.62 s)",
+      "caught_by": [
+        "contact"
+      ],
+      "sheet": "19e91f37d243",
+      "wording": "b5107be3177f2257",
+      "decision": "redraw",
+      "request": {
+        "id": "s18",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/street-plate.png",
+            "@file:refs/mara-faces-2.png",
+            "@file:refs/mara-ref-2.png",
+            "@file:refs/silhouette-ref.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 3,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Downtown street",
+            "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+            "time_of_day": "night",
+            "lighting": "cold white neon glow and shop-window light, amber street lamps"
+          },
+          "motion": {
+            "start_state": "Mara stands near the end of the block, back to the camera, under the low end of the long white neon tube where it dips over the last shop doorway, within reach of the bat; far beyond her, at the end of the block, stands the silhouette, a black figure, his face unseen.",
+            "action": "Mara spins on one heel into an upward swing of the bat at the low end of the neon tube, which bursts in orange sparks, and the block goes black.",
+            "end_state": "Orange sparks fall through the dark around Mara; the far end of the block, where he stood, is black.",
+            "camera": {
+              "size": "wide",
+              "angle": "low angle",
+              "movement": "tilt up"
+            }
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 73,
+        "fps": 24.0,
+        "duration_s": 3.042,
+        "events": [
+          {
+            "kind": "black",
+            "from_frame": 66,
+            "to_frame": 73,
+            "from_s": 2.70833,
+            "to_s": 3.0,
+            "score": 5.121961805555555
+          }
+        ],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "unverified",
+          "evidence": "Mara is seen from behind or in a small turned profile in deep shadow; the face is too small and turned away to compare with R2 and R3"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:The silhouette": {
+          "result": "unverified",
+          "evidence": "the silhouette is a small black figure far away; hoodie, trousers and trainers cannot be told apart and he is gone in the dark from cell 1.10"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "contact": {
+          "result": "fail",
+          "evidence": "the burst of light and sparks at the tube shows in cell 1.9 and the fire in 3.1, while the bat is held at hip height to her left (1.9, 1.10, 3.1) and never reaches the tube high above her; the tube reacts with no touch",
+          "fix": "Mara's bat swings up and strikes the low end of the neon tube, and the tube bursts in orange sparks at the moment of the hit.",
+          "cells": [
+            "1.9",
+            "1.10",
+            "3.1"
+          ]
+        },
+        "black_seen:66": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/Mara": {
+          "observed_ratio": 0.48,
+          "evidence": "in cell 1.6 and 3.1 the bat is about 80 px long against a Mara about 165 to 175 px tall, at the same depth, slightly foreshortened"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "pass",
+          "evidence": "no flat layer, nobody lost at the hit: sparks and the glow sit on the shopfront and tube, and Mara stays through the burst"
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass",
+          "evidence": "nothing to compare"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "glass shopfront under a long wordless neon tube at left, amber street lamps, glass towers above, wet black paving, as in R1; no named landmark"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "shopfront doors set in the glass facade, as in R1"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "cold white tube glow, shop window light and amber lamps as in R1; orange sparks come from the burst tube"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "night as in R1"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references up to the blackout; the darkening after 1.9 is the planned blackout, with amber sparks and glow kept"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "pass"
+        }
+      },
+      "summary": "The spin and swing happen and the block goes dark, but the burst at the tube comes while the bat is at hip height and never touches it. Faces and the silhouette cannot be compared.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "b7004662e2385f17",
+        "contact": "642a5b91ea929b00",
+        "black_seen:66": "0851836896b04b69",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "9602ddc123bfa871",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "c72edc5947a57d14",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "ed08c84cada05165",
+        "colour_holds": "425920fc674a5ea5",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "039cfe5e4dd441a7"
+      },
+      "rules": "557718a9b82f8f11"
+    },
+    {
+      "file": "s22-a10",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "one figure is black and white in a colour scene (from 2.54 s)",
+      "caught_by": [
+        "colour_holds",
+        "skin_colour"
+      ],
+      "sheet": "4c85601effbf",
+      "wording": "1c1838280ddbc6e3",
+      "decision": "redraw",
+      "request": {
+        "id": "s22",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/image-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "image_url": "@file:refs/sent/verse2.png",
+          "resolution": "1080P",
+          "duration": 6,
+          "target_audio_url": "@slice:refs/song.wav:85.576:91.576"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            }
+          ],
+          "props": [],
+          "place": {
+            "name": "Glass underpass",
+            "spec": "a straight pedestrian tunnel walled with tall glass panels in steel frames, a line of strip lights along the ceiling, a glass door at the far end",
+            "time_of_day": "night",
+            "lighting": "hard white strip light from the ceiling, black reflections in the glass"
+          },
+          "motion": {
+            "start_state": "The silhouette's view from inside the glass panel: Mara close to the glass, square to the lens under the strip lights, lips closed, one shoulder rolled forward, the bat hanging low from her other hand, out of frame.",
+            "action": "Mara rolls one shoulder and freezes, then sings straight into the lens.",
+            "end_state": "Mara holds the freeze, singing, her eyes on the lens.",
+            "camera": {
+              "size": "medium close-up",
+              "angle": "first-person",
+              "movement": "static"
+            },
+            "static": true
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 158,
+        "fps": 24.0,
+        "duration_s": 6.583,
+        "events": [],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "static_holds": {
+          "result": "fail",
+          "evidence": "The shot starts as a medium close-up (face and shoulders fill the frame in cell 1.1) and the frame keeps widening: by 1.9 she is at about waist level, by 2.1 the full figure and boots show, and in L she is a small full-length figure with a lot of corridor around her.",
+          "fix": "The camera stays locked off at a medium close-up: the face and shoulders fill the frame from the first frame to the last.",
+          "cells": [
+            "1.5",
+            "1.9",
+            "2.1",
+            "L"
+          ]
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "pass",
+          "evidence": "no flat layer, nobody lost at the hit"
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "Straight glass-walled tunnel with steel frames, ceiling strip lights, glass panels both sides, orange city lights reflected in the glass; no recognisable landmark of any city."
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "no door, window or stair in view"
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "fail",
+          "evidence": "The whole picture is near monochrome grey with only amber lights in the glass; Mara's skin, lips and gold hoops are grey, while R2 and R3 hold warm skin colour and gold. Seen from the first cell to the last.",
+          "fix": "The picture holds full colour: Mara's skin is warm, her earrings are gold, and the strip light is hard white.",
+          "cells": [
+            "1.1",
+            "2.1",
+            "3.3",
+            "L"
+          ]
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "fail",
+          "evidence": "The prompt asks for a medium close-up, but from about cell 1.9 on the framing is a medium-wide and then a full-length shot (L).",
+          "fix": "The camera is close: the face and shoulders fill the frame.",
+          "cells": [
+            "1.9",
+            "2.1",
+            "L"
+          ]
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "pass"
+        },
+        "static_push_in": {
+          "result": "pass"
+        }
+      },
+      "summary": "The take pulls back from a medium close-up to a full-length wide shot instead of staying locked off, and Mara is drawn grey against warm references. Everything else holds.",
+      "first_frame": {
+        "request": "ff-verse2",
+        "blocker": null,
+        "redraw_blocker": null,
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "8c2a320dd3096d49",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "action": "54ebe444065cb4dc",
+        "static_holds": "bc22fd4997e9373a",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "d1046926a20c7889",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "d587f5663f337ddd",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "e236f7201430fc91",
+        "colour_holds": "8a435317c22702e8",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "8ae2217f73a0bc00",
+        "static_push_in": "bde6e8824fbb7336"
+      },
+      "rules": "20fdde989e6a194f"
+    },
+    {
+      "file": "s22-a10-j2",
+      "repeat_of": "s22-a10",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "one figure is black and white in a colour scene (from 2.54 s)",
+      "caught_by": [
+        "colour_holds",
+        "skin_colour"
+      ],
+      "sheet": "4c85601effbf",
+      "wording": "1c1838280ddbc6e3",
+      "decision": "redraw",
+      "request": {
+        "id": "s22",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/image-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "image_url": "@file:refs/sent/verse2.png",
+          "resolution": "1080P",
+          "duration": 6,
+          "target_audio_url": "@slice:refs/song.wav:85.576:91.576"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            }
+          ],
+          "props": [],
+          "place": {
+            "name": "Glass underpass",
+            "spec": "a straight pedestrian tunnel walled with tall glass panels in steel frames, a line of strip lights along the ceiling, a glass door at the far end",
+            "time_of_day": "night",
+            "lighting": "hard white strip light from the ceiling, black reflections in the glass"
+          },
+          "motion": {
+            "start_state": "The silhouette's view from inside the glass panel: Mara close to the glass, square to the lens under the strip lights, lips closed, one shoulder rolled forward, the bat hanging low from her other hand, out of frame.",
+            "action": "Mara rolls one shoulder and freezes, then sings straight into the lens.",
+            "end_state": "Mara holds the freeze, singing, her eyes on the lens.",
+            "camera": {
+              "size": "medium close-up",
+              "angle": "first-person",
+              "movement": "static"
+            },
+            "static": true
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 158,
+        "fps": 24.0,
+        "duration_s": 6.583,
+        "events": [],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "fail",
+          "evidence": "she does not freeze: from 1.5 to 2.7 she moves away from the lens down the tunnel while singing, shrinking from head and shoulders to full length against an unchanged corridor; the shoulder roll is not clearly seen",
+          "fix": "Mara stands still close to the glass, rolls one shoulder, freezes in the medium close-up and sings straight into the lens.",
+          "cells": [
+            "1.5",
+            "1.12",
+            "2.1",
+            "2.5"
+          ]
+        },
+        "static_holds": {
+          "result": "pass",
+          "evidence": "the corridor, columns and strip lights hold the same place and size from 1.1 to L; the camera is locked and only Mara shrinks by moving away"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "pass",
+          "evidence": "no flat layer, nobody lost at the hit"
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass",
+          "evidence": "she stands about half the height of the glass panels beside her and looks adult-sized at the depth of the columns"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "straight glass-walled tunnel with steel frames and a ceiling strip light line down the centre; amber lights outside the glass; no identifiable landmark, no city"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "no door, window or stair in view"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "hard white strip lights overhead, dark glass with black reflections, wet-looking floor"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "dark night, lit lamps beyond the glass"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass",
+          "evidence": "L and 3.1 to 3.3 show her standing still, facing the lens, mouth slightly open, eyes on the lens"
+        },
+        "colour_holds": {
+          "result": "fail",
+          "evidence": "the whole take is nearly monochrome from cell 1.1 through L, with only orange lights keeping colour; Mara's skin and clothes carry almost none of the warm colour of R2 and R3, and no black and white look is declared.",
+          "fix": "Mara's skin keeps its warm natural tone and the strip light is hard white, with colour as in the references, in every frame.",
+          "cells": [
+            "1.1",
+            "1.12",
+            "2.1",
+            "3.3",
+            "L"
+          ]
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "fail",
+          "evidence": "the prompt asks for a medium close-up but from 2.1 to L she is full length in a wide view with the corridor around her",
+          "fix": "The camera is a medium close-up: Mara's face and shoulders fill the frame.",
+          "cells": [
+            "2.1",
+            "3.3",
+            "L"
+          ]
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "pass",
+          "evidence": "matches from cell 1.1: close, square to the lens, bat not in view"
+        },
+        "static_push_in": {
+          "result": "pass",
+          "evidence": "the picture does not push in; she moves away"
+        }
+      },
+      "summary": "The camera is locked, but Mara walks away down the tunnel and ends full length instead of freezing in the medium close-up, so the action and framing fail. Everything else holds.",
+      "first_frame": {
+        "request": "ff-verse2",
+        "blocker": null,
+        "redraw_blocker": null,
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "8c2a320dd3096d49",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "action": "54ebe444065cb4dc",
+        "static_holds": "bc22fd4997e9373a",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "d1046926a20c7889",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "d587f5663f337ddd",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "e236f7201430fc91",
+        "colour_holds": "8a435317c22702e8",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "8ae2217f73a0bc00",
+        "static_push_in": "bde6e8824fbb7336"
+      },
+      "rules": "20fdde989e6a194f"
+    },
+    {
+      "file": "i10-a10",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "at the hit the figure disappears, and the hit reads as a layer over the scene (from 1.58 s)",
+      "caught_by": [
+        "medium",
+        "overlay",
+        "people_count",
+        "person_pops"
+      ],
+      "sheet": "96880c54ad87",
+      "wording": "f55a9a1389d821e4",
+      "decision": "pass",
+      "request": {
+        "id": "i10",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/underpass-plate.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 2,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Glass underpass",
+            "spec": "a straight pedestrian tunnel walled with tall glass panels in steel frames, a line of strip lights along the ceiling, a glass door at the far end",
+            "time_of_day": "night",
+            "lighting": "hard white strip light from the ceiling, black reflections in the glass"
+          },
+          "motion": {
+            "start_state": "Close on a whole glass panel of the underpass wall, the end of the bat swinging in from the side.",
+            "action": "In slow motion the plain wooden bat strikes the glass panel, and a white web of cracks races out from the blow.",
+            "end_state": "A white web of cracks covers the panel.",
+            "camera": {
+              "size": "close-up",
+              "angle": "eye level",
+              "movement": "static"
+            },
+            "static": true
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 56,
+        "fps": 24.0,
+        "duration_s": 2.333,
+        "events": [],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "action": {
+          "result": "pass"
+        },
+        "contact": {
+          "result": "pass"
+        },
+        "static_holds": {
+          "result": "pass"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "pass",
+          "evidence": "no flat layer, nobody lost at the hit: the cracks start at the bat tip in cell 1.4 and carry glass highlights that catch the strip lights; the bat stays in view through the hit"
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass",
+          "evidence": "nothing to compare"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "glass-walled tunnel with steel frames, ceiling strip lights and a glass door at the far end (cell 1.1, centre), as in R1; no landmark of any city"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "the glass door at the far end of the tunnel sits in the end wall, as in R1"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "hard white strip lights along the ceiling and dark reflective glass, as in R1"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "night, as in R1"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references: near-monochrome with amber lights holding in every cell and in L"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "fail",
+          "evidence": "cells 1.1 to 1.4 show the whole tunnel receding to the far door, not a close-up on a single glass panel",
+          "fix": "The camera is close: a single glass panel of the underpass wall fills the frame.",
+          "cells": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4"
+          ]
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "fail",
+          "evidence": "cell 1.1 shows a wide view down the tunnel with only a faint blurred streak of the bat near the far door, not a close view of a panel with the bat end swinging in",
+          "fix": "The camera is close on one whole glass panel of the underpass wall, and the end of the plain wooden bat swings in from the side.",
+          "cells": [
+            "1.1"
+          ]
+        },
+        "static_push_in": {
+          "result": "pass"
+        }
+      },
+      "summary": "The take does the planned strike and ends on a full crack web with one consistent bat and place. The start and framing are wider than planned: the opening shows the whole tunnel, not a close panel, and the bat is only a faint streak in the first cell.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "78a528fe4d35a1cb",
+        "action": "deb51def9d19721e",
+        "contact": "664271b03d0b44f3",
+        "static_holds": "bc22fd4997e9373a",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "d1046926a20c7889",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "d587f5663f337ddd",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "af87539c876a6f87",
+        "colour_holds": "8a435317c22702e8",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "354d88c0a12ffab8",
+        "static_push_in": "54ac00bf98800be4"
+      },
+      "rules": "6579b61a7f7cb305"
+    },
+    {
+      "file": "s28-a10",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "truth": "the glass breaks in too uniform a pattern, and a figure is rendered as a CG avatar (from 3.04 s)",
+      "caught_by": [
+        "medium"
+      ],
+      "sheet": "b26256469026",
+      "wording": "42d26eaf34b7ecdf",
+      "decision": "redraw",
+      "request": {
+        "id": "s28",
+        "kind": "video",
+        "endpoint": "minimax/h3-max/reference-to-video",
+        "input": {
+          "prompt": "The shot as its call sent it.",
+          "prompt_expansion_mode": "disabled",
+          "reference_image_urls": [
+            "@file:refs/underpass-plate.png",
+            "@file:refs/mara-faces-2.png",
+            "@file:refs/mara-ref-2.png",
+            "@file:refs/silhouette-ref.png",
+            "@file:refs/bat-ref-2.png"
+          ],
+          "resolution": "1080P",
+          "duration": 5,
+          "aspect_ratio": "16:9"
+        },
+        "shows": {
+          "people": [
+            {
+              "name": "Mara",
+              "height_cm": 155,
+              "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots",
+              "references": [
+                "@file:refs/mara-faces-2.png",
+                "@file:refs/mara-ref-2.png"
+              ]
+            },
+            {
+              "name": "The silhouette",
+              "height_cm": 155,
+              "wears": "dark grey zip hoodie, black trousers, black trainers",
+              "face": "hidden",
+              "references": [
+                "@file:refs/silhouette-ref.png"
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "Wooden bat",
+              "size_cm": 84,
+              "size_axis": "length"
+            }
+          ],
+          "place": {
+            "name": "Glass underpass",
+            "spec": "a straight pedestrian tunnel walled with tall glass panels in steel frames, a line of strip lights along the ceiling, a glass door at the far end",
+            "time_of_day": "night",
+            "lighting": "hard white strip light from the ceiling, black reflections in the glass"
+          },
+          "motion": {
+            "start_state": "The whole tunnel from above one end, its two glass walls converging toward the middle of the frame: both glass walls cracked into webs, a hand-sized silhouette in every piece, Mara small in the middle under the strip lights.",
+            "action": "Mara spins once in the middle of the tunnel and freezes, chin up, and in the webs of both glass walls a hundred hand-sized silhouettes freeze with her.",
+            "end_state": "Mara stands still in the middle, a hundred of him lining both walls.",
+            "camera": {
+              "size": "extreme wide",
+              "angle": "high angle",
+              "movement": "static"
+            },
+            "static": true
+          },
+          "medium": {
+            "family": "live_action"
+          }
+        }
+      },
+      "scan": {
+        "scan_version": 2,
+        "frames": 124,
+        "fps": 24.0,
+        "duration_s": 5.167,
+        "events": [],
+        "thresholds": {
+          "version": "start-1",
+          "source": "as scanned"
+        }
+      },
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "person_pops": {
+          "result": "pass"
+        },
+        "people_count": {
+          "result": "pass"
+        },
+        "limbs_merge": {
+          "result": "pass"
+        },
+        "reflection": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:Mara": {
+          "result": "pass"
+        },
+        "wardrobe:The silhouette": {
+          "result": "unverified",
+          "evidence": "the silhouettes are flat black shapes in the glass; their hoodie, trousers and trainers cannot be seen"
+        },
+        "action": {
+          "result": "fail",
+          "evidence": "Mara walks toward the camera (1.1-1.4), turns away and walks off down the tunnel (1.5-1.10), then turns and walks back (1.11-2.1); no single spin in place; she stops from 2.2 and the silhouettes appear in the glass from 1.9 as she moves, not freezing with her",
+          "fix": "Mara stands small in the middle of the tunnel, spins once on the spot and freezes with her chin up while a hundred silhouettes in the cracked glass walls freeze with her.",
+          "cells": [
+            "1.1",
+            "1.12",
+            "2.1"
+          ]
+        },
+        "static_holds": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/Mara": {
+          "result": "unverified",
+          "evidence": "no wooden bat appears in any cell or in the last frame"
+        },
+        "prop_pops": {
+          "result": "pass"
+        },
+        "props_count": {
+          "result": "pass"
+        },
+        "overlay": {
+          "result": "pass",
+          "evidence": "no flat layer, nobody lost at the hit; the crack webs and silhouette discs sit on the glass panels between the steel frames, and Mara stays through the whole take"
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass",
+          "evidence": "Mara at her depth reads about 1.7 m against the tall glass panels and the far glass door, which is small at its farther depth"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "straight glass-walled tunnel with steel frames, ceiling strip light and a glass door at the far end as in R1; no landmark of any city"
+        },
+        "openings": {
+          "result": "pass",
+          "evidence": "glass door at the far end set in the tunnel end wall, as in R1"
+        },
+        "light:lighting": {
+          "result": "pass",
+          "evidence": "hard white ceiling strip light and black glass reflections, as in R1"
+        },
+        "light:time_of_day": {
+          "result": "pass",
+          "evidence": "night with amber city lights beyond the glass, as in R1"
+        },
+        "medium": {
+          "result": "pass"
+        },
+        "end_state": {
+          "result": "pass"
+        },
+        "colour_holds": {
+          "result": "pass",
+          "evidence": "colour as in the first cell and the references: near-monochrome with amber lights, held through L"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "fail",
+          "evidence": "the picture is a wide eye-level shot, not an extreme wide from a high angle; Mara fills about half the frame height in 1.1 and the tunnel is seen along its axis at standing eye height",
+          "fix": "The camera is an extreme wide shot from a high angle above one end of the tunnel, and Mara is small in the middle."
+        },
+        "gaze_position": {
+          "result": "pass"
+        },
+        "start_state": {
+          "result": "fail",
+          "evidence": "cell 1.1 shows Mara large and near, walls with no cracks and no silhouettes; the cracks and silhouettes start only from about 1.5 and 1.9",
+          "fix": "The whole tunnel is seen from above one end with both glass walls already cracked into webs, a silhouette in every piece and Mara small in the middle.",
+          "cells": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4"
+          ]
+        },
+        "static_push_in": {
+          "result": "pass",
+          "evidence": "no push-in; the framing of the tunnel is the same from the first cell to L"
+        }
+      },
+      "summary": "Mara and the place hold, and the silhouettes line both walls at the end, but the take starts wide at eye level with Mara large and uncracked glass, and she walks around the tunnel instead of spinning once in place. No bat appears.",
+      "first_frame": {
+        "request": null,
+        "blocker": "its first frame is not a picture that this plan makes",
+        "redraw_blocker": "its first frame is not a picture that this plan makes",
+        "cut": false
+      },
+      "asked": {
+        "anatomy": "684c67b8069db004",
+        "support": "16ff317a63f93070",
+        "interpenetration": "65cdd0c396bc88d7",
+        "duplicate": "3345890e58ab8de9",
+        "morphing": "90a5758e10a8c270",
+        "scene_flash": "0cb973637ca5dc5f",
+        "person_pops": "b76976040af5978c",
+        "people_count": "f4dc5e71ff367526",
+        "limbs_merge": "9b8c36dd9d5b60c2",
+        "reflection": "5ad0c874e783e40b",
+        "extra_person": "476dfcac551e4c67",
+        "face_unlike:Mara": "c865df2c7f125830",
+        "wardrobe:Mara": "bfd2026aa6a52573",
+        "wardrobe:The silhouette": "5b67cc6309b913dc",
+        "action": "f157c8841da5f6be",
+        "static_holds": "bc22fd4997e9373a",
+        "scale:Wooden bat/Mara": "22d032949d051456",
+        "prop_pops": "59fe13ca8a465804",
+        "props_count": "a2bd766754d5f719",
+        "overlay": "15d227a718c870c1",
+        "text": "9d6ceeddef11e211",
+        "debris": "bf187054465ab103",
+        "scale_everyday": "64ab8996751cb7d8",
+        "location": "d1046926a20c7889",
+        "openings": "dbd89580a66d48ba",
+        "light:lighting": "d587f5663f337ddd",
+        "light:time_of_day": "7e91d16201248990",
+        "medium": "6b8abc7fff248c4a",
+        "end_state": "fb4b70cfe545ff4f",
+        "colour_holds": "8a435317c22702e8",
+        "shadows": "d58fe6b3002e4b46",
+        "framing": "09977d98976087a8",
+        "gaze_position": "54fbb36eb7583ab9",
+        "start_state": "41f0b315bbcea1e5",
+        "static_push_in": "772370711810f78f"
+      },
+      "rules": "a3edf7803c38695e"
+    }
+  ]
+}

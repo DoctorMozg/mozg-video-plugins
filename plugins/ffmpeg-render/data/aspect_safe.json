@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "what": "The share of the frame that each placement's own interface (profile, caption, buttons, call-to-action bar) covers along each edge, as fractions of the frame's height (top, bottom) and width (left, right). A face, a product and every word on screen stay inside what is left. The end card and the legal super are laid out inside the strictest area of every placement of the frame's aspect.",
+  "placements": [
+    {
+      "name": "youtube_vertical",
+      "aspect": "9:16",
+      "top": 0.15,
+      "bottom": 0.35,
+      "left": 0.044444,
+      "right": 0.177778,
+      "kind": "vendor",
+      "source": "Google, 'Universal Video Ad Safe Zones' (services.google.com/fh/files/misc/universalsafezones-youtube.pdf), vertical example: 288 px top, 672 px bottom, 48 px left and 192 px right of 1080x1920; the PDF shows no date",
+      "population": "YouTube video ads of every format and campaign type at 9:16, 'approved for use across all screens'; a layout rule, no measurement of viewers",
+      "read_on": "2026-11-15",
+      "note": "'Use these safe areas to ensure that critical elements like logo, product, supers, etc. fall within these areas'"
+    },
+    {
+      "name": "meta_reels",
+      "aspect": "9:16",
+      "top": 0.14,
+      "bottom": 0.35,
+      "left": 0.06,
+      "right": 0.06,
+      "kind": "vendor",
+      "source": "Meta, 'Awareness Video Ad Specs on Instagram Reels', Facebook Ads Guide (facebook.com/business/ads-guide/update/video/instagram-reels), no date shown",
+      "population": "Instagram Reels ads; a layout rule, no measurement of viewers",
+      "read_on": "2026-11-15",
+      "note": "'Consider leaving at least 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text, logos, or other important creative elements'"
+    },
+    {
+      "name": "tiktok_in_feed",
+      "aspect": "9:16",
+      "top": 0.125,
+      "bottom": 0.34375,
+      "left": 0.111111,
+      "right": 0.111111,
+      "kind": "community",
+      "source": "ManyPixels, 'TikTok ad specs' (manypixels.co/blog/social-media-design/tiktok-ad-specs), dated 2026-11-11: 240 px top, 660 px bottom, 120 px each side of 1080x1920, measured from TikTok's In-Feed template; TikTok's own help page (ads.tiktok.com/help/article/tiktok-auction-in-feed-ads, updated June 2026) gives templates and no numbers",
+      "population": "TikTok In-Feed ads with a short caption and no anchor; one secondary measurement of one vendor template",
+      "read_on": "2026-11-15",
+      "note": "UNTESTED: not read from a TikTok page; a long caption or an anchor raises the bottom to about 1,014 px, and a 180 px column of icons on the right of the lower half is not held here"
+    },
+    {
+      "name": "broadcast",
+      "aspect": "16:9",
+      "top": 0.05,
+      "bottom": 0.05,
+      "left": 0.05,
+      "right": 0.05,
+      "kind": "vendor",
+      "source": "EBU R95, 'Safe areas for 16:9 television production' (tech.ebu.ch/docs/r/r095.pdf), graphics safe area, as BCAP's superimposed-text guidance 6.8 asks",
+      "population": "16:9 television pictures; a standard, no measurement of viewers",
+      "read_on": "2026-11-15",
+      "note": "5 % graphics-safe margin on each edge; YouTube's 16:9 overlay is a stepped shape not held here (UNTESTED)"
+    }
+  ]
+}

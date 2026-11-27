@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: media-pool-positive-1
+description: "Import and bins: the core trigger."
+tags: [resolve-media-pool, positive]
+runs: 3
+execution:
+  prompt: >-
+    Import these Seedance takes into my Resolve project and sort them into one bin per
+    scene.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-media-pool"'

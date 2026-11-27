@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# dvr-project: opens a listed project (backing up the open one first when it holds work) or
+# creates one in place of an empty project, then backs it up. The time limit is the last resort: a blocking dialog stops the switch.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_exec dvrkit.project_cli "${DVR_PROJECT_TIMEOUT:-180}" "$@"
+exit $?

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# dvr-review-page: writes the Resolve section of the review page of a film from its manifest, the
+# conform plan and the render with its QC report. It only reads those files and writes two small
+# ones in review/, so the time limit is short.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint=
+dvr_exec dvrkit.review_page_cli "${DVR_REVIEW_PAGE_TIMEOUT:-60}" "$@"
+exit $?

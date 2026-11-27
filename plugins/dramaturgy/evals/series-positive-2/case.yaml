@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: series-positive-2
+description: "Planning the next several episodes of a running series."
+tags: [drama-series, positive]
+runs: 3
+execution:
+  prompt: >-
+    My ferry series has two episodes out and a loop about a missing logbook still open. Lay out what the next three or four episodes should do with it, who each follows, and how hard each one should press.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-series"'

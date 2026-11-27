@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: audio-positive-6
+description: "An ad with an end card and a legal line to place on screen."
+tags: [drama-audio, positive]
+runs: 3
+execution:
+  prompt: >-
+    Plan the sound and on-screen text of my 30-second ad. The brief has the action "Order at
+    harbourtea.example" and one legal line, "Offer ends 31 December. Terms apply." I need the
+    end card and the legal super timed.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-audio"'

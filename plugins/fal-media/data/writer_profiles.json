@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "what": "What a prompt writer agent is told about each model: which agent writes for it, the longest prompt a rewrite may be, in characters, and the rules of the model's prompts, each from a reference of the plugin.",
+  "profiles": {
+    "nano-banana-pro": {
+      "writer": "stills-writer",
+      "endpoints": [
+        "fal-ai/nano-banana-pro"
+      ],
+      "max_chars": 3000,
+      "max_chars_note": "the plugin's soft budget of 3,000 characters (SHT-089); 814 judged calls of the plugin's own films (journal, 2026-11-14) moved the odds of a pass by about x0.8 per 1,000 characters, not significant; fal's schema takes 50,000 (read 2026-11-14); UNTESTED as a threshold",
+      "notes_file": "skills/fal-assets/references/plates.md",
+      "rules": [
+        "Narrative sentences with concrete composition, subject, materials and light, not a keyword list.",
+        "There is no negative-prompt channel: say what is there, never what to avoid.",
+        "An edit gives each image one role and a position in the prompt, in the order the input lists them.",
+        "A described subject is copied word for word wherever it appears; a paraphrase is a different subject to the model."
+      ]
+    },
+    "nano-banana-2.1": {
+      "writer": "stills-writer",
+      "endpoints": [
+        "google/nano-banana-2.1"
+      ],
+      "max_chars": 3000,
+      "max_chars_note": "the plugin's soft budget of 3,000 characters (SHT-089); 814 judged calls of the plugin's own films (journal, 2026-11-14) moved the odds of a pass by about x0.8 per 1,000 characters, not significant; fal's schema takes 50,000 (read 2026-11-14); UNTESTED as a threshold",
+      "notes_file": "skills/fal-assets/references/plates.md",
+      "rules": [
+        "Narrative sentences with concrete composition, subject, materials and light, not a keyword list.",
+        "There is no negative-prompt channel: say what is there, never what to avoid.",
+        "An edit gives each image one role and a position in the prompt, in the order the input lists them.",
+        "A described subject is copied word for word wherever it appears; a paraphrase is a different subject to the model."
+      ]
+    },
+    "seedance-2.5": {
+      "writer": "takes-writer",
+      "endpoints": [
+        "bytedance/seedance-2.5"
+      ],
+      "max_chars": 3000,
+      "max_chars_note": "UNTESTED: the vendor gives no length rule and fal's schema no limit (read 2026-11-14); the plugin's soft budget of 3,000 characters (SHT-089)",
+      "notes_file": "skills/fal-seedance/references/prompting-and-filter.md",
+      "rules": [
+        "A production note: what happens, when, what each reference controls, what stays unchanged, where the shot ends.",
+        "Each reference token names what it controls only; the reference sentences keep their tokens and their order.",
+        "Spoken lines stay in straight double quotes, word for word.",
+        "A camera that must stay still is a positive phrase; a move names its end state, with no intensifier.",
+        "An unwanted thing is named by what is there instead, not by negation."
+      ]
+    },
+    "h3": {
+      "writer": "takes-writer",
+      "endpoints": [
+        "minimax/h3"
+      ],
+      "max_chars": 3000,
+      "max_chars_note": "UNTESTED: the plugin's soft budget of 3,000 characters (SHT-089); MiniMax refuses an H3 prompt over 7,000 characters (API docs, read 2026-11-14)",
+      "notes_file": "skills/fal-h3/references/prompting-and-audio.md",
+      "rules": [
+        "Plain sentences in this order: who is on screen by reference name, the starting state, one change for each beat, the camera, the sound.",
+        "A character is described the same way in every beat.",
+        "References are named as the input lists them; the reference sentences keep their order.",
+        "Precision buys more than length does."
+      ]
+    },
+    "h3-max": {
+      "writer": "takes-writer",
+      "endpoints": [
+        "minimax/h3-max"
+      ],
+      "max_chars": 3000,
+      "max_chars_note": "UNTESTED: the plugin's soft budget of 3,000 characters (SHT-089); MiniMax refuses an H3 prompt over 7,000 characters (API docs, read 2026-11-14), and fal's H3 Max recast takes 2,000",
+      "notes_file": "skills/fal-h3/references/prompting-and-audio.md",
+      "rules": [
+        "Plain sentences in this order: who is on screen by reference name, the starting state, one change for each beat, the camera, the sound.",
+        "A character is described the same way in every beat.",
+        "References are named as the input lists them; the reference sentences keep their order.",
+        "Precision buys more than length does."
+      ]
+    }
+  }
+}

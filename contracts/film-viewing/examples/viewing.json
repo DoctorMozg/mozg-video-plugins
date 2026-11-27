@@ -1,0 +1,79 @@
+{
+  "contract_version": "1.0.0",
+  "film": {
+    "file": "master/harbour-morning_master.mov",
+    "sha256": "5d1c2f0a8e3b47c69a0d2e7f41b8c3d56e9f0a1b2c3d4e5f60718293a4b5c6d7",
+    "duration_s": 6.0
+  },
+  "transcript": {
+    "source": "mix",
+    "language": "en",
+    "model": "faster-whisper small int8",
+    "words": [
+      {
+        "word": "Every",
+        "start_s": 0.62,
+        "end_s": 0.9,
+        "probability": 0.97
+      },
+      {
+        "word": "morning",
+        "start_s": 0.9,
+        "end_s": 1.31,
+        "probability": 0.95
+      },
+      {
+        "word": "the",
+        "start_s": 1.31,
+        "end_s": 1.42,
+        "probability": 0.99
+      },
+      {
+        "word": "blue",
+        "start_s": 1.42,
+        "end_s": 1.7,
+        "probability": 0.93
+      },
+      {
+        "word": "boat",
+        "start_s": 1.7,
+        "end_s": 2.05,
+        "probability": 0.96
+      },
+      {
+        "word": "leaves",
+        "start_s": 2.05,
+        "end_s": 2.4,
+        "probability": 0.91
+      },
+      {
+        "word": "first.",
+        "start_s": 2.4,
+        "end_s": 2.9,
+        "probability": 0.94
+      }
+    ]
+  },
+  "sheets": [
+    {
+      "file": "sheets/sheet-01.jpg",
+      "start_s": 0.0,
+      "end_s": 6.0,
+      "columns": 4,
+      "rows": 3,
+      "frames": [
+        0.5,
+        1.5,
+        2.5,
+        3.5,
+        4.5,
+        5.5
+      ]
+    }
+  ],
+  "made_by": {
+    "tool": "ffkit viewing",
+    "version": "0.34.0"
+  },
+  "made_at": "2026-11-21T10:00:00Z"
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# dvr-tracks: says what a change of audio track layout would move and how each clip's level
+# changes (plan), and carries it out on a copy of the timeline in the open project (apply). The
+# time limit is the last resort: a blocking dialog stops the apply.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint="; for apply, a dialog may be blocking Resolve and the copy may be part done"
+dvr_exec dvrkit.tracks_cli "${DVR_TRACKS_TIMEOUT:-600}" "$@"
+exit $?

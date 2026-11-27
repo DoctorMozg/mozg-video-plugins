@@ -1,0 +1,59 @@
+{
+  "status": "resolved",
+  "all_terminal": true,
+  "needs_attention": false,
+  "waited_ms": 22614,
+  "jobs": [
+    {
+      "index": 6,
+      "endpoint_id": "fal-ai/qwen-3-tts/voice-design/1.7b",
+      "request_id": "764cabcf-b745-4b3e-ae38-1200304cf45b",
+      "status_url": "https://queue.fal.run/fal-ai/qwen-3-tts/requests/764cabcf-b745-4b3e-ae38-1200304cf45b/status",
+      "response_url": "https://queue.fal.run/fal-ai/qwen-3-tts/requests/764cabcf-b745-4b3e-ae38-1200304cf45b",
+      "queue_status": "COMPLETED",
+      "cancel_url": "https://queue.fal.run/fal-ai/qwen-3-tts/requests/764cabcf-b745-4b3e-ae38-1200304cf45b/cancel",
+      "status": "completed",
+      "terminal": true,
+      "result": {
+        "audio": {
+          "url": "https://v3.fal.media/files/zebra/voice.mp3",
+          "content_type": "audio/mpeg",
+          "file_name": "voice.mp3",
+          "file_size": null,
+          "duration": 26.91375,
+          "channels": 1,
+          "sample_rate": 24000,
+          "bitrate": null
+        }
+      },
+      "media": [
+        {
+          "url": "https://v3.fal.media/files/zebra/voice.mp3",
+          "json_path": "result.audio.url",
+          "output_path": "/audio/url",
+          "media_type": "audio",
+          "content_type": "audio/mpeg",
+          "file_name": "voice.mp3",
+          "reference": {
+            "$fal_ref": {
+              "kind": "job",
+              "endpoint_id": "fal-ai/qwen-3-tts/voice-design/1.7b",
+              "request_id": "764cabcf-b745-4b3e-ae38-1200304cf45b",
+              "response_url": "https://queue.fal.run/fal-ai/qwen-3-tts/requests/764cabcf-b745-4b3e-ae38-1200304cf45b",
+              "output_path": "/audio/url"
+            }
+          }
+        }
+      ],
+      "display_hint": "Present completed media to the user. Forward attached image content blocks to the host's image display helper (for example, image(block)); do not stringify image blocks as text. For Markdown previews use previews[].preview_url, and separately link original_url as the full-resolution file. If no preview is available, show a clearly labeled original-file link. Do not claim a preview rendered unless it is visible. Video, audio and 3D URLs are original result files, not queue URLs.",
+      "has_result": true
+    }
+  ],
+  "next_action": {
+    "tool": "show_media",
+    "endpoint_id": "fal-ai/qwen-3-tts/voice-design/1.7b",
+    "request_id": "764cabcf-b745-4b3e-ae38-1200304cf45b",
+    "reason": "The result is in this reply. Pass its result and recipe unchanged; don't read the job again. If this host doesn't render MCP app UI, share the media URLs instead."
+  },
+  "hint": "Keep caller indexes and original handles across groups. A read failure cannot restart generation; do not submit a new job to check or recover an existing one."
+}

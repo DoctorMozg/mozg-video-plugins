@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: anim-shot-positive-1
+description: "Animate one planned shot."
+tags: [anim-shot, positive]
+runs: 3
+execution:
+  prompt: >-
+    Shot 3 of my film is planned as animated cutout: the fox waves and says its line. Write the scene for it.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?anim-shot"'

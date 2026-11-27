@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: assets-positive-1
+description: "Literal plate trigger, with the image model named."
+tags: [fal-assets, positive]
+runs: 3
+execution:
+  prompt: >-
+    Make the reference plates on fal with nano banana: the empty night bakery seen from
+    the counter, and the red kettle alone on a plain grey background.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-assets"'

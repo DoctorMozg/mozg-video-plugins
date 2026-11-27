@@ -1,0 +1,1186 @@
+{
+  "kind": "generator",
+  "name": "seedance-2.5",
+  "revision": 1,
+  "what": "Seedance 2.5 video generation as served by fal.ai through its text-to-video, image-to-video and reference-to-video endpoints.",
+  "facts": {
+    "clip_window": {
+      "what": "The lowest and the highest length of one clip, in whole seconds.",
+      "value": {
+        "low": 4,
+        "high": 30
+      },
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "earlier pipeline of the same author: video model table code",
+          "population": "source code of the earlier pipeline; its constants define that pipeline's behaviour and are not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the Seedance 2.5 duration is whole seconds from 4 to 30 (_whole_seconds(4, 30))"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api",
+          "population": "fal.ai API page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "duration accepts auto or each whole number from 4 to 30 seconds; a plan carries whole seconds and never auto"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/api",
+          "population": "fal.ai API page of the Seedance 2.5 text-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "duration accepts auto or each whole number from 4 to 30 seconds"
+        }
+      ]
+    },
+    "speech_audio": {
+      "what": "Whether the generator produces speech audio with the picture, lip-synced speech included.",
+      "value": true,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/api",
+          "population": "fal.ai API page of the Seedance 2.5 text-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "generate_audio is a switch that defaults to true and covers sound effects, ambient sounds and lip-synced speech; the cost is the same with or without audio"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/seedance-2-5-vs-seedance-2-0",
+          "population": "fal.ai article 'Seedance 2.5 vs. Seedance 2.0', fetched 2026-10-24; the article shows 'Published Aug 18, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "both Seedance models list native audio written jointly with the picture, covering dialogue, effects, ambience and score; any spoken line inside double quotes gets voiced and synced; audio carries no extra charge"
+        }
+      ]
+    },
+    "lipsync_cap_s": {
+      "what": "The longest voice, in seconds, that a lip-sync shot takes as an audio reference, as one file or as all audio files together.",
+      "value": 30.2,
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "earlier pipeline of the same author: audio preparation code",
+          "population": "source code of the earlier pipeline; its constants define that pipeline's behaviour and are not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the prepared voice may run as long as the shot's own length, capped by the hard limit: limit = min(job_duration, reference_cap)"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api",
+          "population": "fal.ai API page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "reference audio takes up to 10 files, each 1.8 to 30.2 s, with a combined duration of at most 30.2 s and a file size of no larger than 15 MB"
+        }
+      ]
+    },
+    "continuation_tail_s": {
+      "what": "The seconds of the previous clip that a continuation sends along as the video reference.",
+      "value": 3,
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "earlier pipeline of the same author: video model table code",
+          "population": "source code of the earlier pipeline; its constants define that pipeline's behaviour and are not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the Seedance 2.5 reference-to-video row sets max_reference_seconds to 30, and a continuation sends the last 3 s of the previous clip (CONTINUATION_TAIL_SECONDS)"
+        }
+      ]
+    },
+    "handle_s": {
+      "what": "The whole seconds a request asks before and after the stretch of the take a shot plans to use, so that a trim can choose its cut points; 0 asks for none.",
+      "value": 1,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-07",
+          "population": "the plugin's own choice after a film whose takes were trimmed to a held first second and an idle last second; no take of Seedance 2.5 was measured for how much of either it holds",
+          "n": null,
+          "verified_on": null,
+          "note": "one second on each side is the working default and UNTESTED; a request that is pinned on a side (a first frame, a last frame, a continuation, a voice that starts the take) asks none there, and the handles shrink first when the clip window is short"
+        }
+      ]
+    },
+    "scene_limit_s": {
+      "what": "The longest scene, in seconds, that is planned as one scene; a longer event is cut into scenes joined by continuous transitions.",
+      "value": 60,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: shared prompt rule on scenes and shots",
+          "population": "prompt doctrine of the shared rule of the earlier pipeline on scenes and shots, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "an event longer than 60 s is cut into scenes of at most 60 s joined by continuous transitions, which is not a violation and does not count as extra scenes"
+        }
+      ]
+    },
+    "internal_cut_min_s": {
+      "what": "The shortest shot, in seconds, that may cut between set-ups inside one generation; null for a generator that documents no internal cuts.",
+      "value": 13,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: shared prompt rule on beats per shot",
+          "population": "prompt doctrine of the shared rule of the earlier pipeline on beats per shot, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "a profile that declares an internal cut renders several set-ups in one call, each with its own size and angle; a profile that declares none holds one set-up for the whole shot, so only a linked arc goes into one shot there and everything unlinked falls apart into separate shots"
+        },
+        {
+          "kind": "measured",
+          "source": "research digest on directing of an earlier pipeline of the same author",
+          "population": "FilmBench (arXiv 2607.24241) checked on the paper: 1,169 prompts, 1,056 of them multi-shot, across a commercial model panel",
+          "n": 1169,
+          "verified_on": "2026-10-18",
+          "note": "moving from single-shot to multi-shot costs 7.9 points on average and up to 22.8, but 2.3 for Seedance 2.0 and 10.3 for Veo 3.1; checked against the primary source on 2026-10-18"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: video model prompt profiles",
+          "population": "prompt-profile file of the earlier pipeline, written by the author; it records the vendor contract as verified on 2026-08-14 and 2026-08-19 and states working rules, not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "an internal cut is a 13-30 s capability of the Seedance 2.5 profiles: a prompt of 13-30 s may be segmented and a segment boundary may carry a new set-up at a planned boundary between two beats; a shot of 12 s or less keeps one set-up; the capability never applies to a Seedance 2.0 profile"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-workflows",
+          "population": "fal.ai guide 'Seedance 2.5 Workflows', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the guide asks for cuts in words ('cut hard between beats with no dissolves', 'Cut on the rhythm of @Audio1, one cut per bar') and for timed ranges such as 0 to 5s and 5 to 12s inside one generation; it documents no multi-shot setting and no maximum number of cuts, so the 13 s threshold comes from the project and not from the vendor"
+        },
+        {
+          "kind": "measured",
+          "source": "research digest on directing of an earlier pipeline of the same author",
+          "population": "multi-shot probe of the earlier pipeline on Seedance 2.5 of 2026-08-30, two 30 s reference-to-video generations with one sample per arm, as digested in an agent report; n counts the planned cuts, 2 in the first generation and 5 in the second",
+          "n": 7,
+          "verified_on": null,
+          "note": "3 set-ups held 2 of 2 cuts; 6 set-ups with 3 reused plates held 5 of 5 cuts at a scene-detection threshold of 0.28 and 3 of 5 at 0.4; 6 distinct plates were refused as likeness in one run; as digested in an agent report, not checked again"
+        }
+      ]
+    },
+    "beat_price_s": {
+      "what": "The seconds a causal beat costs at least inside one shot; a shot holds at most the length of its take divided by this price, rounded down, and always one.",
+      "value": 4,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: shared prompt rule on beats per shot",
+          "population": "prompt doctrine of the shared rule of the earlier pipeline on beats per shot, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "a causal beat is one action of the shot's main subject with a visible result, expressible as who - does what - what changed; a beat costs at least 4 s with a working rate of 4-5 s, so a 10 s shot carries up to 2 beats, a 20 s shot up to 5 and a 30 s shot up to 7; above the ceiling the model skips actions, merges phases and drifts from the text"
+        },
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: validator trial of 2026-08-18, beats per shot",
+          "population": "an LLM validator (opus, xhigh) on 33 curated shots of 6 director boards, 2 samples per board, run of 2026-08-18, under the retired ceiling of 1, 2 and 3 beats; 12 expected overload shot-turns; not a test of the current beat price",
+          "n": 12,
+          "verified_on": "2026-10-24",
+          "note": "under the retired ceiling of 1, 2 and 3 beats at 10, 20 and 30 s the validator found 12 of 12 planted overload shot-turns with 1 false alarm on 33 curated shots, against 0 of 12 for the baseline; precision 92%, recall 100%; this measured the retired ceiling and not the current price of 4 s"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the 4 s beat price was calibrated on Seedance experiments and is not a fact; it is tagged and dated"
+        }
+      ]
+    },
+    "arc_floor_s": {
+      "what": "The seconds that a pair of short adjacent links of a continuous chain reach together when they split one arc.",
+      "value": 13,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: shared prompt rule on beats per shot",
+          "population": "prompt doctrine of the shared rule of the earlier pipeline on beats per shot, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the floor is counted on chains of consecutive continuous shots: a pair of adjacent links of 10 s or less that together give 13 s is a cut arc if the same subject holds and the second beat is caused by the first; a chain shorter than 13 s asserts nothing beyond inheriting the frame; with fixed segments or a window under 13 s the floor is silent"
+        },
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: validator trial recorded on 2026-08-26",
+          "population": "an LLM validator's prose of the arc floor against a Python oracle on 14 duration chains in 35 samples, after one ambiguous clause was fixed; it measures how well the text is followed, not whether the floor is right",
+          "n": 14,
+          "verified_on": "2026-10-24",
+          "note": "the prose of the floor followed its Python oracle on 14 chains in 35 samples after one ambiguous clause was fixed: 14 hit, 0 missed, 0 false, and every clean board stayed silent; before the fix 7 of 10 chains hit with 3 missed and 3 false, so precision and recall were 70%"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "profile fields: the beat price (4 s), the ceilings (2, 5 and 7 per 10, 20 and 30 s) and the arc floor (13 s)"
+        }
+      ]
+    },
+    "arc_link_max_s": {
+      "what": "The longest link, in seconds, that counts as a short shot when the pairs of a continuous chain are held against the arc floor.",
+      "value": 10,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: shared prompt rule on beats per shot",
+          "population": "prompt doctrine of the shared rule of the earlier pipeline on beats per shot, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the band of a short shot is up to 10 s: a pair of adjacent links of a continuous chain that both stay in it and together give 13 s is checked as a cut arc, and two links of 10 s or less join into a shot of 13-20 s; a link longer than 10 s joins no pair and drops out of the count by itself"
+        }
+      ]
+    },
+    "characters_in_frame_max": {
+      "what": "The most characters that one shot keeps in frame before the generator stops telling them apart.",
+      "value": 3,
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "desk research of 2026-10-18 on camera language and prompt grammar",
+          "population": "a 13-item list of things not to write in a script, synthesised from vendor guides and community notes; no controlled test behind it",
+          "n": null,
+          "verified_on": null,
+          "note": "more than about three interacting subjects is one of the 13 items; agent report, not checked again"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-24",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the item says more than about three interacting subjects; the limit is set at three characters placed in a shot, the count the package holds in shots[].characters"
+        }
+      ]
+    },
+    "in_frame_text_max_words": {
+      "what": "The most words of text that must be legible inside a generated frame; longer text is an overlay added in post.",
+      "value": 5,
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "desk research of 2026-10-18 on camera language and prompt grammar",
+          "population": "a 13-item list of things not to write in a script, synthesised from vendor guides and community notes; no controlled test behind it",
+          "n": null,
+          "verified_on": null,
+          "note": "legible text beyond a few words is one of the 13 items; agent report, not checked again"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-24",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the item says legible text beyond a few words; a few is set at five words, a figure no source gives; longer text goes into overlays[] with rendered_in set to post"
+        }
+      ]
+    },
+    "camera_slot": {
+      "what": "Where the generator is told about the camera: in the prompt text, or by a parameter of the endpoint.",
+      "value": "text",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 text-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the input schema lists prompt, resolution, draft, duration, aspect_ratio, generate_audio, bitrate_mode, codec and end_user_id; the page lists no camera or fixed-lens parameter, so the camera is directed in the prompt text"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the input list holds prompt, task, image_urls, video_urls, audio_urls, duration, resolution, aspect_ratio, generate_audio, draft, bitrate_mode, codec, seed and end_user_id; it has no camera parameter either"
+        }
+      ]
+    },
+    "endpoints": {
+      "what": "The fal endpoint of each of the three tasks of the model; a shot with any reference goes to reference-to-video and a shot without one to text-to-video.",
+      "value": {
+        "text_to_video": "bytedance/seedance-2.5/text-to-video",
+        "image_to_video": "bytedance/seedance-2.5/image-to-video",
+        "reference_to_video": "bytedance/seedance-2.5/reference-to-video"
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the model id is bytedance/seedance-2.5/reference-to-video; the input takes image_urls, video_urls and audio_urls and none of them is required, nor is the prompt"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 text-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the model id is bytedance/seedance-2.5/text-to-video; the prompt is required and the input has no reference field"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/image-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 image-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the model id is bytedance/seedance-2.5/image-to-video; it takes one starting image and an optional end image, and its aspect_ratio is documented as always auto, so a plan that names a ratio does not use it"
+        },
+        {
+          "kind": "definition",
+          "source": "earlier pipeline of the same author: fal provider code",
+          "population": "source code of the earlier pipeline; its constants define that pipeline's behaviour and are not measurements",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the reference-to-video controller targets bytedance/seedance-2.5/reference-to-video and sends prompt, resolution, duration as text, aspect_ratio and generate_audio, with image_urls, video_urls and audio_urls only when they are set; it sends no task"
+        }
+      ]
+    },
+    "output_fps": {
+      "what": "The frame rate, in frames per second, of the video the generator returns.",
+      "value": 24,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-workflows",
+          "population": "fal.ai guide 'Seedance 2.5 Workflows', fetched 2026-10-25; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "output runs any whole number of seconds from 4 to 30, at 480p or 720p, 24 fps on fal; the guide names no frame rate for 1080p"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-10-25",
+          "population": "no vendor statement for 1080p and no generation run for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the 24 fps is stated for 480p and 720p; whether a 1080p output keeps it is not stated; fal-media compares the frame rate of a fetched file with the plan within 1 percent"
+        }
+      ]
+    },
+    "resolutions": {
+      "what": "The resolution tiers the endpoints accept; the vendor guides name 480p and 720p only.",
+      "value": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "resolution takes 480p, 720p or 1080p with 720p as the default, and the price text lists 1080p at about 1.164 USD a second"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 text-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "resolution takes 480p, 720p or 1080p with 720p as the default; a draft flag overrides it with 480p"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/seedance-2-5-vs-seedance-2-0",
+          "population": "fal.ai guide 'Seedance 2.5 vs. Seedance 2.0: What's The Difference?', fetched 2026-10-25; the page shows 'Published Aug 18, 2026'",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the article says the resolution on all three Seedance 2.5 endpoints is either 480p or 720p and that 4K is not available on fal; the input schema of the same day lists 1080p, so the article lags the schema"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: desk research of 2026-08-25 on reference assets for Seedance 2.5",
+          "population": "desk research of the earlier pipeline of 2026-08-25 on reference assets for Seedance 2.5, quoting vendor pages and resellers; secondary, not a measurement",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the fal schema enum lists 480p, 720p and 1080p while the model page prose says 480p and 720p only, and a reseller guide says 1080p came after the launch; the desk research advises one probe generation at 1080p before relying on it"
+        },
+        {
+          "kind": "definition",
+          "source": "earlier pipeline of the same author: fal provider code",
+          "population": "source code of the earlier pipeline; its constants define that pipeline's behaviour and are not measurements",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the controller maps 480p, 720p and 1080p to the resolution field and falls back to 720p for any other value"
+        }
+      ]
+    },
+    "aspect_ratios": {
+      "what": "The aspect ratios the endpoints accept besides auto; a plan names one and never sends auto.",
+      "value": [
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "aspect_ratio takes auto, 21:9, 16:9, 4:3, 1:1, 3:4 or 9:16 and defaults to auto, which lets the model decide"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 text-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "aspect_ratio takes the same seven values, auto among them, and defaults to auto"
+        }
+      ]
+    },
+    "reference_counts": {
+      "what": "How many references of each kind one reference-to-video request takes, and how many files all together.",
+      "value": {
+        "images": 30,
+        "videos": 10,
+        "audios": 10,
+        "files": 50
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "up to 30 images, 10 videos and 10 audio files, and the files across all modalities must not exceed 50"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/seedance-2-5-vs-seedance-2-0",
+          "population": "fal.ai guide 'Seedance 2.5 vs. Seedance 2.0: What's The Difference?', fetched 2026-10-25; the page shows 'Published Aug 18, 2026'",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "Seedance 2.5 accepts up to 50 reference files in one generation, across 30 images, 10 videos and 10 audio clips"
+        },
+        {
+          "kind": "definition",
+          "source": "earlier pipeline of the same author: fal provider code",
+          "population": "source code of the earlier pipeline; its constants define that pipeline's behaviour and are not measurements",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the controller declares 30 reference images, 10 reference videos, 10 reference audios and 50 reference media in all"
+        }
+      ]
+    },
+    "audio_min_s": {
+      "what": "The shortest voice file, in seconds, that the endpoint takes as an audio reference.",
+      "value": 1.8,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "each audio file must run 1.8 to 30.2 seconds and weigh no more than 15 MB, and the combined duration must not exceed 30.2 seconds"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/seedance-2-5-vs-seedance-2-0",
+          "population": "fal.ai guide 'Seedance 2.5 vs. Seedance 2.0: What's The Difference?', fetched 2026-10-25; the page shows 'Published Aug 18, 2026'",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "each video and audio file runs 1.8 to 30.2 seconds"
+        }
+      ]
+    },
+    "target_audio_min_s": {
+      "what": "The shortest clip, in seconds, that an endpoint takes as the target audio of a take; null for a generator whose endpoints take none.",
+      "value": null,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seedance-2.5/image-to-video",
+          "population": "the endpoints' OpenAPI schemas as the fal-media plugin pins them, fetched 2026-10-24",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the inputs of text-to-video, image-to-video and reference-to-video have no target audio field; the only audio inputs are the audio references of reference-to-video, which need an image or video reference beside them, and the generate_audio switch"
+        }
+      ]
+    },
+    "audio_needs_reference": {
+      "what": "Whether an audio reference has to come with at least one image or video reference.",
+      "value": true,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/seedance-2-5-vs-seedance-2-0",
+          "population": "fal.ai guide 'Seedance 2.5 vs. Seedance 2.0: What's The Difference?', fetched 2026-10-25; the page shows 'Published Aug 18, 2026'",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "both Seedance models need at least one image or video reference alongside any audio"
+        },
+        {
+          "kind": "definition",
+          "source": "earlier pipeline of the same author: fal provider code",
+          "population": "source code of the earlier pipeline; its constants define that pipeline's behaviour and are not measurements",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the controller sets requires_visual_reference_with_audio, and its docstring says that audio URLs require at least one visual reference"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seedance-2.5/reference-to-video",
+          "population": "the endpoint's OpenAPI schema as the fal-media plugin pins it, fetched 2026-10-24",
+          "n": null,
+          "verified_on": "2026-10-29",
+          "note": "the description of audio_urls names the formats, the count and the lengths of the files and no picture or video beside them, so the guide's statement is not in the schema; a schema cannot show that the generator takes a voice alone, and no clip has tested it"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the reference-to-video endpoint, fetched 2026-10-25 and again 2026-10-29; the text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-29",
+          "note": "every input is optional, audio_urls included, and the page states no requirement that audio comes with a picture or a video; while the guide and the later pages disagree, a shot that sends a voice alone is a warning, not a stop"
+        }
+      ]
+    },
+    "voice_reference": {
+      "what": "Whether a request that sends the voices of its lip-sync lines as references also sends the first voiced line of each speaking character that the shot does not speak, as a sample of that voice.",
+      "value": false,
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-05",
+          "note": "false: a lip-sync shot sends the voice of each line it speaks and no other; no run has asked for a sample of another line"
+        }
+      ]
+    },
+    "prompt_parts": {
+      "what": "The sentences of a video prompt in the order the generator is asked; the exporter makes each from the package and leaves out a part its shot has no matter for, and for a shot that shows a prop of a stated size a sentence that gives its size and the body it is measured by.",
+      "value": [
+        "continuation",
+        "style",
+        "location",
+        "characters",
+        "props",
+        "scale",
+        "staging",
+        "start_state",
+        "action",
+        "camera",
+        "audio",
+        "end_state"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/seedance-2-5-prompting-guide",
+          "population": "fal.ai guide 'Seedance 2.5 Prompting Guide + Real Examples', fetched 2026-10-25; the page shows 'Published Aug 7, 2026'",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the template runs format, reference roles, starting state, timeline, camera, continuity, audio, ending state and constraints, and the author keeps only the sections that solve a real problem in the shot; a reference role is written as '@Image1 controls only [..]. Do not copy [..] from @Image1.'; a continuation says what has finished and what stays fixed, and the first new action"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: video model prompt profiles",
+          "population": "prompt-profile file of the earlier pipeline, written by the author; it records the vendor contract as verified on 2026-08-14 and 2026-08-19 and states working rules, not measurements",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "reference-to-video prompt shape: declare the start and reference roles, then ordered local action and view blocks, attach the required sound to its event and make the ending reachable; output settings belong in the request parameters, so no format line is pasted into the prompt"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-25",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the order is the plugin's own: the continuation comes first because it names the previous clip, then the style, the setting and the people that the references show, then the staging and the starting state, the action, the camera, the audio and the ending; the format line of the vendor template and its constraints section are not parts, because the duration and the ratio travel as parameters"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-01",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the size sentence stands right after the props, so that the person and the prop it measures are both named before it, and ahead of the staging; a shot on a first frame leaves it out of the Seedance 2.5 prompt, because its picture already carries the size"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-01",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "that a size stated in centimetres brings the drawn size of a prop nearer to the stated one in a take is UNTESTED on Seedance 2.5: the paper cited for the image profile tested image models only, and no take was made with and without the sentence"
+        }
+      ]
+    },
+    "prompt_parts_on_frame": {
+      "what": "The sentences of the prompt of a shot that opens on a first frame, in order: a short look line for each person, the starting state, the action, the camera, the sound and the ending state; the picture shows the setting, the people and the style already, so the prompt describes the motion, and the look line only says who is who where the action shows more of a person than the frame does. An ordered subset of prompt_parts, but for the cast line, which only this list has.",
+      "value": [
+        "cast",
+        "start_state",
+        "action",
+        "camera",
+        "audio",
+        "end_state"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/minimax-h3-prompting-guide",
+          "population": "fal.ai guide 'MiniMax H3 Prompting Guide + 44 Video Examples', read 2026-11-01; the page shows 'Published Jul 31, 2026'; it covers the base MiniMax H3 model (2K output, 5 to 15 s), not Seedance 2.5",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the guide takes 'one image as the opening frame, or two for the opening and closing frames'; it describes another model, and is read here as advice on image-to-video in general"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://kling.ai/quickstart/image-to-video-guide",
+          "population": "Kling image-to-video quickstart, read 2026-11-01; the guide covers the Kling models, not Seedance 2.5",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the guide tells the writer of an image-to-video prompt to describe the motion and not the image"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/kling-o1-prompt-guide",
+          "population": "fal.ai guide to prompting Kling O1, read 2026-11-01; the guide covers Kling O1, not Seedance 2.5",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the guide gives 50 to 150 words as the length of a prompt"
+        },
+        {
+          "kind": "community",
+          "source": "https://invideo.io/faq/how-do-you-write-ai-video-prompts-differently-for-runway/",
+          "population": "invideo FAQ on writing video prompts for Runway, read 2026-11-01; a third-party answer about another model, not about Seedance 2.5 and not a measurement",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the answer says that with an image to start from, the prompt describes the motion and the camera and does not describe the image again"
+        },
+        {
+          "kind": "measured",
+          "source": "one film made with the suite, judged by a reviewer on 2026-11-01",
+          "population": "8 H3 Max image-to-video takes that started from approved first frames, judged by eye by a reviewer; a count of takes, not a rate",
+          "n": 8,
+          "verified_on": "2026-11-01",
+          "note": "the takes were made on H3 Max and nothing was seen on Seedance 2.5; there 6 of the 8 pulled out of their close-up within 1 to 3 s after prompts that described the whole cast, and the full-cast prompt that this row replaces for a shot on a first frame was the same on both generators"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-01",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the same list as the H3 Max profile, so that a shot on a first frame is prompted alike on both generators; a shot on no frame keeps the full list of prompt_parts, and the Seedance 2.5 template of its prompting guide is kept for it"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-01",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "that the motion-only prompt cures the pull-out of a close-up on Seedance 2.5 is UNTESTED: no take has been made from such a prompt, and the parked shots of the film are run after the release; until then the list is the plugin's reading of the guides and of the film"
+        },
+        {
+          "kind": "measured",
+          "source": "one film made with the suite, judged by a reviewer on 2026-11-01",
+          "population": "14 H3 Max image-to-video takes that started from approved first frames with the motion-only prompt, judged by eye by a reviewer; a count of takes, not a rate",
+          "n": 14,
+          "verified_on": "2026-11-01",
+          "note": "the takes were made on H3 Max and nothing was seen on Seedance 2.5; 11 passed; 2 takes of one shot, whose frame showed only a forearm and a hand at the left edge, each grew a different person's face in the left fifth of the frame between 1.5 and 4.5 s, one of them after a prompt that said the head, the shoulders and the other hand stay out of the frame; 1 take of another shot, whose prompt said the face of a figure is a black shadow, turned a lit, female-looking face to the camera by 3.4 s; in the 4 takes whose frame already showed the person the look held; the prompts described no person"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "a shot on a first frame also gets, in the Seedance 2.5 prompt, one short look line for each character the shot lists, the placed ones coming first, and the lines stand first, ahead of the starting state, as the people stand ahead of the action in the full prompt: the sex, the hair (the hair of the look in force where it sets one) and the base expression of the anchors, and for a face the staging hides the words 'face hidden in deep shadow' in place of the expression; the outfit, the age and the build are left out, because none of the cases above concerned them and the frame shows the outfit"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "that the look line keeps a person who comes into view, or turns to the lens, to the look of the anchors is UNTESTED on Seedance 2.5: no take has been made with it; the case above is one film and 3 takes, and its place before the starting state was tried against no other"
+        }
+      ]
+    },
+    "request": {
+      "what": "How a video request of this generator is written: the input field of each kind of reference, the token a prompt calls a reference by, the spelling of the clip length and of the resolution tier, the aspect field of each endpoint a plan sends, the field that takes the song or the voice a clip is made against, the fields of image-to-video that take the first and the last frame, the audio switch and the inputs sent as they stand.",
+      "value": {
+        "references": {
+          "image": "image_urls",
+          "video": "video_urls",
+          "audio": "audio_urls"
+        },
+        "token": "@{kind}{n}",
+        "duration": "text",
+        "tier": "{short}p",
+        "aspects": {
+          "text_to_video": "aspect_ratio",
+          "image_to_video": null,
+          "reference_to_video": "aspect_ratio"
+        },
+        "audio_flag": "generate_audio",
+        "fixed": {},
+        "target_audio": {
+          "text_to_video": null,
+          "image_to_video": null,
+          "reference_to_video": null
+        },
+        "first_frame": "image_url",
+        "last_frame": "end_image_url"
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-31; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the references go in image_urls, video_urls and audio_urls and the prompt names them @Image1, @Video1 and @Audio1; duration is an enum of the texts auto and 4 to 30; resolution takes 480p, 720p or 1080p with a lower case p; aspect_ratio takes auto and the six ratios; generate_audio is a boolean that defaults to true"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 text-to-video endpoint, fetched 2026-10-31; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the input takes prompt, resolution, duration as a text, aspect_ratio and generate_audio, and has no reference field; no input is fixed by the endpoint"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=bytedance/seedance-2.5/image-to-video",
+          "population": "the endpoint's OpenAPI schema as the fal-media plugin pins it, fetched 2026-10-24",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the input takes image_url, the starting frame, and requires only it; prompt, resolution, duration as a text, generate_audio and end_image_url, an optional end image the video transitions to, are optional; aspect_ratio is a constant, always auto for image-to-video, so a plan sends none; the input has no reference field and no field for a song or a voice"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-31",
+          "population": "the plugin's own export code, which wrote this shape before the row existed; the generation plan of the harbour example pins it byte for byte",
+          "n": null,
+          "verified_on": "2026-10-31",
+          "note": "the row moves the shape into data without changing it: the same fields, the same order and the same spellings, so a generator with another shape needs a row and no code"
+        }
+      ]
+    },
+    "output_lengths": {
+      "what": "The frames a take of each asked length comes back with, at output_fps; null where no take of the generator was measured.",
+      "value": null,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "no Seedance 2.5 take has had its frames counted against the length asked, so the export cuts no window from a take that runs longer"
+        }
+      ]
+    },
+    "output_audio": {
+      "what": "The sound track a take comes back with: codec, sample rate and channels; null where no take of the generator was measured.",
+      "value": null,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-02",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the sound track of a Seedance 2.5 take has not been probed here"
+        }
+      ]
+    },
+    "output_sizes": {
+      "what": "The pixel size a take of each tier and aspect ratio comes back with; null where no take of the generator was measured.",
+      "value": null,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-06",
+          "population": "no generation run and no vendor statement for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the pixel size of a Seedance 2.5 take has not been probed here; what the measured H3 Max takes returned says nothing certain of it"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "reference_limits": {
+      "what": "What the reference-to-video endpoint accepts as references: counts, lengths, sizes and formats per kind.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "up to 30 images (30 MB each), 10 videos (MP4 or MOV, 1.8 to 30.2 s each, up to 200 MB, 300 to 6,000 pixels a side, aspect ratio 0.4 to 2.5, 24 to 60 FPS, at most 30.2 s together) and 10 audio files (MP3 or WAV, 1.8 to 30.2 s each, up to 15 MB, at most 30.2 s together), 50 files in all"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/devs/seedance-2-5-vs-seedance-2-0",
+          "population": "fal.ai article 'Seedance 2.5 vs. Seedance 2.0', fetched 2026-10-24; the article shows 'Published Aug 18, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the same counts of 30 images, 10 videos and 10 audio files with 50 in all; each video or audio file runs 1.8 to 30.2 s; both Seedance models need at least one image or video reference alongside any audio"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: video model prompt profiles",
+          "population": "prompt-profile file of the earlier pipeline, written by the author; it records the vendor contract as verified on 2026-08-14 and 2026-08-19 and states working rules, not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the counts and the per-file limits agree with the vendor page; the backend of the earlier pipeline checks the counts only, so a file that breaks a size, length or frame rate limit comes back as a refusal of the whole job"
+        }
+      ]
+    },
+    "frame_size": {
+      "what": "The pixel size of the video the generator returns for a resolution tier and an aspect ratio.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the input names a resolution tier and an aspect ratio, and the output schema lists a video file, a seed and an optional draft id; no page gives a width or a height in pixels"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-10-25",
+          "population": "no vendor statement and no generation run for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "no vendor page states the output size, so the export leaves width and height out of the expect of a video request; fal-media compares both exactly when it fetches a file, and a guessed size would reject good clips"
+        }
+      ]
+    },
+    "reference_syntax": {
+      "what": "How a prompt points at a reference: the token and the number it carries.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "prompt tokens are @Image1, @Image2 and so on, @Video1 and @Audio1 likewise, numbered from 1; the page does not say whether @Image1 is the first entry of image_urls"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-workflows",
+          "population": "fal.ai guide 'Seedance 2.5 Workflows', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "references are addressed as @Image1, @Video1 and @Audio1, numbered by their order in the list that is passed; the prompt sets the job of each one"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: video model prompt profiles",
+          "population": "prompt-profile file of the earlier pipeline, written by the author; it records the vendor contract as verified on 2026-08-14 and 2026-08-19 and states working rules, not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "a token is the 1-based position in payload order; a token is never renumbered to close a gap and never names a file that is absent"
+        }
+      ]
+    },
+    "prompt_length": {
+      "what": "How long a prompt may or should be; the vendor documents no limit.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the page gives no prompt length limit; the pages of the text-to-video and image-to-video endpoints, fetched the same day, give none either"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-workflows",
+          "population": "fal.ai guide 'Seedance 2.5 Workflows', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the only length guidance is 'A sentence or two' for the one-liner, and picking the shape matters more than the word count; the page names no maximum of characters, words or tokens"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-prompt-examples",
+          "population": "fal.ai guide 'Top 25 Seedance 2.5 Prompts', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the guide gives no word, character or paragraph guidance"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: video model prompt profiles",
+          "population": "prompt-profile file of the earlier pipeline, written by the author; it records the vendor contract as verified on 2026-08-14 and 2026-08-19 and states working rules, not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "there is no experimentally established optimum word count or language; the former 450 and 480 word caps were editorial targets, not a demonstrated limit on fidelity"
+        }
+      ]
+    },
+    "speech_languages": {
+      "what": "The languages in which the generator lip-syncs speech; the vendor lists no complete set.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-workflows",
+          "population": "fal.ai guide 'Seedance 2.5 Workflows', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the guide names 'Major languages including Chinese, English, Spanish' and speaks of making a story natively with no dubbing pass; it gives no complete list"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-prompt-examples",
+          "population": "fal.ai guide 'Top 25 Seedance 2.5 Prompts', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the example prompts speak Japanese, Mexican Spanish, Korean, Levantine Arabic, Brazilian Portuguese, northern Vietnamese and English, with lines in native script inside double quotes; the page lists no supported languages"
+        }
+      ]
+    },
+    "audio_markup": {
+      "what": "How speech is marked in a prompt so that it is voiced and lip-synced; the vendor pages show no other markup.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-workflows",
+          "population": "fal.ai guide 'Seedance 2.5 Workflows', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "dialogue goes inside double quotes, which the page calls the trigger for lip-synced audio; the line is introduced by a speech cue such as 'says through his teeth'"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-prompt-examples",
+          "population": "fal.ai guide 'Top 25 Seedance 2.5 Prompts', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "spoken lines go inside straight double quotes in native script; the rest of the audio is prose in an 'Audio:' line, with no audio tags or timing codes"
+        }
+      ]
+    },
+    "audio_reference_lipsync": {
+      "what": "Whether a voice file given as an audio reference drives the lips of the generated person, and how the prompt asks for it.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "audio_urls are named in the prompt as @Audio1, @Audio2 and so on, and generate_audio covers sound effects, ambient sounds and lip-synced speech; the page does not say that an uploaded voice drives the lips"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: video model prompt profiles",
+          "population": "prompt-profile file of the earlier pipeline, written by the author; it records the vendor contract as verified on 2026-08-14 and 2026-08-19 and states working rules, not measurements",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "for lip sync with a direct external voice the prompt names the @AudioN token, keeps its spoken voice and timing, adds no music, names the speaker, asks for precise lip articulation with continuous natural micro-expressions and does not restate the transcript"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-10-25",
+          "population": "no vendor statement and no generation run for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "no vendor page and no run show that an uploaded voice drives the mouth on fal; the export follows a working rule of the earlier pipeline and writes no spoken line into the prompt of a shot that has an audio reference"
+        }
+      ]
+    },
+    "native_extension": {
+      "what": "How the endpoint continues or edits a video it is given.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/llms.txt",
+          "population": "fal.ai machine-readable page of the Seedance 2.5 reference-to-video endpoint, fetched 2026-10-24; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the task field takes auto, reference, editing or extension; extension continues from a reference video and sets the aspect ratio to auto, editing forces aspect ratio and duration to auto"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-workflows",
+          "population": "fal.ai guide 'Seedance 2.5 Workflows', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "editing and extension both run through the reference-to-video endpoint and input video seconds bill alongside the output; the page gives no separate extension length limit and no dedicated continuation setting"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-10-25",
+          "population": "no vendor statement and no generation run for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "what the output of task extension holds is not stated: only the new seconds, or the reference video followed by them; the plan leaves task at its default, reference, and gives the tail of the previous clip in video_urls with an explicit duration, as the backend of the earlier pipeline does"
+        }
+      ]
+    },
+    "camera_terms": {
+      "what": "The camera words that the vendor's guides and the pipeline's grammar use; examples, not a closed list.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-prompt-examples",
+          "population": "fal.ai guide 'Top 25 Seedance 2.5 Prompts', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "sizes: extreme wide, medium wide, wide, two-shot, extreme macro; heights: low, chest height, eye height, floor level; movement: locked, handheld, tracking parallel, one slow push, pull back, tilt up, rising crane, whipping, focus racking; lens: anamorphic, 35mm"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/learn/tools/seedance-2-5-workflows",
+          "population": "fal.ai guide 'Seedance 2.5 Workflows', fetched 2026-10-24; the page shows 'Updated Aug 12, 2026'",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "sizes and framing: locked medium, macro on a detail, wide cinematic frame; heights and angles: floor level, eye level, ankle height, high three-quarter, dead-on; movement: low tracking shot, tracks backwards at walking pace, whip-pan, hand-held"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: video model prompt profiles",
+          "population": "prompt-profile file of the earlier pipeline, written by the author; it records the vendor contract as verified on 2026-08-14 and 2026-08-19 and states working rules, not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "terms the model reads directly: size extreme wide shot, wide shot, medium shot, medium close-up, close-up; angle low angle, overhead shot, first-person perspective; movement push in, pull out, pan, track, follow, orbit, dive, pull back, tilt up, handheld shake; the vendor publishes them as examples, not a closed enum, and any other move is legal as a term plus what is visible (checked against the vendor on 2026-08-13 and 2026-08-14)"
+        }
+      ]
+    },
+    "camera_amplitude": {
+      "what": "How much a camera move shows depends on naming the physical move and its visible result; an intensifier overshoots.",
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: directing digest of 2026-08-20, camera amplitude probe",
+          "population": "Seedance 2.5 image-to-video from one start frame, 480p and 5 s (one clip at 4 s in 1080p), 9 shots with one sample per arm, motion measured by phase correlation, run of 2026-08-20; one model, one version, one frame",
+          "n": 9,
+          "verified_on": "2026-10-24",
+          "note": "a push in written with an intensifier changed the scale by +164.0% with a residual of 3.54, 11 times the residual of a push in with a physical description (0.32, +80.9%), produced the largest frame difference of any arm (9.64), radial blur and invented geography, and no cut or jerk; the digest was read and the probe files were not measured again"
+        },
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: directing digest of 2026-08-20, camera amplitude probe",
+          "population": "Seedance 2.5 image-to-video from one start frame, 480p and 5 s (one clip at 4 s in 1080p), 9 shots with one sample per arm, motion measured by phase correlation, run of 2026-08-20; one model, one version, one frame",
+          "n": 9,
+          "verified_on": "2026-10-24",
+          "note": "a bare push in changed the scale by +24.3% and a physical description of the move raised it to +80.9%; a bare pan right travelled 58.1 px of 846 (7% of the width) while a tilt up with a named visible result travelled 118.1 px of 484 (24% of the height), which are different axes; the digest reads direction as coming from the term and amplitude from the named result; the digest was read and the probe files were not measured again"
+        }
+      ]
+    },
+    "face_reference_camera": {
+      "what": "On a shot built on a recognizable face reference both amplitude levers come off: the physical description of the sweep and the named visible result.",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: directing digest of 2026-08-20",
+          "population": "directing digest of 2026-08-20 of the earlier pipeline, a rule the digest states for that pipeline; the digest does not report a measurement of it",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "on shots with a recognizable face reference both amplitude levers, the physical description of the sweep and the named visible result, are removed, and on all other moving shots both are mandatory; the probe measured the levers on a start frame and did not test a face reference"
+        }
+      ]
+    },
+    "negated_camera_phrases": {
+      "what": "A negated camera phrase held as well as a locked camera on this model, so it is not flagged.",
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "research digest on directing of an earlier pipeline of the same author",
+          "population": "Seedance 2.5 probe of the earlier pipeline, negation set: 16 shots, four per phrasing; one model, one version, one frame",
+          "n": 16,
+          "verified_on": null,
+          "note": "negated camera phrases held as well as 'locked camera' (0 of 12 drifted) and no camera phrase drifted in 2 of 4 (Fisher p = 0.050, threshold applied after the fact); agent report, not checked again"
+        }
+      ]
+    },
+    "likeness_filter": {
+      "what": "What is known of the likeness filter of the generator, with dates; the filter moves, so no statement outlives its date.",
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "reading of 2026-10-18 of the measurements of an earlier pipeline of the same author",
+          "population": "dated probe record of the Seedance likeness filter in the earlier pipeline, as digested in an agent report",
+          "n": null,
+          "verified_on": null,
+          "note": "the filter moved from a rule of the Dreamina app to 5 of 7 probes refused on 2026-08-26 to 0 of 87 plate sends refused on 2026-10-04, so every filter statement carries a date; agent report, not checked again"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: video model prompt profiles",
+          "population": "prompt-profile file of the earlier pipeline, written by the author; it records the vendor contract as verified on 2026-08-14 and 2026-08-19 and states working rules, not measurements",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "no verified Seedance 2.5 specific banned word list is part of the endpoint contract; the rule is to follow the provider's acceptable use policy without inventing aliases or text that evades moderation"
+        }
+      ]
+    },
+    "content_filter": {
+      "what": "What is known of the content filters in front of the generator beyond likeness, with dates; what they refuse is published as policy, not as a list, and it moves, so a flag names a risk, not a certainty.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/legal/acceptable-use-policy",
+          "population": "fal.ai acceptable use policy, fetched 2026-10-29; the page shows no effective date",
+          "n": null,
+          "verified_on": "2026-10-29",
+          "note": "bars gratuitously violent content, extreme gore, torture and mutilation; sexualisation of or harm to minors; sexually explicit content; hate speech; the promotion of self-injury; impersonation and deepfakes; and content that violates copyright, trademark or other intellectual property rights"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/docs/documentation/model-apis/errors.md",
+          "population": "fal.ai model errors reference, fetched 2026-10-29; the page shows no date",
+          "n": null,
+          "verified_on": "2026-10-29",
+          "note": "a flagged input, a text prompt or an uploaded image, is refused with content_policy_violation, status 422, not retryable; the labels of fal's checker are harassment, hate, illicit, self-harm, sexual and violence; the flag may come from fal's filter or a partner's, their sensitivity differs, and a model's own moderation layer adds model_moderated"
+        }
+      ]
+    },
+    "reference_light": {
+      "what": "Whether the light of a reference plate travels into the clips that use it; the plates are lit evenly and each shot keeps the light of its setting, so that the plate's light has no reason to show.",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-10-29",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "a plate holds its light as firmly as its pose and background, which the exporter already tells the generator not to copy; UNTESTED on Seedance 2.5, and a probe of a plate in even light against one in the style's light is queued"
+        }
+      ]
+    }
+  },
+  "rates": {
+    "lipsync_words": "lipsync.words_per_15s"
+  }
+}

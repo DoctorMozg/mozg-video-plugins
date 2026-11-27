@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: shots-positive-7
+description: "An ad with a closing packshot and a 15-second cut-down."
+tags: [drama-shots, positive]
+runs: 3
+execution:
+  prompt: >-
+    My 30-second ad for a tin of Harbour Tea has its script and cast done. The brief also asks
+    for a 15-second cut-down. Break it into scenes and shots, and say which shots the short
+    version keeps.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-shots"'

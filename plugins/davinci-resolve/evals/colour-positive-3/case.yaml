@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: colour-positive-3
+description: "The 'SetLUT returned False' symptom without the call name."
+tags: [resolve-colour, positive]
+runs: 3
+execution:
+  prompt: >-
+    I generated a LUT file and applied it to a clip from a script in Resolve, but the
+    call returns False and the picture does not change. What is wrong?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-colour"'

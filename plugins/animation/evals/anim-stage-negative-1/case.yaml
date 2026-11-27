@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: anim-stage-negative-1
+description: "Near-miss: making the GLB prop itself belongs to fal-assets."
+tags: [anim-stage, negative]
+runs: 3
+execution:
+  prompt: >-
+    Make a GLB of the old street lamp from my style frame on fal, under 50k faces, so I can use it as a prop later.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?anim-stage"'
+    min: 0
+    max: 0
+    arm: both

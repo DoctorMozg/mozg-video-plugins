@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: audio-positive-1
+description: "Ducking, described by its effect."
+tags: [resolve-audio, positive]
+runs: 3
+execution:
+  prompt: >-
+    The music on my Resolve timeline is too loud under the voiceover. Lower it only
+    while the voice is speaking.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-audio"'

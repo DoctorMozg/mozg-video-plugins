@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: package-negative-2
+description: "Near-miss: a missing sound plan belongs to drama-audio."
+tags: [drama-package, negative]
+runs: 3
+execution:
+  prompt: >-
+    My project has a script and shots but no sound plan at all. Write that before we wrap
+    up.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-package"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-audio"'

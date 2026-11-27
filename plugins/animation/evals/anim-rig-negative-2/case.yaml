@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: anim-rig-negative-2
+description: "Near-miss: designing the cast belongs to drama-bible (another plugin, so only silence is graded)."
+tags: [anim-rig, negative]
+runs: 3
+execution:
+  prompt: >-
+    Design the main characters of my three minute fable: who they are, how they look, their palette and what each one wants.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?anim-rig"'
+    min: 0
+    max: 0
+    arm: both

@@ -1,0 +1,591 @@
+{
+  "contract_version": "0.7.0",
+  "series_id": "last-ferry",
+  "title": "Last Ferry",
+  "kind": "fiction",
+  "language": "en",
+  "premise": "The last ferry of the night crosses a narrow strait, and one passenger carries a letter that will end the crossing for good.",
+  "endgame": "The line closes, and the pilot decides who crosses last.",
+  "format": {
+    "runtime_band": {
+      "min_s": 30,
+      "max_s": 45
+    },
+    "family": "narrative",
+    "structure_template": "micro-drama@1",
+    "platform": "tiktok",
+    "aspect_ratio": "9:16",
+    "resolution": "720p",
+    "loudness_target": {
+      "integrated_lufs": -14,
+      "true_peak_dbtp": -1
+    },
+    "continuity": "serial"
+  },
+  "style": {
+    "style_line": "Night crossings under sodium deck lamps, wet steel and black water, stylised 3D animation with soft painted skies.",
+    "palette": "colour",
+    "style_family": "animation_3d"
+  },
+  "rules": [
+    {
+      "id": "one-crossing",
+      "text": "The ferry makes one crossing a night and never turns back mid-strait."
+    },
+    {
+      "id": "no-phones",
+      "text": "Phones have no signal on the water; news reaches the ferry only by hand."
+    }
+  ],
+  "cast": [
+    {
+      "id": "noor",
+      "name": "Noor",
+      "role": "the pilot",
+      "identity_anchors": {
+        "sex": "woman",
+        "age_range": "mid-forties",
+        "hair": "grey-streaked black hair in a low knot",
+        "outfit": "a navy wool pea coat and a knitted cap",
+        "base_expression": "steady, unreadable",
+        "build": "tall and broad-shouldered, a head taller than Bo"
+      },
+      "silhouette_hook": "the knitted cap and the wheelhouse lamp behind her",
+      "voice": {
+        "description": "Low and dry; her catchphrase is 'Ropes first, questions later.'"
+      },
+      "height_cm": 178,
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        },
+        {
+          "id": "oilskin",
+          "from_story_time": {
+            "day": 2,
+            "order": 2
+          },
+          "episode": 2,
+          "parent": "base",
+          "changes": {
+            "outfit": "Bo's yellow oilskin over her torn navy coat"
+          },
+          "reason": "The storm tore her coat, and Bo gave her his oilskin before he left."
+        }
+      ]
+    },
+    {
+      "id": "bo",
+      "name": "Bo",
+      "role": "the deckhand",
+      "identity_anchors": {
+        "sex": "man",
+        "age_range": "early twenties",
+        "hair": "short red hair",
+        "outfit": "a yellow oilskin and rubber boots",
+        "base_expression": "eager, a little scared"
+      },
+      "voice": {
+        "description": "Quick and bright, talks to fill silences."
+      },
+      "height_cm": 165,
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ],
+      "status": [
+        {
+          "status": "active",
+          "from_story_time": {
+            "day": 1
+          }
+        },
+        {
+          "status": "exited",
+          "from_story_time": {
+            "day": 2,
+            "order": 3
+          },
+          "episode": 2,
+          "fact": "bo-leaves"
+        }
+      ]
+    },
+    {
+      "id": "vera",
+      "name": "Vera",
+      "role": "the passenger with the letter",
+      "identity_anchors": {
+        "sex": "woman",
+        "age_range": "sixties",
+        "hair": "white hair under a dark scarf",
+        "outfit": "a long grey raincoat",
+        "base_expression": "polite and watchful"
+      },
+      "voice": {
+        "description": "Soft, formal, never answers a question directly."
+      },
+      "height_cm": 160,
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "deck",
+      "name": "the car deck",
+      "spec": "an open steel car deck with chained-down crates and puddles under sodium lamps",
+      "time_of_day": "night",
+      "light": [
+        {
+          "source": "the sodium deck lamps",
+          "side": "above"
+        }
+      ],
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    },
+    {
+      "id": "wheelhouse",
+      "name": "the wheelhouse",
+      "spec": "a cramped wheelhouse of brass and green paint, rain on the windows",
+      "time_of_day": "night",
+      "light": [
+        {
+          "source": "the radar screen",
+          "side": "front"
+        }
+      ],
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "letter",
+      "name": "the sealed letter",
+      "spec": "a cream envelope sealed with red wax, addressed by hand to Noor",
+      "size_cm": 22,
+      "size_axis": "width"
+    }
+  ],
+  "library": {
+    "plates": [
+      {
+        "id": "noor-base-front",
+        "subject": "noor",
+        "state": "base",
+        "view": "front",
+        "file": "../library/plates/noor/base/front.png",
+        "sha256": "00c65c8af5c535a15cb8fabaeaca76dba12c0436e7f0d31914e2d244abe60ace",
+        "made_by": "plan last-ferry-e01, request noor-front"
+      },
+      {
+        "id": "noor-oilskin-front",
+        "subject": "noor",
+        "state": "oilskin",
+        "view": "front",
+        "file": "../library/plates/noor/oilskin/front.png",
+        "sha256": "11d45ac2a6ac58568d645159292bf2b5f34ad14ef9fded43568d41dafdd17d62",
+        "parent_plate": "noor-base-front",
+        "made_by": "plan last-ferry-e02, request noor-oilskin"
+      },
+      {
+        "id": "bo-base-front",
+        "subject": "bo",
+        "state": "base",
+        "view": "front",
+        "file": "../library/plates/bo/base/front.png",
+        "sha256": "a2d4a448fa6335ff161c0b1a6c4f442d1722617c29a2c5772c4eae790e0f4419",
+        "made_by": "plan last-ferry-e01, request bo-front"
+      },
+      {
+        "id": "vera-base-front",
+        "subject": "vera",
+        "state": "base",
+        "view": "front",
+        "file": "../library/plates/vera/base/front.png",
+        "sha256": "2b4ede1a8517d138d01ecef012486e62206b93b9ba1b31582512650afc78257b",
+        "made_by": "plan last-ferry-e01, request vera-front"
+      },
+      {
+        "id": "deck-base-wide",
+        "subject": "deck",
+        "state": "base",
+        "view": "wide",
+        "file": "../library/plates/deck/base/wide.png",
+        "sha256": "a6faa833f30921c62b213f9aaee0986afee2de45302047a4a53bdc9835bbe152",
+        "made_by": "plan last-ferry-e01, request deck-wide",
+        "place_view": {
+          "side": "a",
+          "size": "wide",
+          "angle": "eye",
+          "faces": "the wheelhouse door"
+        }
+      },
+      {
+        "id": "wheelhouse-base-wide",
+        "subject": "wheelhouse",
+        "state": "base",
+        "view": "wide",
+        "file": "../library/plates/wheelhouse/base/wide.png",
+        "sha256": "23a4ac9304bedbdf50b4faf5c3e5f1ca15d2fc45e140e1f32cc3f02d30616a79",
+        "made_by": "plan last-ferry-e01, request wheelhouse-wide"
+      }
+    ],
+    "music": [
+      {
+        "id": "ferry-theme",
+        "file": "../library/music/ferry-theme.wav",
+        "sha256": "4a5be2f1b0d3c6e8a97f1d20c35b64e8d7f90a1b2c3d4e5f60718293a4b5c6d7",
+        "made_by": "plan last-ferry-e01, request theme",
+        "role": "theme",
+        "length_s": 24,
+        "loudness_lufs": -16.2,
+        "rights": "made on fal for this series"
+      },
+      {
+        "id": "ferry-sting",
+        "file": "../library/music/ferry-sting.wav",
+        "sha256": "5b6cf3a2c1e4d7f9ba08e2f31d46c75f9e8a1b2c3d4e5f60718293a4b5c6d7e8",
+        "made_by": "plan last-ferry-e01, request sting",
+        "role": "sting",
+        "length_s": 3.5,
+        "loudness_lufs": -13.4,
+        "rights": "made on fal for this series"
+      }
+    ],
+    "sounds": [
+      {
+        "id": "bell-buoy",
+        "file": "../library/sounds/bell-buoy.wav",
+        "sha256": "6c7d04b3d2f5e8ac1b19f3a42e57d86a0f9b2c3d4e5f60718293a4b5c6d7e8f9",
+        "kind": "ambience",
+        "length_s": 12,
+        "place": "wheelhouse"
+      },
+      {
+        "id": "rope-snap",
+        "file": "../library/sounds/rope-snap.wav",
+        "sha256": "7d8e15c4e3a6f9bd2c2a04b53f68e97b1a0c3d4e5f60718293a4b5c6d7e8f90a",
+        "kind": "sfx",
+        "length_s": 1.2
+      }
+    ],
+    "footage": [
+      {
+        "id": "harbour-establishing",
+        "file": "../library/footage/harbour-establishing.mp4",
+        "sha256": "8e9f26d5f4b7a0ce3d3b15c64a79fa8c2b1d4e5f60718293a4b5c6d7e8f90a1b",
+        "length_s": 6,
+        "size": {
+          "width": 720,
+          "height": 1280
+        },
+        "fps": 24,
+        "has_audio": false,
+        "shows": [
+          "deck"
+        ]
+      }
+    ],
+    "graphics": [
+      {
+        "id": "ferry-logo",
+        "file": "../library/graphics/ferry-logo.png",
+        "sha256": "9fa037e605c5b8d1f4e4c26d75b8a0b9d3c2e5f60718293a4b5c6d7e8f90a1b2",
+        "kind": "logo",
+        "alpha": true,
+        "size": {
+          "width": 512,
+          "height": 256
+        }
+      },
+      {
+        "id": "ferry-title",
+        "file": "../library/graphics/ferry-title.setting",
+        "sha256": "a0b148f716d6c9e2a5f5d37e86c9b1cae4d3f60718293a4b5c6d7e8f90a1b2c3",
+        "kind": "title_template",
+        "alpha": true,
+        "size": {
+          "width": 720,
+          "height": 1280
+        },
+        "fields": [
+          "headline",
+          "place"
+        ]
+      }
+    ],
+    "voices": [
+      {
+        "id": "vera-voice",
+        "character": "vera",
+        "profile": "qwen3_tts",
+        "origin": "designed",
+        "embedding": {
+          "file": "../library/voices/vera.safetensors",
+          "sha256": "b1c259a827e7daf3b606e48f97dac2dbf5e4a60718293a4b5c6d7e8f90a1b2c3"
+        },
+        "reference_line": {
+          "file": "../library/voices/vera-line.wav",
+          "sha256": "c2d36ab938f8ebb4c717f59a08ebd3ec06f5b718293a4b5c6d7e8f90a1b2c3d4"
+        },
+        "made_by": "plan last-ferry-e01, request vera-voice"
+      }
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Boarding",
+      "status": "closed",
+      "story_time": {
+        "start": {
+          "day": 1,
+          "order": 1
+        },
+        "end": {
+          "day": 1,
+          "order": 2
+        }
+      },
+      "folder": "../episodes/e01-boarding",
+      "package": {
+        "file": "../episodes/e01-boarding/drama/package.json",
+        "sha256": "d61382c7221498916e1bcb95c8a6bd4f62f7d128bf5d2b6925152d381f88b20b"
+      }
+    },
+    {
+      "number": 2,
+      "title": "Storm",
+      "status": "closed",
+      "story_time": {
+        "start": {
+          "day": 2,
+          "order": 1
+        },
+        "end": {
+          "day": 2,
+          "order": 3
+        }
+      },
+      "folder": "../episodes/e02-storm",
+      "package": {
+        "file": "../episodes/e02-storm/drama/package.json",
+        "sha256": "877765a0e20a33bd22cc469ec92c8f2116db68a4d5971571fe3645c1c7b4f1ae"
+      }
+    },
+    {
+      "number": 3,
+      "title": "The Letter",
+      "status": "planned"
+    }
+  ],
+  "facts": [
+    {
+      "id": "vera-holds-letter",
+      "subject": "Vera",
+      "subject_id": "vera",
+      "kind": "holds",
+      "value": "Vera carries a sealed letter addressed to Noor.",
+      "object_id": "letter",
+      "story_time": {
+        "day": 1,
+        "order": 1
+      },
+      "source": "episode",
+      "episode": 1
+    },
+    {
+      "id": "bo-saw-name",
+      "subject": "Bo",
+      "subject_id": "bo",
+      "kind": "knows",
+      "value": "Bo saw Noor's name on Vera's letter.",
+      "story_time": {
+        "day": 1,
+        "order": 2
+      },
+      "source": "episode",
+      "episode": 1
+    },
+    {
+      "id": "noor-coat-torn",
+      "subject": "Noor",
+      "subject_id": "noor",
+      "kind": "free",
+      "value": "The storm tears Noor's coat; she wears Bo's oilskin from then on.",
+      "story_time": {
+        "day": 2,
+        "order": 2
+      },
+      "source": "episode",
+      "episode": 2
+    },
+    {
+      "id": "bo-leaves",
+      "subject": "Bo",
+      "subject_id": "bo",
+      "kind": "exited",
+      "value": "Bo leaves the ferry at the far shore and does not come back.",
+      "story_time": {
+        "day": 2,
+        "order": 3
+      },
+      "source": "episode",
+      "episode": 2
+    }
+  ],
+  "loops": [
+    {
+      "id": "what-the-letter-says",
+      "text": "What does the letter addressed to Noor say?",
+      "weight": "major",
+      "opened_in": 1,
+      "window": {
+        "first": 2,
+        "last": 4
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "id": "line-closes",
+      "text": "The letter orders the ferry line closed at the end of the month.",
+      "known_by": [
+        {
+          "who": "vera",
+          "since": {
+            "day": 1
+          }
+        }
+      ]
+    }
+  ],
+  "irony_gaps": [
+    {
+      "id": "noor-unaware",
+      "text": "The audience has seen the letter's seal and Noor's name; Noor has not.",
+      "unaware": [
+        "noor"
+      ],
+      "secret": "line-closes",
+      "reveal_in": 3
+    }
+  ],
+  "payoffs": [
+    {
+      "id": "ropes-first",
+      "target": "Noor",
+      "setup_in": 1,
+      "buildup": "Noor ties down the crates before she answers anyone.",
+      "payoff": "Noor ties the letter to the mast before she reads it.",
+      "due_in": 3
+    }
+  ],
+  "events": [
+    {
+      "id": "e01-boarding",
+      "episode": 1,
+      "story_time": {
+        "day": 1,
+        "order": 1
+      },
+      "summary": "Vera boards last with a sealed letter; Bo sees Noor's name on it.",
+      "facts": [
+        "vera-holds-letter",
+        "bo-saw-name"
+      ]
+    },
+    {
+      "id": "e02-storm",
+      "episode": 2,
+      "story_time": {
+        "day": 2,
+        "order": 2
+      },
+      "summary": "A storm tears Noor's coat; Bo gives her his oilskin and leaves the ferry at the far shore.",
+      "facts": [
+        "noor-coat-torn",
+        "bo-leaves"
+      ]
+    }
+  ],
+  "window": [
+    {
+      "episode": 3,
+      "purpose": "Noor reads the letter.",
+      "focus": "noor",
+      "loops": [
+        "what-the-letter-says"
+      ],
+      "secrets": [
+        "line-closes"
+      ],
+      "payoffs": [
+        "ropes-first"
+      ],
+      "tension": 4
+    },
+    {
+      "episode": 4,
+      "purpose": "Noor tells Vera what she will do.",
+      "focus": "vera",
+      "tension": 3
+    },
+    {
+      "episode": 5,
+      "purpose": "The last crossing.",
+      "focus": "noor",
+      "tension": 5
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-05T09:00:00Z",
+      "command": "dramakit series init last-ferry --from draft.json",
+      "words": "Yes, start the series from this draft."
+    },
+    {
+      "at": "2026-11-05T10:30:00Z",
+      "command": "dramakit series close 1",
+      "words": "Episode one is approved; close it."
+    },
+    {
+      "at": "2026-11-05T15:10:00Z",
+      "command": "dramakit series close 2",
+      "words": "Close two, the oilskin stays."
+    }
+  ]
+}

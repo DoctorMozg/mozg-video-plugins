@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: script-negative-1
+description: "Near-miss: no moments exist yet, so what happens belongs to drama-story."
+tags: [drama-script, negative]
+runs: 3
+execution:
+  prompt: >-
+    I have a brief for a 60-second film about a lost violin and nothing else yet. Work out
+    what happens, and in what order, before any dialogue gets written.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-script"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-story"'

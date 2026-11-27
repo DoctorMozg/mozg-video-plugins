@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: brief-positive-2
+description: "A finished song: a music video starts from the brief."
+tags: [drama-brief, positive]
+runs: 3
+execution:
+  prompt: >-
+    I have a finished three-minute song and I would like a music video for it. Before
+    anything gets made, work out with me what the video should be.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-brief"'

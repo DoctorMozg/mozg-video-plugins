@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "version": "start-1",
+  "decided_on": "2026-11-05",
+  "source": "The peak floor is a starting value chosen on 2026-11-05 from synthetic envelopes only: a mouth that opened with one series of syllables, against the sound of another series, peaked at 0.51 (95th percentile of 200 pairs) over 3 s and 0.43 over 5 s. No take was measured, and how high a real mouth peaks against its own speech is not known, so the floor is not calibrated (UNTESTED). The bands are quoted from a broadcast standard, whose viewers watched television material, not generated video.",
+  "what": "How a lip offset is read (falkit measure sound). The opening of the speaker's mouth, sampled at each frame by the Face Landmarker, is correlated with the speech envelope (the RMS of each 10 ms of sound) at every offset of up to 300 ms either way, in 10 ms steps, over at least 3 s of mouth; the offset at the peak is the lip offset, positive when the sound comes first. No verdict is made from it: a readable offset outside every band, on a take whose picture passed, is offered as a relip that only the person decides (judge record).",
+  "peak_floor": {
+    "value": 0.5,
+    "unit": "Pearson correlation of the mouth's opening with the speech envelope, -1 to 1",
+    "means": "A peak under this cannot tell the offset: the mouth and the sound move together too little for the offset at the peak to mean anything, so the reading is never a pass, whatever its offset."
+  },
+  "not_following": {
+    "peak_below": 0.3,
+    "seen_at_least": 0.9,
+    "read_on": "2026-11-14",
+    "source": "a field report: four lip-synced H3 Max takes of one 36 s ad, measured by falkit measure sound and, independently, by MediaPipe lip gap against the RMS envelope over the whole take. The two takes whose mouth visibly did not follow the speech peaked at 0.09 and 0.20 here; of the two in step within 110 ms, one peaked at 0.48 and the other could not be read (a 2.6 s line). The floor sits between them, and the share of frames follows the issue's ask. Four takes of one film do not calibrate it (UNTESTED).",
+    "population": "Four H3 Max takes of one ad, two of them two-shots with a broad smile; no other generator, film or speaker.",
+    "means": "A mouth seen in at least this share of the frames read, over at least 3 s of speech, whose peak at every offset within 300 ms either way stays under peak_below, does not follow the speech: not readable, but a fault to show at the gate, where a relip is offered, never a pass."
+  },
+  "standard": {
+    "name": "Recommendation ITU-R BT.1359-1, Relative timing of sound and vision for broadcasting (1998), in force",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf",
+    "read_on": "2026-11-05",
+    "population": "Subjective evaluations undertaken in Japan, Switzerland and Australia, in television material for NTSC and PAL systems; the thresholds are averages over the viewers tested (Appendix 1, item 3).",
+    "sign": "A positive value indicates that sound is advanced with respect to vision (NOTE 1): the same sign as the lip offset."
+  },
+  "bands": [
+    {
+      "name": "undetectable",
+      "lead_ms": 45,
+      "lag_ms": 125,
+      "quote": "subjective evaluations show that detectability thresholds are about +45 ms to -125 ms ... on the average (considering g)",
+      "means": "The average viewer does not notice an offset inside this band."
+    },
+    {
+      "name": "acceptable",
+      "lead_ms": 90,
+      "lag_ms": 185,
+      "quote": "the overall tolerance in sound/picture timing ... shall not exceed +90 ms or -185 ms (recommends 2); acceptability thresholds are about +90 ms to -185 ms on the average (considering g)",
+      "means": "The average viewer notices an offset inside this band but accepts it; an offset outside it is past the broadcast tolerance."
+    }
+  ]
+}

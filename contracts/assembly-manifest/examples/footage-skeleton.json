@@ -1,0 +1,129 @@
+{
+  "contract_version": "1.8.0",
+  "manifest_id": "kitchen-recap-skeleton",
+  "created_at": "2026-10-19T10:00:00Z",
+  "sources": {
+    "package_id": "kitchen-recap",
+    "plan_id": "kitchen-recap-plan"
+  },
+  "film_folder": "../..",
+  "project": {
+    "name": "Kitchen Recap",
+    "timeline_fps": 30,
+    "fps_reason": "the camera shot at 30 fps",
+    "width": 1080,
+    "height": 1920,
+    "language": "en",
+    "disclosure": {
+      "ai_generated": false
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "f01",
+      "scene_id": "demolition",
+      "order": 1,
+      "origin": "footage",
+      "status": "planned",
+      "planned_s": 5,
+      "clip_id": "A001_C003",
+      "in_s": 12,
+      "out_s": 17,
+      "graded": true,
+      "audio_content": "ambience",
+      "criticality": "must",
+      "fallback": "skip"
+    },
+    {
+      "shot_id": "f02",
+      "scene_id": "demolition",
+      "order": 2,
+      "origin": "footage",
+      "status": "planned",
+      "planned_s": 5,
+      "clip_id": "A001_C007",
+      "in_s": 3,
+      "out_s": 8,
+      "transition_in": "cut",
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "skip"
+    },
+    {
+      "shot_id": "f03",
+      "scene_id": "result",
+      "order": 3,
+      "origin": "still",
+      "status": "planned",
+      "planned_s": 3,
+      "note": "The after photo; the file is chosen by the editor.",
+      "transition_in": "cut",
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold"
+    },
+    {
+      "shot_id": "f04",
+      "scene_id": "result",
+      "order": 4,
+      "origin": "title",
+      "status": "planned",
+      "planned_s": 2,
+      "note": "End card over black.",
+      "transition_in": "cut",
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "title"
+    }
+  ],
+  "stems": [
+    {
+      "stem_id": "narration_f03",
+      "kind": "voice",
+      "status": "planned",
+      "shot_id": "f03",
+      "duration_s": 2.4,
+      "lead_s": 0.25,
+      "duck_priority": 3,
+      "voice": {
+        "text": "Six weeks, one wall, no regrets."
+      }
+    },
+    {
+      "stem_id": "cue_crash",
+      "kind": "sfx",
+      "status": "planned",
+      "shot_id": "f01",
+      "duck_priority": 2,
+      "note": "From the library: cabinets hitting the floor, close and dry"
+    },
+    {
+      "stem_id": "cue_bed",
+      "kind": "music",
+      "status": "planned",
+      "duration_s": 15,
+      "duck_priority": 1,
+      "note": "From the user: light percussive bed that opens up on the result"
+    }
+  ],
+  "cues": [
+    {
+      "cue_id": "end_card",
+      "kind": "title",
+      "text": "New kitchen, six weeks",
+      "shot_id": "f04",
+      "start_s": 0,
+      "end_s": 2,
+      "timing_source": "shot"
+    },
+    {
+      "cue_id": "label_f01",
+      "kind": "on_screen_text",
+      "text": "Week 1",
+      "shot_id": "f01",
+      "start_s": 0,
+      "end_s": 5,
+      "timing_source": "shot"
+    }
+  ]
+}

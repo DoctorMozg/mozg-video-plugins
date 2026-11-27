@@ -1,0 +1,21 @@
+{
+  "cwd": "/home/user/project",
+  "duration_ms": 1,
+  "effort": {
+    "level": "max"
+  },
+  "error": "upstream exploded: 422 content_policy_violation",
+  "hook_event_name": "PostToolUseFailure",
+  "is_interrupt": false,
+  "mcp_server": {
+    "name": "plugin:toy:toy",
+    "source": "plugin"
+  },
+  "permission_mode": "default",
+  "prompt_id": "66666666-7777-4888-8999-000000000000",
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "tool_input": {},
+  "tool_name": "mcp__plugin_toy_toy__boom",
+  "tool_use_id": "toolu_011GbfvyZfeZD8EXAEFvTwyU",
+  "transcript_path": "/home/user/.claude/projects/-home-user-project/11111111-2222-4333-8444-555555555555.jsonl"
+}

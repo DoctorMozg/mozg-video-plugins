@@ -1,0 +1,201 @@
+{
+  "conform_plan_version": 1,
+  "created_at": "2027-01-15T08:00:00Z",
+  "manifest": {
+    "path": "{root}/generated-skeleton/manifest.json",
+    "sha256": "bce46f0f62918fdc8d4db19e1826c8183942191adbc367e471805eec4263d0cd",
+    "manifest_id": "harbour-morning-skeleton"
+  },
+  "prepared": null,
+  "project": {
+    "name": "Harbour Morning",
+    "timeline_fps": 24,
+    "width": 720,
+    "height": 1280,
+    "audio_rate": 48000,
+    "fit": "fill",
+    "take_sound": "by_content"
+  },
+  "settings": [
+    [
+      "useCustomSettings",
+      "1"
+    ],
+    [
+      "timelineResolutionWidth",
+      "720"
+    ],
+    [
+      "timelineResolutionHeight",
+      "1280"
+    ],
+    [
+      "timelineFrameRate",
+      "24"
+    ],
+    [
+      "timelineInputResMismatchBehavior",
+      "scaleToCrop"
+    ]
+  ],
+  "media": [],
+  "segments": [
+    {
+      "kind": "gap",
+      "shot_id": "s01",
+      "scene_id": "sc1",
+      "media_key": null,
+      "start_frame": 0,
+      "frames": 96,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_planned",
+      "wanted_fallback": "black",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "s02",
+      "scene_id": "sc1",
+      "media_key": null,
+      "start_frame": 96,
+      "frames": 96,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_planned",
+      "wanted_fallback": "black",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "s03",
+      "scene_id": "sc2",
+      "media_key": null,
+      "start_frame": 192,
+      "frames": 96,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_planned",
+      "wanted_fallback": "black",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "s04",
+      "scene_id": "sc2",
+      "media_key": null,
+      "start_frame": 288,
+      "frames": 96,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_planned",
+      "wanted_fallback": "hold",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    }
+  ],
+  "skipped": [],
+  "audio_tracks": [],
+  "stems": [],
+  "captions": [
+    {
+      "cue_id": "line_s01",
+      "start_frame": 0,
+      "end_frame": 77,
+      "text": "The harbour wakes before the town does."
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "color": "Red",
+      "name": "GAP s01",
+      "note": "status planned; status_planned: its status is planned; criticality must; wanted fallback black",
+      "duration": 96
+    },
+    {
+      "frame": 96,
+      "color": "Red",
+      "name": "GAP s02",
+      "note": "status planned; status_planned: its status is planned; criticality should; wanted fallback black",
+      "duration": 96
+    },
+    {
+      "frame": 192,
+      "color": "Red",
+      "name": "GAP s03",
+      "note": "status planned; status_planned: its status is planned; criticality should; wanted fallback black",
+      "duration": 96
+    },
+    {
+      "frame": 288,
+      "color": "Red",
+      "name": "GAP s04",
+      "note": "status planned; status_planned: its status is planned; criticality should; wanted fallback hold",
+      "duration": 96
+    }
+  ],
+  "findings": [
+    {
+      "level": "fail",
+      "code": "must_unavailable",
+      "path": "/shots/0",
+      "message": "shot s01 must be in the film and has no picture: status_planned, its status is planned"
+    },
+    {
+      "level": "warn",
+      "code": "status_planned",
+      "path": "/shots/1",
+      "message": "shot s02 has no picture (its status is planned); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "status_planned",
+      "path": "/shots/2",
+      "message": "shot s03 has no picture (its status is planned); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "status_planned",
+      "path": "/shots/3",
+      "message": "shot s04 has no picture (its status is planned); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "fallback_unavailable",
+      "path": "/shots/3",
+      "message": "shot s04 wants a hold in its place, and no clip made by dvr-prepare stands in for it (dvr-prepare makes holds and title cards from the manifest); black is planned"
+    },
+    {
+      "level": "warn",
+      "code": "stem_unavailable",
+      "path": "/stems/0",
+      "message": "stem narration_s01 is left out: its status is planned"
+    },
+    {
+      "level": "warn",
+      "code": "stem_unavailable",
+      "path": "/stems/1",
+      "message": "stem cue_bed is left out: its status is planned"
+    }
+  ],
+  "blocked": true,
+  "totals": {
+    "frames": 384,
+    "seconds": 16.0,
+    "placed": 0,
+    "gaps": 4,
+    "skipped": 0
+  }
+}

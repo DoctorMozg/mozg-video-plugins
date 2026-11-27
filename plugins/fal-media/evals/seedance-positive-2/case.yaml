@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: seedance-positive-2
+description: "A continuation of the previous clip, with neither Seedance nor fal named."
+tags: [fal-seedance, positive]
+runs: 3
+execution:
+  prompt: >-
+    Extend my last clip: the next eight seconds should start exactly where it ends, on
+    the same street, with the same cyclist in the same jacket.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-seedance"'

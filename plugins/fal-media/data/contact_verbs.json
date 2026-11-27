@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "decided_on": "2026-11-04",
+  "what": "The verbs that make the judge ask whether a touch is seen before its effect (falkit judge sheet, the contact question). They are matched as whole words in the action of the plan's motion, or in the prompt when the plan gives no action. A word right after an article or a possessive, such as a, the or her, reads as a noun and is not matched. A verb of a class that breaks makes the question critical: a break with no touch before it has the take drawn again. Each class is a subset of one VerbNet class; members that read as nouns or name no touch in a prompt were left out, as each class's left_out says.",
+  "classes": [
+    {
+      "name": "hit",
+      "breaks": false,
+      "source": "VerbNet 3.2, class hit-18.1 and its subclass hit-18.1-1",
+      "url": "https://verbs.colorado.edu/verb-index/vn/hit-18.1.php",
+      "fetched_on": "2026-11-04",
+      "left_out": "bang, batter, beat, butt, click, dash, drum, hammer, lash, pound, rap, smite, squash, tamp, tap, thwack, whang, as nouns or as words of music; smash is under break",
+      "verbs": {
+        "bash": [
+          "bash",
+          "bashes",
+          "bashed",
+          "bashing"
+        ],
+        "bump": [
+          "bump",
+          "bumps",
+          "bumped",
+          "bumping"
+        ],
+        "hit": [
+          "hit",
+          "hits",
+          "hitting"
+        ],
+        "jab": [
+          "jab",
+          "jabs",
+          "jabbed",
+          "jabbing"
+        ],
+        "kick": [
+          "kick",
+          "kicks",
+          "kicked",
+          "kicking"
+        ],
+        "knock": [
+          "knock",
+          "knocks",
+          "knocked",
+          "knocking"
+        ],
+        "slap": [
+          "slap",
+          "slaps",
+          "slapped",
+          "slapping"
+        ],
+        "smack": [
+          "smack",
+          "smacks",
+          "smacked",
+          "smacking"
+        ],
+        "stomp": [
+          "stomp",
+          "stomps",
+          "stomped",
+          "stomping"
+        ],
+        "strike": [
+          "strike",
+          "strikes",
+          "striking",
+          "struck"
+        ],
+        "thump": [
+          "thump",
+          "thumps",
+          "thumped",
+          "thumping"
+        ],
+        "whack": [
+          "whack",
+          "whacks",
+          "whacked",
+          "whacking"
+        ]
+      }
+    },
+    {
+      "name": "break",
+      "breaks": true,
+      "source": "VerbNet 3.2, class break-45.1",
+      "url": "https://verbs.colorado.edu/verb-index/vn/break-45.1.php",
+      "fetched_on": "2026-11-04",
+      "left_out": "break_apart, break_down, break_up, cleave, dissolve, fissure, fragment, rend, rip, rive, shred, sliver, tear, and the bare form splinter, which a prompt uses as a noun",
+      "verbs": {
+        "break": [
+          "break",
+          "breaks",
+          "breaking",
+          "broke",
+          "broken"
+        ],
+        "chip": [
+          "chip",
+          "chips",
+          "chipped",
+          "chipping"
+        ],
+        "crack": [
+          "crack",
+          "cracks",
+          "cracked",
+          "cracking"
+        ],
+        "crash": [
+          "crash",
+          "crashes",
+          "crashed",
+          "crashing"
+        ],
+        "crush": [
+          "crush",
+          "crushes",
+          "crushed",
+          "crushing"
+        ],
+        "fracture": [
+          "fracture",
+          "fractures",
+          "fractured",
+          "fracturing"
+        ],
+        "shatter": [
+          "shatter",
+          "shatters",
+          "shattered",
+          "shattering"
+        ],
+        "smash": [
+          "smash",
+          "smashes",
+          "smashed",
+          "smashing"
+        ],
+        "snap": [
+          "snap",
+          "snaps",
+          "snapped",
+          "snapping"
+        ],
+        "splinter": [
+          "splinters",
+          "splintered",
+          "splintering"
+        ],
+        "split": [
+          "split",
+          "splits",
+          "splitting"
+        ]
+      }
+    },
+    {
+      "name": "burst",
+      "breaks": true,
+      "source": "VerbNet 3.2, class other_cos-45.4",
+      "url": "https://verbs.colorado.edu/verb-index/vn/other_cos-45.4.php",
+      "fetched_on": "2026-11-04",
+      "left_out": "every other member: they change a state without breaking it",
+      "verbs": {
+        "burst": [
+          "burst",
+          "bursts",
+          "bursting"
+        ]
+      }
+    },
+    {
+      "name": "push",
+      "breaks": false,
+      "source": "VerbNet 3.2, class push-12 and its subclasses",
+      "url": "https://verbs.colorado.edu/verb-index/vn/push-12.php",
+      "fetched_on": "2026-11-04",
+      "left_out": "jerk, jostle, press, squeeze",
+      "verbs": {
+        "heave": [
+          "heave",
+          "heaves",
+          "heaved",
+          "heaving"
+        ],
+        "nudge": [
+          "nudge",
+          "nudges",
+          "nudged",
+          "nudging"
+        ],
+        "pull": [
+          "pull",
+          "pulls",
+          "pulled",
+          "pulling"
+        ],
+        "push": [
+          "push",
+          "pushes",
+          "pushed",
+          "pushing"
+        ],
+        "shove": [
+          "shove",
+          "shoves",
+          "shoved",
+          "shoving"
+        ],
+        "thrust": [
+          "thrust",
+          "thrusts",
+          "thrusting"
+        ],
+        "tug": [
+          "tug",
+          "tugs",
+          "tugged",
+          "tugging"
+        ],
+        "yank": [
+          "yank",
+          "yanks",
+          "yanked",
+          "yanking"
+        ]
+      }
+    },
+    {
+      "name": "throw",
+      "breaks": false,
+      "source": "VerbNet 3.2, class throw-17.1 and its subclasses",
+      "url": "https://verbs.colorado.edu/verb-index/vn/throw-17.1.php",
+      "fetched_on": "2026-11-04",
+      "left_out": "bat, boot, bunt, cast, catapult, chuck, discard, fire, flip, launch, loft, pass, pitch, punt, shoot, tap, tip; bash, hit, kick, knock and slap are under hit, nudge and shove under push, smash under break",
+      "verbs": {
+        "flick": [
+          "flick",
+          "flicks",
+          "flicked",
+          "flicking"
+        ],
+        "fling": [
+          "fling",
+          "flings",
+          "flinging",
+          "flung"
+        ],
+        "hurl": [
+          "hurl",
+          "hurls",
+          "hurled",
+          "hurling"
+        ],
+        "lob": [
+          "lob",
+          "lobs",
+          "lobbed",
+          "lobbing"
+        ],
+        "slam": [
+          "slam",
+          "slams",
+          "slammed",
+          "slamming"
+        ],
+        "sling": [
+          "sling",
+          "slings",
+          "slinging",
+          "slung"
+        ],
+        "throw": [
+          "throw",
+          "throws",
+          "throwing",
+          "threw",
+          "thrown"
+        ],
+        "toss": [
+          "toss",
+          "tosses",
+          "tossed",
+          "tossing"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>legal super</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+body { display: flex; align-items: flex-end; justify-content: center; box-sizing: border-box; }
+#line { text-align: center; line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere;
+  box-sizing: border-box; max-width: 100%; }
+</style></head><body>
+<div id="line"></div>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script>
+const p = ffkit.params;
+const line = document.getElementById('line');
+line.textContent = p.text;
+line.style.color = p.color;
+// BCAP measures a super by the x-height of its letters on 1080 lines, the short side of the frame,
+// so the x-height is fixed to a share of that side whatever font draws it.
+line.style.fontSizeAdjust = 'ex-height 0.5';
+line.style.fontSize = (p.x_height * 2) + 'vmin';
+// The block stays inside the safe area: above the bottom margin, between the side margins.
+const [safeTop, safeRight, safeBottom, safeLeft] = p.safe;
+Object.assign(document.body.style, {
+  paddingTop: safeTop + 'vh', paddingRight: safeRight + 'vw', paddingBottom: safeBottom + 'vh',
+  paddingLeft: safeLeft + 'vw',
+});
+if (p.background !== 'none') {
+  line.style.background = p.background;
+  line.style.padding = '0.25em 0.6em';
+}
+window.__ready = ffkit.loadFont().then((family) => { line.style.fontFamily = family; });
+
+// A fade adds no reading time, so it stays short and the words hold whole in between.
+window.render = (t) => {
+  const fade = Math.min(p.fade, p.duration / 4);
+  const shown = Math.min(1, t / fade, (p.duration - t) / fade);
+  line.style.opacity = String(Math.max(0, shown));
+};
+window.render(0);
+</script></body></html>

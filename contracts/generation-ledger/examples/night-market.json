@@ -1,0 +1,456 @@
+{
+  "contract_version": "0.13.0",
+  "ledger_id": "night-market-ledger-1",
+  "plan_id": "night-market-plan",
+  "created_at": "2026-10-19T14:05:00Z",
+  "entries": [
+    {
+      "tool_use_id": "toolu_example_0101",
+      "step_id": "market-plate",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "fal-ai/nano-banana-2",
+      "input_sha256": "c2be89dcf93b1e1adf01dc3120db363e0f2b0c4219a80b05fe8f066f42bb46de",
+      "request_id": "req-0101",
+      "status_url": "https://queue.fal.run/fal-ai/nano-banana-2/requests/req-0101/status",
+      "response_url": "https://queue.fal.run/fal-ai/nano-banana-2/requests/req-0101",
+      "cancel_url": "https://queue.fal.run/fal-ai/nano-banana-2/requests/req-0101/cancel",
+      "state": "verified",
+      "usd_reserved": 0.084,
+      "usd_charged": 0.08,
+      "started_at": "2026-10-19T12:01:00Z",
+      "ended_at": "2026-10-19T12:01:40Z",
+      "files": [
+        {
+          "path": "market-plate.png",
+          "name": "market-plate.png",
+          "bytes": 1450200,
+          "sha256": "63a45922e5efcfc3b2661101c6ace3b85acc5c31c69d9708b202dac242b875e0",
+          "url": "https://v3.fal.media/files/example/market-plate.png",
+          "probe": {
+            "width": 768,
+            "height": 1376
+          },
+          "review": {
+            "verdict": "redo",
+            "reason": "the counter of the left stall floats above the ground and its awning has no posts"
+          },
+          "qc": [
+            {
+              "code": "support",
+              "category": "picture",
+              "severity": "blocker",
+              "disposition": "will_fix",
+              "evidence": "the counter of the left stall floats above the ground and its awning has no posts",
+              "source": "judge",
+              "decided_by": "agent",
+              "decided_at": "2026-10-19T12:02:10Z"
+            }
+          ]
+        }
+      ],
+      "links": {
+        "asset_id": "market-plate"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0102",
+      "step_id": "stage-plate",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "fal-ai/nano-banana-pro",
+      "input_sha256": "476b126471fddefc565328f9c25006b40b506f7f0eb6ff96f8da3f1d08f28348",
+      "request_id": "req-0102",
+      "status_url": "https://queue.fal.run/fal-ai/nano-banana-pro/requests/req-0102/status",
+      "response_url": "https://queue.fal.run/fal-ai/nano-banana-pro/requests/req-0102",
+      "cancel_url": "https://queue.fal.run/fal-ai/nano-banana-pro/requests/req-0102/cancel",
+      "state": "verified",
+      "usd_reserved": 0.1575,
+      "usd_charged": 0.15,
+      "started_at": "2026-10-19T12:02:10Z",
+      "ended_at": "2026-10-19T12:02:58Z",
+      "files": [
+        {
+          "path": "stage-plate.png",
+          "name": "stage-plate.png",
+          "bytes": 1388044,
+          "sha256": "5c70de87dbdb6baca052398eaf0ef5a3bfa51978866c860fcaf5346863e87c4e",
+          "url": "https://v3.fal.media/files/example/stage-plate.png",
+          "probe": {
+            "width": 768,
+            "height": 1376
+          },
+          "review": {
+            "verdict": "pass",
+            "reason": "both hands are behind the microphone stand, so there is nothing to count"
+          }
+        }
+      ],
+      "links": {
+        "asset_id": "stage-plate"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0106",
+      "step_id": "market-plate",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "fal-ai/nano-banana-2",
+      "input_sha256": "c2be89dcf93b1e1adf01dc3120db363e0f2b0c4219a80b05fe8f066f42bb46de",
+      "request_id": "req-0106",
+      "status_url": "https://queue.fal.run/fal-ai/nano-banana-2/requests/req-0106/status",
+      "response_url": "https://queue.fal.run/fal-ai/nano-banana-2/requests/req-0106",
+      "cancel_url": "https://queue.fal.run/fal-ai/nano-banana-2/requests/req-0106/cancel",
+      "state": "verified",
+      "usd_reserved": 0.084,
+      "usd_charged": 0.08,
+      "started_at": "2026-10-19T12:03:30Z",
+      "ended_at": "2026-10-19T12:04:12Z",
+      "files": [
+        {
+          "path": "market-plate-2.png",
+          "name": "market-plate-2.png",
+          "bytes": 1471086,
+          "sha256": "b3f19e0d52a7c46801e9d7a4b6f2c58e1d0a93b7c4e6f8a21d5b09c37e8f4a61",
+          "url": "https://v3.fal.media/files/example/market-plate-2.png",
+          "probe": {
+            "width": 768,
+            "height": 1376
+          },
+          "review": {
+            "verdict": "pass"
+          }
+        }
+      ],
+      "links": {
+        "asset_id": "market-plate"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0103",
+      "step_id": "g01",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "bytedance/seedance-2.5/text-to-video",
+      "input_sha256": "055a6edc256a1f61ee428670e2719437f24c5b529835f655e80ba184a184fa43",
+      "marker": "g01-a1",
+      "attempt": 1,
+      "request_id": "req-0103",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0103/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0103",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0103/cancel",
+      "state": "verified",
+      "usd_reserved": 2.48325,
+      "usd_charged": 2.3112,
+      "started_at": "2026-10-19T12:10:00Z",
+      "ended_at": "2026-10-19T12:14:35Z",
+      "files": [
+        {
+          "path": "g01.mp4",
+          "name": "g01.mp4",
+          "bytes": 6203911,
+          "sha256": "739b3a6005b7900988d641b5e46947a2fe7a54f6546586abf004997b22d91d27",
+          "url": "https://v3.fal.media/files/example/g01.mp4",
+          "probe": {
+            "duration_s": 5.0,
+            "frames": 120,
+            "width": 720,
+            "height": 1280,
+            "fps": 24,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac"
+          },
+          "qc": [
+            {
+              "code": "morphing",
+              "category": "motion",
+              "severity": "issue",
+              "disposition": "best_possible",
+              "from_s": 3.2,
+              "to_s": 4.1,
+              "evidence": "the lantern strings thicken for under a second while the camera pushes in",
+              "source": "judge",
+              "decided_by": "user",
+              "decided_at": "2026-10-19T12:20:00Z"
+            }
+          ]
+        }
+      ],
+      "links": {
+        "shot_id": "g01"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0104",
+      "step_id": "g02",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "fabbff84e033ff5929c64f1b2af0cd91a44f96cee2ec7d6c7119f34e4caab6a9",
+      "marker": "g02-a1",
+      "attempt": 1,
+      "request_id": "req-0104",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0104/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0104",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0104/cancel",
+      "state": "failed",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.9866,
+      "started_at": "2026-10-19T12:20:00Z",
+      "ended_at": "2026-10-19T12:25:40Z",
+      "error": {
+        "kind": "timeout",
+        "message_redacted": "HTTP 504 on the result call; no output was returned"
+      },
+      "links": {
+        "shot_id": "g02"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0105",
+      "step_id": "g02",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "40463543b737ea7f63fc52d3647968e6de9fc21fd8cb364ec7abbb2dff74d255",
+      "marker": "g02-a2",
+      "attempt": 2,
+      "request_id": "req-0105",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0105/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0105",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0105/cancel",
+      "state": "failed",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.9866,
+      "started_at": "2026-10-19T12:31:00Z",
+      "ended_at": "2026-10-19T12:36:40Z",
+      "error": {
+        "kind": "timeout",
+        "message_redacted": "HTTP 504 on the result call; no output was returned"
+      },
+      "links": {
+        "shot_id": "g02"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0113",
+      "step_id": "g03",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "bytedance/seedance-2.5/image-to-video",
+      "input_sha256": "c04534b9a134d087593f53a86142b73086e589a4fa4f9d9937fc20090d3dfbec",
+      "marker": "g03-a1",
+      "attempt": 1,
+      "request_id": "req-0113",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0113/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0113",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0113/cancel",
+      "state": "refused",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.9866,
+      "started_at": "2026-10-19T12:40:00Z",
+      "ended_at": "2026-10-19T12:44:10Z",
+      "error": {
+        "kind": "content_policy",
+        "message_redacted": "content_policy_violation at body.image_url: The content could not be processed because it contained material flagged by a content checker.",
+        "loc": [
+          "body",
+          "image_url"
+        ],
+        "categories": [
+          "violence"
+        ]
+      },
+      "links": {
+        "shot_id": "g03"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0114",
+      "step_id": "g04",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "eaf15943dbe276b582c8d169338f4957185565855b33302e7437736f491aa9fc",
+      "marker": "g04-a1",
+      "attempt": 1,
+      "request_id": "req-0114",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0114/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0114",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0114/cancel",
+      "state": "verified",
+      "usd_reserved": 2.48325,
+      "usd_charged": 2.3112,
+      "started_at": "2026-10-19T12:50:00Z",
+      "ended_at": "2026-10-19T12:54:45Z",
+      "files": [
+        {
+          "path": "g04.mp4",
+          "name": "g04.mp4",
+          "bytes": 6015220,
+          "sha256": "40a1241cdc384a1daabd33f0f68e4554df33708d7b9cfe3ecfec2504e122cd93",
+          "url": "https://v3.fal.media/files/example/g04.mp4",
+          "probe": {
+            "duration_s": 5.0,
+            "frames": 120,
+            "width": 720,
+            "height": 1280,
+            "fps": 24,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac"
+          }
+        }
+      ],
+      "links": {
+        "shot_id": "g04"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_speech_1",
+      "step_id": "stage-announcer",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "fal-ai/elevenlabs/tts/eleven-v4",
+      "input_sha256": "25dd8f98f21769557d9971fb778f0619c47e43c75ccd5276ab7f42047663261a",
+      "state": "verified",
+      "usd_reserved": 0.005376,
+      "usd_charged": 0.00512,
+      "started_at": "2026-10-19T13:00:00Z",
+      "ended_at": "2026-10-19T13:00:07Z",
+      "files": [
+        {
+          "path": "stage-announcer.mp3",
+          "name": "stage-announcer.mp3",
+          "bytes": 65472,
+          "sha256": "4adeadb1db24111b514c86a35cd46547e896909859feed71c4d082b96ac7ee8a",
+          "url": "https://v3.fal.media/files/example/stage-announcer.mp3",
+          "probe": {
+            "duration_s": 4.1,
+            "has_audio": true,
+            "audio_codec": "mp3"
+          }
+        }
+      ],
+      "links": {
+        "narration_id": "narration_stage"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0115",
+      "step_id": "crowd-bed",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "elevenlabs/music/v2.5",
+      "input_sha256": "3fe48641b0f5858a3ec28d4a535f1c733cc5aee4c89e7ed82e58889c1ab3a4d3",
+      "request_id": "req-0115",
+      "status_url": "https://queue.fal.run/elevenlabs/music/requests/req-0115/status",
+      "response_url": "https://queue.fal.run/elevenlabs/music/requests/req-0115",
+      "cancel_url": "https://queue.fal.run/elevenlabs/music/requests/req-0115/cancel",
+      "state": "cancelled",
+      "usd_reserved": 0.84,
+      "usd_charged": 0.84,
+      "started_at": "2026-10-19T13:05:00Z",
+      "ended_at": "2026-10-19T13:05:30Z",
+      "links": {
+        "cue_id": "cue_crowd"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0121",
+      "step_id": "g06",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "779633bb7f4e903d1069c6f26f693987535c0e612e857139976a418138368720",
+      "marker": "g06-a1",
+      "attempt": 1,
+      "request_id": "req-0121",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0121/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0121",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0121/cancel",
+      "state": "refused",
+      "usd_reserved": 2.9799,
+      "usd_charged": 2.9799,
+      "started_at": "2026-10-19T13:20:00Z",
+      "ended_at": "2026-10-19T13:24:20Z",
+      "error": {
+        "kind": "content_policy",
+        "message_redacted": "content_policy_violation at body.image_urls.0: The content could not be processed because it contained material flagged by a content checker.",
+        "loc": [
+          "body",
+          "image_urls",
+          0
+        ],
+        "categories": [
+          "model_moderated"
+        ]
+      },
+      "links": {
+        "shot_id": "g06"
+      },
+      "cwd": "/srv/video/night-market"
+    },
+    {
+      "tool_use_id": "toolu_example_0130",
+      "step_id": "cover-1",
+      "plan_id": "night-market-plan",
+      "series_id": "night-markets",
+      "endpoint": "google/nano-banana-2.1/edit",
+      "input_sha256": "36c3f15a57449d491783fbc9431b0338f4a056211f8f74697a1b020f0ba231a6",
+      "request_id": "req-0130",
+      "status_url": "https://queue.fal.run/google/nano-banana-2.1/requests/req-0130/status",
+      "response_url": "https://queue.fal.run/google/nano-banana-2.1/requests/req-0130",
+      "cancel_url": "https://queue.fal.run/google/nano-banana-2.1/requests/req-0130/cancel",
+      "state": "verified",
+      "usd_reserved": 0.048,
+      "usd_charged": 0.044,
+      "started_at": "2026-10-19T14:00:00Z",
+      "ended_at": "2026-10-19T14:00:30Z",
+      "files": [
+        {
+          "path": "media/covers/cover-1.png",
+          "name": "cover-1.png",
+          "bytes": 1620400,
+          "sha256": "9d1c2e47a5b0f3866e1d0a7c4b2f98e35a6d7c1b0e4f2a9385c6d7e8f9a0b1c2",
+          "url": "https://v3.fal.media/files/example/cover-1.png",
+          "probe": {
+            "width": 768,
+            "height": 1376
+          },
+          "review": {
+            "verdict": "pass"
+          },
+          "cover": {
+            "title": "Night Market",
+            "decision": {
+              "name": "fix",
+              "codes": [
+                "title_spelling"
+              ]
+            },
+            "subject_box": {
+              "x": 96,
+              "y": 410,
+              "w": 576,
+              "h": 640
+            }
+          },
+          "kept": true
+        }
+      ],
+      "cwd": "/srv/video/night-market"
+    }
+  ]
+}

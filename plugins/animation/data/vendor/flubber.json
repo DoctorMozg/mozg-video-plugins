@@ -1,0 +1,14 @@
+{
+  "name": "flubber",
+  "version": "0.4.2",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/flubber/-/flubber-0.4.2.tgz",
+  "integrity": "sha512-79RkJe3rA4nvRCVc2uXjj7U/BAUq84TS3KHn6c0Hr9K64vhj83ZNLUziNx4pJoBumSPhOl5VjH+Z0uhi+eE8Uw==",
+  "published": "2018-03-01",
+  "fetched": "2026-11-18",
+  "why": "The stage morphs one SVG shape into another with flubber's interpolate; it returns the original shapes at 0 and 1 and the same path for the same input. build/flubber.min.js is the package's UMD build, vendored as published.",
+  "files": {
+    "flubber.min.js": "5f04395eabfef5048e3e779da3624834fa873c4ccee3b5b5f6134298ba675ae4",
+    "LICENSE": "3eb888ef31044c40757fe52030e381d2b7ec6ef5e90379920ea18b98ac32d187"
+  }
+}

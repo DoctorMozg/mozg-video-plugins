@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: bible-positive-2
+description: "Places and props kept identical across shots."
+tags: [drama-bible, positive]
+runs: 3
+execution:
+  prompt: >-
+    My film is set in a night bakery, a rain-soaked harbour and a rooftop. Describe each
+    place and the objects that matter in it, so they stay identical in every shot.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-bible"'

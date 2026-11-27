@@ -1,0 +1,257 @@
+{
+  "scene_version": 1,
+  "size": [
+    320,
+    180
+  ],
+  "fps": 24,
+  "duration_s": 1.5,
+  "stepping": "ones",
+  "background": "#f4efe6",
+  "parts": [
+    {
+      "id": "base",
+      "at": [
+        100,
+        90
+      ],
+      "pivot": [
+        10,
+        10
+      ],
+      "rotate": 10,
+      "scale": 1.5,
+      "art": "<rect width=\"20\" height=\"20\" fill=\"#2d3142\"/>"
+    },
+    {
+      "id": "arm",
+      "parent": "base",
+      "at": [
+        20,
+        0
+      ],
+      "pivot": [
+        2,
+        0
+      ],
+      "rotate": -20,
+      "art": "<rect width=\"4\" height=\"40\" fill=\"#4f5d75\"/>"
+    },
+    {
+      "id": "hand",
+      "parent": "arm",
+      "at": [
+        2,
+        40
+      ],
+      "pivot": [
+        3,
+        0
+      ],
+      "scale": 0.8,
+      "art": "<rect width=\"6\" height=\"8\" fill=\"#ef8354\"/>"
+    },
+    {
+      "id": "paper",
+      "parent": "hand",
+      "at": [
+        3,
+        8
+      ],
+      "pivot": [
+        5,
+        0
+      ],
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "orient": true,
+      "art": "<rect width=\"10\" height=\"14\" fill=\"#ffffff\"/>"
+    },
+    {
+      "id": "dot",
+      "at": [
+        200,
+        50
+      ],
+      "pivot": [
+        4,
+        4
+      ],
+      "scale": 0.5,
+      "art": "<circle cx=\"4\" cy=\"4\" r=\"4\" fill=\"#2d3142\"/>"
+    }
+  ],
+  "tracks": [
+    {
+      "part": "base",
+      "prop": "x",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 0.5,
+          "v": 40,
+          "ease": "back-out"
+        },
+        {
+          "t": 1.2,
+          "v": 25
+        }
+      ]
+    },
+    {
+      "part": "base",
+      "prop": "rotate",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": -15
+        }
+      ]
+    },
+    {
+      "part": "base",
+      "prop": "scale",
+      "keys": [
+        {
+          "t": 0,
+          "v": 1
+        },
+        {
+          "t": 0.8,
+          "v": 1.2,
+          "hold": true
+        },
+        {
+          "t": 1.4,
+          "v": 0.9
+        }
+      ]
+    },
+    {
+      "part": "arm",
+      "prop": "rotate",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 0.6,
+          "v": 30,
+          "ease": "spring"
+        }
+      ]
+    },
+    {
+      "part": "hand",
+      "prop": "rotate",
+      "follow": {
+        "part": "arm",
+        "lag_s": 0.1,
+        "gain": 0.5
+      }
+    },
+    {
+      "part": "hand",
+      "prop": "scale",
+      "follow": {
+        "part": "base",
+        "lag_s": 0.1,
+        "gain": 1
+      }
+    },
+    {
+      "part": "paper",
+      "prop": "along",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1.5,
+          "v": 1
+        }
+      ]
+    },
+    {
+      "part": "paper",
+      "prop": "x",
+      "keys": [
+        {
+          "t": 0,
+          "v": 0
+        },
+        {
+          "t": 1,
+          "v": 6
+        }
+      ]
+    },
+    {
+      "part": "dot",
+      "prop": "x",
+      "follow": {
+        "part": "base",
+        "lag_s": 0.2,
+        "gain": 0.5
+      }
+    }
+  ],
+  "actions": [
+    {
+      "do": "move",
+      "part": "arm",
+      "prop": "y",
+      "from": 0,
+      "to": 10,
+      "start": 0.3,
+      "end": 0.9,
+      "anticipation": 0.2,
+      "hold_drift": 2
+    },
+    {
+      "do": "move",
+      "part": "dot",
+      "prop": "scale",
+      "from": 1,
+      "to": 2,
+      "start": 0.2,
+      "end": 0.8,
+      "anticipation": 0.3,
+      "hold_drift": 0.1
+    },
+    {
+      "do": "squash",
+      "part": "paper",
+      "t": 0.75,
+      "amount": 0.3,
+      "frames": 2
+    },
+    {
+      "do": "idle",
+      "part": "base",
+      "period_s": 1.0,
+      "amount": 0.02
+    }
+  ]
+}

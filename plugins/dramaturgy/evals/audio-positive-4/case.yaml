@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: audio-positive-4
+description: "Narration that is already written, placed and timed against the final shots."
+tags: [drama-audio, positive]
+runs: 3
+execution:
+  prompt: >-
+    The narrator's lines are written in my screenplay and the shots are locked. Put each
+    line on its shot and tell me when it starts, so that no line runs past the end of its
+    shot.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-audio"'

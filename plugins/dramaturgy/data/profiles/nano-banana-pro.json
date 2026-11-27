@@ -1,0 +1,234 @@
+{
+  "kind": "image",
+  "name": "nano-banana-pro",
+  "revision": 1,
+  "what": "Nano Banana Pro image generation and editing as served by fal.ai, the model that draws the reference plates of characters, locations and props.",
+  "facts": {
+    "endpoints": {
+      "what": "The fal endpoint that draws a plate from words alone and the one that draws it from words and pictures to start from.",
+      "value": {
+        "generate": "fal-ai/nano-banana-pro",
+        "edit": "fal-ai/nano-banana-pro/edit"
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/nano-banana-pro/llms.txt",
+          "population": "fal.ai machine-readable page of the Nano Banana Pro text-to-image endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the model id is fal-ai/nano-banana-pro and it takes a prompt alone"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/nano-banana-pro/edit/llms.txt",
+          "population": "fal.ai machine-readable page of the Nano Banana Pro edit endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the model id is fal-ai/nano-banana-pro/edit and it adds image_urls, the pictures to use for image-to-image generation or editing"
+        }
+      ]
+    },
+    "aspect_ratios": {
+      "what": "The aspect ratios a plate can be drawn in besides auto; a plan names one.",
+      "value": [
+        "21:9",
+        "16:9",
+        "3:2",
+        "4:3",
+        "5:4",
+        "1:1",
+        "4:5",
+        "3:4",
+        "2:3",
+        "9:16",
+        "4:1",
+        "1:4",
+        "8:1",
+        "1:8"
+      ],
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/nano-banana-pro/llms.txt",
+          "population": "fal.ai machine-readable page of the Nano Banana Pro text-to-image endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "aspect_ratio takes auto and fourteen ratios and defaults to 1:1"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/nano-banana-pro/edit/llms.txt",
+          "population": "fal.ai machine-readable page of the Nano Banana Pro edit endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "aspect_ratio takes the same values and defaults to auto, which follows the pictures given"
+        },
+        {
+          "kind": "measured",
+          "source": "generation manifest of a 60 s film by the same author",
+          "population": "28 requests to the two nano-banana-pro endpoints recorded in the generation manifest of a 60 s film by the same author, 8 to generate and 20 to edit, counted as recorded; a record of what was asked for, not a quality measurement",
+          "n": 28,
+          "verified_on": "2026-10-25",
+          "note": "every request named its aspect ratio, 21:9 in 14, 3:4 in 9 and 16:9 in 5"
+        }
+      ]
+    },
+    "plate_resolution": {
+      "what": "The resolution tier a plate is drawn at.",
+      "value": "2K",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/nano-banana-pro/llms.txt",
+          "population": "fal.ai machine-readable page of the Nano Banana Pro text-to-image endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "resolution takes 1K, 2K or 4K with 1K as the default; a request costs 0.15 USD per image and 4K costs double, so 2K costs the same as 1K"
+        },
+        {
+          "kind": "measured",
+          "source": "generation manifest of a 60 s film by the same author",
+          "population": "28 requests to the two nano-banana-pro endpoints recorded in the generation manifest of a 60 s film by the same author, 8 to generate and 20 to edit, counted as recorded; a record of what was asked for, not a quality measurement",
+          "n": 28,
+          "verified_on": "2026-10-25",
+          "note": "all 28 requests asked for 2K, one image each, as png"
+        },
+        {
+          "kind": "community",
+          "source": "earlier pipeline of the same author: desk research of 2026-08-25 on reference assets for Seedance 2.5",
+          "population": "desk research of the earlier pipeline of 2026-08-25 quoting a reseller guide on reference images for Seedance 2.5; secondary, not a measurement",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the guide asks for reference images of 720p at least and 1080p preferred, as png or jpeg without heavy compression, the full subject in frame and the same light across the set"
+        }
+      ]
+    },
+    "prompt_parts": {
+      "what": "The sentences of a plate prompt in order: the pictures it starts from (for a last frame that edits the first frame of its shot, with a line that keeps that picture), the description of the asset, for a first or last frame that shows a face how tight the frame is, for a first or last frame at a medium close-up or closer that starts from a plate of its place a sentence that gives the camera and calls that picture the background, who is in it, the style line and, for a character, a look of a character or a prop, a line that lights it evenly, or for a location a line that holds the place empty, or for a first or last frame that shows a face a line that lights the face, and for a picture that shows a prop of a stated size a sentence that gives its size and the body it is measured by.",
+      "value": [
+        "inputs",
+        "brief",
+        "scale",
+        "framing",
+        "backdrop",
+        "identity",
+        "style",
+        "light"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "generation manifest of a 60 s film by the same author",
+          "population": "28 requests to the two nano-banana-pro endpoints recorded in the generation manifest of a 60 s film by the same author, 8 to generate and 20 to edit, counted as recorded; a record of what was asked for, not a quality measurement",
+          "n": 28,
+          "verified_on": "2026-10-25",
+          "note": "an edit prompt opens with 'Reference pictures: picture 1 shows ...; picture 2 shows ....', then 'Keep every character ... exactly as designed in them.', then the description and last the style line"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-25",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the order follows the recorded requests of a finished film by the same author; the style line stands after the description so that it is the same words on every plate of a package"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-10-29",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "a character, a look of a character or a prop is drawn once and sent to many shots, so its plate is lit evenly and its light does not travel into them, while a location plate keeps its own light; UNTESTED on nano-banana-pro, and a probe of an evenly lit plate against one in the light of the style is queued"
+        },
+        {
+          "kind": "measured",
+          "source": "first frame of one music video made with the suite, judged by a reviewer on 2026-11-01",
+          "population": "one first frame whose brief named the framing by body part, judged by a reviewer by eye; one frame, not a rate",
+          "n": 1,
+          "verified_on": "2026-11-01",
+          "note": "a brief that said 'framed from the waist up at eye level' and 'the whole face clearly seen and large in the frame' took the face from about a tenth to about a fifth of the frame height, and the lip-sync take drawn from that frame held the face; the light in that brief was a source of the scene falling softly on the face; the export words the framing and the light as sentences of its own, which are UNTESTED as worded, and so are the sizes other than medium"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-01",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "a first frame that shows a face names the anchors of each person it shows, dressed by the look in force, as the take prompts do, and lights the faces so that the light of the style, hard or low, does not bury their features; UNTESTED on nano-banana-pro, and a probe of the face light against a style line that names hard light is queued"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-01",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "a last frame is drawn like a first frame, with the same framing, anchors and face light, because a take that ends on a picture has to end on the people the take opens on; a last frame that starts from the first frame of its shot is told to keep the place, light, framing and people of picture 1 and to change only what its brief changes, so that the end picture is an edit and not a new composition; UNTESTED on nano-banana-pro as worded, and no run has judged whether the edit keeps the face"
+        },
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2609.00525",
+          "population": "GenScale (arXiv 2609.00525, September 2026): pairs of objects drawn by two image models, Nano Banana 2 and GPT-Image-2, once with no size stated and once with a reference picture, metric dimensions and a human anchor in the prompt; it tests image models, not Nano Banana Pro and no video model",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "with no size stated, 52 to 57 percent of the pairs came out at a plausible relative size; with a reference picture, metric dimensions and a human anchor together, 76 to 79 percent did; the paper changes the three at once, so the share that the stated size alone brings is not known"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-01",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-01",
+          "note": "the size sentence stands right after the description, next to the brief that draws the object and ahead of the framing, which is about faces; it names the person the brief names, and the style and light sentences that follow it stay the last words of the prompt"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-01",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "that a size stated in centimetres and measured against the body of a person brings the drawn size nearer to the stated one on nano-banana-pro is UNTESTED: the paper tested other image models, the words for the body and their fractions are the plugin's own, and a probe of a prompt with and without the sentence is queued"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "an edit keeps the camera of the first picture it is given, so a close first or last frame that starts from the plate of its place first came out wide; for a frame at a size of the camera vocabulary's people_first_sizes (medium close-up, close-up, extreme close-up) the export now sends the pictures of the people before the place plate and, where a place plate is among the inputs, says in one sentence that the camera is close and that the place picture is only the background; that this brings the close frame back is UNTESTED on nano-banana-pro, which no paid call has checked"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "reference_images": {
+      "what": "How many pictures an edit request can start from.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/nano-banana-pro/edit/llms.txt",
+          "population": "fal.ai machine-readable page of the Nano Banana Pro edit endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "image_urls has no stated count, while the context field says its images count toward a total limit of 14 references"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/nano-banana-pro/edit",
+          "population": "fal.ai OpenAPI schema of the Nano Banana Pro edit endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "image_urls is an array of text with no maximum count; prompt runs 3 to 50000 characters"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-10-25",
+          "population": "no vendor statement and no generation run for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "whether the limit of 14 applies to image_urls is not stated; the export sends the plates of the parents of one asset, which are a handful, far below 14"
+        }
+      ]
+    }
+  }
+}

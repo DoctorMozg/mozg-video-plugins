@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mozg-video:contract:upload-listing",
+  "title": "upload-listing",
+  "description": "The text a finished film is uploaded with, written by publish-listing for each target the delivered cuts call for: a YouTube video, a YouTube Short, an Instagram Reel and a TikTok. Written beside the delivery of the film and read by pubkit listing check, which holds it to the limits of each platform, to the package and to the cuts. Each target carries its own text and its own AI label; a target the delivered cuts do not call for is absent. Titles and captions are in the language of the film. What JSON Schema cannot say is checked by pubkit: the limits in bytes and characters, the hashtag counts, the chapters against the scene times of the cut, the ids of sources against the package, the series against the package's episode. Limits are vendor facts and UNTESTED here.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "listing_id",
+    "package_id",
+    "language",
+    "targets",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.2.0"
+    },
+    "listing_id": {
+      "$ref": "#/$defs/text",
+      "description": "A name for this listing, such as the package id and a revision."
+    },
+    "package_id": {
+      "$ref": "#/$defs/text",
+      "description": "The package_id of the production package the text was written from; its script is what the text may claim."
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$",
+      "description": "The language of the film and of every title and caption, as a two or three letter code. The package says en; another language is the user's word."
+    },
+    "series": {
+      "type": "object",
+      "required": [
+        "title",
+        "episode"
+      ],
+      "additionalProperties": false,
+      "description": "The series the film belongs to, as the user named it, when the text names the series or the episode's place in it. Absent for a film outside a series. The check grounds the series words and the numbers of this member against the package, so an episode line is no claim about the film.",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text",
+          "description": "The name of the series as written in the text."
+        },
+        "episode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "This film's number in the series; it is held to brief.series.episode of the package."
+        },
+        "episodes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many episodes the series has, when the text says so ('episode 7 of 10'). Absent when the text gives no count; no other contract holds it."
+        }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "description": "The text for each target. A target appears only when a delivered cut calls for it: a landscape cut or one over the length of a Short gives youtube_video, a vertical cut within that length gives youtube_short, and the vertical cut gives instagram_reel and tiktok.",
+      "properties": {
+        "youtube_video": {
+          "$ref": "#/$defs/youtube_video"
+        },
+        "youtube_short": {
+          "$ref": "#/$defs/youtube_short"
+        },
+        "instagram_reel": {
+          "$ref": "#/$defs/instagram_reel"
+        },
+        "tiktok": {
+          "$ref": "#/$defs/tiktok"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "description": "Every claim the text makes, each with the ids in the package that hold it."
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/keyword"
+      },
+      "description": "The search words the text uses on purpose. Only the user and the brief supply them; no autocomplete scraping."
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rejected"
+      },
+      "description": "Candidates that were dropped and why, so a later revision does not offer them again."
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$"
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^#\\S+$"
+      },
+      "description": "Hashtags with their #. YouTube counts them in the description and the title; Instagram and TikTok keep them at the end of the caption."
+    },
+    "youtube_video": {
+      "type": "object",
+      "required": [
+        "titles",
+        "description",
+        "hashtags",
+        "default_language",
+        "ai_use"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "titles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "description": "One to three titles; more than one is offered to Test & Compare, which keeps the winner by watch time. The schema cannot cap the count, so pubkit listing check refuses a fourth."
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "The whole description as uploaded, chapters included as lines that start with a timestamp."
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/chapter"
+          },
+          "description": "The chapters of the description, in time order. Absent when the video has none."
+        },
+        "hashtags": {
+          "$ref": "#/$defs/hashtags"
+        },
+        "tags": {
+          "$ref": "#/$defs/texts",
+          "description": "The tags of the upload form; they play a minor role. Absent when none are set."
+        },
+        "default_language": {
+          "$ref": "#/$defs/language",
+          "description": "The default language and the default audio language of the upload; they drive automatic dubbing."
+        },
+        "ai_use": {
+          "type": "boolean",
+          "description": "The altered or synthetic content toggle of the upload form. True for every film this suite makes."
+        },
+        "category_id": {
+          "type": "string",
+          "pattern": "^[0-9]{1,3}$",
+          "description": "The YouTube category id as the upload form takes it, the user's word. No list of categories is kept here. Absent when the user names none."
+        }
+      }
+    },
+    "youtube_short": {
+      "type": "object",
+      "required": [
+        "title",
+        "description",
+        "hashtags",
+        "ai_use"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text",
+          "description": "A Short has no chapters and no clickable links; the text names the long video in words."
+        },
+        "hashtags": {
+          "$ref": "#/$defs/hashtags"
+        },
+        "related_video": {
+          "$ref": "#/$defs/text",
+          "description": "The long video of the same channel the Short points to through the Related video field, by its title as it stands in youtube_video.titles or by its address once uploaded. Absent when no long video exists."
+        },
+        "ai_use": {
+          "type": "boolean",
+          "description": "The altered or synthetic content toggle of the upload form. True for every film this suite makes."
+        },
+        "category_id": {
+          "type": "string",
+          "pattern": "^[0-9]{1,3}$",
+          "description": "The YouTube category id as the upload form takes it, the user's word. No list of categories is kept here. Absent when the user names none."
+        },
+        "tags": {
+          "$ref": "#/$defs/texts",
+          "description": "The tags of the upload form, as on a video. Absent when none are set."
+        }
+      }
+    },
+    "instagram_reel": {
+      "type": "object",
+      "required": [
+        "caption",
+        "hashtags",
+        "ai_info"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "caption": {
+          "$ref": "#/$defs/text"
+        },
+        "hashtags": {
+          "$ref": "#/$defs/hashtags"
+        },
+        "ai_info": {
+          "type": "boolean",
+          "description": "The AI label of the Reel. True for every film this suite makes."
+        }
+      }
+    },
+    "tiktok": {
+      "type": "object",
+      "required": [
+        "caption",
+        "hashtags",
+        "is_aigc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "caption": {
+          "$ref": "#/$defs/text"
+        },
+        "hashtags": {
+          "$ref": "#/$defs/hashtags"
+        },
+        "is_aigc": {
+          "type": "boolean",
+          "description": "The AI-generated content flag of the post. True for every film this suite makes."
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "required": [
+        "at_s",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "at_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Where the chapter starts in the delivered cut, in seconds; a scene start of the bound cut."
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "claim",
+        "refs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/text",
+          "description": "A sentence of the text, or the fact it states."
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "description": "Ids in the package that hold the claim: beats, facts, narration lines or shots."
+        }
+      }
+    },
+    "keyword": {
+      "type": "object",
+      "required": [
+        "term",
+        "origin"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "term": {
+          "$ref": "#/$defs/text"
+        },
+        "origin": {
+          "enum": [
+            "user",
+            "brief"
+          ],
+          "description": "user: said by the user when the text was asked for; brief: in brief.keywords of the package."
+        }
+      }
+    },
+    "rejected": {
+      "type": "object",
+      "required": [
+        "target",
+        "field",
+        "text",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "youtube_video",
+            "youtube_short",
+            "instagram_reel",
+            "tiktok"
+          ]
+        },
+        "field": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

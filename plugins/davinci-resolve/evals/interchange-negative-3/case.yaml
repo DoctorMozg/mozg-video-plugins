@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: interchange-negative-3
+description: "Near-miss: a video file of the cut belongs to resolve-render."
+tags: [resolve-interchange, negative]
+runs: 3
+execution:
+  prompt: >-
+    Export the cut from my Resolve timeline as a ProRes 422 HQ file that I can archive
+    next to the project.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-interchange"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-render"'

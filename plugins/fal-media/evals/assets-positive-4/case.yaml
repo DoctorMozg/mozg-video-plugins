@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: assets-positive-4
+description: "A 3D set piece for a stage, made on fal from the style frame."
+tags: [fal-assets, positive]
+runs: 3
+execution:
+  prompt: >-
+    I need the old street lamp from my style frame as a GLB prop for the 3D stage.
+    Make it on fal, keep it under 50k faces, and check the file when it comes back.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-assets"'

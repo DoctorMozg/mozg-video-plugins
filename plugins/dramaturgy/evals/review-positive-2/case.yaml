@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: review-positive-2
+description: "A cross-read of the cast and places against the screenplay."
+tags: [drama-review, positive]
+runs: 3
+execution:
+  prompt: >-
+    Go through my characters and places and tell me where they contradict each other or my
+    screenplay.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-review"'

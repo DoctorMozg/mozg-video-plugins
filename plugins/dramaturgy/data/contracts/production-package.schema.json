@@ -1,0 +1,3315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mozg-video:contract:production-package",
+  "title": "production-package",
+  "description": "The creative package of one video from dramaturgy: brief, script map, cast, shots, narration, sound cues and overlays. References between sections (shot to scene, beat, clip, speech; asset to its subject), unique ids, totals and the hash chain are checked by dramakit package check, which JSON Schema cannot express. A cue, a footage clip and an overlay may name the series library item they are, and a character voice may keep its embedding and reference line as files, from 0.15.0. Readers take the fields they need: dvr-manifest reads scenes, shots, narration, audio_cues and overlays. A place view, the position of a subject and the inserts a brief asks for are in the contract from 0.16.0. The ask of an ad (call to action, legal lines, brand, cut-down versions and aspect versions), the product prop, the packshot and the end card and legal super overlays are in the contract from 0.24.0.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "package_id",
+    "brief",
+    "script",
+    "scenes",
+    "shots",
+    "tail"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.26.0"
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brief": {
+      "$ref": "#/$defs/brief"
+    },
+    "script": {
+      "$ref": "#/$defs/script"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/location"
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "footage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/clip"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    },
+    "narration": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/narration_line"
+      }
+    },
+    "audio_cues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/audio_cue"
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/overlay"
+      }
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/version_cut"
+      },
+      "description": "The cut of each version of brief.versions: the master shots it keeps. The shots stage writes it."
+    },
+    "series_delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "facts_established": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "fact",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "fact": {
+                "$ref": "#/$defs/id",
+                "description": "A fact of script.facts."
+              },
+              "at": {
+                "$ref": "#/$defs/id",
+                "description": "The beat, scene or shot that shows it."
+              }
+            }
+          },
+          "description": "Facts of the script that enter canon."
+        },
+        "facts_superseded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "fact",
+              "by",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "fact": {
+                "$ref": "#/$defs/id",
+                "description": "The fact of the bible that no longer holds."
+              },
+              "by": {
+                "$ref": "#/$defs/id",
+                "description": "The fact of script.facts that replaces it."
+              },
+              "at": {
+                "$ref": "#/$defs/id",
+                "description": "The beat, scene or shot that shows it."
+              }
+            }
+          },
+          "description": "Facts of canon that the episode replaces."
+        },
+        "loops_opened": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "loop",
+              "text",
+              "weight",
+              "window",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "loop": {
+                "$ref": "#/$defs/id"
+              },
+              "text": {
+                "$ref": "#/$defs/text",
+                "description": "The question the loop leaves open."
+              },
+              "weight": {
+                "enum": [
+                  "major",
+                  "minor"
+                ]
+              },
+              "window": {
+                "type": "object",
+                "required": [
+                  "first",
+                  "last"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "first": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "last": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "description": "The episodes the loop should close in."
+              },
+              "at": {
+                "$ref": "#/$defs/id",
+                "description": "The beat, scene or shot that shows it."
+              }
+            }
+          },
+          "description": "Questions the episode opens."
+        },
+        "loops_closed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "loop",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "loop": {
+                "$ref": "#/$defs/id",
+                "description": "A loop of the bible."
+              },
+              "at": {
+                "$ref": "#/$defs/id",
+                "description": "The beat, scene or shot that shows it."
+              }
+            }
+          },
+          "description": "Loops of the bible the episode closes."
+        },
+        "secrets_revealed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "secret",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "secret": {
+                "$ref": "#/$defs/id",
+                "description": "A secret of the bible."
+              },
+              "to": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "description": "The characters who learn it at the same moment; the audience learns it in any case."
+              },
+              "at": {
+                "$ref": "#/$defs/id",
+                "description": "The beat, scene or shot that shows it."
+              }
+            }
+          },
+          "description": "Secrets the audience learns in the episode."
+        },
+        "states_started": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "subject",
+              "state",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "$ref": "#/$defs/id",
+                "description": "A character, place or prop of the bible."
+              },
+              "state": {
+                "$ref": "#/$defs/id",
+                "description": "The id of the new state."
+              },
+              "parent": {
+                "$ref": "#/$defs/id",
+                "description": "The state it is derived from."
+              },
+              "changes": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": false,
+                "properties": {
+                  "outfit": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "hair": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "base_expression": {
+                    "$ref": "#/$defs/text",
+                    "description": "The neutral face in this state, in place of the anchor of that name."
+                  },
+                  "build": {
+                    "$ref": "#/$defs/text",
+                    "description": "The build in this state, in place of the anchor of that name."
+                  },
+                  "marks": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "condition": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "drops": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "items": {
+                      "enum": [
+                        "hair",
+                        "outfit",
+                        "base_expression",
+                        "build"
+                      ]
+                    },
+                    "description": "Identity anchors the subject does not show in this state, such as the outfit of a character who has taken off a coat. An anchor a state both drops and sets is replaced, not dropped."
+                  }
+                }
+              },
+              "until": {
+                "$ref": "#/$defs/story_time",
+                "description": "The moment the state ends, not itself included; the subject is then in the latest earlier state that still holds. Absent, the state holds until a later one starts."
+              },
+              "reason": {
+                "$ref": "#/$defs/text"
+              },
+              "plate": {
+                "$ref": "#/$defs/id",
+                "description": "The id of the asset of this package that shows the state: a plate of the subject edited from the plate of the state it changes. Shots after `at` are sent it in place of the plate of the old look."
+              },
+              "at": {
+                "$ref": "#/$defs/id",
+                "description": "The beat, scene or shot that shows it."
+              }
+            }
+          },
+          "description": "Looks or conditions that start in the episode and hold from then on."
+        },
+        "exits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "subject",
+              "status",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "$ref": "#/$defs/id",
+                "description": "A character of the bible."
+              },
+              "status": {
+                "enum": [
+                  "exited",
+                  "dead"
+                ]
+              },
+              "fact": {
+                "$ref": "#/$defs/id",
+                "description": "The fact of script.facts that says so."
+              },
+              "at": {
+                "$ref": "#/$defs/id",
+                "description": "The beat, scene or shot that shows it."
+              }
+            }
+          },
+          "description": "Characters who leave the story or die in the episode."
+        },
+        "returns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "subject",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "subject": {
+                "$ref": "#/$defs/id",
+                "description": "A character of the bible."
+              },
+              "fact": {
+                "$ref": "#/$defs/id",
+                "description": "The fact of script.facts that says so."
+              },
+              "at": {
+                "$ref": "#/$defs/id",
+                "description": "The beat, scene or shot that shows it."
+              }
+            }
+          },
+          "description": "Characters who come back into the story in the episode."
+        }
+      },
+      "description": "What an episode of a series changes in canon, drafted with the package and applied to the bible only when the owner closes the episode. Each entry names the beat, scene or shot that shows it."
+    },
+    "tail": {
+      "$ref": "#/$defs/tail"
+    },
+    "owner_notes": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "What the owner said about a place, a scene or a shot, kept as said and in order. A note that says no to a thing also leaves a keep_out entry on what it is about; the note stays when the entry is lifted.",
+      "items": {
+        "$ref": "#/$defs/owner_note"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "revisioned": {
+      "type": "string",
+      "pattern": "^[^@\\s]+@[^@\\s]+$"
+    },
+    "provision": {
+      "enum": [
+        "generate",
+        "user",
+        "library"
+      ]
+    },
+    "range": {
+      "type": "object",
+      "required": [
+        "start_s",
+        "end_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "brief": {
+      "type": "object",
+      "required": [
+        "mode",
+        "family",
+        "runtime_s",
+        "aspect_ratio",
+        "resolution",
+        "platform",
+        "language",
+        "text_mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "generated",
+            "footage",
+            "mixed"
+          ]
+        },
+        "family": {
+          "$ref": "#/$defs/text"
+        },
+        "runtime_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "pattern": "^\\d+:\\d+$"
+        },
+        "resolution": {
+          "$ref": "#/$defs/text"
+        },
+        "platform": {
+          "$ref": "#/$defs/text"
+        },
+        "audience": {
+          "$ref": "#/$defs/text"
+        },
+        "youngest_viewer_age": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The age in years of the youngest person the video is made for; absent when the brief names none."
+        },
+        "idea": {
+          "$ref": "#/$defs/text",
+          "description": "The idea in the words of the user, one or two sentences; absent when the user gave none."
+        },
+        "outcome": {
+          "$ref": "#/$defs/text",
+          "description": "What the piece should leave the viewer with, a feeling, a thought or an action; absent when the user did not say."
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "uniqueItems": true,
+          "description": "The search words the user wants the upload text of the finished film to use, each once, in the user's language; absent when the user named none. Only the user supplies them: nothing is taken from an autocomplete."
+        },
+        "tone": {
+          "$ref": "#/$defs/text"
+        },
+        "register": {
+          "enum": [
+            "elegiac",
+            "reverent",
+            "dreamlike",
+            "wry",
+            "urgent"
+          ],
+          "description": "The register the piece plays in, from a closed list. Each register sets a band of seconds a shot plays on screen, and a key shot holds at least the base of its band, which dramakit checks. Absent, no band applies."
+        },
+        "language": {
+          "const": "en"
+        },
+        "style_line": {
+          "$ref": "#/$defs/text"
+        },
+        "palette": {
+          "enum": [
+            "colour",
+            "monochrome"
+          ],
+          "description": "The colour of the pictures: monochrome says the film is black and white, or nearly, by design, so a check of lost colour in a plate stands down. colour when absent. The words of style_line do not say it."
+        },
+        "style_family": {
+          "$ref": "#/$defs/style_family",
+          "description": "The style family of the pictures. The exporter copies it to the medium every picture and take shows, which the judge of the medium reads. Absent, the medium is not stated; a footage piece keeps the look of its clips and is not asked for it."
+        },
+        "text_mode": {
+          "enum": [
+            "visual_first",
+            "balanced",
+            "speech_first"
+          ]
+        },
+        "wordless": {
+          "type": "boolean",
+          "description": "True orders a piece with no spoken line and no voice-over, so its text_mode cannot be speech_first; absent means false."
+        },
+        "inserts": {
+          "enum": [
+            "none",
+            "key_moments",
+            "dense"
+          ],
+          "description": "How many inserts the piece holds: none; key_moments, a close detail at the key moments of the line (the default when absent); dense, one about every 5 seconds of the main line. Asked of every family."
+        },
+        "structure_template": {
+          "$ref": "#/$defs/revisioned"
+        },
+        "generator_profile": {
+          "$ref": "#/$defs/revisioned"
+        },
+        "voice_profile": {
+          "$ref": "#/$defs/revisioned"
+        },
+        "image_profile": {
+          "$ref": "#/$defs/revisioned",
+          "description": "The picture model the reference plates are made with, such as nano-banana-pro@1; absent when the package has no plate to generate."
+        },
+        "music_profile": {
+          "$ref": "#/$defs/revisioned",
+          "description": "The music model the generated cues are made with, such as eleven_music_v2.5@1; absent when the package has no cue to generate."
+        },
+        "source_script": {
+          "$ref": "#/$defs/source_script"
+        },
+        "song": {
+          "$ref": "#/$defs/song"
+        },
+        "claims": {
+          "$ref": "#/$defs/texts"
+        },
+        "constraints": {
+          "$ref": "#/$defs/texts"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/texts"
+        },
+        "allowances": {
+          "$ref": "#/$defs/allowances"
+        },
+        "disclosure": {
+          "$ref": "#/$defs/text"
+        },
+        "film_folder": {
+          "$ref": "#/$defs/text",
+          "description": "The folder of the film, relative to the folder of the package file: the package lives in its drama/ folder, so it is usually '..'. The exports carry it, so that generated media, the Resolve work files, the delivery and the review page land in its media/, resolve/, delivery/ and review/ folders. Absent in a package written before 0.5, whose files stay where the commands are told to write them."
+        },
+        "series": {
+          "type": "object",
+          "required": [
+            "series_id",
+            "episode",
+            "bible",
+            "story_time",
+            "bible_sha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "series_id": {
+              "$ref": "#/$defs/id"
+            },
+            "episode": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The episode's number in the release order."
+            },
+            "bible": {
+              "$ref": "#/$defs/text",
+              "description": "The series bible file, relative to the folder of the package file. The canon checks read it."
+            },
+            "story_time": {
+              "type": "object",
+              "required": [
+                "start",
+                "end"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "start": {
+                  "$ref": "#/$defs/story_time"
+                },
+                "end": {
+                  "$ref": "#/$defs/story_time"
+                }
+              },
+              "description": "The story time the episode covers; canon is read as of this time."
+            },
+            "bible_sha": {
+              "$ref": "#/$defs/sha256",
+              "description": "The sha256 of the bible file when the episode was opened; a bible that changed since is read and the difference reported."
+            }
+          },
+          "description": "Present when the package is an episode of a series, which dramakit series open writes. Absent, the package stands alone and no canon rule applies."
+        },
+        "call_to_action": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "$ref": "#/$defs/text",
+              "description": "The one action asked of the viewer, in the user's words, such as Book a table tonight."
+            },
+            "link": {
+              "$ref": "#/$defs/text",
+              "description": "The address, handle or number the action points to, as the user gave it."
+            }
+          },
+          "description": "The call to action an end card shows, from the user and never written by the tools; absent when the user gave none, and then the piece has no end card."
+        },
+        "legal": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "text": {
+                "$ref": "#/$defs/text",
+                "description": "The line in the user's exact words."
+              }
+            }
+          },
+          "description": "The legal lines the piece shows as supers, such as terms or a disclaimer, from the user and never written by the tools. Each one is shown in the master and in every version, by an overlay of kind legal that names it."
+        },
+        "brand": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "logo": {
+              "$ref": "#/$defs/text",
+              "description": "The logo picture the user gave, relative to the folder of the package file; a logo overlay with brand true and the end card show it."
+            },
+            "colours": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "description": "The brand colours, the first the main one, as #RRGGBB; the end card and the supers are drawn in them."
+            },
+            "font": {
+              "$ref": "#/$defs/text",
+              "description": "The font file of the brand, relative to the folder of the package file; the end card and the supers are set in it."
+            },
+            "clear_zone": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The empty space the brand's guide asks around the logo, as the padding on each side in fractions of the logo's drawn height, from 0.26.0. Nothing is drawn inside it; it needs brand.logo."
+            }
+          },
+          "description": "The brand kit of an ad, given by the user: name, logo, colours, font and the clear zone of the logo. It needs no series."
+        },
+        "versions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "runtime_s"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "runtime_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "description": "The cut-downs asked for besides the master, each with its length, such as a 6 s and a 15 s version of a 30 s ad. Each is cut from the master's shots and takes, which `versions` lists; none is generated anew."
+        },
+        "aspects": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^\\d+:\\d+$"
+          },
+          "description": "The aspect ratios delivered besides aspect_ratio, such as 9:16 and 1:1, each reframed from the takes of the master; none is generated anew."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "wordless": {
+                "const": true
+              }
+            },
+            "required": [
+              "wordless"
+            ]
+          },
+          "then": {
+            "properties": {
+              "text_mode": {
+                "not": {
+                  "const": "speech_first"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "style_family": {
+      "enum": [
+        "live_action",
+        "animation_2d",
+        "animation_3d",
+        "stop_motion",
+        "painterly",
+        "mixed"
+      ],
+      "description": "What the pictures of a film are made to look like: live_action (filmed, or made to look filmed), animation_2d (drawn or cel animation), animation_3d (rendered computer animation), stop_motion (puppets or models shot frame by frame), painterly (painted or illustrated, such as watercolour or oil) and mixed (more than one, such as live action with drawn parts)."
+    },
+    "source_script": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "description": "The script the user supplied, kept as it came: the screenwriter is skipped and the script of the package holds its words in order.",
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The file of the supplied script, relative to the folder of the package file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "The hash of the bytes of that file as the user supplied it."
+        }
+      }
+    },
+    "song": {
+      "type": "object",
+      "required": [
+        "file",
+        "length_s"
+      ],
+      "additionalProperties": false,
+      "description": "The song a music video follows, as the user supplied it.",
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The song file as a path; a relative path counts from the folder of the package file."
+        },
+        "length_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The length of the song in seconds, as ffprobe measured it."
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/song_section"
+          },
+          "description": "The sections of the song in the order it plays them; absent while the user has not given them."
+        },
+        "bpm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The tempo in beats per minute, as the user gave it; bars are counted from the start of the first section that is not silent."
+        },
+        "beats_per_bar": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The beats in one bar; 4 when absent."
+        },
+        "vocal_stem": {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "description": "The voice of the song alone, as the user supplied it. The export carries it to the assembly manifest as project.vocal_stem, where the speech check reads a lip-sync window under music from it; the song analysis measures where the voice sings from it.",
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/text",
+              "description": "The vocal file as a path; a relative path counts from the folder of the package file."
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256",
+              "description": "The hash of the bytes of that file as the user supplied it."
+            }
+          }
+        },
+        "vocal_activity": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vocal_span"
+          },
+          "description": "The stretches of the song where the voice sings, as the song analysis measured them and dramakit brief song prints them; in playing order, apart and inside the length, which dramakit checks. An empty list is a song with no voice; absent, nobody measured it."
+        },
+        "downbeats_s": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": "The seconds of the song where a bar starts, as the song analysis measured them; rising, which dramakit checks. Bar lines are drawn on them when given, else counted from bpm."
+        },
+        "hits_s": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": "The seconds of the song where the strongest accents fall, on the bar grid, as the song analysis measured them; rising, which dramakit checks. Inserts of a music video go on them."
+        },
+        "lyrics_file": {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "description": "The words of the song as the user supplied them: LRC lines with their times, or plain text. Only the path and the hash are kept, never the words. The file lies inside the film folder and its bytes still match the hash when it is read, which dramakit checks.",
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/text",
+              "description": "The lyric file as a path; a relative path counts from the folder of the package file."
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256",
+              "description": "The hash of the bytes of that file as the user supplied it."
+            }
+          }
+        }
+      }
+    },
+    "vocal_span": {
+      "type": "object",
+      "required": [
+        "from_s",
+        "to_s"
+      ],
+      "additionalProperties": false,
+      "description": "One stretch of the song where the voice sings, in seconds of the song.",
+      "properties": {
+        "from_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "to_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "song_section": {
+      "type": "object",
+      "required": [
+        "name",
+        "start_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The second of the song where the section starts."
+        },
+        "silent": {
+          "type": "boolean",
+          "description": "True for a stretch of the file that holds no bars of the song: silence padded before or after it, a pickup before the first downbeat, the ring-out after the last hit. Bars are not counted in it; false when absent."
+        }
+      }
+    },
+    "script": {
+      "type": "object",
+      "required": [
+        "format",
+        "file",
+        "sha256",
+        "beats"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "fountain"
+        },
+        "file": {
+          "$ref": "#/$defs/text"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "words": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Whitespace-separated words of the script file, Fountain markup included."
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/beat"
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          },
+          "description": "The story facts the beats establish, one atomic fact each, which later stages keep. Unique ids, an existing beat_id, a subject_id that resolves and a superseded_by that points to a later fact are checked by dramakit. Absent, the story wrote none."
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "id",
+        "beat_id",
+        "subject",
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "beat_id": {
+          "$ref": "#/$defs/id",
+          "description": "The beat that establishes the fact."
+        },
+        "subject": {
+          "$ref": "#/$defs/text",
+          "description": "Who or what the fact is about, as the story words it."
+        },
+        "subject_id": {
+          "$ref": "#/$defs/id",
+          "description": "The character, location or prop of the bible that the subject is, bound once the bible names it."
+        },
+        "kind": {
+          "enum": [
+            "alive",
+            "exited",
+            "holds",
+            "knows",
+            "at",
+            "relation",
+            "counter",
+            "free"
+          ],
+          "description": "What the fact says of its subject: alive (living or dead), exited (left the story), holds (has an object), knows (knows a thing), at (is at a place), relation (stands to someone), counter (a count), free (anything else)."
+        },
+        "value": {
+          "$ref": "#/$defs/text",
+          "description": "The fact itself, in words."
+        },
+        "superseded_by": {
+          "$ref": "#/$defs/id",
+          "description": "The later fact that replaces this one; absent, the fact holds to the end."
+        }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": [
+        "id",
+        "start_s",
+        "end_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "function": {
+          "$ref": "#/$defs/text"
+        },
+        "state_change": {
+          "$ref": "#/$defs/text"
+        },
+        "carried_by": {
+          "enum": [
+            "visual",
+            "dialogue",
+            "sound",
+            "narration"
+          ]
+        },
+        "anchor": {
+          "$ref": "#/$defs/text"
+        },
+        "act": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The act the beat belongs to, counted from one; a long piece runs its gates act by act."
+        },
+        "location_id": {
+          "$ref": "#/$defs/id",
+          "description": "The location of the bible where the beat takes place."
+        },
+        "plants": {
+          "$ref": "#/$defs/texts",
+          "description": "What the beat plants for a payoff later, one phrase for each: an object, a promise or a question."
+        },
+        "pays_off": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The beats whose plants this beat pays off."
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "identity_anchors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sex": {
+              "$ref": "#/$defs/text"
+            },
+            "age_range": {
+              "$ref": "#/$defs/text"
+            },
+            "hair": {
+              "$ref": "#/$defs/text"
+            },
+            "outfit": {
+              "$ref": "#/$defs/text"
+            },
+            "base_expression": {
+              "$ref": "#/$defs/text"
+            },
+            "build": {
+              "$ref": "#/$defs/text",
+              "description": "Height and build measured against a person or an object the piece shows, such as a head shorter than Ben; repeated in every shot like the other anchors."
+            }
+          }
+        },
+        "silhouette_hook": {
+          "$ref": "#/$defs/text"
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "profile": {
+              "$ref": "#/$defs/text"
+            },
+            "voice_id": {
+              "$ref": "#/$defs/text"
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            },
+            "embedding": {
+              "$ref": "#/$defs/kept_file",
+              "description": "The speaker embedding of the voice, which a speech request sends so that every line of the character comes in one voice."
+            },
+            "reference_line": {
+              "$ref": "#/$defs/kept_file",
+              "description": "A spoken line of the voice that the owner approved, kept to compare later lines with."
+            }
+          }
+        },
+        "looks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/look"
+          },
+          "description": "Clothes the character changes into. A shot names the look in force; a shot that names none shows the outfit of the identity anchors."
+        },
+        "height_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "description": "The standing height of the character in centimetres. The exporter measures the sized props of a picture against it, so that a size reads in the words of the body, such as reaching the knee."
+        },
+        "rig": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "palette": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "description": "The colours the puppet is drawn in, as #RRGGBB; `animkit rig check --palette` holds its art to them."
+            },
+            "mouths": {
+              "enum": [
+                "basic",
+                "extended"
+              ],
+              "description": "The mouth chart the puppet carries: basic, the six drawings A to F, or extended, also G, H and X."
+            }
+          },
+          "description": "The cutout puppet of a character who appears in animated shots."
+        }
+      }
+    },
+    "look": {
+      "type": "object",
+      "required": [
+        "id",
+        "outfit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "outfit": {
+          "$ref": "#/$defs/text",
+          "description": "The clothes of this look, in place of the anchor outfit."
+        },
+        "hair": {
+          "$ref": "#/$defs/text",
+          "description": "Hair that changes with the look; left out, the anchor hair holds."
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "spec": {
+          "$ref": "#/$defs/text"
+        },
+        "time_of_day": {
+          "$ref": "#/$defs/text"
+        },
+        "lighting": {
+          "$ref": "#/$defs/text"
+        },
+        "light": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/light"
+          },
+          "description": "The sources of light at the location, each with the side it comes from. The exporter words the light of a picture from them, and lighting stays the free text beside them; empty or absent, lighting alone says how the place is lit."
+        },
+        "close_spec": {
+          "$ref": "#/$defs/text",
+          "description": "What a close shot shows of the location: the surface or support nearest the subject, such as the wet stone of the quay edge. A close-up or an extreme close-up names it in place of spec; absent, such a shot keeps spec."
+        },
+        "keep_out": {
+          "$ref": "#/$defs/keep_out",
+          "description": "Things kept out of every picture of the place: its plates, views, frames and takes."
+        },
+        "floor_plan": {
+          "$ref": "#/$defs/floor_plan",
+          "description": "Optional, from 0.22.0. Where the walls, openings, furniture and people of the place stand, as data. Absent, the place is words alone."
+        }
+      }
+    },
+    "floor_plan": {
+      "type": "object",
+      "required": [
+        "width_m",
+        "depth_m",
+        "pieces"
+      ],
+      "additionalProperties": false,
+      "description": "The set seen from above, in metres, written once so every plate and take of the place agrees: x runs east along the width, y north along the depth, z up, from the south-west corner of the floor. Every piece is an upright box. The blockout renderer of dramaturgy draws the boxes in grey from each camera, and a plate drawn over a blockout keeps the position, size, facing and count of everything.",
+      "properties": {
+        "width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "East to west across the floor."
+        },
+        "depth_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "South to north across the floor."
+        },
+        "pieces": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/plan_piece"
+          }
+        },
+        "cameras": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/plan_camera"
+          },
+          "description": "The eye-level cameras of the views of the place; the renderer adds its own isometric view. Absent, only the isometric view is drawn."
+        }
+      }
+    },
+    "plan_piece": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "x_m",
+        "y_m",
+        "width_m",
+        "depth_m",
+        "height_m"
+      ],
+      "additionalProperties": false,
+      "description": "One upright box of the set: a wall, an opening, a piece of furniture or a standing person.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Unique within the floor plan."
+        },
+        "kind": {
+          "enum": [
+            "wall",
+            "door",
+            "window",
+            "furniture",
+            "fitting",
+            "plant",
+            "person"
+          ],
+          "description": "What the box stands for; the blockout shades each kind apart. A door or a window is drawn inside the wall that holds it."
+        },
+        "of": {
+          "$ref": "#/$defs/id",
+          "description": "The prop the piece is, or for a person the character. A reader refuses an id the package does not hold, a character on a piece that is no person, and a prop on a person."
+        },
+        "x_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "The centre of the box's footprint, east of the south-west corner."
+        },
+        "y_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "The centre of the box's footprint, north of the south-west corner."
+        },
+        "z_m": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "How high the bottom of the box is above the floor, as for a window sill or a shelf. Absent, 0."
+        },
+        "width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "Across the piece, from its left to its right as it faces."
+        },
+        "depth_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "From its front to its back."
+        },
+        "height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "From its bottom to its top."
+        },
+        "facing_deg": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The way its front looks, in degrees clockwise from north: 90 faces east, and 0 and 360 are both north. A person faces where the face looks, a chair where one sitting in it looks. Absent, 0.",
+          "maximum": 360
+        }
+      }
+    },
+    "plan_camera": {
+      "type": "object",
+      "required": [
+        "id",
+        "at",
+        "looks_at",
+        "lens_mm"
+      ],
+      "additionalProperties": false,
+      "description": "A camera of the blockout: where it stands, what it looks at and its lens. A view of the place names it with place_view.plan_camera.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Unique within the floor plan."
+        },
+        "at": {
+          "$ref": "#/$defs/plan_point",
+          "description": "The lens, such as eye height 1.6 m."
+        },
+        "looks_at": {
+          "$ref": "#/$defs/plan_point",
+          "description": "The point at the centre of the frame. A reader refuses one equal to at."
+        },
+        "lens_mm": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 400,
+          "description": "The focal length as on a full-frame camera; 35 is a natural wide view, 85 a close portrait."
+        }
+      }
+    },
+    "plan_point": {
+      "type": "object",
+      "required": [
+        "x_m",
+        "y_m",
+        "z_m"
+      ],
+      "additionalProperties": false,
+      "description": "A point of the floor plan in metres: x east, y north, z up from the floor.",
+      "properties": {
+        "x_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "East of the south-west corner."
+        },
+        "y_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "North of the south-west corner."
+        },
+        "z_m": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000,
+          "description": "Above the floor."
+        }
+      }
+    },
+    "light": {
+      "type": "object",
+      "required": [
+        "source",
+        "side"
+      ],
+      "additionalProperties": false,
+      "description": "One source of light at a location and the side it comes from, named as camera side a of the scene's line of action sees it. For a shot on side b the exporter swaps left and right, and front and back; above stays.",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/text",
+          "description": "What gives the light, such as the low sun or a paraffin lamp."
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "front",
+            "back",
+            "above"
+          ],
+          "description": "Where the light comes from: the left or right of the frame, front from behind the camera, back from behind the subjects toward the lens, above from overhead."
+        }
+      }
+    },
+    "prop": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "spec": {
+          "$ref": "#/$defs/text"
+        },
+        "independent": {
+          "type": "boolean"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "size_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "description": "The size of the prop in centimetres along size_axis. The exporter writes it into every prompt of a picture that shows the prop, measured against the people and the sized props of the same picture, because image and video models draw an object whose size is not stated too large."
+        },
+        "size_axis": {
+          "enum": [
+            "height",
+            "length",
+            "width"
+          ],
+          "description": "Which size size_cm gives: height as the prop stands, length along its longest side as it lies or is held, width across it."
+        },
+        "product": {
+          "type": "boolean",
+          "description": "The product the ad sells. It looks the same in every shot that shows it, and a source photo of it, when the user gave one, is the start of each of its plates. At most one prop of a package is the product."
+        }
+      },
+      "dependentRequired": {
+        "size_cm": [
+          "size_axis"
+        ],
+        "size_axis": [
+          "size_cm"
+        ]
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/text",
+          "description": "Free text. Three kinds carry a meaning for the tools: 'first frame', the picture a take opens on, 'last frame', the picture a take closes on, and 'source photo', a given picture that is the edit input of the assets whose depends_on names it. A frame is a picture of a moment, not a plate of a subject, so it names no subject. A source photo may name the subject it shows, and no shot is sent it: only the plates that start from it are."
+        },
+        "subject_id": {
+          "$ref": "#/$defs/id",
+          "description": "The character, look, location or prop this asset shows; the exporter picks a shot's reference images by it."
+        },
+        "brief": {
+          "$ref": "#/$defs/text"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "depends_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/provision"
+        },
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The local file of an asset whose source is user or library, relative to the folder of the package file; the exporter sends it as a reference where a request needs the asset."
+        },
+        "generated": {
+          "type": "boolean",
+          "description": "On an asset whose source is user or library: the file is a picture a generator made, such as a plate drawn by an earlier plan and kept. The likeness check reads it as a generated plate, not as a photograph. False when absent."
+        },
+        "view": {
+          "enum": [
+            "front",
+            "three_quarter_left",
+            "three_quarter_right",
+            "profile_left",
+            "profile_right"
+          ],
+          "description": "On a picture of one character: the view of the face it shows. Left and right are the way the face points on the screen, as with facing, so a face that looks to the left of the picture is three_quarter_left. The exporter sends the view that matches the facing and the turn of a shot beside the other pictures of the character."
+        },
+        "plate_id": {
+          "$ref": "#/$defs/id",
+          "description": "On an asset whose source is library: the plate of the series library it is, which names the state the picture shows."
+        },
+        "place_view": {
+          "$ref": "#/$defs/place_view",
+          "description": "On a picture of a place (subject_id names the location): the view of the place it shows. The base plate of a place may carry one too; any other view is drawn as an edit of the base plate (depends_on)."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "plate_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "const": "library"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "place_view"
+            ]
+          },
+          "then": {
+            "required": [
+              "subject_id"
+            ],
+            "not": {
+              "required": [
+                "view"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "clip": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "duration_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "file": {
+          "$ref": "#/$defs/text"
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "has_audio": {
+          "type": "boolean"
+        },
+        "graded": {
+          "type": "boolean",
+          "description": "The footage already carries its grade, so the series look is not laid over it. Copied from the series library item the clip names."
+        },
+        "transcript_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "tags": {
+          "$ref": "#/$defs/texts"
+        },
+        "library_id": {
+          "$ref": "#/$defs/id",
+          "description": "The footage of the series library this clip is, copied into the episode."
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "location_id": {
+          "$ref": "#/$defs/id"
+        },
+        "beat_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "keep_out": {
+          "$ref": "#/$defs/keep_out",
+          "description": "Things kept out of every picture and take of the scene's shots."
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "required": [
+        "id",
+        "scene_id",
+        "order",
+        "planned_s",
+        "origin",
+        "audio_content",
+        "criticality",
+        "fallback"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "scene_id": {
+          "$ref": "#/$defs/id"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "beat_id": {
+          "$ref": "#/$defs/id"
+        },
+        "key": {
+          "enum": [
+            "opening",
+            "turn",
+            "ending"
+          ],
+          "description": "Marks a key shot: the opening image, the turn or the ending image of the piece, at most one of each, which dramakit checks. A key shot holds longer than the shots around it, and the exports carry the mark to the shot of the assembly manifest and to the request of the generation plan."
+        },
+        "planned_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The seconds the shot plays on the timeline. A generated shot that shows its whole take keeps whole seconds, the length the generator is asked for; a shot with a window lasts out_s - in_s, any length."
+        },
+        "transition": {
+          "enum": [
+            "cut",
+            "continuous"
+          ],
+          "description": "How the shot joins the one before it. The first shot of a scene carries the joint between two scenes, because a scene has no transition of its own."
+        },
+        "origin": {
+          "enum": [
+            "generated",
+            "footage",
+            "title",
+            "still"
+          ]
+        },
+        "clip_id": {
+          "$ref": "#/$defs/id"
+        },
+        "in_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Where the window the shot shows starts, in seconds of the footage clip, of the shot's own take, or of the take of take_from."
+        },
+        "out_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Where the window the shot shows ends, in seconds of the footage clip, of the shot's own take, or of the take of take_from."
+        },
+        "take_s": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The whole seconds asked of the generator for this shot's take when the window shown is shorter; absent, the take is planned_s long. Only on a generated shot that makes its own request."
+        },
+        "take_from": {
+          "$ref": "#/$defs/id",
+          "description": "The id of the generated shot whose take this shot shows a window of. The shot makes no request of its own, and its picture is described by that shot."
+        },
+        "song_sync": {
+          "type": "boolean",
+          "description": "The take is generated against the song: from the song second where this shot starts minus in_s, for the whole take. Every window of the take keeps that alignment. Music videos only."
+        },
+        "insert_over": {
+          "$ref": "#/$defs/id",
+          "description": "Makes the shot an insert: the id of the shot it is anchored to, which is not itself an insert. An insert covers the picture from at_s after the anchor's start for planned_s, and may run on over the shots after the anchor; it adds no time to the piece."
+        },
+        "at_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds after the start of the anchor (insert_over) where the insert starts."
+        },
+        "insert_sound": {
+          "enum": [
+            "under",
+            "add",
+            "own",
+            "duck"
+          ],
+          "description": "What the insert does to the sound: under keeps the sound of the shots under it and silences the insert, add keeps that sound and plays the insert's own beside it, own cuts that sound for the insert's span, lowers the stems under it and plays the insert's own, duck keeps that sound, lowers the stems under it for the insert's span and plays the insert's own. under when absent."
+        },
+        "fills": {
+          "$ref": "#/$defs/shot_fill"
+        },
+        "base_sync": {
+          "type": "boolean",
+          "description": "On an insert that makes a request: the take is generated against the sound the shots under it play, from at_s minus in_s after the anchor's start, for the whole take; every window keeps that alignment."
+        },
+        "first_frame": {
+          "$ref": "#/$defs/id",
+          "description": "The id of an asset of kind 'first frame' whose picture opens the take; the request goes to an image-to-video endpoint, with the song, the voice line or the sound a synced insert follows as its target audio."
+        },
+        "first_frame_source": {
+          "enum": [
+            "take_end"
+          ],
+          "description": "Where the picture that opens the take comes from when no asset draws it: take_end opens it on the frame where the window of the source shot ends, the source being the shot that continuity_from names, or else the generated shot before this one on the main line of the scene. The request goes to an image-to-video endpoint. A shot names first_frame or first_frame_source, not both."
+        },
+        "last_frame": {
+          "$ref": "#/$defs/id",
+          "description": "The id of the asset whose picture closes the take of an image-to-video request, sent as its end image. It is either an asset of kind 'last frame' that no other shot names, or the first frame of the shot that follows in play order, which this shot joins by a cut. A 'last frame' asset is drawn as an edit of this shot's first frame when its depends_on names that frame first, and otherwise from its plates like a first frame. A shot with a last frame also has a first frame, or opens on the end of a take (first_frame_source)."
+        },
+        "place_view": {
+          "$ref": "#/$defs/id",
+          "description": "The id of the asset, an entry of the place with place_view, that the shot is staged from. Absent, the exporter picks the view that matches the side, size and angle of the shot, and the plate of the place when none does."
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "$ref": "#/$defs/text"
+            },
+            "angle": {
+              "$ref": "#/$defs/text"
+            },
+            "movement": {
+              "$ref": "#/$defs/text"
+            },
+            "note": {
+              "$ref": "#/$defs/text"
+            },
+            "hold_required": {
+              "type": "boolean",
+              "description": "True when the cut depends on the camera standing still: an insert or a graphic laid over the shot, a match cut, a split screen. Absent or false, a still movement is exported as a gentle move, because a locked camera drifts in a good share of takes whatever the wording."
+            }
+          }
+        },
+        "staging": {
+          "$ref": "#/$defs/staging"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/position"
+          },
+          "description": "Where subjects are from this shot on: a subject keeps the position until a later shot of the scene sets another one for it or clears it. A position does not cross into another scene."
+        },
+        "action": {
+          "$ref": "#/$defs/text"
+        },
+        "start_state": {
+          "$ref": "#/$defs/text"
+        },
+        "end_state": {
+          "$ref": "#/$defs/text"
+        },
+        "tracked": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tracked_state"
+          },
+          "description": "The levels this shot shows of the states that only get worse or go further, such as health, integrity or condition."
+        },
+        "causal_beats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "description": "One phrase per causal beat of the shot: who does what and what changes. The count is checked against the shot's seconds."
+        },
+        "characters": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "looks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The looks in force in this shot, at most one for each character it places."
+        },
+        "props": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "audio_content": {
+          "enum": [
+            "none",
+            "ambience",
+            "speech_lipsync",
+            "sync_sfx"
+          ],
+          "description": "The sound the take carries: none, ambience, speech the clip was made to say (speech_lipsync), or sync_sfx, the sound of an event on screen, such as a door that slams, which the cut keeps in sync with the picture."
+        },
+        "event_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The second into the take where the event of a sync_sfx shot sounds, checked against the impact onsets measured in the take. Only a sync_sfx shot carries it, inside its take, which dramakit checks."
+        },
+        "speech_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "continuity_from": {
+          "$ref": "#/$defs/id"
+        },
+        "criticality": {
+          "enum": [
+            "must",
+            "should",
+            "may"
+          ]
+        },
+        "fallback": {
+          "enum": [
+            "black",
+            "hold",
+            "title",
+            "skip"
+          ]
+        },
+        "risks": {
+          "$ref": "#/$defs/texts"
+        },
+        "premise": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "reflection",
+              "one_becomes_many",
+              "strike_break",
+              "body_part_closeup"
+            ]
+          },
+          "description": "The premise breaks the picture holds, from a closed list: reflection (a figure in glass or a mirror), one_becomes_many (one figure becoming many), strike_break (a strike with a break) and body_part_closeup (a close-up of a part of a body). The export copies the list to the request of the shot. Empty or absent, the picture holds none."
+        },
+        "keep_out": {
+          "$ref": "#/$defs/keep_out",
+          "description": "Things kept out of the pictures and the take of this shot."
+        },
+        "packshot": {
+          "type": "boolean",
+          "description": "The shot shows the product alone, lit and framed to sell it, near the end of the piece before the end card."
+        },
+        "engine": {
+          "enum": [
+            "fal",
+            "animated"
+          ],
+          "description": "What makes the take of a generated shot: fal, a model on fal.ai, or animated, a classic animation that animkit renders on this machine from a scene; absent means fal."
+        },
+        "animation": {
+          "type": "object",
+          "required": [
+            "technique"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "technique": {
+              "enum": [
+                "cutout",
+                "motion",
+                "multiplane",
+                "drawn"
+              ],
+              "description": "cutout: a rigged puppet of parts; motion: graphics and type that move; multiplane: flat layers at depths under a moving camera; drawn: drawings on an exposure sheet."
+            }
+          },
+          "description": "How an animated shot is animated."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "footage"
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "required": [
+              "clip_id",
+              "in_s",
+              "out_s"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "take_s"
+                  ]
+                },
+                {
+                  "required": [
+                    "take_from"
+                  ]
+                },
+                {
+                  "required": [
+                    "song_sync"
+                  ]
+                },
+                {
+                  "required": [
+                    "base_sync"
+                  ]
+                },
+                {
+                  "required": [
+                    "first_frame"
+                  ]
+                },
+                {
+                  "required": [
+                    "first_frame_source"
+                  ]
+                },
+                {
+                  "required": [
+                    "last_frame"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "generated"
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "clip_id"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "enum": [
+                  "title",
+                  "still"
+                ]
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "clip_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "in_s"
+                  ]
+                },
+                {
+                  "required": [
+                    "out_s"
+                  ]
+                },
+                {
+                  "required": [
+                    "take_s"
+                  ]
+                },
+                {
+                  "required": [
+                    "take_from"
+                  ]
+                },
+                {
+                  "required": [
+                    "song_sync"
+                  ]
+                },
+                {
+                  "required": [
+                    "base_sync"
+                  ]
+                },
+                {
+                  "required": [
+                    "first_frame"
+                  ]
+                },
+                {
+                  "required": [
+                    "first_frame_source"
+                  ]
+                },
+                {
+                  "required": [
+                    "last_frame"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "take_from"
+            ]
+          },
+          "then": {
+            "required": [
+              "in_s",
+              "out_s"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "take_s"
+                  ]
+                },
+                {
+                  "required": [
+                    "song_sync"
+                  ]
+                },
+                {
+                  "required": [
+                    "base_sync"
+                  ]
+                },
+                {
+                  "required": [
+                    "first_frame"
+                  ]
+                },
+                {
+                  "required": [
+                    "first_frame_source"
+                  ]
+                },
+                {
+                  "required": [
+                    "last_frame"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "base_sync",
+              "song_sync"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "first_frame",
+              "first_frame_source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "first_frame_source"
+              ]
+            }
+          },
+          "then": {
+            "dependentRequired": {
+              "last_frame": [
+                "first_frame"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "engine": {
+                "const": "animated"
+              }
+            },
+            "required": [
+              "engine"
+            ]
+          },
+          "then": {
+            "required": [
+              "animation"
+            ],
+            "properties": {
+              "origin": {
+                "const": "generated"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "song_sync"
+                  ]
+                },
+                {
+                  "required": [
+                    "base_sync"
+                  ]
+                },
+                {
+                  "required": [
+                    "first_frame"
+                  ]
+                },
+                {
+                  "required": [
+                    "first_frame_source"
+                  ]
+                },
+                {
+                  "required": [
+                    "last_frame"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "animation"
+            ]
+          },
+          "then": {
+            "required": [
+              "engine"
+            ],
+            "properties": {
+              "engine": {
+                "const": "animated"
+              }
+            }
+          }
+        }
+      ],
+      "dependentRequired": {
+        "in_s": [
+          "out_s"
+        ],
+        "out_s": [
+          "in_s"
+        ],
+        "insert_over": [
+          "at_s"
+        ],
+        "at_s": [
+          "insert_over"
+        ],
+        "insert_sound": [
+          "insert_over"
+        ],
+        "base_sync": [
+          "insert_over"
+        ]
+      }
+    },
+    "shot_fill": {
+      "type": "object",
+      "required": [
+        "after",
+        "kind",
+        "seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "$ref": "#/$defs/id",
+          "description": "The id of the generated shot of the main line whose kept picture runs short; this shot plays right after it (or after another fill of it)."
+        },
+        "kind": {
+          "enum": [
+            "continue",
+            "cutback"
+          ],
+          "description": "continue opens on the last kept frame of the shot it fills after (continuity_from names it, first_frame_source is take_end); cutback opens on a picture of an earlier shot (first_frame, or take_end of another continuity_from)."
+        },
+        "seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The seconds of the gap this shot is to fill; planned_s is at least this long."
+        }
+      },
+      "description": "Marks the shot as a generated shot that fills a gap: the kept picture of the shot named in after runs shorter than its planned use or than the voice line over it, and a hold, a slow-down or a push-in of the last frame is not what the film wants there. The shot is an ordinary shot of the main line placed after its parent; the plan request carries the same fact as fills."
+    },
+    "staging": {
+      "type": "object",
+      "required": [
+        "camera_side",
+        "subjects"
+      ],
+      "additionalProperties": false,
+      "description": "Where the camera and the subjects stand in a shot, so that the next shot keeps the screen direction.",
+      "properties": {
+        "camera_side": {
+          "enum": [
+            "a",
+            "b"
+          ],
+          "description": "The side of the scene's line of action the camera stands on; the two sides are named a and b once per scene and kept for all its shots."
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/staged_subject"
+          },
+          "description": "Who is in the frame, where and which way each one faces; an empty list says that nobody is."
+        },
+        "reason": {
+          "$ref": "#/$defs/text",
+          "description": "The reason the audience can see for a deliberate flip of the camera side or of the screen direction at a cut."
+        }
+      }
+    },
+    "staged_subject": {
+      "type": "object",
+      "required": [
+        "id",
+        "screen",
+        "facing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "A character or a prop of the shot."
+        },
+        "screen": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "facing": {
+          "enum": [
+            "left",
+            "right",
+            "camera",
+            "away"
+          ],
+          "description": "Left and right are on the screen, not the subject's own sides."
+        },
+        "turn": {
+          "enum": [
+            "front",
+            "three_quarter",
+            "profile",
+            "back"
+          ],
+          "description": "How far the face is turned from the lens, which facing alone cannot say: a subject facing left can show three quarters of the face or only the profile. Absent, camera reads as front, left and right as three_quarter and away as back. A reader refuses front together with away, and back together with camera."
+        },
+        "face": {
+          "enum": [
+            "out_of_frame",
+            "hidden"
+          ],
+          "description": "For a character whose face the picture does not show: out_of_frame when the frame cuts the face off, as in a shot of the feet or the hands, hidden when the face is in the frame but kept from view, in shadow or masked. Absent, the face is seen. The exporter asks for no framing on such a face, no light on it and no view of it. A prop has no face, and a reader refuses face on one."
+        },
+        "seen_in": {
+          "$ref": "#/$defs/text",
+          "description": "For a character the picture shows in a mirror, glass or screen on purpose: that surface in the package's words, such as the bathroom mirror. The exporter writes it as `shows.people[].seen_in`, and the physical judge then asks one question about this character in front of the glass. Absent, the character stands in view. Read on a character; a prop has no reflection to expect."
+        },
+        "eyes": {
+          "enum": [
+            "lens",
+            "off_lens"
+          ],
+          "description": "Where a character's eyes go: lens only when the shot addresses the viewer, as a presenter or a testimonial does; off_lens for a character inside the story, who looks just past the lens. Absent reads as off_lens. The exporter asks a face turned to the camera, front or three-quarter, to keep its eyes off the lens unless this is lens. A face that is not seen has no eyes to place, so the exporter says nothing of them. A reader refuses eyes on a prop, and lens on a face turned to profile or back."
+        },
+        "looks_at": {
+          "$ref": "#/$defs/id",
+          "description": "The character or prop of the shot this character looks at, which the exporter names as the place the eyes go just past the lens. A reader refuses it with eyes lens, on a prop, and when it names the subject itself or nothing the shot lists."
+        }
+      }
+    },
+    "place_view": {
+      "type": "object",
+      "required": [
+        "side",
+        "size",
+        "angle",
+        "faces"
+      ],
+      "additionalProperties": false,
+      "description": "A view of a place: which side of the scene's line of action the camera stands on, how far away it is, from which height, and what the view looks toward. Shots of the place are staged from the view that matches their side, size and angle.",
+      "properties": {
+        "side": {
+          "enum": [
+            "a",
+            "b"
+          ],
+          "description": "The side of the scene's line of action the view is drawn from, named as the staging of a shot names its camera side."
+        },
+        "size": {
+          "enum": [
+            "wide",
+            "medium",
+            "close"
+          ]
+        },
+        "angle": {
+          "enum": [
+            "eye",
+            "high",
+            "low"
+          ]
+        },
+        "faces": {
+          "$ref": "#/$defs/text",
+          "description": "The words for what the view looks toward, such as the door of the booth or the far wall."
+        },
+        "light": {
+          "$ref": "#/$defs/text",
+          "description": "Optional, from 0.17.0. How this view is lit when that differs from the place, such as flat daylight on an apron outside a lit cabin. Absent, the view takes the lighting and the light sources of the place; present, it replaces both in every take staged from the view, in what the take shows and in the plate of the view."
+        },
+        "plan_camera": {
+          "$ref": "#/$defs/id",
+          "description": "Optional, from 0.22.0. The camera of the floor plan of the place this view is drawn from; its blockout is the first reference of the view's plate. A reader refuses a camera the floor plan does not hold, or one on a place with no floor plan."
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "required": [
+        "id",
+        "at"
+      ],
+      "additionalProperties": false,
+      "description": "Where a subject is from the shot that holds this entry on, until a later shot sets another position for the subject or clears it, within the scene.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "The character or the prop that is placed."
+        },
+        "at": {
+          "$ref": "#/$defs/text",
+          "description": "The words for where the subject is, such as inside the booth. With clears, the words for where the subject goes."
+        },
+        "by": {
+          "$ref": "#/$defs/id",
+          "description": "The prop or the place view (the id of an asset that carries place_view) that holds the subject, such as the booth; from 0.21.0 also the character who holds a prop in a hand. A shot that shows it while the subject is held there must place the subject."
+        },
+        "clears": {
+          "type": "boolean",
+          "description": "True when the subject leaves the holder with this shot. False when absent."
+        }
+      }
+    },
+    "tracked_state": {
+      "type": "object",
+      "required": [
+        "id",
+        "state",
+        "level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "A character, a prop or a location."
+        },
+        "state": {
+          "$ref": "#/$defs/text",
+          "description": "The name of what is tracked, such as health, integrity or condition."
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 is untouched. A level only rises from one shot to the next within its scope."
+        },
+        "scope": {
+          "enum": [
+            "scene",
+            "film"
+          ],
+          "description": "How far the level holds: film, across the whole piece; scene, within one scene, after which it may start again. Absent, the name of the state decides: wounds, injuries and damage hold for the film; position, mood, held, wet or dirty, open or closed, lit, empty or full for the scene; anything else for the film. The levels at a continuous joint are compared whatever the scope."
+        }
+      }
+    },
+    "narration_line": {
+      "type": "object",
+      "required": [
+        "id",
+        "shot_id",
+        "text",
+        "delivery_mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "scene_id": {
+          "$ref": "#/$defs/id"
+        },
+        "speaker_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "tts_text": {
+          "$ref": "#/$defs/text"
+        },
+        "delivery_mode": {
+          "enum": [
+            "voice_over",
+            "lip_sync"
+          ]
+        },
+        "est_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "measured_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "audio_cue": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "music",
+            "sfx",
+            "ambience",
+            "silence"
+          ]
+        },
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "range_s": {
+          "$ref": "#/$defs/range"
+        },
+        "intent": {
+          "$ref": "#/$defs/text"
+        },
+        "intensity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "duck_priority": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The ducking order of the stem the exporter makes of this cue, the higher number on top: the stem dips under every overlapping stem with a higher number and under an insert whose insert_sound is own or duck. A cue without one never dips and lowers no other stem."
+        },
+        "source": {
+          "$ref": "#/$defs/provision"
+        },
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The local file of a cue whose source is user or library, relative to the folder of the package file; the exporter writes it on the stem of the cue."
+        },
+        "bed": {
+          "$ref": "#/$defs/id",
+          "description": "The location whose ambience bed this cue is: the exporter lays it under every scene at that location, which places the cue without a shot_id or a range_s. With source generate the bed is made on fal from a sound request. Only an ambience cue is a bed."
+        },
+        "library_id": {
+          "$ref": "#/$defs/id",
+          "description": "The item of the series library this cue plays: a theme, a sting or a sound. `file` is its copy for the episode."
+        }
+      },
+      "if": {
+        "required": [
+          "bed"
+        ]
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "ambience"
+          }
+        }
+      },
+      "else": {
+        "anyOf": [
+          {
+            "required": [
+              "shot_id"
+            ]
+          },
+          {
+            "required": [
+              "range_s"
+            ]
+          }
+        ]
+      }
+    },
+    "overlay": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "caption",
+            "on_screen_text",
+            "title",
+            "logo",
+            "end_card",
+            "legal"
+          ],
+          "description": "end_card is the closing card of an ad: the brand, its logo and the call to action of the brief, which it shows in the brief's words and so carries no text. legal is a super of one line of brief.legal, which legal_id names."
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "range_s": {
+          "$ref": "#/$defs/range"
+        },
+        "rendered_in": {
+          "const": "post"
+        },
+        "template": {
+          "type": "object",
+          "required": [
+            "library_id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library_id": {
+              "$ref": "#/$defs/id",
+              "description": "The title template of the series library."
+            },
+            "fields": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/text"
+              },
+              "description": "The text of each slot of the template other than the first, by slot name; the text of the overlay fills the first slot."
+            }
+          },
+          "description": "The title template of the series library the overlay fills: its text fills the first slot of the template. Only a title or an on-screen text has one."
+        },
+        "logo": {
+          "type": "object",
+          "required": [
+            "position",
+            "size"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library_id": {
+              "$ref": "#/$defs/id",
+              "description": "The logo of the series library."
+            },
+            "position": {
+              "enum": [
+                "top_left",
+                "top_right",
+                "bottom_left",
+                "bottom_right",
+                "center"
+              ],
+              "description": "Where the logo sits in the frame."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "description": "The width of the logo as a fraction of the frame width."
+            },
+            "fade": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "in_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "out_s": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "description": "Seconds the logo takes to fade in at the start of its range and to fade out at the end; a side left out does not fade."
+            },
+            "brand": {
+              "const": true,
+              "description": "The logo of brief.brand, in place of a library logo."
+            }
+          },
+          "description": "The logo an overlay of kind logo shows, from the series library or the brief's brand, with where it sits and how it fades.",
+          "anyOf": [
+            {
+              "required": [
+                "library_id"
+              ]
+            },
+            {
+              "required": [
+                "brand"
+              ]
+            }
+          ],
+          "not": {
+            "required": [
+              "library_id",
+              "brand"
+            ]
+          }
+        },
+        "legal_id": {
+          "$ref": "#/$defs/id",
+          "description": "On a legal overlay: the line of brief.legal it shows."
+        },
+        "version": {
+          "$ref": "#/$defs/id",
+          "description": "The version of brief.versions the overlay belongs to alone, its range_s on the timeline of that version. Absent, it belongs to the master, and a version keeps it with the shot it names."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "shot_id"
+          ]
+        },
+        {
+          "required": [
+            "range_s"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "logo"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "logo"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "text"
+                  ]
+                },
+                {
+                  "required": [
+                    "template"
+                  ]
+                },
+                {
+                  "required": [
+                    "legal_id"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "end_card"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "text"
+                  ]
+                },
+                {
+                  "required": [
+                    "logo"
+                  ]
+                },
+                {
+                  "required": [
+                    "template"
+                  ]
+                },
+                {
+                  "required": [
+                    "legal_id"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "legal"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "legal_id"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "text"
+                  ]
+                },
+                {
+                  "required": [
+                    "logo"
+                  ]
+                },
+                {
+                  "required": [
+                    "template"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "caption",
+                  "on_screen_text",
+                  "title"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "text"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "logo"
+                  ]
+                },
+                {
+                  "required": [
+                    "legal_id"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "tail": {
+      "type": "object",
+      "required": [
+        "findings",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "doctrine_hash": {
+              "$ref": "#/$defs/text",
+              "description": "The sha256 of the data the scripted checks of dramakit read, as the tool that sealed the package had it: rules, rates, families, names, profiles and the contract schemas, each file framed by its name and length. It tells under which doctrine the package was sealed; dramakit package seal writes it."
+            },
+            "profile_revs": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "tool_versions": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "input_hashes": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        },
+        "canon": {
+          "type": "object",
+          "required": [
+            "bible_sha",
+            "script_sha256",
+            "at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bible_sha": {
+              "$ref": "#/$defs/sha256",
+              "description": "The sha256 of the bible file the round read."
+            },
+            "script_sha256": {
+              "$ref": "#/$defs/sha256",
+              "description": "The sha256 of the script file the round read."
+            },
+            "at": {
+              "$ref": "#/$defs/timestamp"
+            }
+          },
+          "description": "Written by a canon round of the review: the bible and the script it judged. The export of an episode needs it to name the bible and the script as they are now."
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "rule",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/text"
+        },
+        "tier": {
+          "$ref": "#/$defs/text"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "message": {
+          "$ref": "#/$defs/text"
+        },
+        "quote": {
+          "$ref": "#/$defs/text",
+          "description": "The field and the condition that were checked."
+        },
+        "skill": {
+          "$ref": "#/$defs/text"
+        },
+        "path": {
+          "$ref": "#/$defs/text"
+        },
+        "fix_kind": {
+          "enum": [
+            "mechanical",
+            "creative"
+          ]
+        },
+        "suggested_fix": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "contradicted"
+          ]
+        },
+        "refs": {
+          "$ref": "#/$defs/texts"
+        },
+        "waiver": {
+          "type": "object",
+          "required": [
+            "reason",
+            "on"
+          ],
+          "additionalProperties": false,
+          "description": "The decision on record to go on despite an error; the day is a real calendar day, which dramakit checks.",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "on": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "by": {
+              "enum": [
+                "user",
+                "agent"
+              ],
+              "description": "Who took the decision. A waiver written before 0.9 has none and reads as agent."
+            }
+          }
+        },
+        "resolution": {
+          "type": "object",
+          "required": [
+            "note",
+            "on"
+          ],
+          "additionalProperties": false,
+          "description": "The record that a judged finding was fixed elsewhere: its quote still holds, but what it names was repaired. A resolved finding does not stand, and a later round that finds it again replaces the entry, which opens it.",
+          "properties": {
+            "note": {
+              "$ref": "#/$defs/text",
+              "description": "What changed and where."
+            },
+            "on": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          }
+        },
+        "judged_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "The sha256 of the package without its tail, with the script lines, as the review round that recorded this finding read it. A resolution is refused while the package still has this digest."
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?(Z|[+-]([01]\\d|2[0-3]):[0-5]\\d)$"
+    },
+    "story_time": {
+      "type": "object",
+      "required": [
+        "day"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "type": "integer",
+          "description": "The story day, printed as day N. A later day is a larger number; a flashback may go below the first day of the series."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The order within the day, when two moments share it; absent counts as 0."
+        }
+      },
+      "description": "A moment of the story's own time, which can differ from the order the episodes come out in. Moments sort by day, then by order."
+    },
+    "kept_file": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "The file, relative to the folder of the package file."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "keep_out": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Things the owner wants out of the picture, each with the sentence that says what is there in their place. The exporter cuts every clause of a prompt that names the thing, adds the sentence, and the plan carries the entries so the generation check refuses a prompt that names it again. Write what is there, not what is absent: a prompt that names a thing draws it, even to say it is out of frame.",
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "instead"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "what": {
+            "$ref": "#/$defs/text",
+            "description": "The thing that must not appear, in one or two words as a prompt would name it, such as lamp."
+          },
+          "instead": {
+            "$ref": "#/$defs/text",
+            "description": "One sentence that says what is there in its place, without naming the thing."
+          }
+        }
+      }
+    },
+    "allowances": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Things the brief itself asks for, which a rule would otherwise flag again in every review round: a real brand, a likeness, a real vehicle, a literal lyric image. Each entry is recorded once, with the owner's words. A covered rule that finds the covered thing writes an info note naming the allowance instead of a finding to rule on; a hit on anything else still fires, and a moving vehicle still carries its producibility warning.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rules",
+          "covers",
+          "words",
+          "on"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rules": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}-[0-9]{3}$"
+            },
+            "description": "The ids of the rules the allowance covers, such as SHT-035."
+          },
+          "covers": {
+            "$ref": "#/$defs/text",
+            "description": "The thing allowed: a character or subject id, a prop or place id, or a phrase as the pictures or the script name it."
+          },
+          "words": {
+            "$ref": "#/$defs/text",
+            "description": "The owner's words that ask for the thing, exactly as said."
+          },
+          "on": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "description": "The day the owner said it, a real calendar day, which dramakit checks."
+          }
+        }
+      }
+    },
+    "owner_note": {
+      "type": "object",
+      "required": [
+        "id",
+        "at",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp",
+          "description": "When the note was kept."
+        },
+        "text": {
+          "$ref": "#/$defs/text",
+          "description": "The owner's words, exactly as said."
+        },
+        "place_id": {
+          "$ref": "#/$defs/id",
+          "description": "The location the note is about."
+        },
+        "scene_id": {
+          "$ref": "#/$defs/id",
+          "description": "The scene the note is about."
+        },
+        "shot_id": {
+          "$ref": "#/$defs/id",
+          "description": "The shot the note is about."
+        }
+      }
+    },
+    "version_cut": {
+      "type": "object",
+      "required": [
+        "id",
+        "shots"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "The id of a version of brief.versions."
+        },
+        "shots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "shot_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "shot_id": {
+                "$ref": "#/$defs/id"
+              },
+              "in_s": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Where the version starts in the shot, in seconds from the start of the shot; absent starts at the start."
+              },
+              "out_s": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Where the version ends in the shot, in seconds from the start of the shot; absent ends at the end."
+              }
+            }
+          },
+          "description": "The master's shots the version keeps, in the order the master plays them."
+        }
+      }
+    }
+  }
+}

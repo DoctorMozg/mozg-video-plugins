@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "version": "start-1",
+  "decided_on": "2026-11-05",
+  "source": "Starting values chosen on 2026-11-05 from one live run of YuNet (2026may) and AuraFace (v1) through OpenCV 5.0.0 on one CC0 photo of two adults: the two people scored 0.25 to 0.27 against each other, and 0.49 to 0.50 where a crop held part of the other face; one person against the same photo at half size scored 0.62 (tilted, eyes closed) and 0.93; one face against its mirror image scored 0.79. No take was measured, so none of the values is calibrated (UNTESTED). Display only: no verdict reads them.",
+  "what": "How the faces sampled from a file become one entry per person the request shows. Each sample is compared with every face in the person's references and accepted takes and keeps its best match; the median and the minimum of those best matches over the samples are the person's similarity. Similarities are AuraFace cosines, from -1 to 1.",
+  "thresholds": {
+    "match_floor": {
+      "value": 0.4,
+      "unit": "cosine similarity, -1 to 1",
+      "means": "A sample whose best match with every person stays under this matches nobody: it is an extra face."
+    },
+    "reflection_floor": {
+      "value": 0.7,
+      "unit": "cosine similarity, -1 to 1",
+      "means": "Two faces of one frame at least this close copy each other: the smaller one is a reflection, scored as that person's and kept off the drift curve."
+    },
+    "copy_floor": {
+      "value": 0.9,
+      "unit": "cosine similarity, -1 to 1",
+      "means": "A person whose samples score at least this, as a median, against one single reference face copied that pose instead of drawing the person anew: the copy_paste flag."
+    },
+    "min_face_side": {
+      "value": 40,
+      "unit": "pixels, the shorter side of the face box in the sampled frame",
+      "means": "A smaller face is too small to score: AuraFace reads a 112-pixel crop, and a face blown up from fewer pixels gives a similarity that means little."
+    },
+    "identity_floor": {
+      "value": 0.5,
+      "unit": "cosine similarity, -1 to 1",
+      "means": "A picture or first frame of a person whose request names an identity master (`shows.people[].identity`) holds the person's face at least this close to the master, else the judge sheet tells an identity finding that holds it. One film measured: a look plate drawn off-model scored 0.38 against the master, plates judged good 0.59 to 0.72, so 0.5 is a starting value, UNTESTED elsewhere."
+    }
+  }
+}

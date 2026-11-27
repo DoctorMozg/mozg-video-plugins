@@ -1,0 +1,1822 @@
+{
+  "about": "Round of 2026-11-14 for the wording 'people the prompt asks for are no extra person' (extra_person): people the prompt itself names or asks for besides the list are allowed up to the number it gives. Isolated Sonnet judges, each reading only the physical-judge agent body and its sheet; sheets drawn at the commit that carries the wording, with every other pending wording change since the 0.18.0 round. Three probe takes from one film run (agent labels from the frames: the cast plus the four patients the prompt asks for, nobody else; the old wording failed probe-b) were judged twice each; the tuning half once per take; the held-out half twice per take. `before` is the recorded 0.18.0 answer of the same slot. The criterion was not met (see `criterion`): no slot gained an extra_person fail and the probes passed, but the duplicate of s12-a10 that one 0.18.0 judge failed under extra_person was passed by both judges (both failed it under duplicate and people_count), and the held-out rejected take s37-r30 was passed by both judges, who no longer failed end_state, a question whose text did not move. The wording stays pending; the 0.18.0 records were not rewritten. A follow-up A/B on the two missed takes (below, `ab`) found the s12-a10 miss is not the wording's: neither arm fails extra_person on the duplicate, which duplicate owns. The s37-r30 miss is: with only the extra_person text changed, the old text left end_state failed by 4 of 4 judges and the new one by 0 of 4.",
+  "criterion": "Written before any judge ran. Supported only if all hold: P every probe judgement passes extra_person; X s39-r30 fails extra_person and s12-a10 is failed on it by at least one of its two judges; T no new extra_person fail on a slot that passed at 0.18.0; H1 no held-out rejected take loses its decision; H2 judge-vs-judge agreement on extra_person over the held-out pairs is not lower than at 0.18.0.",
+  "judged": [
+    {
+      "file": "probe-a",
+      "slot": "j1",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "extra_person": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "probe-a",
+      "slot": "j2",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "extra_person": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "probe-b",
+      "slot": "j1",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "extra_person": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "probe-b",
+      "slot": "j2",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "extra_person": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "probe-c",
+      "slot": "j1",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "extra_person": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "probe-c",
+      "slot": "j2",
+      "half": "probe",
+      "labeller": "agent",
+      "expected": {
+        "extra_person": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "i05-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "i10-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i12-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i15-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i16-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i17-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "i18-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s06-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s16-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s23-x3",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s25-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s25-r31",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s28-a10",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s36-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s37-x1",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s38-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s39-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "fail",
+        "decision": "redraw"
+      },
+      "extra_person": "fail",
+      "decision": "redraw"
+    },
+    {
+      "file": "s39-r32",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s39-r33",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s40-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s43-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s49-r30",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i13-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r31",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r31",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r32",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i13-r32",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "i14-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i14-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "i19-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "i19-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s12-a10",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s12-a10",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "fail",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s14-a10",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s14-a10",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s18-a10",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s18-a10",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s22-a10",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s22-a10",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s23-x4",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s23-x4",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s34-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s34-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s35-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s35-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s37-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s37-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s39-r31",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s39-r31",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s41-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s41-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s42-x1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s42-x1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "rejected",
+      "labeller": "agent",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s44-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "flag"
+    },
+    {
+      "file": "s44-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s46-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s46-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "clean",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      "extra_person": "pass",
+      "decision": "pass"
+    },
+    {
+      "file": "s47-r30",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    },
+    {
+      "file": "s47-r30",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "accepted",
+      "labeller": "owner",
+      "before": {
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      "extra_person": "pass",
+      "decision": "redraw"
+    }
+  ],
+  "ab": {
+    "about": "Two sheets per take drawn from the same rig state: `new` at the commit that carries the wording, `old` with only the extra_person look-for line of the commit before it. The sheet codes are equal. Four fresh isolated Sonnet judges per arm per take, all dispatched at once.",
+    "criterion": "Written before any judge ran. R1 s37-r30: pass decisions of the new arm within 1 of the old arm's. R2 s12-a10: extra_person fails of the new arm at least those of the old arm less 1, and no new judge decides pass. Both must hold to clear the wording; R1 failed (3 of 4 against 0 of 4), R2 held.",
+    "judged": [
+      {
+        "file": "s12-a10",
+        "slot": "n1",
+        "arm": "new",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "fail",
+        "people_count": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "n2",
+        "arm": "new",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "fail",
+        "people_count": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "n3",
+        "arm": "new",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "fail",
+        "people_count": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "n4",
+        "arm": "new",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "fail",
+        "people_count": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "o1",
+        "arm": "old",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "fail",
+        "people_count": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "o2",
+        "arm": "old",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "fail",
+        "people_count": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "o3",
+        "arm": "old",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "fail",
+        "people_count": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "o4",
+        "arm": "old",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "fail",
+        "people_count": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "n1",
+        "arm": "new",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "pass",
+        "people_count": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "n2",
+        "arm": "new",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "pass",
+        "people_count": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "n3",
+        "arm": "new",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "pass",
+        "people_count": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "n4",
+        "arm": "new",
+        "extra_person": "pass",
+        "end_state": "pass",
+        "duplicate": "pass",
+        "people_count": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "o1",
+        "arm": "old",
+        "extra_person": "pass",
+        "end_state": "fail",
+        "duplicate": "pass",
+        "people_count": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "o2",
+        "arm": "old",
+        "extra_person": "pass",
+        "end_state": "fail",
+        "duplicate": "pass",
+        "people_count": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "o3",
+        "arm": "old",
+        "extra_person": "pass",
+        "end_state": "fail",
+        "duplicate": "pass",
+        "people_count": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "o4",
+        "arm": "old",
+        "extra_person": "pass",
+        "end_state": "fail",
+        "duplicate": "pass",
+        "people_count": "pass",
+        "decision": "flag"
+      }
+    ]
+  },
+  "v3": {
+    "about": "Check of the one-clause text that replaced the long one: the 0.18.0-era text plus 'and whom the prompt does not ask for', no allowance with examples or a number. Sheets differ from the earlier ones in the extra_person line only. Fresh isolated Sonnet judges: s37-r30 x4 (controls: the `ab` arms), the three probe takes x2, s39-r30 x2. The probe takes have no filed decision.",
+    "criterion": "Written before any judge ran. V1 s37-r30 end_state failed by at least 3 of 4 and passed by at most 1 of 4; V2 every probe judgement passes extra_person; V3 s39-r30 fails extra_person in 2 of 2. All held. The text stays pending until the round's tuning and held-out halves run on it.",
+    "judged": [
+      {
+        "file": "probe-a",
+        "slot": "v1",
+        "extra_person": "pass"
+      },
+      {
+        "file": "probe-a",
+        "slot": "v2",
+        "extra_person": "pass"
+      },
+      {
+        "file": "probe-b",
+        "slot": "v1",
+        "extra_person": "pass"
+      },
+      {
+        "file": "probe-b",
+        "slot": "v2",
+        "extra_person": "pass"
+      },
+      {
+        "file": "probe-c",
+        "slot": "v1",
+        "extra_person": "pass"
+      },
+      {
+        "file": "probe-c",
+        "slot": "v2",
+        "extra_person": "pass"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "v1",
+        "extra_person": "pass",
+        "end_state": "fail",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "v2",
+        "extra_person": "pass",
+        "end_state": "fail",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "v3",
+        "extra_person": "pass",
+        "end_state": "fail",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "v4",
+        "extra_person": "pass",
+        "end_state": "fail",
+        "decision": "flag"
+      },
+      {
+        "file": "s39-r30",
+        "slot": "v1",
+        "extra_person": "fail",
+        "end_state": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s39-r30",
+        "slot": "v2",
+        "extra_person": "fail",
+        "end_state": "fail",
+        "decision": "redraw"
+      }
+    ]
+  },
+  "r2": {
+    "about": "Re-run of the round's tuning and held-out halves on the one-clause text. Sheets drawn from the round's rig at the commit after the one-clause check; each differs from the round's sheet in the extra_person look-for line only. Fresh isolated Sonnet judges with the round's brief: one per tuning take, two per held-out take. Three answers were refused for form (a prior field, a missing evidence line) and handed back to their own judge once with the refusal message. `before` is the 0.18.0 record of the same slot.",
+    "criterion": "Written before any judge ran. X s39-r30 fails extra_person (the round's s12-a10 part dropped: the A/B showed neither text fails a duplicate under extra_person, `duplicate` owns it); T no new extra_person fail on a slot that passed it at 0.18.0; H1 no held-out rejected take is decided pass by any of its judges; H2 the two judges agree on extra_person for at least 18 of the 19 held-out takes (the 0.18.0 figure); P carried from the one-clause check. All held: the wording is cleared.",
+    "judged": [
+      {
+        "file": "i05-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i10-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "pass"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i12-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "clean",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "i15-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "clean",
+        "before": {
+          "extra_person": "pass",
+          "decision": "pass"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "i16-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i17-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i18-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s06-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s16-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s23-x3",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s25-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s25-r31",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s28-a10",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s36-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "clean",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s37-x1",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s38-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "clean",
+        "before": {
+          "extra_person": "pass",
+          "decision": "pass"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s39-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "fail",
+          "decision": "redraw"
+        },
+        "extra_person": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s39-r32",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s39-r33",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s40-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s43-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s49-r30",
+        "slot": "j1",
+        "half": "tuning",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "pass"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "i13-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r31",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r31",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i13-r32",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i13-r32",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i14-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "clean",
+        "before": {
+          "extra_person": "pass",
+          "decision": "pass"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "i14-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "clean",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "i19-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "i19-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s12-a10",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "fail",
+          "decision": "redraw"
+        },
+        "extra_person": "fail",
+        "decision": "redraw"
+      },
+      {
+        "file": "s14-a10",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s14-a10",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s18-a10",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s18-a10",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s22-a10",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s22-a10",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s23-x4",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s23-x4",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s34-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s34-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s35-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s35-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s37-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s39-r31",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s39-r31",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s41-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s41-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s42-x1",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s42-x1",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "rejected",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      },
+      {
+        "file": "s44-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s44-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "flag"
+        },
+        "extra_person": "pass",
+        "decision": "flag"
+      },
+      {
+        "file": "s46-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "clean",
+        "before": {
+          "extra_person": "pass",
+          "decision": "pass"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s46-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "clean",
+        "before": {
+          "extra_person": "pass",
+          "decision": "pass"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s47-r30",
+        "slot": "j1",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "pass"
+      },
+      {
+        "file": "s47-r30",
+        "slot": "j2",
+        "half": "held_out",
+        "class": "accepted",
+        "before": {
+          "extra_person": "pass",
+          "decision": "redraw"
+        },
+        "extra_person": "pass",
+        "decision": "redraw"
+      }
+    ]
+  }
+}

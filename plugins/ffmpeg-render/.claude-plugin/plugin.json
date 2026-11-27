@@ -1,0 +1,17 @@
+{
+  "name": "ffmpeg-render",
+  "version": "0.44.2",
+  "description": "Render a finished film from the bound edit manifest with ffmpeg alone, headless: a ProRes master and an H.264 review file, checked after the render",
+  "author": {
+    "name": "Stanislav Gonorovskii"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/DoctorMozg/mozg-video-plugins",
+  "repository": "https://github.com/DoctorMozg/mozg-video-plugins",
+  "keywords": [
+    "ffmpeg",
+    "render",
+    "headless",
+    "master"
+  ]
+}

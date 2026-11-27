@@ -1,0 +1,72 @@
+{
+  "contract_version": "0.2.0",
+  "song": {
+    "file": "media/audio/song.wav",
+    "sha256": "5d1c2f0a8e3b47c69a0d2e7f41b8c3d56e9f0a1b2c3d4e5f60718293a4b5c6d7"
+  },
+  "vocal_source": "separated",
+  "vocal_activity": [
+    {
+      "from_s": 1.02,
+      "to_s": 4.6
+    },
+    {
+      "from_s": 6.2,
+      "to_s": 11.4
+    }
+  ],
+  "beats_s": [
+    0.42,
+    1.02,
+    1.62,
+    2.22,
+    2.82,
+    3.42,
+    4.02,
+    4.62,
+    5.22,
+    5.82,
+    6.42,
+    7.02,
+    7.62,
+    8.22,
+    8.82,
+    9.42,
+    10.02,
+    10.62,
+    11.22,
+    11.82
+  ],
+  "downbeats_s": [
+    0.42,
+    2.82,
+    5.22,
+    7.62,
+    10.02
+  ],
+  "hits_s": [
+    2.82,
+    7.62
+  ],
+  "hits_share": 0.4,
+  "method": {
+    "vocal_activity": {
+      "name": "dvrkit vocal intervals",
+      "version": "0.12.0"
+    },
+    "separation": {
+      "name": "htdemucs",
+      "version": "4.0.1",
+      "weights_sha256": "9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9"
+    },
+    "beats": {
+      "name": "beat_this final0",
+      "version": "0.1",
+      "weights_sha256": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0"
+    },
+    "hits": {
+      "name": "dvrkit onset strength",
+      "version": "0.12.0"
+    }
+  }
+}

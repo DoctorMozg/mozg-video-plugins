@@ -1,0 +1,482 @@
+{
+  "conform_plan_version": 1,
+  "created_at": "2027-01-15T08:00:00Z",
+  "manifest": {
+    "path": "{root}/composite/manifest.json",
+    "sha256": "e79ffb4deb4479182b86e0fb2b8e581fe5c45c14e0cec80441ed25008fd26d15",
+    "manifest_id": "demo"
+  },
+  "prepared": null,
+  "project": {
+    "name": "Composite",
+    "timeline_fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "audio_rate": 48000,
+    "fit": "fill",
+    "take_sound": "by_content"
+  },
+  "settings": [
+    [
+      "useCustomSettings",
+      "1"
+    ],
+    [
+      "timelineResolutionWidth",
+      "1080"
+    ],
+    [
+      "timelineResolutionHeight",
+      "1920"
+    ],
+    [
+      "timelineFrameRate",
+      "24"
+    ],
+    [
+      "timelineInputResMismatchBehavior",
+      "scaleToCrop"
+    ]
+  ],
+  "media": [
+    {
+      "key": "shot:a",
+      "path": "{root}/composite/a.mov",
+      "sha256": "2783dce0e5b574bcd83ac2ba37e2dc2dcf49306242e89b920bb32accc218a1e6",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "shot:b",
+      "path": "{root}/composite/b.mov",
+      "sha256": "571f474f035e50a82b285f4837eacdf6ec9f8087969f33224fd0b02d16f55b04",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "shot:w",
+      "path": "{root}/composite/b.mov",
+      "sha256": "571f474f035e50a82b285f4837eacdf6ec9f8087969f33224fd0b02d16f55b04",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "shot:f",
+      "path": "{root}/composite/f.mov",
+      "sha256": "489c5c1d75eff2baac34562186d19861c0891727d54ed13da1e819507d3044ce",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "shot:g",
+      "path": "{root}/composite/g.mov",
+      "sha256": "7b7ba28d872cd503e41e32a44b6fc1d54801343234fc5ee51a9e492fc31e957c",
+      "bytes": 1000,
+      "kind": "video",
+      "frames": 97,
+      "fps": "24/1",
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "stem:narration",
+      "path": "{root}/composite/narration.wav",
+      "sha256": "0f3ea4c064c15e84ed6c4096aeca3f7efcb1668fe02239d7f91d57cdc0252b55",
+      "bytes": 1000,
+      "kind": "audio",
+      "frames": null,
+      "fps": null,
+      "width": null,
+      "height": null,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "stem:bed",
+      "path": "{root}/composite/bed.wav",
+      "sha256": "f0846955de0b3775fca03e1aef1a2a17c7978c0e5d080ee1bc9d456a3822da67",
+      "bytes": 1000,
+      "kind": "audio",
+      "frames": null,
+      "fps": null,
+      "width": null,
+      "height": null,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "stem:whoosh",
+      "path": "{root}/composite/whoosh.wav",
+      "sha256": "db41267cc459674f05db98a28a32091a86fec9b0fdc5a2d53152f3dbf25600d5",
+      "bytes": 1000,
+      "kind": "audio",
+      "frames": null,
+      "fps": null,
+      "width": null,
+      "height": null,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    },
+    {
+      "key": "stem:room",
+      "path": "{root}/composite/room.wav",
+      "sha256": "a4f945ee8093787403d388db4411e8630dcd932d0f65825beaed4fd7d3606a83",
+      "bytes": 1000,
+      "kind": "audio",
+      "frames": null,
+      "fps": null,
+      "width": null,
+      "height": null,
+      "has_audio": true,
+      "audio_codec": "pcm_s24le",
+      "audio_rate": 48000,
+      "audio_channels": 2
+    }
+  ],
+  "segments": [
+    {
+      "kind": "shot",
+      "shot_id": "a",
+      "scene_id": "sc1",
+      "media_key": "shot:a",
+      "start_frame": 0,
+      "frames": 96,
+      "source_in": 0,
+      "source_out": 96,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": true,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "shot",
+      "shot_id": "b",
+      "scene_id": "sc1",
+      "media_key": "shot:b",
+      "start_frame": 96,
+      "frames": 96,
+      "source_in": 0,
+      "source_out": 96,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": true,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "shot",
+      "shot_id": "w",
+      "scene_id": "sc1",
+      "media_key": "shot:w",
+      "start_frame": 192,
+      "frames": 48,
+      "source_in": 24,
+      "source_out": 72,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": true,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "c",
+      "scene_id": "sc1",
+      "media_key": null,
+      "start_frame": 240,
+      "frames": 96,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_missing",
+      "wanted_fallback": "hold",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "gap",
+      "shot_id": "e",
+      "scene_id": "sc1",
+      "media_key": null,
+      "start_frame": 336,
+      "frames": 96,
+      "source_in": null,
+      "source_out": null,
+      "reason": "status_stale",
+      "wanted_fallback": "black",
+      "muted": null,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "shot",
+      "shot_id": "f",
+      "scene_id": "sc1",
+      "media_key": "shot:f",
+      "start_frame": 432,
+      "frames": 48,
+      "source_in": 24,
+      "source_out": 72,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    },
+    {
+      "kind": "shot",
+      "shot_id": "g",
+      "scene_id": "sc1",
+      "media_key": "shot:g",
+      "start_frame": 480,
+      "frames": 96,
+      "source_in": 0,
+      "source_out": 96,
+      "reason": null,
+      "wanted_fallback": null,
+      "muted": false,
+      "audio_unstated": false,
+      "dissolve_in": null,
+      "key": null
+    }
+  ],
+  "skipped": [
+    {
+      "shot_id": "d",
+      "scene_id": "sc1",
+      "reason": "status_missing"
+    }
+  ],
+  "audio_tracks": [
+    {
+      "index": 2,
+      "kind": "voice",
+      "lane": 0
+    },
+    {
+      "index": 3,
+      "kind": "music",
+      "lane": 0
+    },
+    {
+      "index": 4,
+      "kind": "sfx",
+      "lane": 0
+    },
+    {
+      "index": 5,
+      "kind": "ambience",
+      "lane": 0
+    }
+  ],
+  "stems": [
+    {
+      "stem_id": "narration",
+      "kind": "voice",
+      "media_key": "stem:narration",
+      "track": 2,
+      "start_frame": 12,
+      "source_in": 0,
+      "source_out": 48,
+      "gain_db": null,
+      "duck_priority": 3,
+      "ducked": false
+    },
+    {
+      "stem_id": "bed",
+      "kind": "music",
+      "media_key": "stem:bed",
+      "track": 3,
+      "start_frame": 0,
+      "source_in": 0,
+      "source_out": 96,
+      "gain_db": -14.0,
+      "duck_priority": 1,
+      "ducked": false
+    },
+    {
+      "stem_id": "whoosh",
+      "kind": "sfx",
+      "media_key": "stem:whoosh",
+      "track": 4,
+      "start_frame": 120,
+      "source_in": 0,
+      "source_out": 96,
+      "gain_db": null,
+      "duck_priority": 2,
+      "ducked": false
+    },
+    {
+      "stem_id": "room",
+      "kind": "ambience",
+      "media_key": "stem:room",
+      "track": 5,
+      "start_frame": 0,
+      "source_in": 0,
+      "source_out": 96,
+      "gain_db": null,
+      "duck_priority": null,
+      "ducked": false
+    }
+  ],
+  "captions": [
+    {
+      "cue_id": "c1",
+      "start_frame": 12,
+      "end_frame": 60,
+      "text": "Hello."
+    },
+    {
+      "cue_id": "c3",
+      "start_frame": 288,
+      "end_frame": 336,
+      "text": "Hello."
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "color": "Blue",
+      "name": "a",
+      "note": "scene sc1, planned 4 s",
+      "duration": 96
+    },
+    {
+      "frame": 96,
+      "color": "Yellow",
+      "name": "TEXT c2 / b",
+      "note": "HARBOUR\nscene sc1, planned 4 s",
+      "duration": 96
+    },
+    {
+      "frame": 192,
+      "color": "Blue",
+      "name": "w",
+      "note": "scene sc1, planned 2 s",
+      "duration": 48
+    },
+    {
+      "frame": 240,
+      "color": "Red",
+      "name": "GAP c",
+      "note": "status missing; status_missing: its status is missing; criticality should; wanted fallback hold",
+      "duration": 96
+    },
+    {
+      "frame": 336,
+      "color": "Red",
+      "name": "GAP e",
+      "note": "status stale; status_stale: its status is stale; criticality should; wanted fallback black",
+      "duration": 96
+    },
+    {
+      "frame": 432,
+      "color": "Blue",
+      "name": "f",
+      "note": "scene sc1, planned 2 s",
+      "duration": 48
+    },
+    {
+      "frame": 480,
+      "color": "Blue",
+      "name": "g",
+      "note": "scene sc1, planned 4 s",
+      "duration": 96
+    }
+  ],
+  "findings": [
+    {
+      "level": "warn",
+      "code": "status_missing",
+      "path": "/shots/3",
+      "message": "shot c has no picture (its status is missing); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "fallback_unavailable",
+      "path": "/shots/3",
+      "message": "shot c wants a hold in its place, and no clip made by dvr-prepare stands in for it (dvr-prepare makes holds and title cards from the manifest); black is planned"
+    },
+    {
+      "level": "warn",
+      "code": "status_missing",
+      "path": "/shots/4",
+      "message": "shot d has no picture (its status is missing); it is skipped and the shots after it move up"
+    },
+    {
+      "level": "warn",
+      "code": "status_stale",
+      "path": "/shots/5",
+      "message": "shot e has no picture (its status is stale); black is planned in its place"
+    },
+    {
+      "level": "warn",
+      "code": "transition_not_applied",
+      "path": "/shots/7/transition_in",
+      "message": "shot g asks for a dissolve and the conform cuts: the takes hold 0 frame(s) before the window of g and 25 after the window of f, too few to dissolve over"
+    },
+    {
+      "level": "warn",
+      "code": "cue_dropped",
+      "path": "/cues/3",
+      "message": "cue c4 is left out: its text is blank"
+    }
+  ],
+  "blocked": false,
+  "totals": {
+    "frames": 576,
+    "seconds": 24.0,
+    "placed": 5,
+    "gaps": 2,
+    "skipped": 1
+  }
+}

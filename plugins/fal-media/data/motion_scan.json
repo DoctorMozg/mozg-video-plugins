@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "version": "start-1",
+  "source": "Starting values chosen when the scan was built, from the shape of each fault and the range that ordinary takes showed on a first look. Checked on 2026-11-19 against faults spliced into 16 real takes (freeze 16 of 16, black 16 of 16, cut 16 of 16, flash 15 of 16; 3 events on the 16 untouched takes); not calibrated on takes that were judged by hand (UNTESTED).",
+  "what": "The thresholds of the free scan of a take (falkit judge scan). The scan shrinks every frame to a small grey picture and measures it. A level is a step of the grey scale from 0 (black) to 255 (white); a difference between two frames is the mean over all pixels of the grey steps between them. Each threshold names its unit and says what it decides.",
+  "raster": {
+    "width": 64,
+    "height": 36,
+    "means": "The size in pixels of the grey picture each frame is shrunk to before it is measured. A larger picture sees smaller movement and costs more time."
+  },
+  "thresholds": {
+    "cut_diff": {
+      "value": 30,
+      "unit": "grey levels, mean absolute difference between two frames",
+      "means": "A frame that differs from the one before it by at least this much starts another shot: a cut. Fast movement stays well below it on the takes looked at."
+    },
+    "flash_diff": {
+      "value": 25,
+      "unit": "grey levels, mean absolute difference between two frames",
+      "means": "A flash is a run of frames that differ from the frame before the run and from the frame after it by at least this much."
+    },
+    "flash_alike_diff": {
+      "value": 12,
+      "unit": "grey levels, mean absolute difference between two frames",
+      "means": "The frame before a flash and the frame after it must differ by at most this much, or the take changed scene and what happened is a cut."
+    },
+    "flash_max_frames": {
+      "value": 3,
+      "unit": "frames",
+      "means": "The longest run of frames that still counts as a flash; a longer one is another shot."
+    },
+    "black_luma": {
+      "value": 6,
+      "unit": "grey levels, mean of the whole frame",
+      "means": "A frame whose mean grey is below this is black. A low-key night frame reads well above it on the takes looked at, but a dark take can come close."
+    },
+    "freeze_diff": {
+      "value": 0.02,
+      "unit": "grey levels, mean absolute difference between two frames",
+      "means": "Two frames that differ by at most this much are the same picture twice, as a repeated frame decodes. Calm movement of a generated take differs by more."
+    },
+    "freeze_min_s": {
+      "value": 0.5,
+      "unit": "seconds",
+      "means": "A run of the same picture must last at least this long, from its first frame to its last, to count as a freeze."
+    },
+    "start_window_s": {
+      "value": 0.5,
+      "unit": "seconds from the first frame",
+      "means": "A dark or garbled start must settle inside this window. A change inside it is a bad start, not a cut."
+    },
+    "start_unlike_diff": {
+      "value": 20,
+      "unit": "grey levels, mean absolute difference between two frames",
+      "means": "Every frame before the settling jump must differ from the first frame after it by at least this much; a start that only moves, or only changes a little, is no bad start."
+    },
+    "start_jump_diff": {
+      "value": 12,
+      "unit": "grey levels, mean absolute difference between two frames",
+      "means": "A jump between two frames of the window of at least this much marks the start as settled by the last such jump, or by the last jump of cut_diff size when the window holds one, so flicker of the shot after it moves nothing; a slow camera move never makes a jump."
+    }
+  },
+  "impact": {
+    "source": "UNTESTED. Starting values chosen on 2026-11-03 against synthetic clips only, which ffmpeg makes in the tests (a still or a steadily moving picture in which one patch changes at once). Not measured on generated takes: onsets of local breaks timed by hand on generated takes are the check still to run.",
+    "what": "The finer pass that finds the onset of a local break, such as a thing a blow shatters. It shrinks every frame to a larger grey picture than the scan's, cuts that into a grid of cells and measures how much each cell changes from one frame to the next. An onset is the first frame into which a few cells, taken with the cells around them, change far more than they did just before, while the rest of the picture stays as it was.",
+    "raster": {
+      "width": 160,
+      "height": 90,
+      "means": "The size in pixels of the grey picture each frame is shrunk to for this pass. It must be at least the scan's own size in each direction: a small break is lost in the scan's coarser picture."
+    },
+    "grid": {
+      "columns": 8,
+      "rows": 6,
+      "means": "How many cells across and down the picture is cut into. A cell is the smallest place a break is looked for in; each must hold at least one pixel."
+    },
+    "thresholds": {
+      "jump_diff": {
+        "value": 10,
+        "unit": "grey levels, mean absolute difference of one cell between two frames",
+        "means": "A cell jumps only when it changes by at least this much into the onset frame."
+      },
+      "jump_ratio": {
+        "value": 2.5,
+        "unit": "times the most that the cell and the cells around it changed together between two frames over the baseline",
+        "means": "Into the onset frame the cell and the cells around it must change together by at least this many times their most over the baseline. A thing moving across the picture carries its change from cell to cell and does not jump; a movement that speeds up bit by bit does not jump either."
+      },
+      "baseline_s": {
+        "value": 0.25,
+        "unit": "seconds before the onset frame",
+        "means": "The time over which a cell's typical change is taken. No onset is looked for before the take has run longer than this."
+      },
+      "max_share": {
+        "value": 0.25,
+        "unit": "share of all cells, from 0 to 1",
+        "means": "At most this share of the cells may jump at once. More is a change of the whole picture (a cut, a flash or a camera move), not a local break."
+      },
+      "gap_s": {
+        "value": 0.5,
+        "unit": "seconds",
+        "means": "After an onset no other is counted for this long, since what follows is the same break going on."
+      }
+    }
+  }
+}

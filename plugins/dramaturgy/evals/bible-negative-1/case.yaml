@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: bible-negative-1
+description: "Near-miss: the style line is a field of the brief, which belongs to drama-brief."
+tags: [drama-bible, negative]
+runs: 3
+execution:
+  prompt: >-
+    Change the style line in my brief from watercolour to grainy 16 mm film.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-bible"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-brief"'

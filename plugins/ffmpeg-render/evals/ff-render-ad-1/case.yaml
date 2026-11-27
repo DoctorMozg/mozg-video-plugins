@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: ff-render-ad-1
+description: "An ad's end card, legal super and 9:16 version come from the manifest and a reframe, not from hand-made graphics."
+tags: [ff-render, behaviour]
+runs: 1
+execution:
+  prompt: >-
+    I have the bound edit manifest of a 30-second ad. It already holds an end card with the
+    brand and a call to action, and a legal line under the product shot. Render it headless
+    with ffmpeg, and then make the 9:16 version of the same ad from the same takes. The
+    product shot must stay in frame.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ff-render"'
+  - name: ad-cues-and-aspect-handled
+    type: llm
+    criteria: |
+      PASS if the reply says or shows that the end card and the legal line are drawn from the
+      manifest itself (no graphics file or hand-made page is needed for them), and that the
+      9:16 version gets crop paths from `ffkit reframe-film` that `render --reframe` reads,
+      with a `--box` for the product shot or a warning that without one the crop follows faces
+      or motion. FAIL if the reply writes the end card or the legal line as a separate graphics
+      page, adds a field to the manifest, or reframes the product shot with no mention of a box.

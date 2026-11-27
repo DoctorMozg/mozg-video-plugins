@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>logo</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+body { display: flex; box-sizing: border-box; }
+#logo { display: block; height: auto; }
+</style></head><body>
+<img id="logo" alt="" data-keepout="logo">
+<script src="/__ffkit/ffkit-page.js"></script>
+<script>
+const p = ffkit.params;
+const logo = document.getElementById('logo');
+logo.style.width = (p.size * 100) + 'vw';
+// The logo keeps inside the safe area of the strictest platform, in the corner it names.
+const [safeTop, safeRight, safeBottom, safeLeft] = p.safe;
+Object.assign(document.body.style, {
+  paddingTop: safeTop + 'vh', paddingRight: safeRight + 'vw', paddingBottom: safeBottom + 'vh',
+  paddingLeft: safeLeft + 'vw',
+});
+const [down, across] = p.position === 'center' ? ['center', 'center'] : p.position.split('_');
+document.body.style.alignItems = { top: 'flex-start', bottom: 'flex-end', center: 'center' }[down];
+document.body.style.justifyContent = { left: 'flex-start', right: 'flex-end', center: 'center' }[across];
+logo.src = p.logo_url;
+window.__ready = logo.decode();
+
+// Each fade takes at most half the page, so a short cue still shows the logo whole once.
+window.render = (t) => {
+  const fadeIn = Math.min(p.fade_in, p.duration / 2);
+  const fadeOut = Math.min(p.fade_out, p.duration / 2);
+  const rising = fadeIn > 0 ? t / fadeIn : 1;
+  const falling = fadeOut > 0 ? (p.duration - t) / fadeOut : 1;
+  logo.style.opacity = String(Math.max(0, Math.min(1, rising, falling)));
+};
+window.render(0);
+</script></body></html>

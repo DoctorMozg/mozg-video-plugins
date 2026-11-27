@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "decided_on": "2026-11-04",
+  "what": "The signs of another medium that the medium question of a sheet lists for the style family named by the plan's shows.medium (falkit judge sheet). The question fails only when at least `needed` of the family's signs show together, so that one soft background or one smooth face does not fail a picture; that conjunction follows the scene validator quoted under conjunction. The definitions are the words the signs are written from. A mixed family is not listed: it gets no medium question. UNTESTED: no labelled picture or take was judged with these signs.",
+  "needed": 3,
+  "conjunction": {
+    "source": "earlier pipeline of the same author: the style rule of its scene validator, which flags one look only when three of its signs meet",
+    "quote": "Only flag fashion photography if: elegant clothing + studio lighting + model poses"
+  },
+  "definitions": [
+    {
+      "name": "cel shading",
+      "quote": "Conventional smooth lighting values are calculated for each pixel and then quantized to a small number of discrete shades",
+      "url": "https://en.wikipedia.org/wiki/Cel_shading",
+      "fetched_on": "2026-11-04"
+    },
+    {
+      "name": "bokeh",
+      "quote": "In photography, bokeh is the aesthetic quality of the blur produced in out-of-focus parts of an image",
+      "url": "https://en.wikipedia.org/wiki/Bokeh",
+      "fetched_on": "2026-11-04"
+    },
+    {
+      "name": "film grain",
+      "quote": "Film grain or film granularity is the random optical texture of processed photographic film.",
+      "url": "https://en.wikipedia.org/wiki/Film_grain",
+      "fetched_on": "2026-11-04"
+    }
+  ],
+  "families": [
+    {
+      "family": "live_action",
+      "made_as": "filmed live action",
+      "other": "drawn, painted or rendered",
+      "signs": [
+        "flat cel shading: each surface filled with one or two flat tones and a hard edge between light and shadow",
+        "ink outlines drawn around people and objects",
+        "skin smooth as plastic, with no pores, under the even sheen of a render",
+        "cartoon proportions: eyes or heads larger than a person's",
+        "brush strokes or a paper texture over the picture"
+      ]
+    },
+    {
+      "family": "animation_2d",
+      "made_as": "2D animation",
+      "other": "photographed",
+      "signs": [
+        "skin pores and fine wrinkles as a photograph shows them",
+        "bokeh: a background or foreground blurred as a camera lens blurs what is out of focus",
+        "film or sensor grain: a fine random texture over the whole frame",
+        "shading in smooth photographic gradients instead of flat tones",
+        "hair shown as countless single strands"
+      ]
+    },
+    {
+      "family": "animation_3d",
+      "made_as": "3D animation",
+      "other": "photographed",
+      "signs": [
+        "skin pores and fine wrinkles as a photograph shows them",
+        "bokeh: a background or foreground blurred as a camera lens blurs what is out of focus",
+        "film or sensor grain: a fine random texture over the whole frame",
+        "faces and bodies in a real person's proportions, with true-to-life skin",
+        "cloth and surfaces with the stains, fluff and wear of real ones"
+      ]
+    },
+    {
+      "family": "stop_motion",
+      "made_as": "stop-motion animation of models and puppets",
+      "other": "filmed with real people, drawn or rendered",
+      "signs": [
+        "skin pores and fine wrinkles of a real person instead of a sculpted or painted surface",
+        "hair and cloth as fine single strands and threads instead of sculpted shapes",
+        "faces and bodies in a real person's proportions",
+        "flat cel shading or ink outlines",
+        "smooth, flawless surfaces without the seams, fingerprints or tool marks of a model"
+      ]
+    },
+    {
+      "family": "painterly",
+      "made_as": "a painting",
+      "other": "photographed or rendered",
+      "signs": [
+        "skin pores and fine wrinkles as a photograph shows them",
+        "bokeh: a background or foreground blurred as a camera lens blurs what is out of focus",
+        "film or sensor grain: a fine random texture over the whole frame",
+        "sharp photographic detail in every surface, with no brush stroke or paint texture",
+        "the waxy sheen and perfect edges of a 3D render"
+      ]
+    }
+  ]
+}

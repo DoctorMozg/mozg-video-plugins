@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: anim-rig-positive-2
+description: "Check an existing puppet."
+tags: [anim-rig, positive]
+runs: 3
+execution:
+  prompt: >-
+    The robot's arm swings around the wrong point when it moves. Check the puppet's pivots and mouths and tell me what is broken.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?anim-rig"'

@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: shots-positive-4
+description: "A talking piece cut into shots with close cutaways at the breaks of the voice."
+tags: [drama-shots, positive]
+runs: 3
+execution:
+  prompt: >-
+    The script of my two-minute talking explainer is final. Cut it into shots with seconds and
+    camera: keep the speaker on a wide or a medium, and cut away to a close view of his hands
+    and the objects he names at the end of a sentence, laid over his shot without adding time.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-shots"'

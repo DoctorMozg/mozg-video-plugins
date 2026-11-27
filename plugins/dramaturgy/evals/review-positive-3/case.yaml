@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: review-positive-3
+description: "Another round: the findings of the last one are to be checked."
+tags: [drama-review, positive]
+runs: 3
+execution:
+  prompt: >-
+    I fixed everything you flagged in the last review round of my film. Check that those
+    problems are really gone and tell me whether anything new came up.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-review"'

@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: package-negative-1
+description: "Near-miss: judging a finished project belongs to drama-review."
+tags: [drama-package, negative]
+runs: 3
+execution:
+  prompt: >-
+    Go through my finished project the way a sceptical producer would and tell me whether it
+    is ready to go. Do not change or export anything.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-package"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-review"'

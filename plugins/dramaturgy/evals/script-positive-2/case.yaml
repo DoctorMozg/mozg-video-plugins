@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: script-positive-2
+description: "A rewrite of one exchange in an existing screenplay."
+tags: [drama-script, positive]
+runs: 3
+execution:
+  prompt: >-
+    The last exchange between the two sisters in my screenplay is too on the nose. Rewrite
+    it so neither of them ever says what she feels.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-script"'

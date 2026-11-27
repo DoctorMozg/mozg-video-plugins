@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: shots-positive-3
+description: "Repair of one shot, without the words fix and shot together."
+tags: [drama-shots, positive]
+runs: 3
+execution:
+  prompt: >-
+    Shot 12 of my list holds a wide for eight seconds and then jumps to a close-up for no
+    reason. Redo the camera and the timing of that shot so it flows.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-shots"'

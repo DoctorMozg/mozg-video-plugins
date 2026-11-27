@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: entry-positive-3
+description: "A quoted guard denial: the entry skill owns the denial text."
+tags: [resolve-entry, positive]
+runs: 3
+execution:
+  prompt: >-
+    My Resolve script came back with 'DaVinci Resolve guard: blocked.' and a line about
+    G1. What does that mean and what should I do instead?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-entry"'

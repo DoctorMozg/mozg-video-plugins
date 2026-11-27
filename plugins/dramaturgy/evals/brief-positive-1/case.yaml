@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: brief-positive-1
+description: "A bare idea and nothing else: the start of a package."
+tags: [drama-brief, positive]
+runs: 3
+execution:
+  prompt: >-
+    I want to make a one-minute film about a lighthouse keeper who starts hearing his late
+    wife in the foghorn. That is all I have so far. Where do we start?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-brief"'

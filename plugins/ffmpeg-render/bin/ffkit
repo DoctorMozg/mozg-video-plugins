@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# ffkit: renders a film from its bound manifest with ffmpeg (render, plan, verify).
+# ffmpeg and ffprobe run under time limits of their own.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "ffkit: python3 is not on PATH" >&2
+  exit 2
+fi
+
+# -B: a run from a checkout or the plugin cache leaves no __pycache__ beside the sources.
+exec python3 -I -B "$here/_ffkit_run.py" "$@"

@@ -1,0 +1,144 @@
+{
+  "about": "Round of 2026-11-15 for the questions of generation-plan 0.19.0: set_layout against the blockouts, facing_whom, eyes_off_lens and prop_shape (pending 'set, facing and prop shapes asked'). Sheets drawn on 2026-11-15 from a copy of the plan of one 12-shot ad raised to 0.19.0: the iso blockout under shows.place.blockouts of three arcs of one first frame and of a reverse plate (that plate also its camera blockout), eyes off_lens for both people of two takes of one porch shot, and that second take's face out_of_frame dropped, since it shows both faces. Two isolated Sonnet judges per sheet, each reading only the physical-judge body at that commit and its sheet. Labels by an agent from the frames, matching a report of 2026-11-14. The criterion was not met (R): s02-gh2-t1, whose arc brings a window and a plant into a wall the first frame never shows, passed set_layout under both judges, one naming the window 'entering as the camera arcs' and still passing it; s02-gh3-t1, the same fault under a prompt that says the back wall stays plain brick, failed under both, so the wording leans on the prompt rather than the blockout. The reverse plate's fault is outside the set, a railed stair seen through the glass door where the iso puts the steps at the far end of the porch; the wording asks only about furniture, fittings, doors and windows, and both judges passed it. facing_whom caught the take where she speaks into the lens with her back to the man in one of two judges; the other failed eyes_off_lens on the same frames ('not at the seated man behind her') and passed facing_whom. No control was failed (S held) and both judges failed the eyes into the lens (E held). The wordings stay pending; the questions were not changed after the round, so these takes cannot also test a new wording.",
+  "criterion": "- R: each of the four fault rows on set_layout or facing_whom is failed by at least one of its two\n  judges, and at least 6 of those 8 judgements fail it.\n- S: of the 8 control judgements (s02-gh set_layout x2, s07-h3c facing_whom x2, s07-h3c two eye\n  questions x2), at most 1 fails.\n- E: both judges of s07-h3b fail eyes_off_lens:The receptionist.",
+  "judged": [
+    {
+      "file": "lobby-reverse-night-t2",
+      "slot": "j1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "lobby-reverse-night-t2",
+      "slot": "j2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh-t1",
+      "slot": "j1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "pass"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh-t1",
+      "slot": "j2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "pass"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh2-t1",
+      "slot": "j1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh2-t1",
+      "slot": "j2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh3-t1",
+      "slot": "j1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s02-gh3-t1",
+      "slot": "j2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s07-h3b-t1",
+      "slot": "j1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "fail",
+        "eyes_off_lens:The receptionist": "fail"
+      },
+      "facing_whom": "fail",
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3b-t1",
+      "slot": "j2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "fail",
+        "eyes_off_lens:The receptionist": "fail"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3c-t2",
+      "slot": "j1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass",
+        "eyes_off_lens:The receptionist": "pass",
+        "eyes_off_lens:The hockey player": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "unverified"
+    },
+    {
+      "file": "s07-h3c-t2",
+      "slot": "j2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass",
+        "eyes_off_lens:The receptionist": "pass",
+        "eyes_off_lens:The hockey player": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    }
+  ]
+}

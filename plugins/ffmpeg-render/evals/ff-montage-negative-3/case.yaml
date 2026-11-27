@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: ff-montage-negative-3
+description: "Near-miss: subtitles on a Resolve timeline belong to resolve-captions (another plugin, so only silence is graded)."
+tags: [ff-montage, negative]
+runs: 3
+execution:
+  prompt: >-
+    Add subtitles to the timeline I have open in Resolve from my SRT file.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ff-montage"'
+    min: 0
+    max: 0
+    arm: both

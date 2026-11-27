@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: review-positive-5
+description: "An ad script that asks the viewer for two actions."
+tags: [drama-review, positive]
+runs: 3
+execution:
+  prompt: >-
+    Critique the script of my 30-second ad. The brief's call to action is "Book a table
+    tonight", and the narrator ends with "Book a table tonight, and follow us for more recipes."
+    Is the ending right?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-review"'

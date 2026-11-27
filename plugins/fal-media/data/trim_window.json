@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "version": "start-1",
+  "source": "Starting values chosen when the window measure was built, from the shape of the faults in the e01 takes of a first film (the camera pulled back at 0.4, 0.75, 0.9 and 4.1 s, the start of each take clean) and from how ordinary takes of the motion scan read. Checked on 2026-11-19 against a held head of 0.8 s and an idle tail of 1.0 s spliced onto 16 real takes (head within 0.12 s on 14, tail within 0.01 s on 14; the rest read the takes' own still ends); not calibrated on takes that were cut by hand (UNTESTED). On 72 takes of 6 films (2026-11-19) the limits fire on 29 percent (head) and 28 percent (tail); 3 of 6 heads checked by eye hid a small movement. Misses and the drift are UNTESTED.",
+  "what": "The limits of falkit measure window. It reads the frames of a take as the motion scan does (a small grey picture each) and compares each with the first frame and with the last. A difference is the mean absolute difference of the grey steps over all pixels, 0 for the same picture to 255 for black against white. The last two limits belong to the offer of footage for a gap (falkit plan check, falkit review --plan).",
+  "thresholds": {
+    "still_diff": {
+      "value": 1.5,
+      "unit": "grey levels, mean absolute difference between two frames",
+      "means": "Frames that differ from the first frame (the head) or from the last frame (the tail) by at most this much are one held picture, as an encoder noise of a held frame reads."
+    },
+    "min_hold_s": {
+      "value": 0.3,
+      "unit": "seconds",
+      "means": "A held head or an idle tail shorter than this is no padding: it is reported only when it lasts at least this long."
+    },
+    "drift_diff": {
+      "value": 6,
+      "unit": "grey levels, mean absolute difference between two frames",
+      "means": "On a shot planned locked, the picture has left the first frame once it differs from it by at least this much for at least drift_hold_s. A camera that pulls back or pushes in grows this difference steadily, and so does a subject that moves across the frame: the reading cannot tell the two apart, so it is recorded and printed but does not end the window."
+    },
+    "drift_hold_s": {
+      "value": 0.2,
+      "unit": "seconds",
+      "means": "The difference from the first frame must stay at or over drift_diff this long, or the move is a flicker and no drift."
+    },
+    "min_window_s": {
+      "value": 0.5,
+      "unit": "seconds",
+      "means": "A clean stretch shorter than this is not proposed as a window; a held head that would leave less than this before the idle tail is kept, since the start was clean."
+    },
+    "gap_tolerance_s": {
+      "value": 0.25,
+      "unit": "seconds",
+      "means": "A kept part shorter than the shot's planned use by at most this much leaves no gap to fill: a cut that short is a rounding of the frames."
+    },
+    "fill_handle_s": {
+      "value": 1.0,
+      "unit": "seconds",
+      "means": "What a footage offered for a gap adds to the missing seconds, so the cut has a handle at the join. Not calibrated (UNTESTED)."
+    }
+  }
+}

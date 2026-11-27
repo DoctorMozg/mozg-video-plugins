@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: captions-positive-1
+description: "Known text timed by the voice."
+tags: [resolve-captions, positive]
+runs: 3
+execution:
+  prompt: >-
+    Add subtitles to my Resolve timeline. I have the script text, and the voiceover was
+    generated from exactly that text.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-captions"'

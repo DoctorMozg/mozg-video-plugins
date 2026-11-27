@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: package-positive-2
+description: "A revision run after the project was already exported."
+tags: [drama-package, positive]
+runs: 3
+execution:
+  prompt: >-
+    I changed one line of dialogue after the project was exported. Redo whatever is now out
+    of date and tell me what the change touched.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-package"'

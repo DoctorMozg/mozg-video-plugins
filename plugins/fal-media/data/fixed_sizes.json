@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "decided_on": "2026-11-04",
+  "what": "The usual sizes of fixed parts of a place that a building standard sets, which the prior of a take's sheet lists so that the judge sizes people and props against the architecture at their depth (falkit judge sheet). Each size quotes its standard, with the address it was read at and the day. A lamp post, a kerb and a window are not listed: no standard was read for them.",
+  "sizes": [
+    {
+      "name": "guard railing",
+      "size": "its top 1.07 m above the floor it guards, within 0.08 m",
+      "quote": "The top edge height of top rails, or equivalent guardrail system members, are 42 inches (107 cm), plus or minus 3 inches (8 cm), above the walking-working surface.",
+      "source": "OSHA 29 CFR 1910.29(b)(1)",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.29",
+      "fetched_on": "2026-11-04"
+    },
+    {
+      "name": "handrail",
+      "size": "its top 0.865 to 0.965 m above the floor or the stair nosing",
+      "quote": "Top of gripping surfaces of handrails shall be 34 inches (865 mm) minimum and 38 inches (965 mm) maximum",
+      "source": "2010 ADA Standards for Accessible Design, 505.4",
+      "url": "https://www.access-board.gov/ada/",
+      "fetched_on": "2026-11-04"
+    },
+    {
+      "name": "stair step",
+      "size": "0.10 to 0.18 m high, 0.28 m deep or more",
+      "quote": "Risers shall be 4 inches (100 mm) high minimum and 7 inches (180 mm) high maximum. Treads shall be 11 inches (280 mm) deep minimum.",
+      "source": "2010 ADA Standards for Accessible Design, 504.2",
+      "url": "https://www.access-board.gov/ada/",
+      "fetched_on": "2026-11-04"
+    },
+    {
+      "name": "door",
+      "size": "an opening 0.815 m wide or more",
+      "quote": "Door openings shall provide a clear width of 32 inches (815 mm) minimum.",
+      "source": "2010 ADA Standards for Accessible Design, 404.2.3",
+      "url": "https://www.access-board.gov/ada/",
+      "fetched_on": "2026-11-04"
+    },
+    {
+      "name": "headroom over a walkway",
+      "size": "2.03 m or more of clear height",
+      "quote": "Vertical clearance shall be 80 inches (2030 mm) high minimum.",
+      "source": "2010 ADA Standards for Accessible Design, 307.4",
+      "url": "https://www.access-board.gov/ada/",
+      "fetched_on": "2026-11-04"
+    }
+  ]
+}

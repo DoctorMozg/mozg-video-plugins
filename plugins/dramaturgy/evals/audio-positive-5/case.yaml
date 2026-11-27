@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: audio-positive-5
+description: "Sound for an episode of a series whose main theme is already made and must come back."
+tags: [drama-audio, positive]
+runs: 3
+execution:
+  prompt: >-
+    This is episode four of our series, and the shots are final. The main tune from the first
+    episode has to return under the closing scene, so plan the music and sounds without
+    making that tune again.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-audio"'

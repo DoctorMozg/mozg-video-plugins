@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: audio-positive-1
+description: "Sound planned for final shots, described by what is heard."
+tags: [drama-audio, positive]
+runs: 3
+execution:
+  prompt: >-
+    The shots of my 45-second film are final. Plan what we hear: a narrator who whispers, a
+    low drone under the harbour scenes and one bell at the very end.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-audio"'

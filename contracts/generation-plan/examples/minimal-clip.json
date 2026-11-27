@@ -1,0 +1,16 @@
+{
+  "contract_version": "0.19.0",
+  "plan_id": "one-clip",
+  "project": "scratch",
+  "requests": [
+    {
+      "id": "clip",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/text-to-video",
+      "input": {
+        "prompt": "A paper boat drifts across a puddle in soft morning light.",
+        "duration": "4"
+      }
+    }
+  ]
+}

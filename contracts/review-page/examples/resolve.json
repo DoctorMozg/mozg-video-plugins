@@ -1,0 +1,107 @@
+{
+  "contract_version": "0.12.0",
+  "section": "resolve",
+  "written_at": "2026-10-18T18:10:00Z",
+  "writer": "dvr-review-page 0.5.0",
+  "needs": [
+    {
+      "level": "error",
+      "text": "s04 has no take, so the conform fills it with black.",
+      "shot": "s04"
+    }
+  ],
+  "qc": [
+    {
+      "shot": "s04",
+      "code": "black_frames",
+      "severity": "blocker",
+      "disposition": "open",
+      "source": "check",
+      "decided_by": "none",
+      "note": "No take, so the master holds black from 12.00 s to 16.00 s."
+    }
+  ],
+  "timeline": {
+    "name": "harbour-morning conform v1",
+    "fps": 24,
+    "duration_s": 16,
+    "tracks": [
+      {
+        "name": "V1",
+        "clips": [
+          {
+            "label": "s01-t1",
+            "shot": "s01",
+            "start_s": 0,
+            "end_s": 4,
+            "file": "../media/takes/s01/s01-t1.mp4",
+            "in_s": 0,
+            "state": "placed"
+          },
+          {
+            "label": "s02-t2",
+            "shot": "s02",
+            "start_s": 4,
+            "end_s": 8,
+            "file": "../media/takes/s02/s02-t2.mp4",
+            "in_s": 0,
+            "state": "placed"
+          },
+          {
+            "label": "s03-t1",
+            "shot": "s03",
+            "start_s": 8,
+            "end_s": 12,
+            "file": "../media/takes/s03/s03-t1.mp4",
+            "in_s": 0,
+            "state": "placed"
+          },
+          {
+            "label": "s04 gap",
+            "shot": "s04",
+            "start_s": 12,
+            "end_s": 16,
+            "state": "gap"
+          }
+        ]
+      },
+      {
+        "name": "A1",
+        "clips": [
+          {
+            "label": "narration_s01-t1",
+            "start_s": 0.5,
+            "end_s": 3.5,
+            "file": "../media/audio/voice/narration_s01-t1.mp3",
+            "state": "placed"
+          }
+        ]
+      }
+    ]
+  },
+  "render": {
+    "file": "../delivery/harbour-morning-v1.mp4",
+    "qc": [
+      {
+        "name": "integrated loudness",
+        "value": "-14.2 LUFS",
+        "ok": true
+      },
+      {
+        "name": "true peak",
+        "value": "-1.3 dBTP",
+        "ok": true
+      },
+      {
+        "name": "black frames",
+        "value": "12.00 s to 16.00 s",
+        "ok": false
+      },
+      {
+        "name": "audio codec",
+        "value": "aac",
+        "ok": null
+      }
+    ]
+  }
+}

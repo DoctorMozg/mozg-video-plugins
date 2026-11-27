@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>animkit visibility mask</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+body { display: flex; }
+svg { display: block; }
+</style></head><body>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="/__ffkit/ffkit-motion.js"></script>
+<script src="vendor/flubber/flubber.min.js"></script>
+<script src="/__ffkit/animkit-stage.js"></script>
+<script>
+// One pane per mask, left to right: {target, solo, subtree, pivot} as animkit-stage reads it.
+const { scene, panes, width, height } = ffkit.params;
+const stages = panes.map((mask) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  document.body.appendChild(svg);
+  const stage = animkitStage.mount(svg, scene, document, mask);
+  svg.setAttribute('width', width);
+  svg.setAttribute('height', height);
+  return stage;
+});
+window.__duration = scene.duration_s;
+window.__ready = Promise.all(stages.map((stage) => stage.ready));
+window.render = (t) => stages.forEach((stage) => stage.draw(t));
+window.render(0);
+</script></body></html>

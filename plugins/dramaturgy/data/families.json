@@ -1,0 +1,1654 @@
+{
+  "families": [
+    "narrative",
+    "social",
+    "ad",
+    "explainer",
+    "music-video"
+  ],
+  "parameters": {
+    "runtime_s": {
+      "what": "The runtime range of a piece of the family, in seconds.",
+      "default": {
+        "low": 30,
+        "high": 300
+      },
+      "by_family": {
+        "social": {
+          "low": 10,
+          "high": 120
+        },
+        "ad": {
+          "low": 15,
+          "high": 60
+        },
+        "explainer": {
+          "low": 60,
+          "high": 300
+        },
+        "music-video": {
+          "low": 30,
+          "high": 300
+        }
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "derived structure templates of the desk research, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates: the rows run from 30 s to 5 min: social at 30 and 60 s, micro-drama at 90 s (episodes of 60-120 s, low confidence), ad at 30 and 60 s, narrative at 2 and 5 min, explainer at 60 s, 2 and 5 min, music video at 30-60 s and 2-4 min; the ranges are read off these rows"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-24",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "no row of the desk research is shorter than 30 s, so the lower ends of 10 s for social and 15 s for ad are the plugin's own; both package examples are social pieces, of 15 s and 16 s"
+        }
+      ]
+    },
+    "beats_per_minute": {
+      "what": "The beats a minute of the family holds; the count for a piece is the band scaled to its runtime and rounded outward to whole beats.",
+      "default": {
+        "low": 4,
+        "high": 6
+      },
+      "by_family": {
+        "social": {
+          "low": 2.5,
+          "high": 10
+        },
+        "ad": {
+          "low": 3,
+          "high": 12
+        },
+        "explainer": {
+          "low": 1,
+          "high": 6
+        },
+        "music-video": {
+          "low": 2,
+          "high": 7
+        }
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: screenwriter prompt, dramaturgy section",
+          "population": "prompt doctrine of the screenwriter of the earlier pipeline on dramaturgy, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "a minute is 5-6 beats of 10-12 s of screen time, not 8 and not 15; at another duration the number of beats changes and not their density"
+        },
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: prompt trial of 2026-08-16, dramaturgy section",
+          "population": "Claude opus (xhigh) writing prose treatments from 3 user requests in Russian, 3 samples per request and arm: 9 texts with the new dramaturgy prompt section against 9 with the old two-line one, 18 generations, run of 2026-08-16; compliance with the rule, not story quality",
+          "n": 18,
+          "verified_on": "2026-10-24",
+          "note": "5-6 paragraphs in 8 of 9 final texts, while all 9 base texts had between 8 and 15"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the runtime table: 30 s holds 2-3 beats, 60 s holds 5-6, 2 min holds 10-12 and 5 min holds 25-30"
+        },
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "stage counts of the rows of the desk research over their runtimes; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates: a stage is at least one beat, so the stage density is the floor: social 30 s has 5 stages (10 a minute), social 60 s 5 (5), a micro-drama of 90 s 4 (2.7); ad 30 s has 3 (6), a promo of 60 s 6 (6), a spot of 15 s squeezes the same 3 into 12 a minute; explainer 60 s has 5 (5), 2 min 5 (2.5), 5 min about 7 (1.4); a music video of 2 min has about 8 sections (4) and one of 30 s 1 to 3 (2 to 6); the bands round these densities outward, and the narrative band is the runtime table of the plugin design, which counts beats and not stages"
+        }
+      ]
+    },
+    "hook_deadline": {
+      "what": "By when the hook has landed: some seconds from the start, a share of the runtime, or the earlier of the two.",
+      "default": {
+        "share": 0.1
+      },
+      "by_family": {
+        "social": {
+          "seconds": 3
+        },
+        "ad": {
+          "seconds": 3
+        },
+        "music-video": {
+          "seconds": 2
+        }
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the rubric of 12 criteria of the desk research; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "rubric, criterion 1: by 3 s for social and ad, or by 10% of the runtime for narrative and explainer, a question, an image or a conflict is moving; for a music video the first bar"
+        },
+        {
+          "kind": "vendor",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "hook figures published by TikTok, Meta and Google between 2021 and 2025, as digested in the desk research; vendor-reported and directional",
+          "n": null,
+          "verified_on": null,
+          "note": "the platform hook figures are vendor-reported and directional only; agent report, not checked again"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-24",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the first bar of a music video is 4 beats, which is 2 s at 120 BPM, and a brief does not state the tempo"
+        }
+      ]
+    },
+    "speech_band": {
+      "what": "Spoken words per minute, voice-over included, by text mode; a band that is a rate is read from the rates file.",
+      "default": {
+        "visual_first": {
+          "low": 0,
+          "high": 60
+        },
+        "balanced": {
+          "rate": "density.screenwriter_doctrine"
+        },
+        "speech_first": {
+          "low": 75,
+          "high": 155
+        }
+      },
+      "by_family": {
+        "ad": {
+          "visual_first": {
+            "low": 0,
+            "high": 120
+          },
+          "balanced": {
+            "low": 120,
+            "high": 160
+          },
+          "speech_first": {
+            "low": 120,
+            "high": 160
+          }
+        },
+        "explainer": {
+          "visual_first": {
+            "low": 0,
+            "high": 140
+          },
+          "balanced": {
+            "low": 140,
+            "high": 170
+          },
+          "speech_first": {
+            "low": 140,
+            "high": 170
+          }
+        },
+        "music-video": {
+          "visual_first": {
+            "low": 0,
+            "high": 20
+          },
+          "balanced": {
+            "low": 0,
+            "high": 20
+          },
+          "speech_first": {
+            "low": 0,
+            "high": 20
+          }
+        }
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "words per minute read off the rows of the desk research; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, voice column: social 30-37 words in 30 s, 60-75 in 60 s and 90-110 in 90 s, narrative 120-150 in 2 min and 300-375 in 5 min (60-75 a minute, picture-led); ad 70-80 words in 30 s (140-160 a minute, voice-over led) and 120-150 in 60 s; explainer 150-170 in 60 s, 300-340 in 2 min and 700-800 in 5 min (140-170 a minute); a music video has no voice"
+        },
+        {
+          "kind": "definition",
+          "source": "data/rates/en.json (tempo.human_audiobook, tempo.eleven_v3 and density.screenwriter_doctrine)",
+          "population": "arithmetic on the rates file",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the top of the speech-first band of the default family is the natural pace of narration, 2.583 words a second of tempo.human_audiobook and 2.584 of tempo.eleven_v3, which is 155 words a minute; its low end is the top of the balanced band, and the visual-first band ends where the balanced one starts"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-24",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the ad bands put the voice-over led ads at 120-160 and a picture-led ad below that; the explainer bands put the lecture pace at 140-170 and a picture-led explainer below that; a music video has no voice, and 20 words a minute leaves room for a spoken tag line"
+        }
+      ]
+    },
+    "speaker_limits": {
+      "what": "How many characters may speak in a piece, by runtime: the first row whose limit covers the runtime, the last row for a longer piece.",
+      "default": [
+        {
+          "up_to_s": 120,
+          "speakers": 2
+        },
+        {
+          "up_to_s": 300,
+          "speakers": 3
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: screenwriter prompt, dramaturgy section",
+          "population": "prompt doctrine of the screenwriter of the earlier pipeline on dramaturgy, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "what does not fit in a minute: more than two speakers; the optimum is one person plus a voice or an environment that answers"
+        },
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "economy limits proposed in the desk research for pieces of 30 s to 5 min, derived and of low confidence",
+          "n": null,
+          "verified_on": null,
+          "note": "a 30 s piece fits a hero plus a foil or a voice and one place; 2 min fits 2-3 characters and 1-2 places; 5 min fits 3-4 named characters of whom 3 speak and 2-3 places; agent report, not checked again"
+        }
+      ]
+    },
+    "location_changes_per_minute": {
+      "what": "The changes of location that a minute of runtime can pay for, since each change costs a beat.",
+      "default": 1,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: screenwriter prompt, dramaturgy section",
+          "population": "prompt doctrine of the screenwriter of the earlier pipeline on dramaturgy, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "more than one change of location does not fit in a minute because each change costs a beat; the place is conveyed as the background of the action and a pure establishing shot is not spent on it"
+        }
+      ]
+    },
+    "shot_count_generated": {
+      "what": "The shots to expect in a generated piece, as single-shot clips by runtime; between two runtimes the band is interpolated, outside them it grows in proportion.",
+      "default": [
+        {
+          "runtime_s": 30,
+          "low": 2,
+          "high": 7
+        },
+        {
+          "runtime_s": 60,
+          "low": 4,
+          "high": 15
+        },
+        {
+          "runtime_s": 120,
+          "low": 8,
+          "high": 30
+        },
+        {
+          "runtime_s": 300,
+          "low": 20,
+          "high": 75
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the arithmetic of the desk research for single-shot clips, runtime divided by a window of 4-15 s; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "pacing numbers table, single-shot clips column: 30 s holds 2-7 clips, 60 s 4-15, 2 min 8-30 and 5 min 20-75; the desk research notes that the windows of the earlier pipeline reach 30 s with internal cuts, which the clip count leaves out"
+        }
+      ]
+    },
+    "shot_count_footage": {
+      "what": "The shots to expect in a piece cut from footage, by runtime at the average shot length of the family; interpolated between runtimes and in proportion outside them.",
+      "default": [
+        {
+          "runtime_s": 30,
+          "low": 8,
+          "high": 20
+        },
+        {
+          "runtime_s": 60,
+          "low": 15,
+          "high": 30
+        },
+        {
+          "runtime_s": 120,
+          "low": 24,
+          "high": 40
+        },
+        {
+          "runtime_s": 300,
+          "low": 50,
+          "high": 75
+        }
+      ],
+      "by_family": {
+        "narrative": [
+          {
+            "runtime_s": 30,
+            "low": 8,
+            "high": 20
+          },
+          {
+            "runtime_s": 60,
+            "low": 15,
+            "high": 30
+          },
+          {
+            "runtime_s": 120,
+            "low": 25,
+            "high": 40
+          },
+          {
+            "runtime_s": 300,
+            "low": 50,
+            "high": 100
+          }
+        ],
+        "social": [
+          {
+            "runtime_s": 30,
+            "low": 8,
+            "high": 15
+          },
+          {
+            "runtime_s": 60,
+            "low": 15,
+            "high": 30
+          },
+          {
+            "runtime_s": 90,
+            "low": 25,
+            "high": 45
+          }
+        ],
+        "ad": [
+          {
+            "runtime_s": 30,
+            "low": 12,
+            "high": 20
+          },
+          {
+            "runtime_s": 60,
+            "low": 20,
+            "high": 35
+          }
+        ],
+        "explainer": [
+          {
+            "runtime_s": 60,
+            "low": 12,
+            "high": 25
+          },
+          {
+            "runtime_s": 120,
+            "low": 25,
+            "high": 45
+          },
+          {
+            "runtime_s": 300,
+            "low": 60,
+            "high": 100
+          }
+        ],
+        "music-video": [
+          {
+            "runtime_s": 30,
+            "low": 10,
+            "high": 30
+          },
+          {
+            "runtime_s": 60,
+            "low": 10,
+            "high": 30
+          },
+          {
+            "runtime_s": 120,
+            "low": 30,
+            "high": 140
+          },
+          {
+            "runtime_s": 240,
+            "low": 30,
+            "high": 140
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "average shot length of 160 feature films in a cutting-curve study; ad, trailer and music-video shot lengths were not found or are of low confidence",
+          "n": 160,
+          "verified_on": "2026-10-18",
+          "note": "the average shot length of features fell from about 10 s in the 1930s and 1940s to under 4 s after 2000 (r = -0.75, extremes 26.2 and 2.2 s); checked against the primary source on 2026-10-18"
+        },
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "shot counts of the rows of the desk research; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, shots column and pacing numbers: the default is the pacing table (30 s 8-20 shots at 1.5-4 s, 60 s 15-30, 2 min 24-40, 5 min 50-75); narrative 2 min 25-40 and 5 min 50-100; social 30 s 8-15, 60 s 15-30 and micro-drama 90 s 25-45; ad 30 s 12-20 and promo 60 s 20-35; explainer 60 s 12-25, 2 min 25-45 and 5 min 60-100; music video 10-30 up to 60 s and 30-140 from 2 min; ad shots were under 2 s in 1991 and about 1.4 s in 2022 (a company blog, low confidence)"
+        }
+      ]
+    },
+    "same_size_run": {
+      "what": "The most shots in a row that may keep the same shot size.",
+      "default": 3,
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "reading of 2026-10-18 of two open-source video pipelines",
+          "population": "OpenMontage (AGPL-3.0) slideshow-risk scorer, thresholds and location checked in its source; the idea only, no code or thresholds taken",
+          "n": null,
+          "verified_on": "2026-10-18",
+          "note": "the scorer flags the repetition of one shot size across the plan; checked against the primary source on 2026-10-18"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own default",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the plugin design names runs of the same size and gives no length; three in a row is allowed and a fourth is flagged"
+        }
+      ]
+    },
+    "close_up_run": {
+      "what": "The most close-ups in a row that a plan may hold.",
+      "default": 2,
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "Pacing analyser deterministic part: at most 2 close-ups in a row, a default of this plugin"
+        },
+        {
+          "kind": "measured",
+          "source": "research digest on directing of an earlier pipeline of the same author",
+          "population": "Balint et al. 2020 as digested in a research digest of the earlier pipeline: a study of shot variety with 495 participants",
+          "n": 495,
+          "verified_on": null,
+          "note": "shot variety is nonlinear with a peak at three close-ups; the limit of two in a row is a default of this plugin and is not derived from this study; agent report, not checked again"
+        }
+      ]
+    },
+    "dialogue_only_share": {
+      "what": "The largest share of turning points that dialogue alone may carry, by text mode.",
+      "default": {
+        "visual_first": 0.34,
+        "balanced": 0.67,
+        "speech_first": 1
+      },
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own thresholds, untested",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the plugin design asks for a small share in a visual-first piece and a large one only in a speech-first piece and fixes no number; a third, two thirds and all are the plugin's, set so that a piece of three turning points cannot rest on dialogue alone unless it is speech-first"
+        }
+      ]
+    },
+    "sound": {
+      "what": "How far sound runs past a cut, in seconds: the ambience bed of a location starts bed_lead_s before the first shot of a run of its scenes and ends bed_tail_s after the last, and a voice-over line that opens a new scene starts voice_over_lead_s before the cut into it; the own sound of a take and a lip-sync voice keep to their cut.",
+      "default": {
+        "bed_lead_s": 1,
+        "bed_tail_s": 1,
+        "voice_over_lead_s": 0.5
+      },
+      "by_family": {
+        "social": {
+          "bed_lead_s": 0.5,
+          "bed_tail_s": 0.5,
+          "voice_over_lead_s": 0.25
+        },
+        "ad": {
+          "bed_lead_s": 0.5,
+          "bed_tail_s": 0.5,
+          "voice_over_lead_s": 0.25
+        },
+        "music-video": {
+          "bed_lead_s": 0,
+          "bed_tail_s": 0,
+          "voice_over_lead_s": 0
+        }
+      },
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-11-05",
+          "note": "sound runs past a cut only on an ambience bed and a voice-over stem, never on the own sound of a take, whose dialogue would leave the lips that speak it; a split edit of a take's own sound stays a hand edit in Resolve"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin design, 2026-11-05",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-11-05",
+          "note": "the seconds are taste values of the plugin, UNTESTED on a cut: a bed that arrives about a second before its place and lingers a second after it lets the place be heard first, as a J-cut does, and softens the change; social and ad pieces cut faster, so their leads are halved; a music video is cut to its song, whose bars a lead would blur, so it keeps every stem on its cut; a voice-over leads by half a second at most, so its first word does not cover the last of the scene before"
+        }
+      ]
+    },
+    "coverage": {
+      "what": "What a scene shows of its place and how its shots are cut together: from scene_shots main-line shots on, a scene holds at least one far shot (far_sizes) and one near shot (near_sizes, or an insert over the scene), and two shots cut together stand size_step steps apart on the ladder of the camera sizes.",
+      "default": {
+        "scene_shots": 3,
+        "far_sizes": [
+          "extreme wide",
+          "wide"
+        ],
+        "near_sizes": [
+          "medium close-up",
+          "close-up",
+          "extreme close-up"
+        ],
+        "size_step": 1
+      },
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-07",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-11-07",
+          "note": "the sizes are those of the closed camera vocabulary in order, extreme wide to extreme close-up; the ladder has no full size, so the far sizes are the two widest; a medium is neither far nor near"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin design decision, 2026-11-07",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "UNTESTED: a scene of three main-line shots asked to be seen both from far and from close, and a cut asked to move one step of the size ladder, are taste values of the plugin; neither was measured on a viewer, and the same value holds for every family. The numbers were set by reading one 11-shot scene of an advertisement and one 88-shot music video (2026-11-07): the advertisement keeps the size at one cut, the music video at two and shows no close size in one scene of four shots, so the rules would flag a few places and no more"
+        }
+      ]
+    },
+    "max_uncut_s": {
+      "what": "The longest stretch of picture, in seconds, that plays without a cut: a change of main-line shot not joined continuously, or the start or the end of an insert, ends a stretch. One value for every family.",
+      "default": 4,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "suite rule, 2026-11-07",
+          "population": "a plugin decision, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "UNTESTED as a measure of attention: the rule is that no video of any family plays more than 4 s without a cut, so that the viewer is not bored. Whether 4 s is where a viewer of generated video tires was measured on no viewer"
+        }
+      ]
+    },
+    "inserts": {
+      "what": "How many inserts a brief that asks for them gets, and how near a moment an insert must start to land on it: with key moments, one insert over each scene whose main line plays scene_s seconds or more; dense, one for every every_s seconds of the main line; an insert lands when it starts within anchor_s seconds of a break of the voice, a hit of the song or a key action.",
+      "default": {
+        "scene_s": 6,
+        "every_s": 5,
+        "anchor_s": 0.5
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "practitioner advice on cutaways and B-roll length, read 2026-10-31 (tella.com/definition/cutaway, help.playplay.com/hc/en-us/articles/16166133204369); plugin design decision, 2026-11-07",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "UNTESTED: about three inserts of 1.5 to 2 s over a base of 10 to 15 s is advice for talking-head video, so one over each scene of 6 s or more and one for every 5 s are taste values of the plugin, the same for every family; neither was measured on a viewer or on a generated piece. A half second is about the slack a cut is placed with by hand. The shape was read on one 88-shot music video with no insert (2026-11-07): its scenes of 6 s or more would each be asked for one"
+        }
+      ]
+    },
+    "end_card_s": {
+      "what": "The shortest time, in seconds, the end card of an ad holds on screen in each cut it closes: the master and every cut-down. One value for every family; a piece whose brief gives no call to action has no end card.",
+      "default": 2,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "Ben Jones, 'Success in Six: Best practices for YouTube bumper ads', Think with Google, April 2017 (thinkwithgoogle.com/_qs/documents/1664/youtube-bumper-ads-best-practices-video-editing.pdf), read 2026-11-15",
+          "population": "advice of Google's creative team on 6 s YouTube bumper ads; an opinion, measured on no population",
+          "n": null,
+          "verified_on": "2026-11-15",
+          "note": "'Two seconds is a good length to aim for' for the end card of a bumper"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-15",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "UNTESTED for 15, 30 and 60 s spots: no primary source was found for the hold of an end card or packshot in them (web research of 2026-11-15), so the bumper's 2 s is the floor for every cut, and a longer cut may hold its card longer"
+        }
+      ]
+    },
+    "brand_by_s": {
+      "what": "The latest second, from the start of a cut, by which an ad shows its product or brand on screen: a shot that shows the product prop, a packshot or a brand logo. One value for every family; a piece that sells no product and has no brand is exempt.",
+      "default": 5,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "Google, 'YouTube and Google ABCD Reference guide', 2019-11-26 (services.google.com/fh/files/misc/youtube_google_abcd_reference_guide_en.pdf), read 2026-11-15",
+          "population": "more than 5,000 TrueView in-stream ads from every region, classified against three Brand Lift metrics (ad recall, consideration, purchase intent); Google's own analysis, reviewed by Nielsen Neuro and Kantar",
+          "n": 5000,
+          "verified_on": "2026-11-15",
+          "note": "'Introduce your product or brand in the first five seconds'; the guide warns it is no one-size-fits-all model"
+        },
+        {
+          "kind": "vendor",
+          "source": "Toluna, 'What makes short-form video ads work: a Meta and Toluna study', posted 2026-08-04 (tolunacorporate.com/what-makes-short-form-video-ads-work-meta-toluna-study/), read 2026-11-15",
+          "population": "about 100 Reels ads with about 100 viewers each, in Germany, the UK, Italy and Turkey; associational",
+          "n": 100,
+          "verified_on": "2026-11-15",
+          "note": "ads that showed brand and core message in the first five seconds were 1.7 times more likely to drive strong purchase intent; a single end-frame logo underperformed branding that recurred through the ad"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-15",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "UNTESTED on generated ads: both sources measure filmed ads on YouTube and Reels, and the same 5 s is applied to every family and every cut-down"
+        }
+      ]
+    },
+    "version_min_s": {
+      "what": "The shortest length of a cut-down of an ad, in seconds: the floor of the shortest placement that runs a version, the YouTube bumper. One value for every family; the master is not held to it.",
+      "default": 5,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "Google Ads Help, 'About video ad formats' (support.google.com/google-ads/answer/2375464), read 2026-11-15",
+          "population": "YouTube bumper ads in Google Ads campaigns; a format rule, no measurement of viewers",
+          "n": null,
+          "verified_on": "2026-11-15",
+          "note": "'Bumper ads are non-skippable video ads lasting between 5 and 6 seconds'; the format table gives 'Max video length: 6 seconds (>=5 seconds minimum)'"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-15",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "UNTESTED as a floor for Reels and TikTok, which run ads from 0 s up; a cut-down under the bumper's floor is taken to have no YouTube placement"
+        }
+      ]
+    }
+  },
+  "templates": [
+    {
+      "id": "one-act",
+      "revision": 1,
+      "families": [
+        "narrative",
+        "social"
+      ],
+      "what": "A short piece of one idea, one want and one turn, from a hook to an ending.",
+      "stages": [
+        "hook",
+        "catalyst",
+        "development",
+        "turn",
+        "ending"
+      ],
+      "hook_stage": "hook",
+      "catalyst": {
+        "stage": "catalyst",
+        "share": {
+          "low": 0.1,
+          "high": 0.2
+        }
+      },
+      "exposition": {
+        "stage": "catalyst",
+        "share": {
+          "low": 0,
+          "high": 0.25
+        }
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the scaling rule of the desk research for pieces under an hour; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure by duration, scaling rule: keep proportions and not beat names: the inciting event at 10-20% of the runtime, the climax at 75-95%; a 30 s piece reduces to hook, escalation, turn and payoff; a narrative short has one idea, one want and one turn"
+        },
+        {
+          "kind": "theory",
+          "source": "research digest on screenwriting of an earlier pipeline of the same author",
+          "population": "Cooper and Dancyger 2005 and the 2022 Sundance programmers as digested in a research digest of the earlier pipeline; craft literature on short film, not a measurement of AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "for a short film the 1:2:1 proportion is at best tenuous, the catalyst comes well before a quarter of the runtime, and one or two acts is a legitimate and often best construction; agent report, not checked again"
+        },
+        {
+          "kind": "theory",
+          "source": "serial micro-drama prompt library of the same author: dialogue rules",
+          "population": "dialogue rules of the author's own serial micro-drama prompt library (speech-first, scene based, static images); an idea taken, no text copied",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "by scene 5 the text must establish who the protagonist cares about (name and relationship), what happened to them and what connects them (an object or a promise)"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-24",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the stage names hook and ending are those of the package example harbour-morning; the exposition of a one-act piece is done where the catalyst lands, by a quarter of the runtime"
+        }
+      ]
+    },
+    {
+      "id": "four-stage",
+      "revision": 1,
+      "families": [
+        "narrative"
+      ],
+      "what": "A longer narrative in Thompson's four stages and an epilog.",
+      "stages": [
+        "setup",
+        "complication",
+        "development",
+        "climax",
+        "epilog"
+      ],
+      "hook_stage": "setup",
+      "catalyst": {
+        "stage": "setup",
+        "share": {
+          "low": 0.1,
+          "high": 0.2
+        }
+      },
+      "exposition": {
+        "stage": "setup",
+        "share": {
+          "low": 0,
+          "high": 0.25
+        }
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "Thompson's four stages measured on 73 feature films by a cutting-curve study; all timing evidence is feature-length film or prose and nothing under 60 minutes is tested, so every scaled-down template is derived",
+          "n": 73,
+          "verified_on": "2026-10-18",
+          "note": "the four stages average 24.9, 26.5, 25.1 and 23.5% of the runtime; checked against the primary source on 2026-10-18"
+        },
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the row of the desk research for a narrative of 5 min; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, narrative 5 min row: setup 0-75 s with the catalyst at 30-60 s, complication 75-150, reframe at 150, development 150-225, climax 225-295, epilog 295-300; the stages of a cutting-curve study of features differ in shot length, which favours four stages over three acts"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "revision": 1,
+      "families": [
+        "social"
+      ],
+      "what": "A before and after recap of work shown in footage: the teardown, the work and the result.",
+      "stages": [
+        "teardown",
+        "work",
+        "result"
+      ],
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "contracts/production-package/examples/kitchen-recap.json (contract_version 0.1.0)",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the template of the package example kitchen-recap; it has no hook stage, so the first beat carries the hook"
+        }
+      ]
+    },
+    {
+      "id": "hook-retain",
+      "revision": 1,
+      "families": [
+        "social"
+      ],
+      "what": "A short social piece: a hook, the retention, a turn, the reward and a loop back.",
+      "stages": [
+        "hook",
+        "retain",
+        "turn",
+        "reward",
+        "loop"
+      ],
+      "hook_stage": "hook",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the rows of the desk research for social pieces; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, social 30 s and 60 s rows: 30 s: hook 0-3, retain 3-18, turn 18-24, reward 24-28, loop 28-30; 60 s: hook 0-3, setup 3-15, escalate 15-40 with one reversal, reward 40-54, loop 54-60"
+        }
+      ]
+    },
+    {
+      "id": "micro-drama",
+      "revision": 1,
+      "families": [
+        "social"
+      ],
+      "what": "An episode of a micro-drama series: a hook that pays off the last cliffhanger, the conflict, a reversal and a new cliffhanger.",
+      "stages": [
+        "hook",
+        "conflict",
+        "reversal",
+        "cliffhanger"
+      ],
+      "hook_stage": "hook",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the row of the desk research for a micro-drama episode, whose numbers are of low confidence; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, micro-drama 90 s row: hook 0-5 paying off the last cliffhanger, conflict 5-55, reversal 55-75, cliffhanger 75-90; episodes run 60-120 s"
+        }
+      ]
+    },
+    {
+      "id": "ad-abcd",
+      "revision": 1,
+      "families": [
+        "ad"
+      ],
+      "what": "A short ad in the ABCD frame: attention, connection and direction.",
+      "stages": [
+        "attention",
+        "connection",
+        "direction"
+      ],
+      "hook_stage": "attention",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the row of the desk research for an ad of 30 s; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, ad 30 s row: attention 0-3 s with no logo card to open, a brand cue early and repeated, connection 3-22, direction 22-30 with a held call to action"
+        },
+        {
+          "kind": "vendor",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "Google and Kantar report on ABCD ads, vendor-reported",
+          "n": null,
+          "verified_on": null,
+          "note": "ABCD ads report +30% short-term sales likelihood and +17% long-term brand contribution; vendor-reported and not checked again"
+        }
+      ]
+    },
+    {
+      "id": "ad-promo",
+      "revision": 1,
+      "families": [
+        "ad"
+      ],
+      "what": "A promo of a minute: attention, the problem, the product as the turn, proof, an offer and a call to action.",
+      "stages": [
+        "attention",
+        "problem",
+        "product",
+        "proof",
+        "offer",
+        "call-to-action"
+      ],
+      "hook_stage": "attention",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the row of the desk research for a promo of 60 s; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, ad promo 60 s row: attention 0-4, problem 4-18, product as the turn 18-30, proof 30-40, offer 40-52, call to action 52-60"
+        }
+      ]
+    },
+    {
+      "id": "question-answer",
+      "revision": 1,
+      "families": [
+        "explainer"
+      ],
+      "what": "An explainer built on a question: the question, the misconception, the mechanism, the reveal and a recap.",
+      "stages": [
+        "question",
+        "misconception",
+        "mechanism",
+        "reveal",
+        "recap"
+      ],
+      "hook_stage": "question",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the rows of the desk research for explainers of 60 s, 2 min and 5 min; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, explainer rows: question first, then the misconception and its refutation with the mechanism in chunks of 30 s or less, the reveal and a recap"
+        },
+        {
+          "kind": "measured",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "refuting named misconceptions against a plain lecture, 364 students in one lesson, as digested in the desk research",
+          "n": 364,
+          "verified_on": null,
+          "note": "the refutation beat the plain lecture with an effect size of 0.79; not checked against the paper again"
+        }
+      ]
+    },
+    {
+      "id": "song-map",
+      "revision": 1,
+      "families": [
+        "music-video"
+      ],
+      "what": "A music video that follows the sections of its song.",
+      "stages": [
+        "intro",
+        "verse",
+        "pre-chorus",
+        "chorus",
+        "bridge",
+        "interlude",
+        "outro"
+      ],
+      "hook_stage": "intro",
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the rows of the desk research for music videos of 30-60 s and 2-4 min; derived, untested on AI video",
+          "n": null,
+          "verified_on": null,
+          "note": "structure templates, music video rows: intro 4-8 bars, verse 8-16, pre-chorus 4-8, chorus 8-16, bridge about 8, outro 4; the verse is the status quo, the chorus the desire, the bridge the turn and the last chorus the payoff"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-10-29",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "an instrumental stretch of the song, a solo, a break or a drop, maps to the interlude stage and is a scene with an event in it, never a pause; it may come between any two sections, so its place in the list is not its place in a song"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "what": "The closed words of the three camera fields of a shot; the close sizes, the still movements and the sizes that put the people of a frame first are named again for the runs of close-ups, the movements that need no visible result and the order of a frame's pictures.",
+    "sizes": [
+      "extreme wide",
+      "wide",
+      "medium",
+      "medium close-up",
+      "close-up",
+      "extreme close-up"
+    ],
+    "angles": [
+      "eye level",
+      "low angle",
+      "high angle",
+      "overhead",
+      "first-person"
+    ],
+    "movements": [
+      "static",
+      "push in",
+      "pull out",
+      "track",
+      "pan",
+      "tilt up",
+      "tilt down",
+      "orbit",
+      "handheld"
+    ],
+    "close_sizes": [
+      "close-up",
+      "extreme close-up"
+    ],
+    "still_movements": [
+      "static"
+    ],
+    "people_first_sizes": [
+      "medium close-up",
+      "close-up",
+      "extreme close-up"
+    ],
+    "evidence": [
+      {
+        "kind": "definition",
+        "source": "earlier pipeline of the same author: storyboard schema code",
+        "population": "source code of the earlier pipeline: the ladders ShotSize, CameraAngle and CameraMovement, closed on purpose",
+        "n": null,
+        "verified_on": "2026-10-24",
+        "note": "6 sizes, 5 angles and 9 movements; the plugin spells them without the words shot, perspective and camera ('wide', 'overhead', 'first-person', 'static'), as the package examples do"
+      },
+      {
+        "kind": "definition",
+        "source": "reading of 2026-10-18 of an earlier pipeline of the same author",
+        "population": "closed camera vocabulary of the earlier pipeline, checked against its source",
+        "n": null,
+        "verified_on": "2026-10-18",
+        "note": "the closed camera vocabulary has 6 sizes, 5 angles and 9 movements; checked against the primary source on 2026-10-18"
+      },
+      {
+        "kind": "theory",
+        "source": "research digest on directing of an earlier pipeline of the same author",
+        "population": "directing digest of the earlier pipeline; a design caution, not a measurement",
+        "n": null,
+        "verified_on": null,
+        "note": "the digest warns against an enum that mixes size, angle and device in one list, so three axes are kept as three fields; agent report, not checked again"
+      },
+      {
+        "kind": "definition",
+        "source": "plugin decision, 2026-10-24",
+        "population": "the plugin's own decision",
+        "n": null,
+        "verified_on": "2026-10-24",
+        "note": "a medium close-up is not counted as a close-up for the runs of close-ups, and static is the only movement that needs no visible result; whip pan, dolly zoom, rack focus and crane are outside the closed words and go into the shot note"
+      },
+      {
+        "kind": "theory",
+        "source": "plugin decision, 2026-11-02",
+        "population": "the plugin's own choice, measured on no population",
+        "n": null,
+        "verified_on": null,
+        "note": "a first or last frame at a medium close-up or closer sends the pictures of its people before the plate of its place, since an edit keeps the camera of the first picture it is given; a medium close-up is in this list and not among the close sizes, so the runs of close-ups still leave it out; UNTESTED on fal, where a wide place plate sent first brought close frames out wide and no paid call has checked the cure"
+      }
+    ]
+  },
+  "faces": {
+    "what": "The words the face-source rules read: the camera sizes at which a face is too small to carry over, and the phrases with which the start state of a take, or the brief of its first or last frame, opens a mouth.",
+    "wide_sizes": [
+      "extreme wide",
+      "wide"
+    ],
+    "open_mouth": [
+      "lips parted",
+      "lips apart",
+      "lips open",
+      "mouth open",
+      "mouth half open",
+      "mouth wide open",
+      "mouth agape",
+      "open mouth",
+      "open-mouthed",
+      "mid-word",
+      "mid-syllable",
+      "mid-phrase",
+      "mid-sentence",
+      "mid-note",
+      "mid-song"
+    ],
+    "evidence": [
+      {
+        "kind": "definition",
+        "source": "plugin design, 2026-11-01",
+        "population": "the plugin's own design",
+        "n": null,
+        "verified_on": "2026-11-01",
+        "note": "extreme wide and wide are the two sizes of the closed camera list that show a figure whole or smaller, so a face fills a small part of the frame; a first frame at them is a poor source of a face for a take that sends no reference; where the line lies between wide and medium is the plugin's choice"
+      },
+      {
+        "kind": "theory",
+        "source": "plugin decision, 2026-11-01",
+        "population": "the plugin's own choice, measured on no population",
+        "n": null,
+        "verified_on": null,
+        "note": "the phrases are the plugin's list of ways the start state of a take or the brief of its first or last frame says that a mouth is open; a text that opens the mouth in other words is not caught, and a phrase may be written about a mouth that is not open, so the rule that reads them warns and a reason keeps the shot; UNTESTED as a list"
+      }
+    ]
+  },
+  "style_words": {
+    "setting": {
+      "what": "Generic place, era and object words that a style line should not name, since a video or image model draws them into every shot or plate the line is sent with.",
+      "words": [
+        "city",
+        "cityscape",
+        "skyline",
+        "downtown",
+        "streets",
+        "alley",
+        "alleyway",
+        "rooftop",
+        "underpass",
+        "subway",
+        "tunnel",
+        "highway",
+        "parking lot",
+        "car park",
+        "gas station",
+        "warehouse",
+        "factory",
+        "office",
+        "apartment",
+        "kitchen",
+        "bedroom",
+        "living room",
+        "corridor",
+        "hallway",
+        "diner",
+        "nightclub",
+        "casino",
+        "gym",
+        "stadium",
+        "arena",
+        "basketball court",
+        "marina",
+        "harbour",
+        "harbor",
+        "pier",
+        "beach",
+        "seaside",
+        "clifftop",
+        "jungle",
+        "mountains",
+        "cave",
+        "lake",
+        "riverbank",
+        "underwater",
+        "aquarium",
+        "submarine",
+        "submersible",
+        "spaceship",
+        "space station",
+        "castle",
+        "palace",
+        "temple",
+        "church",
+        "cathedral",
+        "classroom",
+        "hospital",
+        "village",
+        "farm",
+        "meadow",
+        "suburbs",
+        "countryside",
+        "1920s",
+        "1930s",
+        "1940s",
+        "1950s",
+        "1960s",
+        "1970s",
+        "1980s",
+        "1990s",
+        "2000s",
+        "80s",
+        "90s",
+        "victorian",
+        "edwardian",
+        "medieval",
+        "prehistoric",
+        "wild west",
+        "steampunk",
+        "cyberpunk",
+        "post-apocalyptic",
+        "bat",
+        "hoops",
+        "earrings",
+        "sparks",
+        "shattered glass",
+        "broken glass",
+        "neon sign",
+        "neon signs",
+        "candles",
+        "lanterns",
+        "umbrellas",
+        "fireworks",
+        "confetti",
+        "petals",
+        "balloons",
+        "lighthouse",
+        "tower",
+        "island",
+        "coastline",
+        "canyon"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: a paid probe of MiniMax H3 and H3 Max on fal, 2026-09-30 to 2026-10-02, with image, text and reference to video",
+          "population": "clips whose prompt carried a style line that listed three settings, a clifftop, aquarium halls and a submersible interior, and clips under a style line that named one world matching the shot",
+          "n": 18,
+          "verified_on": "2026-11-02",
+          "note": "15 of the 18 clips under the list showed its settings on screen, as background swaps, montages or an aquarium hanging in the sky; under the single matching world 0 of 5 clips did; a sentence that calls the list a look only still let it through in 5 of 8 clips, and deleting the list in 0 of 8; Seedance 2.5, sent the same list on one prop shot, kept to one setting"
+        },
+        {
+          "kind": "measured",
+          "source": "a live run of the plugins on a music-video package, 2026-11-01: four plates of empty places drawn with fal-ai/nano-banana-pro under a style line that named a bat, gold hoops, fire sparks and shattered glass",
+          "population": "four location plates of one package",
+          "n": 4,
+          "verified_on": "2026-11-01",
+          "note": "all four came back with the named objects lying in the empty place; the objects were props of the package, which CHR-024 already catches, so the generic words here extend the same leak to words that name no part of the package"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the words are the plugin's list: places a style line often names, decades and named eras, and objects seen leaking; a place, era or object not on it is not caught, and a word may be meant as a look rather than a setting, as a 1990s camcorder grain; words that also name a colour, such as forest or desert, are left out so that a palette is not read as a place; UNTESTED as a list"
+        }
+      ]
+    },
+    "edit": {
+      "what": "Edit words in a style line, which ask for cuts while every take prompt asks for one continuous shot.",
+      "words": [
+        "hard cut",
+        "hard cuts",
+        "jump cut",
+        "jump cuts",
+        "quick cuts",
+        "fast cuts",
+        "rapid cuts",
+        "flash cuts",
+        "smash cut",
+        "match cut",
+        "cut on the beat",
+        "cuts on the beat",
+        "cutting on the beat",
+        "montage",
+        "montages",
+        "split screen",
+        "crossfade",
+        "cross-fade",
+        "cutaway",
+        "cutaways",
+        "intercut",
+        "intercutting"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "a live run of the plugins on a music-video package, 2026-11-01 to 2026-11-02: cuts inside the takes counted against whether the take prompt carried a style line that asked for hard cuts on the beat",
+          "population": "69 takes of one package, 44 with the style line in the prompt and 25 without",
+          "n": 69,
+          "verified_on": "2026-11-02",
+          "note": "4 of the 44 takes with the line had a cut inside the take, against 3 of the 25 without it, so on this run the line did not raise the rate of cuts; the words stay a warning, since the line contradicts the one-take sentence of every take prompt, and whether they cause a cut is UNTESTED"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the words are the plugin's list of ways a style line asks for an edit; an edit asked for in other words is not caught; UNTESTED as a list"
+        }
+      ]
+    },
+    "colour": {
+      "what": "Colour and saturation words of a style line: the palette belongs there, but an image edit that turns a character sheet into an identity plate under them loses the colour of the subject.",
+      "words": [
+        "near-monochrome",
+        "monochrome",
+        "monochromatic",
+        "black and white",
+        "greyscale",
+        "grayscale",
+        "desaturated",
+        "desaturation",
+        "low saturation",
+        "muted colours",
+        "muted colors",
+        "muted palette",
+        "muted tones",
+        "washed out",
+        "bleach bypass",
+        "sepia",
+        "duotone",
+        "teal and orange",
+        "cold palette",
+        "cool palette",
+        "warm palette",
+        "pastel palette",
+        "colour grade",
+        "color grade"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "a live run of the plugins on a music-video package, 2026-11-01 to 2026-11-02: mean saturation (ffmpeg signalstats SATAVG) of a character plate made with an image edit whose prompt ended with a near-monochrome style line, against its source character sheet",
+          "population": "one character plate and its source sheet",
+          "n": 1,
+          "verified_on": "2026-11-02",
+          "note": "0.31 against 3.85, a loss of 92 percent; the plate stood behind 52 shots of the package, and the grey skin seen in its takes was traced back to it"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-11-02",
+          "population": "the plugin's own design",
+          "n": null,
+          "verified_on": "2026-11-02",
+          "note": "drama-brief tells the writer to put the palette in the style line, so colour words stay allowed there and are kept out of the prompts of identity-plate edits instead"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-02",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the words are the plugin's list of palette and saturation phrases that can drain the colour of a subject; plain colour names are left out, since an accent colour drains nothing; UNTESTED as a list"
+        }
+      ]
+    }
+  },
+  "actions": {
+    "one_shot": {
+      "what": "Verbs done in one quick move, which finish early in a take of more than four seconds and leave the generator to fill the rest by waiting or by playing the move back.",
+      "words": [
+        "nods",
+        "blinks",
+        "glances",
+        "shrugs",
+        "winks",
+        "flinches",
+        "lunges",
+        "jumps",
+        "ducks",
+        "sits down",
+        "stands up",
+        "turns around",
+        "looks up",
+        "looks down"
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://github.com/dramaclaw/dramaclaw/blob/main/src/novelvideo/agents/global_video_optimizer.py",
+          "population": "dramaclaw, an open-source video pipeline (Elastic License 2.0): the rule on sustained motion in the instructions of its video prompt optimizer; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the rule says a clip is about 5 seconds long, that a single quick action such as one lunge or one turn finishes too early and makes the model reverse the motion, and asks for a chain of 2 to 3 connected actions across the whole clip; a prompt rule of that pipeline, with no measurement behind it in the file"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the verbs are the plugin's own list of moves done at once, written in the present tense an action is written in; a verb counts only when it stands alone in a take over 4 s, the plugin's craft default; UNTESTED as a list and as a threshold"
+        }
+      ]
+    },
+    "static": {
+      "what": "Verbs of no move, which give a still picture when they are the main action of a take.",
+      "words": [
+        "freezes",
+        "stares",
+        "stands",
+        "waits",
+        "remains",
+        "holds still",
+        "sits",
+        "stays"
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://github.com/dramaclaw/dramaclaw/blob/main/src/novelvideo/agents/global_video_optimizer.py",
+          "population": "dramaclaw, an open-source video pipeline (Elastic License 2.0): the instructions of its video prompt optimizer and reviewer; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "both ban freezes, stares, stands, waits, remains and holds still as the primary action, since these produce static video; a prompt rule of that pipeline, with no measurement behind it in the file"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "sits and stays are the plugin's additions to the six verbs of the source; a verb that is part of a longer listed move, such as stands in stands up, is that move; UNTESTED as a list"
+        }
+      ]
+    },
+    "opposites": {
+      "what": "Pairs of moves that undo each other, so that a take holding both plays back and forth instead of in one direction.",
+      "pairs": [
+        [
+          "steps forward",
+          "steps back"
+        ],
+        [
+          "leans in",
+          "pulls away"
+        ],
+        [
+          "reaches out",
+          "withdraws"
+        ],
+        [
+          "turns left",
+          "turns right"
+        ],
+        [
+          "nods",
+          "shakes her head"
+        ],
+        [
+          "nods",
+          "shakes his head"
+        ],
+        [
+          "sits down",
+          "stands up"
+        ],
+        [
+          "opens",
+          "closes"
+        ],
+        [
+          "raises",
+          "lowers"
+        ],
+        [
+          "picks up",
+          "puts down"
+        ],
+        [
+          "walks in",
+          "walks out"
+        ]
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://github.com/dramaclaw/dramaclaw/blob/main/src/novelvideo/agents/global_video_optimizer.py",
+          "population": "dramaclaw, an open-source video pipeline (Elastic License 2.0): the rule on unidirectional motion of its video prompt optimizer and the reversal rule of its reviewer; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the rules ask every action to move in one direction and name as reversals walking forward then stepping back, leaning in then pulling away, reaching out then withdrawing, turning left then right and nodding then shaking the head; a prompt rule of that pipeline, with no measurement behind it in the file"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the pairs from sitting down and standing up on are the plugin's additions to the reversals of the source; UNTESTED as a list"
+        }
+      ]
+    },
+    "pre_poses": {
+      "what": "The pose a take opens on so that its verb can play, as the first frame shows it.",
+      "poses": [
+        {
+          "verb": "turns around",
+          "start": "back to the camera",
+          "turn": "back"
+        },
+        {
+          "verb": "stands up",
+          "start": "seated"
+        },
+        {
+          "verb": "looks up",
+          "start": "looking down"
+        },
+        {
+          "verb": "opens the door",
+          "start": "the door closed"
+        },
+        {
+          "verb": "walks in",
+          "start": "at the doorway"
+        },
+        {
+          "verb": "sits down",
+          "start": "standing"
+        },
+        {
+          "verb": "wakes up",
+          "start": "lying asleep"
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://github.com/dramaclaw/dramaclaw/blob/main/src/novelvideo/generators/prompt_builder.py",
+          "population": "dramaclaw, an open-source video pipeline (Elastic License 2.0): the temporal framing rule of its panel prompts, where each panel is the first frame of a clip; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the rule shows the back before turning around, the seat before standing up, a look down before looking up, a closed door before opening it and the doorway before walking in, and asks for the starting pose, not the ending result; a prompt rule of that pipeline, with no measurement behind it in the file"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "sitting down and waking up are the plugin's additions to the five verbs of the source; the turn of turning around is what lets a first frame show a back; UNTESTED as a list"
+        }
+      ]
+    },
+    "take_verbs": {
+      "what": "Verbs with which a hand takes a prop, which needs a free hand before it and leaves one copy of the prop in that hand after it.",
+      "words": [
+        "takes",
+        "picks up",
+        "grabs",
+        "catches",
+        "snatches",
+        "seizes",
+        "receives",
+        "accepts"
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://www.media.io/ai/explore/zone/smash-and-grab-ai-video-generator",
+          "population": "a promotional template page of the Media.io video generator, with no author and no date; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the page asks a prompt to say that the hands contact the object before lifting it and that the prop stays visible while carried; a vendor's advice, with no measurement behind it"
+        },
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2410.19884",
+          "population": "a survey of AI-generated video evaluation (Liu and others, arXiv 2410.19884, version 2 of 2026-03-19), its section 2 on common error types; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the survey names alignment errors that introduce unintended objects, which a second copy of a prop is; a taxonomy with no rate"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "a hand that holds one prop cannot take another until it lets the first go, and a prop taken is the same one copy; the plugin's own reasoning; UNTESTED as a list"
+        }
+      ]
+    }
+  },
+  "registers": {
+    "what": "How long a shot holds on screen in each register a brief may name (brief.register), in seconds of its planned length: base_s is the usual hold, min_s the shortest and max_s the longest; a key shot holds at least the base of its register.",
+    "bands": {
+      "elegiac": {
+        "base_s": 4.0,
+        "min_s": 2.5,
+        "max_s": 7.0
+      },
+      "reverent": {
+        "base_s": 3.5,
+        "min_s": 2.0,
+        "max_s": 6.0
+      },
+      "dreamlike": {
+        "base_s": 3.0,
+        "min_s": 1.5,
+        "max_s": 5.5
+      },
+      "wry": {
+        "base_s": 2.0,
+        "min_s": 1.0,
+        "max_s": 4.0
+      },
+      "urgent": {
+        "base_s": 1.2,
+        "min_s": 0.5,
+        "max_s": 2.5
+      }
+    },
+    "evidence": [
+      {
+        "kind": "community",
+        "source": "calesthio/OpenMontage, public repository, skills/pipelines/documentary-montage/edit-director.md lines 66-72 at commit 4eab34c",
+        "population": "OpenMontage (AGPL-3.0), the hold table of its documentary-montage edit director, one row per tone; the five rows taken as facts, no text or code taken",
+        "n": null,
+        "verified_on": "2026-11-05",
+        "note": "the source gives a base, shortest and longest hold for each tone of a documentary montage and gives its hero slots the longest hold; it names no measurement behind the table; the numbers checked against the source on 2026-11-05"
+      },
+      {
+        "kind": "theory",
+        "source": "plugin decision, 2026-11-05",
+        "population": "the plugin's own choice, measured on no population",
+        "n": null,
+        "verified_on": null,
+        "note": "UNTESTED on a cut: the band applies to the screen time of a shot (shots[].planned_s), never to the length of its take, since the shortest hold of urgent is below every clip window; a key shot holds at least the base of its register, where the source gives its hero slots the longest hold, so a key shot is not forced to the top of the band; the tone names of the source are the closed list of brief.register"
+      }
+    ]
+  }
+}

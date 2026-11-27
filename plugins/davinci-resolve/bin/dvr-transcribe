@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# dvr-transcribe: writes a word-level transcript of a media file with a local speech model. The time
+# limit is the last resort: a long recording on a CPU takes a while.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint=
+dvr_exec dvrkit.transcribe_cli "${DVR_TRANSCRIBE_TIMEOUT:-3600}" "$@"
+exit $?

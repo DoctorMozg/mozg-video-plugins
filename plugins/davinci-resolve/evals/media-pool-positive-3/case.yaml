@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: media-pool-positive-3
+description: "Relink trigger."
+tags: [resolve-media-pool, positive]
+runs: 3
+execution:
+  prompt: >-
+    Resolve shows all my clips as offline since I moved the media folder. How do I
+    relink them?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-media-pool"'

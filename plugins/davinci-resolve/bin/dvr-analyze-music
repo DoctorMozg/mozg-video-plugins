@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# dvr-analyze-music: maps where a song's voice sings and carries over the beats of ffkit. The time
+# limit is the last resort: separating a voice takes a while on a CPU.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint=
+dvr_exec dvrkit.analyze_music_cli "${DVR_ANALYZE_MUSIC_TIMEOUT:-3600}" "$@"
+exit $?

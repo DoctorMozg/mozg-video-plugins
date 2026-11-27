@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: anim-shot-negative-1
+description: "Near-miss: rendering and handing takes on belongs to anim-render."
+tags: [anim-shot, negative]
+runs: 3
+execution:
+  prompt: >-
+    The scenes for shots 1 and 4 are finished. Render them, check the frames and add the takes to the edit.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?anim-shot"'
+    min: 0
+    max: 0
+    arm: both

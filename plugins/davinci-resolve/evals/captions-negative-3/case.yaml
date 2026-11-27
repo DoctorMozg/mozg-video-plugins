@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: captions-negative-3
+description: "Near-miss: subtitles burned into the master in Resolve's own look belong to resolve-render."
+tags: [resolve-captions, negative]
+runs: 3
+execution:
+  prompt: >-
+    My Resolve timeline already has its subtitle track. Burn the subtitles into the
+    master when it renders, in Resolve's default look.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-captions"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-render"'

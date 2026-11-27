@@ -1,0 +1,142 @@
+{
+  "kind": "voice",
+  "name": "qwen3_tts",
+  "revision": 1,
+  "what": "Qwen 3 TTS 1.7b text to speech on fal: a preset voice, or a voice kept as a speaker embedding file made by its voice design or clone endpoints.",
+  "facts": {
+    "ssml_breaks": {
+      "what": "Whether the voice model understands SSML break tags in its text; false means pauses come from ellipses and text structure.",
+      "value": false,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-06",
+          "population": "no vendor statement and no generation run for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the input holds text and no markup field, and no page of the model describes SSML; a break tag is therefore never written"
+        }
+      ]
+    },
+    "tags_per_segment": {
+      "what": "The number of bracketed audio tags a voiced segment carries, as the lowest and the highest count.",
+      "value": {
+        "low": 0,
+        "high": 0
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-06",
+          "population": "no vendor statement and no generation run for this check",
+          "n": null,
+          "verified_on": null,
+          "note": "the audio tags are a feature of the Eleven v3 model; no page of Qwen 3 TTS names one, so a line is written without a tag and a bracket may be read aloud"
+        }
+      ]
+    },
+    "endpoint": {
+      "what": "The fal endpoint that speaks a line with Qwen 3 TTS.",
+      "value": "fal-ai/qwen-3-tts/text-to-speech/1.7b",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json",
+          "population": "fal.ai OpenAPI schema of the Qwen 3 TTS text-to-speech 1.7b endpoint, pinned in plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json (body sha256 468a2b1cd721996746a60fb3b72dbf29becae8595918cd4bd6926aaa4476692b); the pinned text shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-06",
+          "note": "the endpoint path is fal-ai/qwen-3-tts/text-to-speech/1.7b and text is the only required field"
+        }
+      ]
+    },
+    "default_voice": {
+      "what": "The preset voice a line without a speaker is voiced with.",
+      "value": "Vivian",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json",
+          "population": "fal.ai OpenAPI schema of the Qwen 3 TTS text-to-speech 1.7b endpoint, pinned in plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json (body sha256 468a2b1cd721996746a60fb3b72dbf29becae8595918cd4bd6926aaa4476692b); the pinned text shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-06",
+          "note": "voice is one of nine presets, Vivian, Serena, Uncle_Fu, Dylan, Eric, Ryan, Aiden, Ono_Anna and Sohee, and its example is Vivian; it is ignored when a speaker embedding is passed"
+        }
+      ]
+    },
+    "takes_speed": {
+      "what": "Whether the route that voices a line can play it faster than the natural tempo; false means every line is played at the natural tempo.",
+      "value": false,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json",
+          "population": "fal.ai OpenAPI schema of the Qwen 3 TTS text-to-speech 1.7b endpoint, pinned in plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json (body sha256 468a2b1cd721996746a60fb3b72dbf29becae8595918cd4bd6926aaa4476692b); the pinned text shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-06",
+          "note": "the input holds sampling fields, a language, a prompt and a limit on new tokens, and no speed"
+        }
+      ]
+    },
+    "speech_request": {
+      "what": "The input fields of a speech request: the voice, the optional speaker embedding file, the language and the limit on the sound a request may return.",
+      "value": {
+        "voice_field": "voice",
+        "embedding_field": "speaker_voice_embedding_file_url",
+        "language_field": "language",
+        "language_names": {
+          "en": "English",
+          "zh": "Chinese",
+          "es": "Spanish",
+          "fr": "French",
+          "de": "German",
+          "it": "Italian",
+          "ja": "Japanese",
+          "ko": "Korean",
+          "pt": "Portuguese",
+          "ru": "Russian"
+        },
+        "tokens": {
+          "per_second": 12.5,
+          "default": 200,
+          "maximum": 8192
+        }
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json",
+          "population": "fal.ai OpenAPI schema of the Qwen 3 TTS text-to-speech 1.7b endpoint, pinned in plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json (body sha256 468a2b1cd721996746a60fb3b72dbf29becae8595918cd4bd6926aaa4476692b); the pinned text shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-06",
+          "note": "speaker_voice_embedding_file_url takes a safetensors file from the clone-voice endpoint and makes voice and prompt ignored; language is one of Auto and ten language names; max_new_tokens defaults to 200 and runs from 1 to 8192"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-06",
+          "population": "no vendor statement and no generation run for this check; the 12.5 codec tokens per second are the 12.5 Hz frame rate that the model family documents, not read from the pinned schema",
+          "n": null,
+          "verified_on": null,
+          "note": "200 tokens are then 16 s of sound; a line longer than that is cut without a message, so the plan asks for half as much again as the line is estimated to need"
+        }
+      ]
+    }
+  },
+  "rates": {
+    "tempo": "tempo.qwen3_tts"
+  },
+  "notes": {
+    "voice_field": {
+      "what": "What the voice field of the endpoint accepts.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json",
+          "population": "fal.ai OpenAPI schema of the Qwen 3 TTS text-to-speech 1.7b endpoint, pinned in plugins/fal-media/data/schemas/fal-ai__qwen-3-tts__text-to-speech__1.7b.openapi.json (body sha256 468a2b1cd721996746a60fb3b72dbf29becae8595918cd4bd6926aaa4476692b); the pinned text shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-06",
+          "note": "voice is one of the nine preset names or null; a name outside them is refused by the schema"
+        }
+      ]
+    }
+  }
+}

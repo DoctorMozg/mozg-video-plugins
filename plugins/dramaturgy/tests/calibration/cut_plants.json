@@ -1,0 +1,107 @@
+{
+  "what": "Cut boards for the cut pass: each plant edits a copy of the base bound manifest, so no take is cut or rendered again. The base is a music video of about 200 s at 24 fps, re-bound at assembly-manifest 1.2.0; its package and manifest stay outside the repository, in the folder that DRAMA_CUT_BASE names. Shot ids are the base's. A variant under bases is the base with edits of its own, a board without plants, and the clean base of the boards that name it. A skip or a trim gives the seconds it takes off the main line to the next shot (gives_to), which starts that much earlier in its take, so every later shot keeps its second on the song.",
+  "bases": [
+    {
+      "name": "hook",
+      "note": "The base opens on 6 s in which nothing is shown yet, past the 2 s hook deadline of a music video. The variant keeps 1 s of that opening and lets the next shot, the first of the conflict, start 5 s earlier in its take, so the cut shows it by 1 s and every later shot stays on the song.",
+      "edits": [
+        {
+          "op": "trim",
+          "shots": [
+            "s01"
+          ],
+          "to_s": 1.0,
+          "gives_to": "s02"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "board": "hook-late",
+      "rule": "SCR-040",
+      "kind": "defect",
+      "op": "swap",
+      "shots": [
+        "s01",
+        "s02",
+        "i01",
+        "s03",
+        "i02",
+        "i03",
+        "s04"
+      ],
+      "with": [
+        "s05",
+        "i04",
+        "s06"
+      ],
+      "at": "s01",
+      "note": "On the hook variant, the intro beat that sets up the conflict trades places with the walk-out beat after it, so its first frame lands at about 8.4 s, past the 2 s hook deadline of a music video.",
+      "base": "hook"
+    },
+    {
+      "board": "turn-dropped",
+      "rule": "SCR-041",
+      "kind": "defect",
+      "op": "skip",
+      "shots": [
+        "s38"
+      ],
+      "at": "s38",
+      "note": "The 8.3 s hold in which the cold face breaks plays no time: the bridge goes from the forehead on the glass straight to the swing at the mirror, which starts 8.3 s earlier in its take, so the turn of the piece is gone and nothing after it moves on the song.",
+      "gives_to": "s39"
+    },
+    {
+      "board": "turn-dropped",
+      "rule": "TIM-019",
+      "kind": "control",
+      "op": "swap",
+      "shots": [
+        "s12"
+      ],
+      "with": [
+        "s13"
+      ],
+      "at": "s12",
+      "note": "Control: inside one chorus beat, the walk up to the first window and the sung look to the lens trade places; both come before the first swing, so the beat escalates as before."
+    },
+    {
+      "board": "beats-swapped",
+      "rule": "TIM-019",
+      "kind": "defect",
+      "op": "swap",
+      "shots": [
+        "s24",
+        "i10",
+        "s25",
+        "s26",
+        "s27",
+        "s28"
+      ],
+      "with": [
+        "s29",
+        "s30",
+        "i11",
+        "s31"
+      ],
+      "at": "s29",
+      "note": "The strip lights go out, and the many silhouettes with them, before the glass has split one silhouette into many: the result plays before its cause, and the chorus runs down instead of up."
+    },
+    {
+      "board": "flash",
+      "rule": "TIM-019",
+      "kind": "defect",
+      "op": "trim",
+      "shots": [
+        "s39",
+        "i15",
+        "s40"
+      ],
+      "to_s": 0.5,
+      "at": "s40",
+      "note": "The climax interlude, the swing at the mirrored wall and the shards hanging in the air (about 8.4 s), is cut to two half-second flashes; the first shot of the last chorus starts the freed seconds earlier in its take, so the chorus keeps its place on the song.",
+      "gives_to": "s41"
+    }
+  ]
+}

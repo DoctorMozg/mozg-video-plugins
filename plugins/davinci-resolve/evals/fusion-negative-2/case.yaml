@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: fusion-negative-2
+description: "Near-miss: an overlay, but outside Resolve."
+tags: [resolve-fusion, negative]
+runs: 3
+execution:
+  prompt: >-
+    Overlay a transparent PNG watermark in the bottom right corner of my video with
+    ffmpeg.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-fusion"'
+    min: 0
+    max: 0
+    arm: both

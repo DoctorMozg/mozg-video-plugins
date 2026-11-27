@@ -1,0 +1,17 @@
+{
+  "name": "dramaturgy",
+  "version": "0.44.2",
+  "description": "Script, pacing, characters, camera, dialogue and narration for 30 second to 5 minute AI-generated video, with checks and a production package",
+  "author": {
+    "name": "Stanislav Gonorovskii"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/DoctorMozg/mozg-video-plugins",
+  "repository": "https://github.com/DoctorMozg/mozg-video-plugins",
+  "keywords": [
+    "screenwriting",
+    "pacing",
+    "storyboard",
+    "ai-video"
+  ]
+}

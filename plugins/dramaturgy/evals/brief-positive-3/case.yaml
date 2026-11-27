@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: brief-positive-3
+description: "Footage mode: a recap cut from the user's own clips, nothing generated."
+tags: [drama-brief, positive]
+runs: 3
+execution:
+  prompt: >-
+    I shot about forty clips on a trip to Lisbon and I want a 90-second recap of the trip,
+    cut from what I filmed, nothing generated. Help me decide what it should be.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-brief"'

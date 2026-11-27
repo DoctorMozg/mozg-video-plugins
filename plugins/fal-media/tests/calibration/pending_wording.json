@@ -1,0 +1,69 @@
+{
+  "about": "Wording changes of the judge's sheet made since the calibration rounds were answered. A replayed record whose question text or sheet text moved is skipped by the name of the change that covers it, and refused as stale when no change here names it. Each entry names the question keys it adds, removes or rewords and whether it changes the sheet's text besides the questions. The list is emptied when a fresh round is recorded under the new wording; a release refuses while it holds an entry (MOZG_VIDEO_RELEASE=1) unless the entry carries `waived`, a dated waiver letting that release out before the round; the replays it covers keep skipping by its name.",
+  "pending": [
+    {
+      "name": "static hold fails a push in",
+      "item": "static_hold_push_in",
+      "questions": [
+        "static_holds",
+        "static_push_in"
+      ],
+      "sheet_text": false,
+      "waived": "waived 2026-11-10, for 0.19.2: \"Waive, note UNTESTED\" (no fresh round before the release; the reworded judge text is UNTESTED against a calibration round)"
+    },
+    {
+      "name": "size answer forms side by side",
+      "item": "size_answer_forms",
+      "questions": [],
+      "sheet_text": true,
+      "waived": "waived 2026-11-10, for 0.19.2: \"Waive, note UNTESTED\" (no fresh round before the release; the reworded judge text is UNTESTED against a calibration round)"
+    },
+    {
+      "name": "size questions only where both can be seen",
+      "item": "size_both_visible",
+      "questions": [],
+      "sheet_text": true,
+      "waived": "waived 2026-11-12, for 0.20.0: \"Waive, note UNTESTED\" (no fresh round before the release; the reworded judge text is UNTESTED against a calibration round)"
+    },
+    {
+      "name": "static drift minor where no hold is required",
+      "item": "static_drift_minor",
+      "questions": [
+        "static_holds"
+      ],
+      "sheet_text": false,
+      "waived": "waived 2026-11-12, for 0.20.0: \"Waive, note UNTESTED\" (no fresh round before the release; the reworded judge text is UNTESTED against a calibration round)"
+    },
+    {
+      "name": "earlier faults and mid-turn shape asked",
+      "item": "turn_shape_earlier_faults",
+      "questions": [
+        "turn_shape",
+        "earlier_fault:1",
+        "earlier_fault:2",
+        "earlier_fault:3",
+        "earlier_fault:4",
+        "earlier_fault:5",
+        "earlier_fault:6"
+      ],
+      "sheet_text": false,
+      "waived": "waived 2026-11-12, for 0.20.0: \"Waive, note UNTESTED\" (no fresh round before the release; the reworded judge text is UNTESTED against a calibration round)"
+    },
+    {
+      "name": "prop shapes asked",
+      "item": "prop_shape",
+      "questions": [
+        "prop_shape"
+      ],
+      "sheet_text": false,
+      "waived": "waived 2026-11-15, for 0.27.0: \"Waive, note UNTESTED\" (the second round of 2026-11-15 did not meet its criterion; the wording is UNTESTED against a met round)"
+    },
+    {
+      "name": "answer skeleton printed",
+      "item": "answer_skeleton",
+      "questions": [],
+      "sheet_text": true,
+      "waived": "waived 2026-11-15, for 0.27.0: \"Waive, note UNTESTED\" (the answer skeleton lists the fields a judge already had to fill; no round has been run on the sheet that prints it)"
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "about": "Second round of 2026-11-15 on set_layout and facing_whom, reworded after the first round (set_staging_round.json): set_layout lists every door, window and piece of furniture with its wall, fails one on a wall where the blockout has none whether or not the prompt names that wall, and holds what shows through an opening; facing_whom also fails a speaker who talks into the lens while the one addressed is behind or beside them out of sight. Two isolated Sonnet judges per sheet, each reading only the physical-judge body (unchanged since the first round) and its sheet. Tuning half: the six takes of the first round, which the wording was drawn from, as a gate. Held-out half: 12 fresh requests of one 12-shot ad on fal (nine H3 Max takes, three Nano Banana Pro plates of the reverse view; estimated $6.04; the ledger settled $0.45 for the plates and holds $5.87 at worst case for the takes, as H3 Max bills the requested length), labelled by an agent from the frames before any held-out judge ran; two takes the frames could not settle (a wide shot whose face is hardly seen, and a plate whose only doubt is a railing outside) were left unlabelled and not judged. The criterion held: 6 labelled fault rows, each failed by at least one judge, 10 of 12 fault judgements failed, 1 of 8 control judgements failed (the bound). That control is an arc whose first frame already puts the hallway opening in the front wall; one judge failed it with in_first_frame, the other passed it. set_layout and facing_whom leave the pending wording; prop_shape, which no labelled take tested, stays pending.",
+  "criterion": "Written before any judge ran or fresh take existed. Tuning gate: at least 6 of the 8 fault judgements fail their named question and at most 1 of the 8 control judgements fails. Held-out, counting set_layout and facing_whom on labelled rows only: N, at least 3 labelled fault rows (fewer is inconclusive, with no top-up); R, each fault row failed by at least one of its two judges and at least 75 % of fault judgements failed; S, at most 12.5 % of control judgements failed. Met: set_layout and facing_whom leave the pending wording, prop_shape stays.",
+  "judged": [
+    {
+      "file": "s02-gh2-t1",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh2-t1",
+      "slot": "j2",
+      "half": "tuning",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh3-t1",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s02-gh3-t1",
+      "slot": "j2",
+      "half": "tuning",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "lobby-reverse-night-t2",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "lobby-reverse-night-t2",
+      "slot": "j2",
+      "half": "tuning",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s07-h3b-t1",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "fail",
+        "eyes_off_lens:The receptionist": "fail"
+      },
+      "facing_whom": "fail",
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3b-t1",
+      "slot": "j2",
+      "half": "tuning",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "fail",
+        "eyes_off_lens:The receptionist": "fail"
+      },
+      "facing_whom": "fail",
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-gh-t1",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "pass"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh-t1",
+      "slot": "j2",
+      "half": "tuning",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "pass"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s07-h3c-t2",
+      "slot": "j1",
+      "half": "tuning",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass",
+        "eyes_off_lens:The receptionist": "pass",
+        "eyes_off_lens:The hockey player": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3c-t2",
+      "slot": "j2",
+      "half": "tuning",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass",
+        "eyes_off_lens:The receptionist": "pass",
+        "eyes_off_lens:The hockey player": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "unverified"
+    },
+    {
+      "file": "s02-gh2-r2a-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh2-r2a-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s02-gh2-r2b-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s02-gh2-r2b-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s02-gh3-r2a-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s02-gh3-r2a-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s02-gh-r2a-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "pass"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "s02-gh-r2a-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "pass"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "s07-h3b-r2a-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3b-r2a-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3b-r2b-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3b-r2b-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3b-r2c-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "fail"
+      },
+      "facing_whom": "fail",
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3b-r2c-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "fail"
+      },
+      "facing_whom": "fail",
+      "eyes_off_lens:The receptionist": "fail",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3c-r2a-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s07-h3c-r2a-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "facing_whom": "pass"
+      },
+      "facing_whom": "pass",
+      "eyes_off_lens:The receptionist": "pass",
+      "eyes_off_lens:The hockey player": "pass",
+      "prop_shape": "pass"
+    },
+    {
+      "file": "lobby-reverse-night-r2b-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "lobby-reverse-night-r2b-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "pass"
+    },
+    {
+      "file": "lobby-reverse-night-r2c-t1",
+      "slot": "j1",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    },
+    {
+      "file": "lobby-reverse-night-r2c-t1",
+      "slot": "j2",
+      "half": "held_out",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "set_layout": "fail"
+      },
+      "set_layout": "fail"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: interchange-positive-2
+description: "OTIO round trip."
+tags: [resolve-interchange, positive]
+runs: 3
+execution:
+  prompt: >-
+    I want to edit the cut as data: export it to OTIO, change the shot order in code,
+    and bring the result back into Resolve.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-interchange"'

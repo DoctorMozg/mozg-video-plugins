@@ -1,0 +1,14 @@
+# Python packages the dvr tools import. Install them into the python3 that Claude Code finds on PATH:
+#   python3 -m pip install -r requirements.txt
+# The floors are the versions tested on Python 3.11.9 (Linux, 2026-11-05); older ones are UNTESTED.
+# Each tool imports only what it uses, so a missing package fails the one tool that needs it.
+numpy>=2.3
+scipy>=1.17
+soundfile>=0.13
+Pillow>=12.0
+jsonschema>=4.26
+faster-whisper>=1.2.1
+speechbrain>=1.1.1
+torch>=2.11
+demucs>=4.1.0
+opencv-contrib-python>=5.0

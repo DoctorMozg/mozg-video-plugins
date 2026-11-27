@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: series-positive-3
+description: "A canon change on the owner's say-so, after a script contradicted it."
+tags: [drama-series, positive]
+runs: 3
+execution:
+  prompt: >-
+    In episode two we showed the pilot dying, but I have decided she survives and was only missing. Change what the series treats as true from that day on, and tell me which episodes it touches.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-series"'

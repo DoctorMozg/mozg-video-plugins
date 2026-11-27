@@ -1,0 +1,86 @@
+{
+  "gates": [
+    {
+      "id": "G1",
+      "skills": [
+        "drama-brief"
+      ],
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow diagram of the gates",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the diagram puts G1, the brief, after drama-brief; of the skills that work toward the gate the last one that runs asks it, a rule decided on 2026-10-25"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "skills": [
+        "drama-story",
+        "drama-bible"
+      ],
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow diagram of the gates",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the diagram puts G2, the beats, after drama-story and names drama-bible, cast and assets, beside it; of the skills that work toward the gate the last one that runs asks it, a rule decided on 2026-10-25"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "skills": [
+        "drama-script"
+      ],
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow diagram of the gates",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the diagram puts G3, the script, after drama-script; of the skills that work toward the gate the last one that runs asks it, a rule decided on 2026-10-25"
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "skills": [
+        "drama-shots",
+        "drama-audio"
+      ],
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow diagram of the gates",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the diagram puts G4, shots and audio, after drama-shots and drama-audio; of the skills that work toward the gate the last one that runs asks it, a rule decided on 2026-10-25"
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "skills": [
+        "drama-package"
+      ],
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design: the workflow diagram of the gates",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "the diagram puts G5, the package, after drama-package; of the skills that work toward the gate the last one that runs asks it, a rule decided on 2026-10-25"
+        }
+      ]
+    }
+  ]
+}

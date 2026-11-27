@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: verify-negative-3
+description: "Near-miss: a delivered file judged by a platform's specs belongs to resolve-deliver."
+tags: [resolve-verify, negative]
+runs: 3
+execution:
+  prompt: >-
+    Check the delivered file before I post it: does the MP4 I made from my Resolve
+    master meet TikTok's specs?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-verify"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-deliver"'

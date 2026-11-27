@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: story-positive-1
+description: "The spine of the film from an agreed brief, described by its parts."
+tags: [drama-story, positive]
+runs: 3
+execution:
+  prompt: >-
+    My brief is done for a 60-second film about two siblings emptying their late mother's
+    flat. Give me the spine of it: the turning points, the moment it flips and how it ends.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-story"'

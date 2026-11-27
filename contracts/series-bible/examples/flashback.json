@@ -1,0 +1,395 @@
+{
+  "contract_version": "0.7.0",
+  "series_id": "keepers",
+  "title": "Keepers",
+  "kind": "fiction",
+  "language": "en",
+  "premise": "After the old lighthouse keeper dies, her apprentice finds out why the lamp was never allowed to go dark.",
+  "format": {
+    "runtime_band": {
+      "min_s": 30,
+      "max_s": 45
+    },
+    "family": "narrative",
+    "structure_template": "micro-drama@1",
+    "platform": "tiktok",
+    "aspect_ratio": "9:16"
+  },
+  "style": {
+    "style_line": "Hand-drawn 2D animation, ink lines and flat sea colours, lamp light as the only glow.",
+    "style_family": "animation_2d"
+  },
+  "rules": [
+    {
+      "id": "lamp-lit",
+      "text": "The lamp is lit every night; nobody says why aloud.",
+      "since_episode": 1
+    }
+  ],
+  "cast": [
+    {
+      "id": "ida",
+      "name": "Ida",
+      "role": "the old keeper",
+      "identity_anchors": {
+        "age_range": "seventies",
+        "hair": "a white braid",
+        "outfit": "a patched blue jumper"
+      },
+      "states": [
+        {
+          "id": "old",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "Ida as the series first shows her."
+        },
+        {
+          "id": "young",
+          "from_story_time": {
+            "day": -14600
+          },
+          "parent": "old",
+          "changes": {
+            "hair": "a long black braid",
+            "outfit": "a new blue jumper"
+          },
+          "reason": "Ida forty years earlier, for flashbacks."
+        }
+      ],
+      "status": [
+        {
+          "status": "active",
+          "from_story_time": {
+            "day": -14600
+          }
+        },
+        {
+          "status": "dead",
+          "from_story_time": {
+            "day": 10
+          },
+          "episode": 1,
+          "fact": "ida-dies"
+        }
+      ]
+    },
+    {
+      "id": "pim",
+      "name": "Pim",
+      "role": "the apprentice",
+      "identity_anchors": {
+        "age_range": "late teens",
+        "outfit": "an oversized oilskin"
+      },
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "lamp-room",
+      "name": "the lamp room",
+      "spec": "a round glass room around a great brass lamp",
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "logbook",
+      "name": "the keeper's logbook",
+      "spec": "a swollen leather logbook",
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        },
+        {
+          "id": "burnt",
+          "from_story_time": {
+            "day": 11
+          },
+          "episode": 2,
+          "parent": "base",
+          "changes": {
+            "condition": "scorched along one edge"
+          },
+          "tracked": [
+            {
+              "state": "integrity",
+              "level": 1
+            }
+          ]
+        }
+      ],
+      "status": [
+        {
+          "status": "intact",
+          "from_story_time": {
+            "day": 1
+          }
+        }
+      ]
+    }
+  ],
+  "library": {
+    "plates": [
+      {
+        "id": "ida-old-front",
+        "subject": "ida",
+        "state": "old",
+        "view": "front",
+        "file": "../library/plates/ida/old/front.png",
+        "sha256": "6eaa39974d2bd0411e0efc8a43515424d272a1690798539c698357b80c35aa45"
+      },
+      {
+        "id": "ida-young-front",
+        "subject": "ida",
+        "state": "young",
+        "view": "front",
+        "file": "../library/plates/ida/young/front.png",
+        "sha256": "bd36e6fd35523e8e67a62023f2a1d5bcdc3096cd295402dde8bb0ffde2726bcd",
+        "parent_plate": "ida-old-front"
+      },
+      {
+        "id": "pim-base-front",
+        "subject": "pim",
+        "state": "base",
+        "view": "front",
+        "file": "../library/plates/pim/base/front.png",
+        "sha256": "f45e3b629dc016525f3f8af233f8fb44f8926a8a3683df056d0e6409de67be85"
+      },
+      {
+        "id": "lamp-room-base-wide",
+        "subject": "lamp-room",
+        "state": "base",
+        "view": "wide",
+        "file": "../library/plates/lamp-room/base/wide.png",
+        "sha256": "221963c3c15da0c9b5f88441b4a65138554bf6f8f1f82d28156f5c0f9b3db817"
+      }
+    ]
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Funeral",
+      "status": "closed",
+      "story_time": {
+        "start": {
+          "day": 10
+        },
+        "end": {
+          "day": 10
+        }
+      },
+      "folder": "../episodes/e01-the-funeral",
+      "package": {
+        "file": "../episodes/e01-the-funeral/drama/package.json",
+        "sha256": "cb447d5aba2f715d17ee23c3600c1e25d7ecb5c2726aa3bf023402cc383ee0f3"
+      }
+    },
+    {
+      "number": 2,
+      "title": "The Fire",
+      "status": "closed",
+      "story_time": {
+        "start": {
+          "day": 11
+        },
+        "end": {
+          "day": 11
+        }
+      },
+      "folder": "../episodes/e02-the-fire",
+      "package": {
+        "file": "../episodes/e02-the-fire/drama/package.json",
+        "sha256": "65a77a46df702f5b7a47fbd814f3fde5faaa335fa13fbeed9779a7dd267729d1"
+      }
+    },
+    {
+      "number": 3,
+      "title": "Forty Years Back",
+      "status": "closed",
+      "story_time": {
+        "start": {
+          "day": -14600
+        },
+        "end": {
+          "day": -14600
+        }
+      },
+      "folder": "../episodes/e03-forty-years-back",
+      "package": {
+        "file": "../episodes/e03-forty-years-back/drama/package.json",
+        "sha256": "a6f037b01fead71437794a685a30aa5d3ed0e2fbe0e5bf255bf67bfc21d2ecff"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "ida-dies",
+      "subject": "Ida",
+      "subject_id": "ida",
+      "kind": "alive",
+      "value": "Ida dies in her sleep.",
+      "story_time": {
+        "day": 10
+      },
+      "source": "episode",
+      "episode": 1
+    },
+    {
+      "id": "lamp-reason-storm",
+      "subject": "the lamp",
+      "kind": "free",
+      "value": "The lamp burns because a ship was lost the one night it went dark.",
+      "story_time": {
+        "day": -14600
+      },
+      "source": "episode",
+      "episode": 2,
+      "superseded_by": "lamp-reason-promise"
+    },
+    {
+      "id": "lamp-reason-promise",
+      "subject": "the lamp",
+      "kind": "free",
+      "value": "The lamp burns because Ida promised a drowned friend it always would.",
+      "story_time": {
+        "day": -14600
+      },
+      "source": "retcon",
+      "retcon": "retcon-1"
+    },
+    {
+      "id": "pim-holds-logbook",
+      "subject": "Pim",
+      "subject_id": "pim",
+      "kind": "holds",
+      "value": "Pim keeps the logbook after the funeral.",
+      "object_id": "logbook",
+      "story_time": {
+        "day": 10
+      },
+      "source": "episode",
+      "episode": 1
+    }
+  ],
+  "secrets": [
+    {
+      "id": "the-promise",
+      "text": "Ida promised a drowned friend the lamp would never go dark.",
+      "known_by": [
+        {
+          "who": "ida",
+          "since": {
+            "day": -14600
+          }
+        },
+        {
+          "who": "pim",
+          "since": {
+            "day": 11
+          }
+        }
+      ],
+      "revealed_in": 3
+    }
+  ],
+  "loops": [
+    {
+      "id": "why-the-lamp",
+      "text": "Why may the lamp never go dark?",
+      "weight": "major",
+      "opened_in": 1,
+      "window": {
+        "first": 2,
+        "last": 3
+      },
+      "closed_in": 3
+    }
+  ],
+  "events": [
+    {
+      "id": "funeral",
+      "episode": 1,
+      "story_time": {
+        "day": 10
+      },
+      "summary": "Ida is buried; Pim takes the logbook.",
+      "facts": [
+        "ida-dies",
+        "pim-holds-logbook"
+      ]
+    },
+    {
+      "id": "the-oath",
+      "episode": 3,
+      "story_time": {
+        "day": -14600
+      },
+      "summary": "Forty years back, a young Ida makes her promise on the rocks.",
+      "facts": [
+        "lamp-reason-promise"
+      ]
+    }
+  ],
+  "retcons": [
+    {
+      "id": "retcon-1",
+      "log": 5,
+      "reason": "The flashback shows a promise, not a shipwreck, as the reason for the lamp.",
+      "from_story_time": {
+        "day": -14600
+      },
+      "episodes": [
+        2
+      ]
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-02T10:00:00Z",
+      "command": "dramakit series init keepers --from draft.json",
+      "words": "Yes, this is the bible."
+    },
+    {
+      "at": "2026-11-03T10:00:00Z",
+      "command": "dramakit series close 1",
+      "words": "Close the funeral."
+    },
+    {
+      "at": "2026-11-04T10:00:00Z",
+      "command": "dramakit series close 2",
+      "words": "Close the fire."
+    },
+    {
+      "at": "2026-11-05T09:00:00Z",
+      "command": "dramakit series close 3",
+      "words": "Close the flashback."
+    },
+    {
+      "at": "2026-11-05T10:00:00Z",
+      "command": "dramakit series retcon record proposal.json",
+      "words": "Make it a promise, not a shipwreck."
+    }
+  ]
+}

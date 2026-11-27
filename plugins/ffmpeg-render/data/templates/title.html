@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>title card</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+:root { --u: calc(min(100vw, 100vh) / 100); }
+body { display: flex; align-items: center; justify-content: center; }
+#card { padding: 0 8vmin; white-space: pre-wrap; }
+#title { font-weight: 700; line-height: 1.15; }
+#sub { margin-top: calc(var(--u) * 2); opacity: 0.85; }
+</style></head><body>
+<div id="card"><div id="title"></div><div id="sub"></div></div>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="/__ffkit/ffkit-motion.js"></script>
+<script>
+const p = ffkit.params, M = ffkitMotion;
+const card = document.getElementById('card');
+const title = document.getElementById('title');
+const sub = document.getElementById('sub');
+const clip = p.reveal === 'mask';
+const units = M.splitUnits(title, p.text, p.split, clip);
+if (p.subtitle) units.push(...M.splitUnits(sub, p.subtitle, p.split, clip));
+card.style.textAlign = p.align;
+card.style.color = p.color;
+title.style.fontSize = 'calc(var(--u) * ' + p.size + ')';
+sub.style.fontSize = 'calc(var(--u) * ' + p.size * 0.45 + ')';
+if (p.background !== 'none') document.body.style.background = p.background;
+window.__ready = ffkit.loadFont().then((family) => { card.style.fontFamily = family; });
+
+const timing = { delay: p.delay, stagger: p.stagger, enter: p.enter, exit: p.exit,
+  total: p.duration, ease_in: p.ease_in, ease_out: p.ease_out };
+window.render = (t) => {
+  const u = Math.min(innerWidth, innerHeight) / 100;
+  units.forEach((unit, i) => {
+    const phase = M.phases(t, i, timing);
+    Object.assign(unit.style, M.revealStyle(p.reveal, phase.enter, phase.exit, u));
+  });
+};
+window.render(0);
+</script></body></html>

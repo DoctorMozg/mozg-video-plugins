@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# dramakit: the offline tools of the dramaturgy plugin (checks, views, review, exports).
+# No time limit: dramakit makes no network call, and ffprobe, its one child, has its own.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "dramakit: python3 is not on PATH" >&2
+  exit 2
+fi
+
+# -B: a run from a checkout or the plugin cache leaves no __pycache__ beside the sources.
+exec python3 -I -B "$here/_dramakit_run.py" "$@"

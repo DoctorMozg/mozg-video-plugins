@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: captions-positive-2
+description: "SRT from speech."
+tags: [resolve-captions, positive]
+runs: 3
+execution:
+  prompt: >-
+    Make an SRT file from the dialogue in my Resolve project, with each caption timed to
+    when the words are spoken.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-captions"'

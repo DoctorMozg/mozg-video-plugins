@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: audio-negative-2
+description: "Near-miss: normalising, but outside Resolve."
+tags: [resolve-audio, negative]
+runs: 3
+execution:
+  prompt: >-
+    Normalise the loudness of this WAV narration to -16 LUFS with ffmpeg and keep it
+    mono.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-audio"'
+    min: 0
+    max: 0
+    arm: both

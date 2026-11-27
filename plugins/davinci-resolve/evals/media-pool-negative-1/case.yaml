@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: media-pool-negative-1
+description: "Near-miss: placing clips and ranges belong to resolve-timeline."
+tags: [resolve-media-pool, negative]
+runs: 3
+execution:
+  prompt: >-
+    Put the three clips I imported on the timeline back to back and trim the second one
+    so it starts at frame 48.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-media-pool"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-timeline"'

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# dvr-render: plans, runs and follows the render of one timeline to a master. The time limit is the
+# last resort: a dialog freezes Resolve's script server, and a render may go on after it ends.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint="; a dialog may be blocking Resolve, or a render may still be running (dvr-render status)"
+dvr_exec dvrkit.render_cli "${DVR_RENDER_TIMEOUT:-3900}" "$@"
+exit $?

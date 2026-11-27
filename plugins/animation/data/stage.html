@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>animkit stage</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+svg { display: block; }
+</style></head><body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="/__ffkit/ffkit-motion.js"></script>
+<script src="vendor/flubber/flubber.min.js"></script>
+<script src="/__ffkit/animkit-stage.js"></script>
+<script>
+const scene = ffkit.params.scene;
+const stage = animkitStage.mount(document.getElementById('stage'), scene, document);
+window.__duration = scene.duration_s;
+window.__ready = stage.ready;
+window.render = (t) => stage.draw(t);
+window.render(0);
+</script></body></html>

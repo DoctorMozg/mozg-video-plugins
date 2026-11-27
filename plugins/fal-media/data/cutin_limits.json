@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "version": "start-1",
+  "source": "Starting values chosen when the cut-in proposal was built. The count and length follow practitioner advice for talking-head video (about three inserts of 1.5 to 2 s over a base of 10 to 15 s, read 2026-10-31 at tella.com/definition/cutaway and help.playplay.com/hc/en-us/articles/16166133204369) and the shape of the first film this was built for (single masters of 2 to 8 s that carried no insert). Not measured on generated pieces (UNTESTED). max_uncut_s is a rule of the suite, 2026-11-07: no video plays more than 4 s without a cut, so the viewer is not bored (UNTESTED as a measure of attention).",
+  "what": "The limits of falkit plan cutins. It proposes inserts over the kept part of a master take, each at a moment the scan or the words of the voice mark.",
+  "limits": {
+    "insert_seconds": {
+      "value": 2,
+      "unit": "seconds",
+      "means": "How long a proposed insert plays over its master. The take that makes it is a whole number of seconds, at least this long."
+    },
+    "min_gap_s": {
+      "value": 1.5,
+      "unit": "seconds",
+      "means": "Two inserts over one master start at least this far apart, and a new one keeps this far from those the plan already holds over it."
+    },
+    "max_per_master": {
+      "value": 3,
+      "unit": "inserts",
+      "means": "At most this many inserts lie over one master, counting those the plan already holds."
+    },
+    "min_master_s": {
+      "value": 3,
+      "unit": "seconds",
+      "means": "A master whose kept part is shorter than this is left whole: there is no room for an insert that is not most of it."
+    },
+    "cover_margin_s": {
+      "value": 0.3,
+      "unit": "seconds",
+      "means": "A cover insert starts this long before the fault it hides and ends this long after it."
+    },
+    "max_uncut_s": {
+      "value": 4,
+      "unit": "seconds",
+      "means": "The longest stretch of a kept master that plays with no cut. A stretch past it gets a pace insert at its middle, whatever the count and the gap above say."
+    }
+  }
+}

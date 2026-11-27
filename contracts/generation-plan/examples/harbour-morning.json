@@ -1,0 +1,569 @@
+{
+  "contract_version": "0.19.0",
+  "plan_id": "harbour-morning-plan",
+  "project": "harbour-morning",
+  "film_folder": "../..",
+  "requests": [
+    {
+      "id": "harbour-plate",
+      "kind": "image",
+      "endpoint": "fal-ai/nano-banana-pro",
+      "input": {
+        "prompt": "Wide view of the empty harbour at dawn, flat water: small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth. Low sun through thin mist, cool shadows, warm highlights. Soft dawn light and low mist, muted blues with one yellow accent, photographed like a calm documentary. Only the place itself: no people, no props, nothing lying on the ground, no text, captions or labels. Any object, creature or effect the style names belongs to the scenes, not to this plate.",
+        "aspect_ratio": "16:9",
+        "resolution": "2K",
+        "num_images": 1
+      },
+      "links": {
+        "asset_id": "harbour-plate"
+      },
+      "shows": {
+        "people": [],
+        "props": [],
+        "place": {
+          "name": "Fishing harbour",
+          "spec": "small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth",
+          "time_of_day": "dawn",
+          "lighting": "low sun through thin mist, cool shadows, warm highlights"
+        },
+        "medium": {
+          "family": "live_action"
+        }
+      },
+      "out": "media/plates",
+      "priority": 1
+    },
+    {
+      "id": "fisherman-ref",
+      "kind": "image",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "input": {
+        "prompt": "Image 1 is the location plate of Fishing harbour, used only for the layout, materials, colours and light of the place. Keep these as the pictures show them. Its surfaces are plain, blank and unlabelled unless this brief names a printed mark. The fisherman on the same pier, full figure: male, late 50s, short grey hair under a dark wool cap, yellow oilskin coat, dark trousers, rubber boots, calm and weathered. Soft dawn light and low mist, muted blues with one yellow accent, photographed like a calm documentary. On a seamless, flat, empty grey backdrop. Light the subject evenly with soft, neutral light and faint shadows; any other lighting in this prompt belongs to the scenes, not to this plate.",
+        "image_urls": [
+          "@ref:harbour-plate"
+        ],
+        "aspect_ratio": "16:9",
+        "resolution": "2K",
+        "num_images": 1
+      },
+      "depends_on": [
+        "harbour-plate"
+      ],
+      "links": {
+        "asset_id": "fisherman-ref"
+      },
+      "shows": {
+        "people": [
+          {
+            "name": "The fisherman",
+            "height_cm": 178,
+            "wears": "yellow oilskin coat, dark trousers, rubber boots"
+          }
+        ],
+        "medium": {
+          "family": "live_action"
+        }
+      },
+      "out": "media/plates",
+      "priority": 1
+    },
+    {
+      "id": "narration_s01",
+      "kind": "speech",
+      "endpoint": "fal-ai/elevenlabs/tts/eleven-v3",
+      "input": {
+        "text": "[calm] The harbour wakes before the town does.",
+        "voice": "Rachel",
+        "language_code": "en"
+      },
+      "expect": {
+        "has_audio": true
+      },
+      "links": {
+        "narration_id": "narration_s01"
+      },
+      "out": "media/audio/voice",
+      "priority": 1
+    },
+    {
+      "id": "cue_bed",
+      "kind": "music",
+      "endpoint": "elevenlabs/music/v2.5",
+      "input": {
+        "prompt": "Instrumental music: slow acoustic morning bed under the whole piece. Mood: calm, warm, unhurried. Intensity: 1 on a scale from 0 to 3.",
+        "music_length_ms": 16000,
+        "force_instrumental": true
+      },
+      "expect": {
+        "duration_s": 16,
+        "has_audio": true
+      },
+      "links": {
+        "cue_id": "cue_bed"
+      },
+      "out": "media/audio/music",
+      "priority": 2
+    },
+    {
+      "id": "s01",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input": {
+        "prompt": "Soft dawn light and low mist, muted blues with one yellow accent, photographed like a calm documentary. Setting: Fishing harbour, small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth, dawn, low sun through thin mist, cool shadows, warm highlights. The setting comes only from @Image1; do not copy people or the camera angle from it. Nobody is in the frame. Starting state: grey mist, water the colour of slate. Mist lies on flat water and the sun clears it; moored fishing boats rock gently, nobody in frame. Camera: wide shot, eye level, push in; slow, until the nearest boat fills the lower third. One continuous shot, no cuts. Audio: the natural ambience of the setting, no music; nobody speaks and every mouth stays closed. Ending state: the sun is above the mist and the water turns gold.",
+        "image_urls": [
+          "@ref:harbour-plate"
+        ],
+        "resolution": "720p",
+        "duration": "6",
+        "aspect_ratio": "9:16",
+        "generate_audio": true
+      },
+      "depends_on": [
+        "harbour-plate"
+      ],
+      "expect": {
+        "duration_s": 6,
+        "fps": 24,
+        "window": {
+          "in_s": 1,
+          "out_s": 5
+        },
+        "has_audio": true
+      },
+      "links": {
+        "shot_id": "s01"
+      },
+      "context": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "push in",
+        "on_frame": false,
+        "prompt_parts": [
+          "style",
+          "location",
+          "staging",
+          "start_state",
+          "action",
+          "camera",
+          "audio",
+          "end_state"
+        ],
+        "prompt_words": 143,
+        "prompt_chars": 828,
+        "prompt_literals": [
+          "Camera: wide shot, eye level, push in; slow, until the nearest boat fills the lower third.",
+          "One continuous shot, no cuts."
+        ]
+      },
+      "shows": {
+        "people": [],
+        "props": [],
+        "place": {
+          "name": "Fishing harbour",
+          "spec": "small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth",
+          "time_of_day": "dawn",
+          "lighting": "low sun through thin mist, cool shadows, warm highlights"
+        },
+        "motion": {
+          "start_state": "grey mist, water the colour of slate",
+          "action": "Mist lies on flat water and the sun clears it; moored fishing boats rock gently, nobody in frame.",
+          "end_state": "the sun is above the mist and the water turns gold",
+          "camera": {
+            "size": "wide",
+            "angle": "eye level",
+            "movement": "push in"
+          }
+        },
+        "medium": {
+          "family": "live_action"
+        }
+      },
+      "out": "media/takes/s01",
+      "priority": 1,
+      "joins": [
+        {
+          "id": "s01-to-s02",
+          "with": "s02",
+          "shot": "s01",
+          "with_shot": "s02",
+          "side": "before",
+          "kind": "cut",
+          "at_s": 5,
+          "scene": "sc1",
+          "carried": [
+            "the sun is above the mist and the water turns gold"
+          ],
+          "axis": "a"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input": {
+        "prompt": "Soft dawn light and low mist, muted blues with one yellow accent, photographed like a calm documentary. Setting: Fishing harbour, small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth, dawn, low sun through thin mist, cool shadows, warm highlights. The setting comes only from @Image1; do not copy people or the camera angle from it. The fisherman: male, late 50s, short grey hair under a dark wool cap, yellow oilskin coat, dark trousers, rubber boots, calm and weathered. The fisherman's identity comes only from @Image2; do not copy the pose, background or lighting from it. Light the fisherman as the setting is lit. The fisherman is on the left of the frame, facing right. The fisherman looks just past the lens, never into it. Starting state: the rope lies in a loose heap at his feet. A fisherman in a yellow oilskin coat coils a wet rope on the pier. Camera: medium shot, eye level, static. The camera stays locked off and the framing holds. One continuous shot, no cuts. Audio: the natural ambience of the setting, no music; nobody speaks and every mouth stays closed. Ending state: the rope is coiled and he turns toward the boat.",
+        "image_urls": [
+          "@ref:harbour-plate",
+          "@ref:fisherman-ref"
+        ],
+        "resolution": "720p",
+        "duration": "5",
+        "aspect_ratio": "9:16",
+        "generate_audio": true
+      },
+      "depends_on": [
+        "harbour-plate",
+        "fisherman-ref"
+      ],
+      "expect": {
+        "duration_s": 5,
+        "fps": 24,
+        "window": {
+          "in_s": 1,
+          "out_s": 5
+        },
+        "has_audio": true
+      },
+      "links": {
+        "shot_id": "s02"
+      },
+      "context": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "static",
+        "on_frame": false,
+        "prompt_parts": [
+          "style",
+          "location",
+          "characters",
+          "staging",
+          "start_state",
+          "action",
+          "camera",
+          "audio",
+          "end_state"
+        ],
+        "prompt_words": 204,
+        "prompt_chars": 1174,
+        "prompt_literals": [
+          "Camera: medium shot, eye level, static.",
+          "The camera stays locked off and the framing holds.",
+          "One continuous shot, no cuts."
+        ]
+      },
+      "shows": {
+        "people": [
+          {
+            "name": "The fisherman",
+            "height_cm": 178,
+            "wears": "yellow oilskin coat, dark trousers, rubber boots",
+            "eyes": "off_lens",
+            "references": [
+              "@ref:fisherman-ref"
+            ]
+          }
+        ],
+        "props": [],
+        "place": {
+          "name": "Fishing harbour",
+          "spec": "small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth",
+          "time_of_day": "dawn",
+          "lighting": "low sun through thin mist, cool shadows, warm highlights"
+        },
+        "motion": {
+          "start_state": "the rope lies in a loose heap at his feet",
+          "action": "A fisherman in a yellow oilskin coat coils a wet rope on the pier.",
+          "end_state": "the rope is coiled and he turns toward the boat",
+          "camera": {
+            "size": "medium",
+            "angle": "eye level",
+            "movement": "static"
+          },
+          "static": true,
+          "hold_required": true
+        },
+        "medium": {
+          "family": "live_action"
+        }
+      },
+      "out": "media/takes/s02",
+      "priority": 2,
+      "joins": [
+        {
+          "id": "s01-to-s02",
+          "with": "s01",
+          "shot": "s02",
+          "with_shot": "s01",
+          "side": "after",
+          "kind": "cut",
+          "at_s": 1,
+          "scene": "sc1",
+          "carried": [
+            "the sun is above the mist and the water turns gold"
+          ],
+          "axis": "a"
+        },
+        {
+          "id": "s02-to-s03",
+          "with": "s03",
+          "shot": "s02",
+          "with_shot": "s03",
+          "side": "before",
+          "kind": "continuous",
+          "at_s": 5,
+          "scene": "sc1",
+          "carried": [
+            "The fisherman wears yellow oilskin coat, dark trousers, rubber boots",
+            "the rope is coiled and he turns toward the boat"
+          ],
+          "axis": "a"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input": {
+        "prompt": "Continue after the final moment of @Video1; preserve its velocity, camera direction, spatial state and momentum, and do not replay, restart, loop or summarize it. Soft dawn light and low mist, muted blues with one yellow accent, photographed like a calm documentary. Setting: Fishing harbour, small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth, dawn, low sun through thin mist, cool shadows, warm highlights. The setting comes only from @Image1; do not copy people or the camera angle from it. The fisherman: male, late 50s, short grey hair under a dark wool cap, yellow oilskin coat, dark trousers, rubber boots, calm and weathered. The fisherman's identity comes only from @Image2; do not copy the pose, background or lighting from it. Light the fisherman as the setting is lit. Small blue boat: weathered clinker-built dinghy, faded blue, a coil of rope in the bow. The small blue boat is about 360 cm long, about 2 times the fisherman's height. The fisherman is on the left of the frame, facing right. Small blue boat is on the right of the frame, facing right. The fisherman looks just past the lens at the small blue boat, never into it. Starting state: the fisherman stands beside the boat with the coiled rope. The fisherman steps into the small blue boat and pushes off from the pier. Camera: wide shot, eye level, static. The camera stays locked off and the framing holds. One continuous shot, no cuts. Ending state: the boat is a body length from the pier and he is seated.",
+        "image_urls": [
+          "@ref:harbour-plate",
+          "@ref:fisherman-ref"
+        ],
+        "video_urls": [
+          "@tail:s02:3"
+        ],
+        "resolution": "720p",
+        "duration": "5",
+        "aspect_ratio": "9:16",
+        "generate_audio": false
+      },
+      "depends_on": [
+        "harbour-plate",
+        "fisherman-ref",
+        "s02"
+      ],
+      "expect": {
+        "duration_s": 5,
+        "fps": 24,
+        "window": {
+          "in_s": 0,
+          "out_s": 4
+        },
+        "has_audio": false
+      },
+      "links": {
+        "shot_id": "s03"
+      },
+      "context": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static",
+        "on_frame": false,
+        "prompt_parts": [
+          "continuation",
+          "style",
+          "location",
+          "characters",
+          "props",
+          "scale",
+          "staging",
+          "start_state",
+          "action",
+          "camera",
+          "end_state"
+        ],
+        "prompt_words": 263,
+        "prompt_chars": 1521,
+        "prompt_literals": [
+          "Camera: wide shot, eye level, static.",
+          "The camera stays locked off and the framing holds.",
+          "One continuous shot, no cuts."
+        ]
+      },
+      "shows": {
+        "people": [
+          {
+            "name": "The fisherman",
+            "height_cm": 178,
+            "wears": "yellow oilskin coat, dark trousers, rubber boots",
+            "eyes": "off_lens",
+            "references": [
+              "@ref:fisherman-ref"
+            ]
+          }
+        ],
+        "props": [
+          {
+            "name": "Small blue boat",
+            "size_cm": 360,
+            "size_axis": "length"
+          }
+        ],
+        "place": {
+          "name": "Fishing harbour",
+          "spec": "small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth",
+          "time_of_day": "dawn",
+          "lighting": "low sun through thin mist, cool shadows, warm highlights"
+        },
+        "motion": {
+          "start_state": "the fisherman stands beside the boat with the coiled rope",
+          "action": "The fisherman steps into the small blue boat and pushes off from the pier.",
+          "end_state": "the boat is a body length from the pier and he is seated",
+          "camera": {
+            "size": "wide",
+            "angle": "eye level",
+            "movement": "static"
+          },
+          "static": true,
+          "hold_required": true
+        },
+        "medium": {
+          "family": "live_action"
+        }
+      },
+      "out": "media/takes/s03",
+      "priority": 2,
+      "joins": [
+        {
+          "id": "s02-to-s03",
+          "with": "s02",
+          "shot": "s03",
+          "with_shot": "s02",
+          "side": "after",
+          "kind": "continuous",
+          "at_s": 0,
+          "scene": "sc2",
+          "carried": [
+            "The fisherman wears yellow oilskin coat, dark trousers, rubber boots",
+            "the rope is coiled and he turns toward the boat"
+          ],
+          "axis": "a"
+        },
+        {
+          "id": "s03-to-s04",
+          "with": "s04",
+          "shot": "s03",
+          "with_shot": "s04",
+          "side": "before",
+          "kind": "cut",
+          "at_s": 4,
+          "scene": "sc2",
+          "carried": [
+            "the condition of boat at level 0",
+            "Small blue boat",
+            "the boat is a body length from the pier and he is seated"
+          ],
+          "axis": "a"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "kind": "video",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input": {
+        "prompt": "Soft dawn light and low mist, muted blues with one yellow accent, photographed like a calm documentary. Setting: Fishing harbour, small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth, dawn, low sun through thin mist, cool shadows, warm highlights. The setting comes only from @Image1; do not copy people or the camera angle from it. Small blue boat: weathered clinker-built dinghy, faded blue, a coil of rope in the bow. The small blue boat is about 360 cm long. Small blue boat is in the center of the frame, facing left. Starting state: the boat is at the harbour mouth. The boat drifts out through the harbour mouth into low mist. Camera: wide shot, eye level, static. The camera stays locked off and the framing holds. One continuous shot, no cuts. Audio: the natural ambience of the setting, no music; nobody speaks and every mouth stays closed. Ending state: the boat is a small shape in the mist.",
+        "image_urls": [
+          "@ref:harbour-plate"
+        ],
+        "resolution": "720p",
+        "duration": "6",
+        "aspect_ratio": "9:16",
+        "generate_audio": true
+      },
+      "depends_on": [
+        "harbour-plate"
+      ],
+      "expect": {
+        "duration_s": 6,
+        "fps": 24,
+        "window": {
+          "in_s": 1,
+          "out_s": 5
+        },
+        "has_audio": true
+      },
+      "links": {
+        "shot_id": "s04"
+      },
+      "context": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static",
+        "on_frame": false,
+        "prompt_parts": [
+          "style",
+          "location",
+          "props",
+          "scale",
+          "staging",
+          "start_state",
+          "action",
+          "camera",
+          "audio",
+          "end_state"
+        ],
+        "prompt_words": 164,
+        "prompt_chars": 938,
+        "prompt_literals": [
+          "Camera: wide shot, eye level, static.",
+          "The camera stays locked off and the framing holds.",
+          "One continuous shot, no cuts."
+        ]
+      },
+      "shows": {
+        "people": [],
+        "props": [
+          {
+            "name": "Small blue boat",
+            "size_cm": 360,
+            "size_axis": "length"
+          }
+        ],
+        "place": {
+          "name": "Fishing harbour",
+          "spec": "small stone harbour with a wooden pier, moored fishing boats and a narrow harbour mouth",
+          "time_of_day": "dawn",
+          "lighting": "low sun through thin mist, cool shadows, warm highlights"
+        },
+        "motion": {
+          "start_state": "the boat is at the harbour mouth",
+          "action": "The boat drifts out through the harbour mouth into low mist.",
+          "end_state": "the boat is a small shape in the mist",
+          "camera": {
+            "size": "wide",
+            "angle": "eye level",
+            "movement": "static"
+          },
+          "static": true,
+          "hold_required": true
+        },
+        "medium": {
+          "family": "live_action"
+        }
+      },
+      "out": "media/takes/s04",
+      "priority": 2,
+      "joins": [
+        {
+          "id": "s03-to-s04",
+          "with": "s03",
+          "shot": "s04",
+          "with_shot": "s03",
+          "side": "after",
+          "kind": "cut",
+          "at_s": 1,
+          "scene": "sc2",
+          "carried": [
+            "the condition of boat at level 0",
+            "Small blue boat",
+            "the boat is a body length from the pier and he is seated"
+          ],
+          "axis": "b"
+        }
+      ]
+    }
+  ]
+}

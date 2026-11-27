@@ -1,0 +1,88 @@
+{
+  "kind": "music",
+  "name": "eleven_music_v2.5",
+  "revision": 1,
+  "what": "ElevenLabs Music v2.5 as served by fal.ai, the model that composes the music cues of a package.",
+  "facts": {
+    "endpoint": {
+      "what": "The fal endpoint that composes a music cue.",
+      "value": "elevenlabs/music/v2.5",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/elevenlabs/music/v2.5/llms.txt",
+          "population": "fal.ai machine-readable page of the ElevenLabs Music v2.5 endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the model id is elevenlabs/music/v2.5 and the price is 0.6 USD per output minute, rounded up"
+        }
+      ]
+    },
+    "length_s": {
+      "what": "The lowest and the highest length of one composed cue, in seconds.",
+      "value": {
+        "low": 3,
+        "high": 600
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/elevenlabs/music/v2.5/llms.txt",
+          "population": "fal.ai machine-readable page of the ElevenLabs Music v2.5 endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "music_length_ms must lie between 3000 and 600000 and is used only together with prompt; without it the model chooses a length from the prompt"
+        },
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=elevenlabs/music/v2.5",
+          "population": "fal.ai OpenAPI schema of the ElevenLabs Music v2.5 endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "music_length_ms is an integer from 3000 to 600000 and the prompt runs up to 4100 characters"
+        }
+      ]
+    },
+    "prompt_parts": {
+      "what": "The sentences of a music prompt in order: what the cue does, the tone of the film and the intensity of the cue.",
+      "value": [
+        "intent",
+        "tone",
+        "intensity"
+      ],
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-25",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the package gives a cue its intent and an intensity from 0 to 3 and the brief gives the tone, so the prompt is made of exactly these three and stays far below the 4100 characters the schema allows"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "instrumental_switch": {
+      "what": "How a cue is made instrumental.",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/elevenlabs/music/v2.5/llms.txt",
+          "population": "fal.ai machine-readable page of the ElevenLabs Music v2.5 endpoint, fetched 2026-10-25; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "force_instrumental is a flag that defaults to false; when true it guarantees an instrumental song, and it can only be used with prompt"
+        },
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-10-25",
+          "population": "the plugin's own decision",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "the export sets force_instrumental on every music request, because words sung under a voice-over would fight the narration"
+        }
+      ]
+    }
+  }
+}

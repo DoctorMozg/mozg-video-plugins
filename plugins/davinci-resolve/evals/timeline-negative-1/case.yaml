@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: timeline-negative-1
+description: "Near-miss: timeline files belong to resolve-interchange."
+tags: [resolve-timeline, negative]
+runs: 3
+execution:
+  prompt: >-
+    Export the current Resolve timeline as an OTIO file so my colleague can open the cut
+    in another editor.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-timeline"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-interchange"'

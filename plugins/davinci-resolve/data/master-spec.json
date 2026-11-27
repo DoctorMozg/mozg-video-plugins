@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-06",
+  "max_age_days": 90,
+  "rows": [
+    {
+      "field": "container_formats",
+      "value": [
+        "mov"
+      ],
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S36",
+      "source_url": "https://en.wikipedia.org/wiki/DNxHD_codec",
+      "quote": "DNxHD data is typically stored in an MXF container, although it can also be stored in a QuickTime container.",
+      "confidence": "l",
+      "fetched_on": "2026-11-06",
+      "note": "Recipe choice: Resolve writes ProRes and DNxHR masters into a QuickTime .mov, the one container both share here. The page names QuickTime for DNxHD only."
+    },
+    {
+      "field": "video_codecs",
+      "value": [
+        "prores",
+        "dnxhd"
+      ],
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S35",
+      "source_url": "https://en.wikipedia.org/wiki/Apple_ProRes",
+      "quote": "I-frame-only encoding",
+      "confidence": "m",
+      "fetched_on": "2026-11-06",
+      "note": "Recipe choice: an intraframe master codec. ffprobe prints DNxHR as dnxhd. The page lists the feature under ProRes 422, so no keyframe gap is asked of a master."
+    },
+    {
+      "field": "video_codecs",
+      "value": [
+        "prores",
+        "dnxhd"
+      ],
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S36",
+      "source_url": "https://en.wikipedia.org/wiki/DNxHD_codec",
+      "quote": "Every frame is independent and consists of VLC-coded DCT coefficients.",
+      "confidence": "m",
+      "fetched_on": "2026-11-06",
+      "note": "Recipe choice: the DNxHD page says each frame is independent; DNxHR is its successor and shares the name in ffprobe."
+    },
+    {
+      "field": "audio_codecs",
+      "value": [
+        "pcm_s24le",
+        "pcm_s16le"
+      ],
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S37",
+      "source_url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000052.shtml",
+      "quote": "uncompressed audio like LPCM",
+      "confidence": "l",
+      "fetched_on": "2026-11-06",
+      "note": "Recipe choice: a master keeps linear PCM, never AAC. The page says QuickTime may hold LPCM; the 24-bit form is what this suite's render settings ask for."
+    }
+  ]
+}

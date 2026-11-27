@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: run-negative-1
+description: "Near-miss: adding a shot and rewording a prompt belongs to fal-plan."
+tags: [fal-run, negative]
+runs: 3
+execution:
+  prompt: >-
+    Before we generate anything, add a closing shot of the empty pier to my plan and
+    reword the prompt of shot 4 so the light is warmer, then check it again.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-run"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-plan"'

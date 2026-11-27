@@ -1,0 +1,246 @@
+{
+  "what": "Breaks of the real world that a shot may hold on purpose and that video generators also draw by mistake, so a judge tells the premise from a fault only when the shot names it; each class carries the words that name it in a shot and the sources behind it.",
+  "premises": [
+    {
+      "id": "reflection",
+      "what": "A figure or a thing seen in a mirror, a pane of glass or a screen, including a shot that crosses or breaks the glass on purpose.",
+      "words": [
+        [
+          "mirror",
+          "mirrors",
+          "mirrored",
+          "reflection",
+          "reflections",
+          "reflected",
+          "looking glass"
+        ]
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2608.07463",
+          "population": "Youjun Zhao, Alex Warren, Gary K.L. Tam and Rynson W.H. Lau, 'MirrorWorld: Taming Video Diffusion Models for Mirror Reflection Generation', arXiv v1 of 2026-08-07, its abstract; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the abstract says that existing video diffusion models are not designed to model how a mirror relates to the scene in front of it, which can lead to reflections with incorrect content or inconsistent spatial arrangements; no rate of failure is read from the abstract"
+        },
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2504.15397",
+          "population": "Ankit Dhiman, Manan Shah and R Venkatesh Babu, 'MirrorVerse: Pushing Diffusion Models to Realistically Reflect the World', arXiv v1 of 2025-04-21, its abstract; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "image diffusion models, not video ones: the abstract says that existing diffusion models frequently overlook the details an authentic mirror reflection needs"
+        },
+        {
+          "kind": "measured",
+          "source": "plugins/fal-media/CHANGELOG.md (release 0.9.0 of 2026-11-02)",
+          "population": "one calibrated take judged by the physical judge of fal-media before release 0.9.0",
+          "n": 1,
+          "verified_on": "2026-11-02",
+          "note": "two extra figures in a mirrored wall were passed as reflections, so the count-of-people and extra-person questions now take a figure in glass that copies nobody in view for a person; one take, no rate"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the words are the plugin's own: a shot whose texts name a mirror, a reflection or a looking glass is held to name the class, so a street reflected in a window is a hit too; UNTESTED as a list"
+        }
+      ]
+    },
+    {
+      "id": "one_becomes_many",
+      "what": "One figure becoming many: copies or clones of a figure, or a figure that multiplies.",
+      "words": [
+        [
+          "clone",
+          "clones",
+          "cloned",
+          "duplicate",
+          "duplicates",
+          "duplicated",
+          "multiplies",
+          "multiplied",
+          "multiplying",
+          "copies of"
+        ]
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2402.17177",
+          "population": "Yixin Liu and others, 'Sora: A Review on Background, Technology, Limitations, and Opportunities of Large Vision Models', arXiv v3 of 2024-04-17, section 5.1 on limitations; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the review says that the model has a tendency to insert irrelevant animals or people, the fault that a picture of one figure becoming many looks like; a reading of one model's published samples, with no rate"
+        },
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2410.19884",
+          "population": "a survey of AI-generated video evaluation (Liu and others, arXiv 2410.19884, version 2 of 2026-03-19), its section 2 on common error types; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the survey names consistency errors, objects or scene elements that change unexpectedly across frames in colour, shape or identity, and alignment errors that introduce unintended objects; a taxonomy with no rate"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the words are the plugin's own: clones, duplicates and copies of a figure, and a figure that multiplies; UNTESTED as a list"
+        }
+      ]
+    },
+    {
+      "id": "strike_break",
+      "what": "A strike that breaks something: a hit, a swing or a kick that shatters, cracks or bursts a thing in the picture.",
+      "words": [
+        [
+          "swing",
+          "swings",
+          "swinging",
+          "swung",
+          "strike",
+          "strikes",
+          "striking",
+          "struck",
+          "hit",
+          "hits",
+          "hitting",
+          "smash",
+          "smashes",
+          "smashed",
+          "smashing",
+          "punch",
+          "punches",
+          "punched",
+          "punching",
+          "kick",
+          "kicks",
+          "kicked",
+          "kicking",
+          "slam",
+          "slams",
+          "slammed",
+          "slamming"
+        ],
+        [
+          "burst",
+          "bursts",
+          "bursting",
+          "shatter",
+          "shatters",
+          "shattered",
+          "shattering",
+          "crack",
+          "cracks",
+          "cracked",
+          "cracking",
+          "break",
+          "breaks",
+          "breaking",
+          "broke",
+          "broken",
+          "splinter",
+          "splinters",
+          "splintered",
+          "splintering",
+          "explode",
+          "explodes",
+          "exploded",
+          "exploding"
+        ]
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "https://arxiv.org/abs/2406.03520",
+          "population": "Hritik Bansal and others, 'VideoPhy: Evaluating Physical Commonsense for Video Generation', arXiv v2 of 2024-10-03: 344 test prompts of interactions between materials, each drawn by twelve text-to-video models and judged by human annotators; fetched 2026-11-03",
+          "n": 344,
+          "verified_on": "2026-11-03",
+          "note": "the paper says that all the existing models perform the worst on the captions that depict interactions between solid materials, the best one, CogVideoX-5B, reaching 24.4% on those for prompt adherence and physical commonsense together; a strike that breaks a thing is such an interaction"
+        },
+        {
+          "kind": "measured",
+          "source": "data/rules.json (SHT-020, its measured entry of 2026-11-02)",
+          "population": "a live run of the plugins on a music-video package on H3 Max, 2026-11-01 to 2026-11-02: the generated shots whose action holds a strike, a break and a spin at a wide size",
+          "n": 5,
+          "verified_on": "2026-11-02",
+          "note": "in the takes of 4 of the 5 shots the target broke without the strike reaching it, and 1 passed; UNTESTED beyond that package"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the words are the forms of the strike and break lists of SHT-020: a shot names the class when its texts hold a word of each list; UNTESTED as a list"
+        }
+      ]
+    },
+    {
+      "id": "body_part_closeup",
+      "what": "A close-up of a part of a body other than the face, such as a hand or a foot, with no whole figure in the picture.",
+      "words": [
+        [
+          "close-up",
+          "closeup",
+          "macro"
+        ],
+        [
+          "hand",
+          "hands",
+          "finger",
+          "fingers",
+          "fingertip",
+          "fingertips",
+          "fist",
+          "fists",
+          "palm",
+          "palms",
+          "wrist",
+          "wrists",
+          "knuckle",
+          "knuckles",
+          "thumb",
+          "thumbs",
+          "foot",
+          "feet",
+          "toe",
+          "toes",
+          "ankle",
+          "ankles"
+        ]
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2503.21755",
+          "population": "Dian Zheng, Ziqi Huang and others, 'VBench-2.0: Advancing Video Generation Benchmark Suite for Intrinsic Faithfulness', arXiv v2 of 2025-08-20, its section on human anatomy; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "the benchmark checks generated people for anomalies with three detectors, one each for the body, the hands and the face, the hands and the face cropped from each person found in a frame, and flags a person when any of the three does; no rate is read here"
+        },
+        {
+          "kind": "community",
+          "source": "https://arxiv.org/abs/2311.17957",
+          "population": "Wenquan Lu and others, 'HandRefiner: Refining Malformed Hands in Generated Images by Diffusion-based Conditional Inpainting', arXiv v2 of 2024-08-16, its abstract; fetched 2026-11-03",
+          "n": null,
+          "verified_on": "2026-11-03",
+          "note": "image diffusion models, not video ones: the abstract says that they suffer from generating accurate human hands, such as incorrect finger counts or irregular shapes"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-03",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "the words are the plugin's own: a close size with a word for a hand or a foot or one of their parts; the face is left out, since a close-up of a face is the ordinary close-up; UNTESTED as a list"
+        }
+      ]
+    }
+  ]
+}

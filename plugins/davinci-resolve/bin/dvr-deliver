@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# dvr-deliver: encodes a ProRes master to H.264/AAC at a measured sound level and prints the QC
+# report. The time limit is the last resort: the tool bounds each ffmpeg call itself.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+# The tool's own limits add up to 3720 s at worst: 2 probes of 30 s, 1 cover grab of 60 s, 6
+# loudness runs of 300 s, 1 encode of 1800 s; --platform adds the checks of dvr-verify, 1080 s.
+dvr_timeout_hint=
+dvr_exec dvrkit.deliver_cli "${DVR_DELIVER_TIMEOUT:-6000}" "$@"
+exit $?

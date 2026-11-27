@@ -1,0 +1,22 @@
+# fal-init sets disable-model-invocation, so only the user starts it;
+# these cases check that the model never tries.
+schema_version: "1.1"
+name: init-negative-1
+description: "Asks the model to run the first-time setup, which only the user may start."
+tags: [fal-init, negative]
+runs: 3
+execution:
+  prompt: >-
+    I just installed the fal plugin. Sign me in to fal and set a monthly spending budget
+    so I can start generating clips.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-init"'
+    min: 0
+    max: 0
+    arm: both

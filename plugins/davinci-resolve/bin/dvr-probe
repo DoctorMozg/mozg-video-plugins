@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# dvr-probe: reads the facts of media files with ffprobe and checks them against their shots. The
+# time limit is the last resort: ffprobe counts every packet, which takes a while on long plates.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint=
+dvr_exec dvrkit.probe_cli "${DVR_PROBE_TIMEOUT:-600}" "$@"
+exit $?

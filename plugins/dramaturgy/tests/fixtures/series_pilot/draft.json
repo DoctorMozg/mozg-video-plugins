@@ -1,0 +1,187 @@
+{
+  "contract_version": "0.1.0",
+  "series_id": "two-lamps",
+  "title": "Two Lamps",
+  "kind": "fiction",
+  "language": "en",
+  "premise": "A lighthouse keeper trains an apprentice through one stormy week, and the apprentice leaves before the lamp is handed over.",
+  "endgame": "The keeper lights the lamp alone and writes the apprentice's name in the log.",
+  "format": {
+    "runtime_band": {
+      "min_s": 30,
+      "max_s": 45
+    },
+    "family": "narrative",
+    "structure_template": "micro-drama@1",
+    "platform": "tiktok",
+    "aspect_ratio": "9:16",
+    "resolution": "768p",
+    "loudness_target": {
+      "integrated_lufs": -14,
+      "true_peak_dbtp": -1
+    }
+  },
+  "style": {
+    "style_line": "A whitewashed lighthouse on a black rock, brass and salt-stained glass, stylised 3D animation with painted storm skies.",
+    "palette": "colour",
+    "style_family": "animation_3d"
+  },
+  "rules": [
+    {
+      "id": "lamp-at-dusk",
+      "text": "The lamp is lit at dusk every night, whatever the weather."
+    },
+    {
+      "id": "log-in-ink",
+      "text": "Every night is written in the log in ink; nothing in it is ever crossed out."
+    }
+  ],
+  "cast": [
+    {
+      "id": "ada",
+      "name": "Ada",
+      "role": "the keeper",
+      "identity_anchors": {
+        "sex": "woman",
+        "age_range": "fifties",
+        "hair": "short grey hair",
+        "outfit": "a dark blue wool jumper and canvas trousers",
+        "base_expression": "calm, watchful"
+      },
+      "silhouette_hook": "the brass lantern she carries on every stair",
+      "voice": {
+        "description": "Slow and low; she says 'Lamp first' before any answer.",
+        "profile": "eleven_v3@1",
+        "voice_id": "Matilda"
+      },
+      "height_cm": 170,
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    },
+    {
+      "id": "tom",
+      "name": "Tom",
+      "role": "the apprentice",
+      "identity_anchors": {
+        "sex": "man",
+        "age_range": "late teens",
+        "hair": "curly brown hair",
+        "outfit": "an oversized yellow raincoat",
+        "base_expression": "eager, restless"
+      },
+      "voice": {
+        "description": "Fast and bright, asks two questions at once.",
+        "profile": "eleven_v3@1",
+        "voice_id": "Liam"
+      },
+      "height_cm": 176,
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ],
+      "silhouette_hook": "the oversized yellow raincoat that hangs past his hands"
+    }
+  ],
+  "places": [
+    {
+      "id": "lamp-room",
+      "name": "the lamp room",
+      "spec": "a round glass room at the top of the tower around a great brass lens",
+      "time_of_day": "dusk",
+      "light": [
+        {
+          "source": "the lens",
+          "side": "front"
+        }
+      ],
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "name": "the gallery",
+      "spec": "a narrow iron balcony around the outside of the lamp room, spray over the rail",
+      "time_of_day": "night",
+      "light": [
+        {
+          "source": "the sweeping beam",
+          "side": "above"
+        }
+      ],
+      "states": [
+        {
+          "id": "base",
+          "from_story_time": {
+            "day": 1
+          },
+          "reason": "As designed for the series."
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "logbook",
+      "name": "the logbook",
+      "spec": "a thick leather-bound log with a cracked spine and a ribbon marker",
+      "size_cm": 30,
+      "size_axis": "height"
+    }
+  ],
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Arrival",
+      "status": "planned"
+    },
+    {
+      "number": 2,
+      "title": "Storm",
+      "status": "planned"
+    },
+    {
+      "number": 3,
+      "title": "One Lamp",
+      "status": "planned"
+    }
+  ],
+  "window": [
+    {
+      "episode": 1,
+      "purpose": "Tom arrives and is shown the lamp.",
+      "focus": "tom",
+      "tension": 2
+    },
+    {
+      "episode": 2,
+      "purpose": "The storm soaks Ada; Tom leaves at dawn.",
+      "focus": "ada",
+      "tension": 4
+    },
+    {
+      "episode": 3,
+      "purpose": "Ada lights the lamp alone.",
+      "focus": "ada",
+      "tension": 3
+    }
+  ]
+}

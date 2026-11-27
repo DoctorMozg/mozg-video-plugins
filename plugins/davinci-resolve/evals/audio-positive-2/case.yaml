@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: audio-positive-2
+description: "Voice isolation and levelling."
+tags: [resolve-audio, positive]
+runs: 3
+execution:
+  prompt: >-
+    Clean up the dialogue in Resolve: remove the background noise and bring all the
+    voices to the same level.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-audio"'

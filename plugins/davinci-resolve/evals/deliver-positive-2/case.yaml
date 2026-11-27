@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: deliver-positive-2
+description: "The 'platform refuses the sound' symptom, without the word remux."
+tags: [resolve-deliver, positive]
+runs: 3
+execution:
+  prompt: >-
+    The MP4 Resolve gave me has FLAC sound and Instagram will not take it. Turn the sound
+    into AAC and leave the picture alone.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-deliver"'

@@ -1,0 +1,22 @@
+# fal-init sets disable-model-invocation, so only the user starts it;
+# these cases check that the model never tries.
+schema_version: "1.1"
+name: init-negative-2
+description: "Missing tools and a failing health check are the setup run's, which only the user starts."
+tags: [fal-init, negative]
+runs: 3
+execution:
+  prompt: >-
+    The fal tools do not show up in my session and the plugin's health check says the
+    budget is missing. Repair the setup step by step and then do the self-test.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-init"'
+    min: 0
+    max: 0
+    arm: both

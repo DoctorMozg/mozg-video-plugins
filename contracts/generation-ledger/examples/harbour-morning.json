@@ -1,0 +1,663 @@
+{
+  "contract_version": "0.13.0",
+  "ledger_id": "harbour-morning-ledger-3",
+  "plan_id": "harbour-morning-plan",
+  "created_at": "2026-10-19T09:20:00Z",
+  "entries": [
+    {
+      "tool_use_id": "toolu_example_plate_1",
+      "step_id": "harbour-plate",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "fal-ai/nano-banana-pro",
+      "input_sha256": "0aad84f4cfa252016b4a5e9d3bc0bed67e6bd10b492c368b696d03553d23d324",
+      "state": "verified",
+      "usd_reserved": 0.1575,
+      "usd_charged": 0.15,
+      "started_at": "2026-10-19T08:02:10Z",
+      "ended_at": "2026-10-19T08:02:31Z",
+      "files": [
+        {
+          "path": "generated/harbour-plate.png",
+          "name": "harbour-plate.png",
+          "bytes": 1204331,
+          "sha256": "3422a2375d02271870f1656aa8a7513f6e946c2b84829341bd26a6b7b971bd5f",
+          "url": "https://v3.fal.media/files/example/harbour-plate.png",
+          "probe": {
+            "width": 768,
+            "height": 1376
+          }
+        },
+        {
+          "path": "generated/harbour-plate_crop.png",
+          "name": "harbour-plate_crop.png",
+          "bytes": 1032118,
+          "sha256": "5c1f0b8a6d9e2b7c4a3f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b",
+          "probe": {
+            "width": 720,
+            "height": 1280
+          },
+          "derived_from": {
+            "sha256": "3422a2375d02271870f1656aa8a7513f6e946c2b84829341bd26a6b7b971bd5f",
+            "how": "crop"
+          }
+        }
+      ],
+      "links": {
+        "asset_id": "harbour-plate"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_plate_2",
+      "step_id": "fisherman-ref",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "fal-ai/nano-banana-pro/edit",
+      "input_sha256": "a0a7d6bec1f264dba3fc32b3601f2c044b9b6c38bd3057af8af248758e9e1411",
+      "state": "verified",
+      "usd_reserved": 0.1575,
+      "usd_charged": 0.15,
+      "started_at": "2026-10-19T08:03:05Z",
+      "ended_at": "2026-10-19T08:03:26Z",
+      "files": [
+        {
+          "path": "generated/fisherman-ref.png",
+          "name": "fisherman-ref.png",
+          "bytes": 1311902,
+          "sha256": "e6425a30867305e01062de37e32bf9ce169c2d34541e4c832d058ccb28fc37fa",
+          "url": "https://v3.fal.media/files/example/fisherman-ref.png",
+          "probe": {
+            "width": 768,
+            "height": 1376
+          }
+        }
+      ],
+      "links": {
+        "asset_id": "fisherman-ref"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_01",
+      "step_id": "s01",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "4c252cef37a4bd7e0ee8f1e5f86454e563f15430b68ce68f3bf19ddfc7107777",
+      "marker": "s01-a1",
+      "attempt": 1,
+      "request_id": "req-0001",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0001/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0001",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0001/cancel",
+      "state": "verified",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.84896,
+      "started_at": "2026-10-19T08:10:00Z",
+      "ended_at": "2026-10-19T08:14:20Z",
+      "files": [
+        {
+          "path": "generated/s01.mp4",
+          "name": "s01.mp4",
+          "bytes": 5043210,
+          "sha256": "710a7996d138ad9472f1559931c78cfe91400994f33f5c692cbdb2392a07ec23",
+          "url": "https://v3.fal.media/files/example/s01.mp4",
+          "probe": {
+            "duration_s": 4.0,
+            "frames": 96,
+            "width": 720,
+            "height": 1280,
+            "fps": 24,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac"
+          },
+          "kept": true
+        }
+      ],
+      "links": {
+        "shot_id": "s01"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_02",
+      "step_id": "narration_s01",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "fal-ai/elevenlabs/tts/eleven-v3",
+      "input_sha256": "c806d2144449f72a12ee7a8926d4b83a641047e298d733c810bf8dacbaf1f4f0",
+      "state": "verified",
+      "usd_reserved": 0.00483,
+      "usd_charged": 0.0046,
+      "started_at": "2026-10-19T08:15:00Z",
+      "ended_at": "2026-10-19T08:15:09Z",
+      "files": [
+        {
+          "path": "generated/narration_s01.mp3",
+          "name": "narration_s01.mp3",
+          "bytes": 46512,
+          "sha256": "0be7f4394792ed32950ba015a180a3fb487c2795054fb293262d34f95710e45d",
+          "url": "https://v3.fal.media/files/example/narration_s01.mp3",
+          "probe": {
+            "duration_s": 2.9,
+            "has_audio": true,
+            "audio_codec": "mp3"
+          }
+        }
+      ],
+      "links": {
+        "narration_id": "narration_s01"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_03",
+      "step_id": "s02",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "cc5f21a0bef1c104b2c64da3cd98faf8886115a99b70ecc1de0e9a858ec6f6a7",
+      "marker": "s02-a1",
+      "attempt": 1,
+      "request_id": "req-0003",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0003/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0003",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0003/cancel",
+      "state": "verified",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.84896,
+      "started_at": "2026-10-19T08:16:00Z",
+      "ended_at": "2026-10-19T08:20:30Z",
+      "files": [
+        {
+          "path": "generated/s02.mp4",
+          "name": "s02.mp4",
+          "bytes": 4987654,
+          "sha256": "94fa5555261ee4d9f1f1cf26858b03d33607c16f68c5883bc39b012bd564a9ac",
+          "url": "https://v3.fal.media/files/example/s02.mp4",
+          "probe": {
+            "duration_s": 4.0,
+            "frames": 96,
+            "width": 720,
+            "height": 1280,
+            "fps": 24,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac"
+          },
+          "usable": [
+            {
+              "from_s": 0.6,
+              "to_s": 4.0,
+              "source": "measure"
+            }
+          ],
+          "metrics": {
+            "faces": [
+              {
+                "person": "The fisherman",
+                "readable": true,
+                "similarity": {
+                  "median": 0.41,
+                  "min": 0.18
+                },
+                "skin": {
+                  "a": 21.6,
+                  "b": 24.3,
+                  "drift": 9.7
+                }
+              },
+              {
+                "person": "The fisherman",
+                "readable": true,
+                "similarity": {
+                  "median": 0.62,
+                  "min": 0.55
+                },
+                "flags": [
+                  "reflection"
+                ]
+              },
+              {
+                "readable": true,
+                "skin": {
+                  "a": 12.4,
+                  "b": 15.1,
+                  "drift": 1.8
+                }
+              }
+            ],
+            "lip_offset": {
+              "readable": false,
+              "peak": 0.16,
+              "person": "The fisherman",
+              "follows": false
+            },
+            "prefilter": {
+              "exposure": 0.38,
+              "blur": 4.1,
+              "hash": "c3e1f0d8b4a29c71"
+            },
+            "window": {
+              "held_head_until_s": 0.6,
+              "window": {
+                "from_s": 0.6,
+                "to_s": 4.0
+              }
+            },
+            "method": [
+              {
+                "name": "yunet",
+                "version": "2023mar"
+              },
+              {
+                "name": "auraface",
+                "version": "1.0"
+              },
+              {
+                "name": "ffmpeg",
+                "version": "7.1"
+              }
+            ]
+          }
+        }
+      ],
+      "links": {
+        "shot_id": "s02"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_04",
+      "step_id": "s02",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "7e8332e4c6f5d0380b3d806f7706436ddd9aacb13565c690aedd4b38d454273a",
+      "marker": "s02-a2",
+      "attempt": 2,
+      "request_id": "req-0004",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0004/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0004",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0004/cancel",
+      "state": "verified",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.84896,
+      "started_at": "2026-10-19T08:31:00Z",
+      "ended_at": "2026-10-19T08:35:20Z",
+      "files": [
+        {
+          "path": "generated/s02_a2.mp4",
+          "name": "s02_a2.mp4",
+          "bytes": 5120871,
+          "sha256": "9a38c9bf1a20413bf2843b47348bf8ba23cf4e0cd6336b8c181eff2645cafaea",
+          "url": "https://v3.fal.media/files/example/s02_a2.mp4",
+          "probe": {
+            "duration_s": 4.0,
+            "frames": 96,
+            "width": 720,
+            "height": 1280,
+            "fps": 24,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac"
+          },
+          "observed": [
+            {
+              "at_s": 3.96,
+              "subjects": [
+                {
+                  "name": "The fisherman",
+                  "id": "fisherman",
+                  "wears": "yellow oilskin coat, dark trousers, rubber boots, dark wool cap",
+                  "holds": {
+                    "left": "the coiled rope",
+                    "right": "nothing"
+                  },
+                  "state": "upright, turning toward the boat",
+                  "position": {
+                    "screen": "left",
+                    "facing": "right"
+                  }
+                }
+              ],
+              "props": [],
+              "light": "low sun from the right through thin mist",
+              "time_of_day": "dawn"
+            }
+          ],
+          "usable": [
+            {
+              "from_s": 0.0,
+              "to_s": 4.0,
+              "source": "judge"
+            }
+          ],
+          "under_insert": {
+            "insert": "s02-cut1",
+            "from_s": 1.2,
+            "to_s": 3.2
+          },
+          "kept": true,
+          "metrics": {
+            "faces": [
+              {
+                "person": "The fisherman",
+                "readable": true,
+                "similarity": {
+                  "median": 0.74,
+                  "min": 0.66
+                },
+                "skin": {
+                  "a": 15.2,
+                  "b": 18.7,
+                  "drift": 2.3,
+                  "sheet_drift": 4.1
+                }
+              }
+            ],
+            "lip_offset": {
+              "readable": true,
+              "ms": -60,
+              "peak": 0.61,
+              "person": "The fisherman"
+            },
+            "prefilter": {
+              "exposure": 0.44,
+              "blur": 2.6,
+              "warm_share": 0.31,
+              "hash": "c3e1f4d0b6a29871"
+            },
+            "window": {
+              "idle_tail_from_s": 3.4
+            },
+            "speech": {
+              "readable": true,
+              "planned": "The fisherman speaks",
+              "windows": [
+                {
+                  "from_s": 0.0,
+                  "to_s": 0.98,
+                  "class": "Speech",
+                  "score": 0.97
+                }
+              ]
+            },
+            "method": [
+              {
+                "name": "yunet",
+                "version": "2023mar"
+              },
+              {
+                "name": "auraface",
+                "version": "1.0"
+              },
+              {
+                "name": "mediapipe-face-landmarker",
+                "version": "0.10.21"
+              },
+              {
+                "name": "ffmpeg",
+                "version": "7.1"
+              },
+              {
+                "name": "yamnet",
+                "version": "yamnet.tflite 4d8b4a53282d"
+              }
+            ]
+          }
+        }
+      ],
+      "links": {
+        "shot_id": "s02"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_05",
+      "step_id": "cue_bed",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "elevenlabs/music/v2.5",
+      "input_sha256": "5e5d0b7969ed9365c975524a886030245ffffd7c142606a7f5bee64e60cab5dc",
+      "request_id": "req-0005",
+      "status_url": "https://queue.fal.run/elevenlabs/music/requests/req-0005/status",
+      "response_url": "https://queue.fal.run/elevenlabs/music/requests/req-0005",
+      "cancel_url": "https://queue.fal.run/elevenlabs/music/requests/req-0005/cancel",
+      "state": "verified",
+      "usd_reserved": 0.84,
+      "usd_charged": 0.8,
+      "started_at": "2026-10-19T08:36:00Z",
+      "ended_at": "2026-10-19T08:36:52Z",
+      "files": [
+        {
+          "path": "generated/cue_bed.mp3",
+          "name": "cue_bed.mp3",
+          "bytes": 262144,
+          "sha256": "2554d93318cce2c3f532c623a641b90e62a64828efe70687b31557b647c4f885",
+          "url": "https://v3.fal.media/files/example/cue_bed.mp3",
+          "probe": {
+            "duration_s": 16.0,
+            "has_audio": true,
+            "audio_codec": "mp3"
+          }
+        }
+      ],
+      "links": {
+        "cue_id": "cue_bed"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_06",
+      "step_id": "s03",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "35a58f4f1410f52298250794ab6a960825e4301735143deb254e5f4a232b0668",
+      "marker": "s03-a1",
+      "attempt": 1,
+      "request_id": "req-0006",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0006/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0006",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0006/cancel",
+      "state": "verified",
+      "usd_reserved": 10.191258,
+      "usd_charged": 1.9866,
+      "started_at": "2026-10-19T08:40:00Z",
+      "ended_at": "2026-10-19T08:44:10Z",
+      "files": [
+        {
+          "path": "generated/s03.mp4",
+          "name": "s03.mp4",
+          "bytes": 4411023,
+          "sha256": "21632bba69bd0ba2710d0c7f63f041cb4d4bfe1036c5fdae298fc4dd3c23ed06",
+          "url": "https://v3.fal.media/files/example/s03.mp4",
+          "probe": {
+            "duration_s": 4.0,
+            "frames": 96,
+            "width": 720,
+            "height": 1280,
+            "fps": 24,
+            "has_audio": false,
+            "video_codec": "h264"
+          },
+          "observed": [
+            {
+              "at_s": 3.96,
+              "subjects": [
+                {
+                  "name": "The fisherman",
+                  "id": "fisherman",
+                  "wears": "yellow oilskin coat, dark trousers, rubber boots, dark wool cap",
+                  "holds": {
+                    "right": "an oar"
+                  },
+                  "state": "seated in the stern",
+                  "position": {
+                    "screen": "center",
+                    "facing": "right"
+                  }
+                }
+              ],
+              "props": [
+                {
+                  "name": "Small blue boat",
+                  "state": "afloat, the coiled rope in the bow",
+                  "where": "half a body length from the pier"
+                }
+              ],
+              "light": "low sun from the right through thin mist",
+              "time_of_day": "dawn"
+            }
+          ],
+          "usable": [
+            {
+              "from_s": 1.0,
+              "to_s": 4.0,
+              "source": "user"
+            }
+          ],
+          "impacts": [
+            {
+              "at_s": 1.42
+            }
+          ],
+          "kept": true,
+          "metrics": {
+            "faces": [
+              {
+                "person": "The fisherman",
+                "readable": true,
+                "similarity": {
+                  "median": 0.93,
+                  "min": 0.9
+                },
+                "skin": {
+                  "a": 14.8,
+                  "b": 18.1,
+                  "drift": 1.2
+                },
+                "flags": [
+                  "copy_paste"
+                ]
+              },
+              {
+                "person": "The fisherman",
+                "readable": false
+              }
+            ],
+            "prefilter": {
+              "exposure": 0.41,
+              "blur": 3.2,
+              "hash": "9b3c70e1f2d48a06"
+            },
+            "window": {
+              "drift_from_s": 1.2
+            },
+            "speech": {
+              "readable": true,
+              "windows": [
+                {
+                  "from_s": 2.93,
+                  "to_s": 3.9,
+                  "class": "Babbling",
+                  "score": 0.85
+                }
+              ]
+            },
+            "method": [
+              {
+                "name": "yunet",
+                "version": "2023mar"
+              },
+              {
+                "name": "auraface",
+                "version": "1.0"
+              },
+              {
+                "name": "ffmpeg",
+                "version": "7.1"
+              },
+              {
+                "name": "yamnet",
+                "version": "yamnet.tflite 4d8b4a53282d"
+              }
+            ]
+          }
+        }
+      ],
+      "links": {
+        "shot_id": "s03"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_07",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "1f09b4849c110ac7603b740098f7bb09acb9d127ac05d680f366eaf7fd42b41a",
+      "marker": "s04-a1",
+      "state": "failed",
+      "usd_reserved": 1.9866,
+      "usd_charged": 0,
+      "started_at": "2026-10-19T08:50:00Z",
+      "ended_at": "2026-10-19T08:50:01Z",
+      "error": {
+        "kind": "validation",
+        "message_redacted": "HTTP 422 at submit: duration is not one of the allowed values"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    },
+    {
+      "tool_use_id": "toolu_example_08",
+      "step_id": "s04",
+      "plan_id": "harbour-morning-plan",
+      "endpoint": "bytedance/seedance-2.5/reference-to-video",
+      "input_sha256": "5d153f50141ebf7561587ef4976fc0bdab82441a012d53de42d234ce0b55483d",
+      "marker": "s04-a1",
+      "attempt": 1,
+      "request_id": "req-0008",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0008/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0008",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0008/cancel",
+      "state": "verified",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.84896,
+      "started_at": "2026-10-19T08:50:40Z",
+      "ended_at": "2026-10-19T08:55:00Z",
+      "files": [
+        {
+          "path": "generated/s04.mp4",
+          "name": "s04.mp4",
+          "bytes": 4890007,
+          "sha256": "8e72df4da860083f5b157d047c51c432b2c3dfddecee18f33ce60106920fd0d6",
+          "url": "https://v3.fal.media/files/example/s04.mp4",
+          "probe": {
+            "duration_s": 4.0,
+            "frames": 96,
+            "width": 720,
+            "height": 1280,
+            "fps": 24,
+            "has_audio": true,
+            "video_codec": "h264",
+            "audio_codec": "aac"
+          },
+          "kept": true,
+          "metrics": {
+            "faces": [],
+            "prefilter": {
+              "exposure": 0.52,
+              "blur": 1.9,
+              "hash": "f0e1c3c7870f1e3c",
+              "duplicate_of": "710a7996d138ad9472f1559931c78cfe91400994f33f5c692cbdb2392a07ec23"
+            },
+            "method": [
+              {
+                "name": "ffmpeg",
+                "version": "7.1"
+              }
+            ]
+          }
+        }
+      ],
+      "links": {
+        "shot_id": "s04"
+      },
+      "cwd": "/srv/video/harbour-morning"
+    }
+  ]
+}

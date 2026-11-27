@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|Monitor|mcp__.*(?:[Dd]a[Vv]inci|[Rr]esolve).*__(run_script|run_script_unsafe|launch_resolve|delete_dctl|delete_lut|generate_lut|update_dctl))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.sh\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Write|Edit|MultiEdit|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${CLAUDE_PLUGIN_ROOT}/hooks/refresh.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "version": "start-2",
+  "decided_on": "2026-11-05",
+  "source": "Starting values chosen on 2026-11-02 from one measured edit: an identity plate whose skin came out grey kept 8 % of the mean saturation of the one picture it was made from (SATAVG 0.31 against 3.85, ffmpeg 6.1). Edits that kept their colour were not measured, so neither value is calibrated (UNTESTED). On 2026-11-05 the same two values were applied to faces, in edits made from several pictures, without any face being measured (UNTESTED).",
+  "what": "The check of the colour an edit keeps (falkit judge). ffmpeg's signalstats filter gives the mean saturation of a picture (SATAVG): the mean distance of each pixel's colour from grey, 0 for a grey picture. An edit is compared with the one picture it was made from, so the share does not depend on how colourful the film is. An edit made from several pictures is compared face by face instead, since a share of the whole picture holds for one source only: the inner face of each person it shows (inside the eyes, nose and mouth corners YuNet finds, with the person told apart by AuraFace) against the same region of the most colourful face picture of that person among its sources.",
+  "thresholds": {
+    "min_share": {
+      "value": 0.5,
+      "unit": "share of the source picture's mean saturation, 0 to 1",
+      "means": "An edit, or a face in it, that keeps less than this share of its source's mean saturation lost its colour: a major fault, so a still gets a fix."
+    },
+    "min_source": {
+      "value": 1.0,
+      "unit": "mean saturation (SATAVG of ffmpeg signalstats, 8-bit steps)",
+      "means": "A source picture, or a face in it, below this has too little colour for a share of it to mean anything, so it is not measured."
+    }
+  }
+}

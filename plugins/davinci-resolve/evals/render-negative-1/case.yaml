@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: render-negative-1
+description: "Near-miss: proof of the file belongs to resolve-verify."
+tags: [resolve-render, negative]
+runs: 3
+execution:
+  prompt: >-
+    The ProRes master is rendered. Check that it has 24-bit PCM sound and the resolution
+    I asked for.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-render"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-verify"'

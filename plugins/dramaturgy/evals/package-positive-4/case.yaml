@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: package-positive-4
+description: "A cut-down and an aspect version of a sealed ad are exported."
+tags: [drama-package, positive]
+runs: 3
+execution:
+  prompt: >-
+    The package of my 30-second ad is sealed and the master is exported. The brief also asks for
+    a 15-second version with id s15 and a 9:16 aspect. Export what those two need.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-package"'

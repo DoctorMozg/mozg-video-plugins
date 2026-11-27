@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: brief-positive-4
+description: "An ad idea with an action and no link: the brief keeps the user's words only."
+tags: [drama-brief, positive]
+runs: 3
+execution:
+  prompt: >-
+    Plan a 30-second vertical ad for my bakery, Corner Loaf. The viewer should come in and buy a
+    loaf, so the action is "Come in for fresh bread". I have no website or handle yet.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-brief"'

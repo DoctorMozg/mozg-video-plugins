@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: deliver-positive-1
+description: "Literal delivery trigger: the platform file from a finished master."
+tags: [resolve-deliver, positive]
+runs: 3
+execution:
+  prompt: >-
+    My vertical master is finished in Resolve. Deliver it for TikTok: make the MP4 I can
+    upload.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-deliver"'

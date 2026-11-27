@@ -1,0 +1,539 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queue OpenAPI for fal-ai/moge-3",
+    "version": "1.0.0",
+    "description": "The OpenAPI schema for the fal-ai/moge-3 queue.",
+    "x-fal-metadata": {
+      "endpointId": "fal-ai/moge-3",
+      "category": "image-to-3d",
+      "thumbnailUrl": "https://v3b.fal.media/files/b/0ab141ee/YUzWPTOTUIOGTc_qU-n0m.jpg",
+      "playgroundUrl": "https://fal.ai/models/fal-ai/moge-3",
+      "documentationUrl": "https://fal.ai/models/fal-ai/moge-3/api",
+      "about": "Estimate metric monocular geometry (point map, depth, surface normals,\ncamera intrinsics/FoV) from a single image using MoGe-3, and optionally\nexport a textured mesh (.glb) and colored point cloud (.ply)."
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Fal Key"
+      }
+    },
+    "schemas": {
+      "QueueStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The request id."
+          },
+          "response_url": {
+            "type": "string",
+            "description": "The response url."
+          },
+          "status_url": {
+            "type": "string",
+            "description": "The status url."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "The cancel url."
+          },
+          "logs": {
+            "type": "object",
+            "description": "The logs.",
+            "additionalProperties": true
+          },
+          "metrics": {
+            "type": "object",
+            "description": "The metrics.",
+            "additionalProperties": true
+          },
+          "queue_position": {
+            "type": "integer",
+            "description": "The queue position."
+          }
+        },
+        "required": [
+          "status",
+          "request_id"
+        ]
+      },
+      "Moge3Input": {
+        "type": "object",
+        "title": "MoGe3Input",
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "examples": [
+              "https://storage.googleapis.com/falserverless/example_inputs/dog.png"
+            ],
+            "description": "Input RGB image to estimate geometry (point map, depth, normals) for.",
+            "default": "https://storage.googleapis.com/falserverless/example_inputs/dog.png",
+            "title": "Image Url"
+          },
+          "num_refinement_steps": {
+            "type": "integer",
+            "maximum": 5,
+            "description": "Number of sparse 3D refinement passes over the predicted depth. 0 skips the refiner and returns the coarse MoGe-2-style prediction.",
+            "default": 3,
+            "minimum": 0,
+            "title": "Num Refinement Steps"
+          },
+          "export_ply": {
+            "type": "boolean",
+            "description": "If true, export a colored .ply point cloud of the reconstructed geometry.",
+            "default": true,
+            "title": "Export Ply"
+          },
+          "fov_x": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 179,
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional known horizontal field of view in degrees. If provided, MoGe uses it instead of estimating the camera FoV.",
+            "title": "Fov X"
+          },
+          "export_glb": {
+            "type": "boolean",
+            "description": "If true, export a textured .glb mesh of the reconstructed geometry.",
+            "default": true,
+            "title": "Export Glb"
+          },
+          "apply_mask": {
+            "type": "boolean",
+            "description": "If true, mask out invalid (sky/background/uncertain) regions in the predicted point map, depth map and normal map.",
+            "default": true,
+            "title": "Apply Mask"
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "description": "Enable safety checking of the input image.",
+            "default": true,
+            "title": "Enable Safety Checker"
+          },
+          "edge_threshold": {
+            "type": "number",
+            "maximum": 1,
+            "description": "Relative threshold for removing mesh edges across depth discontinuities. Smaller values remove more edges.",
+            "default": 0.04,
+            "minimum": 0,
+            "title": "Edge Threshold"
+          },
+          "resolution_level": {
+            "type": "integer",
+            "maximum": 9,
+            "description": "Processing resolution level (0-9). Higher values use more tokens for finer detail but slower inference. Output size always matches the input.",
+            "default": 9,
+            "minimum": 0,
+            "title": "Resolution Level"
+          }
+        },
+        "x-fal-order-properties": [
+          "image_url",
+          "resolution_level",
+          "num_refinement_steps",
+          "fov_x",
+          "apply_mask",
+          "edge_threshold",
+          "export_glb",
+          "export_ply",
+          "enable_safety_checker"
+        ]
+      },
+      "Moge3Output": {
+        "type": "object",
+        "title": "MoGe3Output",
+        "required": [
+          "depth_map",
+          "normal_map",
+          "mask",
+          "fov_x",
+          "fov_y",
+          "intrinsics"
+        ],
+        "properties": {
+          "model_mesh": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Textured .glb mesh of the reconstructed geometry (when export_glb=true)."
+          },
+          "fov_y": {
+            "type": "number",
+            "description": "Vertical field of view in degrees.",
+            "title": "Fov Y"
+          },
+          "normal_map": {
+            "description": "Colorized surface-normal visualization (PNG).",
+            "$ref": "#/components/schemas/Image"
+          },
+          "fov_x": {
+            "type": "number",
+            "description": "Horizontal field of view in degrees.",
+            "title": "Fov X"
+          },
+          "intrinsics": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "description": "Normalized 3x3 camera intrinsics matrix [[fx,0,cx],[0,fy,cy],[0,0,1]].",
+            "title": "Intrinsics"
+          },
+          "mask": {
+            "description": "Binary validity mask (PNG); white where geometry is valid.",
+            "$ref": "#/components/schemas/Image"
+          },
+          "point_cloud": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Colored .ply point cloud of the reconstructed geometry (when export_ply=true)."
+          },
+          "depth_map": {
+            "description": "Colorized metric depth visualization (PNG).",
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "x-fal-order-properties": [
+          "model_mesh",
+          "point_cloud",
+          "depth_map",
+          "normal_map",
+          "mask",
+          "fov_x",
+          "fov_y",
+          "intrinsics"
+        ]
+      },
+      "File": {
+        "type": "object",
+        "title": "File",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "content_type": {
+            "examples": [
+              "image/png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mime type of the file.",
+            "title": "Content Type"
+          },
+          "url": {
+            "type": "string",
+            "description": "The URL where the file can be downloaded from.",
+            "title": "Url"
+          },
+          "file_size": {
+            "examples": [
+              4404019
+            ],
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The size of the file in bytes.",
+            "title": "File Size"
+          },
+          "file_name": {
+            "examples": [
+              "z9RV14K95DvU.png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name of the file. It will be auto-generated if not provided.",
+            "title": "File Name"
+          }
+        },
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size"
+        ]
+      },
+      "Image": {
+        "type": "object",
+        "title": "Image",
+        "required": [
+          "url"
+        ],
+        "description": "Represents an image file.",
+        "properties": {
+          "content_type": {
+            "examples": [
+              "image/png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mime type of the file.",
+            "title": "Content Type"
+          },
+          "url": {
+            "type": "string",
+            "description": "The URL where the file can be downloaded from.",
+            "title": "Url"
+          },
+          "file_size": {
+            "examples": [
+              4404019
+            ],
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The size of the file in bytes.",
+            "title": "File Size"
+          },
+          "file_name": {
+            "examples": [
+              "z9RV14K95DvU.png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name of the file. It will be auto-generated if not provided.",
+            "title": "File Name"
+          },
+          "height": {
+            "examples": [
+              1024
+            ],
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The height of the image in pixels.",
+            "title": "Height"
+          },
+          "width": {
+            "examples": [
+              1024
+            ],
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The width of the image in pixels.",
+            "title": "Width"
+          }
+        },
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size",
+          "width",
+          "height"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/fal-ai/moge-3/requests/{request_id}/status": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          },
+          {
+            "name": "logs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": "Whether to include logs (`1`) in the response or not (`0`)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/moge-3/requests/{request_id}/cancel": {
+      "put": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request was cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the request was cancelled successfully."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/moge-3": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Moge3Input"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/moge-3/requests/{request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result of the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Moge3Output"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://queue.fal.run"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ]
+}

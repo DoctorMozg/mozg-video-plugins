@@ -1,0 +1,438 @@
+{
+  "language": "en",
+  "rates": [
+    {
+      "id": "density.benchmark_films",
+      "what": "Spoken words per minute of planned runtime in four generated benchmark films.",
+      "unit": "words per minute",
+      "value": 42.7,
+      "binds": {
+        "voice": "eleven_v3"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: manifest of the benchmark of 2026-10-05",
+          "population": "four generated English films of the benchmark of 2026-10-05 of an earlier pipeline of the same author (cases 3 dialogue scene, 4 narrated montage, 5 intercut multi-scene and 6 one-minute film), all 14 lines voiced with eleven_v3; the clips come from seedance-2.5 except those of the montage, which come from minimax h3",
+          "n": 4,
+          "verified_on": "2026-10-24",
+          "note": "116 spoken words (audio tags and bare punctuation not counted) over 163 s of requested clip length (25 + 31 + 47 + 60) give 42.7 words per minute, and 42.1 over the 165.3 s that ffprobe measures in the four exports; the words are those of the voiced lines in the final storyboard of each of the four cases, and the benchmark manifest lists the requested durations and the stored files"
+        }
+      ]
+    },
+    {
+      "id": "density.features",
+      "what": "Spoken words per minute of runtime in feature films, derived from an average word count and an assumed runtime.",
+      "unit": "words per minute",
+      "value": 65.0,
+      "low": 61.0,
+      "high": 67.0,
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://stephenfollows.com/p/has-the-way-movies-use-dialogue-changed",
+          "population": "Stephen Follows, article of 2025-04-21: 61,517 films released from the 1930s to the present, spoken words as recorded in their subtitle files and not as written in the scripts; fetched 2026-10-24, the page shows no revision date",
+          "n": 61517,
+          "verified_on": "2026-10-24",
+          "note": "the average over the whole dataset is 6,697 spoken words per film; the page gives no average runtime, so words per minute need an assumed runtime (second entry); it also reports that speech filled 60% of the runtime in 1940, 35.6% in 2005 and just under 50% now"
+        },
+        {
+          "kind": "theory",
+          "source": "desk research of 2026-10-18 on story craft",
+          "population": "the step of the desk research from the average word count to about 65 words per runtime minute; agent report, not checked again",
+          "n": null,
+          "verified_on": null,
+          "note": "the band of 61 to 67 is 6,697 words over an assumed feature runtime of 110 and of 100 minutes; the assumed runtime is not on the source page and was not looked up"
+        }
+      ]
+    },
+    {
+      "id": "density.fixtures_300s",
+      "what": "Dialogue words per minute in three finished 300 s screenplays: the median with the lowest and the highest.",
+      "unit": "words per minute",
+      "value": 72.4,
+      "low": 60.4,
+      "high": 86.8,
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: three finished screenplays of about 300 s",
+          "population": "three finished English short screenplays for films of about 300 s, kept as fixtures of the earlier pipeline; dialogue words counted after the speaker label with the parenthetical left out; the runtime is the nominal 300 s and was not measured",
+          "n": 3,
+          "verified_on": "2026-10-24",
+          "note": "434, 302 and 362 dialogue words of the three screenplays give 86.8, 60.4 and 72.4 words per nominal minute"
+        }
+      ]
+    },
+    {
+      "id": "density.screenwriter_doctrine",
+      "what": "Spoken words per minute, voice-over included, that the screenwriter prompt of an earlier pipeline of the same author asks for.",
+      "unit": "words per minute",
+      "low": 60.0,
+      "high": 75.0,
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: screenwriter prompt, speech and subtext section",
+          "population": "prompt doctrine of the screenwriter of the earlier pipeline on speech and subtext, written by the author; a statement of intent, not a measurement; the text is Russian and is paraphrased here",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the speech budget is 60-75 spoken words per minute, scaled by runtime (30 s = 30-37 words); 75 is a ceiling because above it the piece becomes a voiced article; below 60 is under-delivery; a piece ordered wordless by the user is exempt; a lone hero still speaks (phone, radio, animal, absent person, aloud, voice-over)"
+        },
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: prompt trial of 2026-08-17, speech section",
+          "population": "Claude opus (xhigh) writing prose treatments for 3 ideas (a solo hero, a two-hander and a piece ordered silent), 3 samples each; speech counted as the words inside quotation marks; second run with the strengthened prompt section gave 6 non-silent texts; compliance with the word floor, not story quality",
+          "n": 6,
+          "verified_on": "2026-10-24",
+          "note": "with the strengthened prompt section the floor of 60 words was reached in 5 of 6 non-silent texts (two-hander 64, 69 and 72; solo 71 and 72), the maximum was 72 and the cap was never exceeded; one solo sample stayed at 6 words; the first version reached the floor in 0 of 6 non-silent texts (two-hander speech rose from 13 words on average to 44-48)"
+        }
+      ]
+    },
+    {
+      "id": "lipsync.words_per_15s",
+      "what": "Spoken words that a 15 s lip-sync clip carries reliably; the budget of a shorter clip is scaled by its length.",
+      "unit": "words per 15 s",
+      "low": 16.0,
+      "high": 20.0,
+      "binds": {
+        "model": "seedance-2.5"
+      },
+      "evidence": [
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: fixture notes on a 300 s English screenplay",
+          "population": "fixture note of the author on a 300 s English screenplay with lip-sync, from the earlier pipeline; a rule of thumb written down while building references, not a controlled measurement",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "a reliable lip-sync budget is about 16-20 English words per 15 s, the same density as the speech band applied to one clip; 434 dialogue words equal 5.4-6.8 minutes of pure speech against a 300 s target"
+        }
+      ]
+    },
+    {
+      "id": "script.fixtures_300s",
+      "what": "Screenplay words per minute of runtime in three finished 300 s screenplays: the median with the lowest and the highest.",
+      "unit": "words per minute",
+      "value": 220.6,
+      "low": 206.8,
+      "high": 227.0,
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: three finished screenplays of about 300 s",
+          "population": "the same three screenplays; the body is the text between the first and the last horizontal rule (after the only rule in the third), without the title block, logline and notes; the runtime is the nominal 300 s and was not measured",
+          "n": 3,
+          "verified_on": "2026-10-24",
+          "note": "1,135, 1,034 and 1,103 body words of the three screenplays give 227.0, 206.8 and 220.6 words per nominal minute; the whole files hold 1,332, 1,241 and 1,245 words with the preamble"
+        }
+      ]
+    },
+    {
+      "id": "script.produced_shorts",
+      "what": "Screenplay words per minute of runtime in five produced short films: the median with the lowest and the highest.",
+      "unit": "words per minute",
+      "value": 200.4,
+      "low": 161.0,
+      "high": 262.1,
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: desk research of 2026-08-25 on short scripts of 4 to 5 minutes",
+          "population": "four produced English short films with a published script, recounted from the script PDFs: The Event (11 min), Precious Hair and Beauty (11 min), Festival of Slaps (12 min) and Lizard (15 min on its title page); the runtimes are those of the desk research",
+          "n": 4,
+          "verified_on": "2026-10-24",
+          "note": "pdftotext counts of 1,770 to 1,771, 2,014 to 2,016, 2,752 to 2,754 and 3,931 to 3,934 words, depending on the layout mode, give 161.0, 183.1, 229.3 and 262.1 words per minute and a median of 206.2; the PDFs are the files the desk research cites: assets.scriptslug.com the-event-2022.pdf and, at bbc.co.uk/writers/documents, precious-hair-and-beauty-v17.1.pdf, fos-shooting-script-260621-pink-revisions.pdf and lizard-shooting-script-203001.pdf; Lizard runs 18 minutes per Wikipedia, which would give 218.4"
+        },
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: desk research of 2026-08-25 on short scripts of 4 to 5 minutes",
+          "population": "the same four films and The Present (24 min, 4,810 words), five in all, with the counts and runtimes of the desk research as written; The Present was not recounted because its host refused the download (HTTP 403 on 2026-10-24)",
+          "n": 5,
+          "verified_on": null,
+          "note": "the five give 161.0, 183.1, 200.4, 229.3 and 262.1 words per minute, so the median 200.4 is the count of The Present itself, and it stays 200.4 with 18 minutes for Lizard; an earlier summary of the desk research said eleven scripts, the desk research supports five"
+        }
+      ]
+    },
+    {
+      "id": "script.wordless_band",
+      "what": "Screenplay words per minute of runtime for a piece ordered wordless: the wordless pace with the lowest and the highest pace that spoken shorts show around their median.",
+      "unit": "words per minute",
+      "value": 106.5,
+      "low": 85.6,
+      "high": 139.3,
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "script.wordless_feature and script.produced_shorts of this pack, as TIM-009 reads them",
+          "population": "arithmetic on two rows of this pack: the wordless pace widened by the spread of the produced shorts around their median",
+          "n": null,
+          "verified_on": "2026-10-28",
+          "note": "low = 106.5 x 161.0 / 200.4 = 85.6 and high = 106.5 x 262.1 / 200.4 = 139.3 words per minute, rounded to a tenth; TIM-009 (budget.script_length) makes the same sum from the two rows when it runs, and a test holds this row to it"
+        },
+        {
+          "kind": "theory",
+          "source": "dramaturgy plugin, TIM-009 as built on 2026-10-25",
+          "population": "an assumption of the plugin: the only wordless row is one feature and has no spread of its own, so the spread of five spoken shorts stands in for it",
+          "n": null,
+          "verified_on": null,
+          "note": "whether wordless screenplays vary as widely as spoken ones around their median is not measured; a second wordless script with a runtime would replace this entry"
+        }
+      ]
+    },
+    {
+      "id": "script.wordless_feature",
+      "what": "Screenplay words per minute of runtime in a dialogue-free feature.",
+      "unit": "words per minute",
+      "value": 106.5,
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: desk research of 2026-08-25 on short scripts of 4 to 5 minutes",
+          "population": "Flow (2024), the only dialogue-free feature screenplay found in full text: a 36-page PDF with 9,051 words and a runtime of 85 minutes",
+          "n": 1,
+          "verified_on": null,
+          "note": "9,051 words over 85 minutes give 106.5 words per minute; the PDF could not be downloaded on 2026-10-24 (HTTP 403), so the count is that of the desk research and was not recounted"
+        }
+      ]
+    },
+    {
+      "id": "speed.design_wall",
+      "what": "The fastest a voiced line may be played, as a multiple of its natural tempo, for a voice whose model documents no maximum speed: the wall set by this plugin.",
+      "unit": "times the natural tempo",
+      "value": 1.25,
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin design, 2026-10-18",
+          "population": "the plugin's own design; the review of 2026-10-24 made the documented maximum speed of the voice model the wall wherever the rate pack holds one",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "Speakability evaluator: a slot ratio of 1 or less fits, up to 1.25 fits sped up and above fails; the earlier pipeline derived 1.25 as 75/60 from the density band in a code comment, which mixes density with tempo, so the number is a choice of this plugin and not a measurement"
+        }
+      ]
+    },
+    {
+      "id": "speed.elevenlabs_setting",
+      "what": "The speed setting of ElevenLabs text to speech as a multiple of the natural tempo of the voice: the default with the lower and the upper limit.",
+      "unit": "times the natural tempo",
+      "value": 1.0,
+      "low": 0.7,
+      "high": 1.2,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+          "population": "ElevenLabs documentation page on best practices for text to speech, fetched 2026-10-24; the page shows no revision date",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "speech speed has a default of 1.0, a minimum of 0.7 and a maximum of 1.2, and extreme values may affect the quality; the page names no model that lacks the setting and gives no speaking rate"
+        },
+        {
+          "kind": "theory",
+          "source": "earlier pipeline of the same author: narration writer prompt",
+          "population": "prompt of the narration writer of the earlier pipeline, written by the author; a statement about what the eleven_v3 model supports, not a measurement",
+          "n": null,
+          "verified_on": null,
+          "note": "the prompt says that style and speed reach the provider but eleven_v3 does not support them (the prompt profiles of the same pipeline say the same), which conflicts with the vendor page; whether eleven_v3 accepts speed is UNTESTED against the API"
+        }
+      ]
+    },
+    {
+      "id": "subtitles.characters_per_line",
+      "what": "Characters in one subtitle line.",
+      "unit": "characters per line",
+      "value": 42.0,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide",
+          "population": "Netflix English Timed Text Style Guide, fetched 2026-10-24; latest revision-history entry 2025-12-19",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "English subtitles take up to 42 characters per line; the page gives no minimum or maximum duration and no minimum gap"
+        }
+      ]
+    },
+    {
+      "id": "subtitles.cps_adult",
+      "what": "Characters per second that a subtitle may ask of an adult audience.",
+      "unit": "characters per second",
+      "value": 20.0,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide",
+          "population": "Netflix English Timed Text Style Guide, fetched 2026-10-24; latest revision-history entry 2025-12-19",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "adult programs take up to 20 characters per second"
+        }
+      ]
+    },
+    {
+      "id": "subtitles.cps_children",
+      "what": "Characters per second that a subtitle may ask of a children's audience.",
+      "unit": "characters per second",
+      "value": 17.0,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide",
+          "population": "Netflix English Timed Text Style Guide, fetched 2026-10-24; latest revision-history entry 2025-12-19",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "children's programs take up to 17 characters per second"
+        }
+      ]
+    },
+    {
+      "id": "subtitles.lines",
+      "what": "Lines in one subtitle.",
+      "unit": "lines",
+      "value": 2.0,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide",
+          "population": "Netflix English Timed Text Style Guide, fetched 2026-10-24; latest revision-history entry 2025-12-19",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "a subtitle takes at most two lines"
+        }
+      ]
+    },
+    {
+      "id": "supers.recognition_long_s",
+      "what": "Seconds added to the reading time of a legal super of 10 words or more, for the viewer to notice it.",
+      "unit": "seconds",
+      "value": 3.0,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "CAP and BCAP, 'Use of superimposed text in television advertising', Advertising Guidance (broadcast), file Superimposed-text-BCAP-Guidance-0425.pdf (asa.org.uk/static/d0048ae3-1bc3-42b4-baebcda68b7bac88/Superimposed-text-BCAP-Guidance-0425.pdf), read 2026-11-15",
+          "population": "guidance on BCAP Code rule 3.11 for UK broadcast television advertising, in force since 2019-03-01; it binds no online placement, and no measurement of viewers is given",
+          "n": null,
+          "verified_on": "2026-11-15",
+          "note": "section 8.3: 'for 10 words or more, the recognition period is 3 seconds'"
+        }
+      ]
+    },
+    {
+      "id": "supers.recognition_short_s",
+      "what": "Seconds added to the reading time of a legal super of 9 words or fewer, for the viewer to notice it.",
+      "unit": "seconds",
+      "value": 2.0,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "CAP and BCAP, 'Use of superimposed text in television advertising', Advertising Guidance (broadcast), file Superimposed-text-BCAP-Guidance-0425.pdf (asa.org.uk/static/d0048ae3-1bc3-42b4-baebcda68b7bac88/Superimposed-text-BCAP-Guidance-0425.pdf), read 2026-11-15",
+          "population": "guidance on BCAP Code rule 3.11 for UK broadcast television advertising, in force since 2019-03-01; it binds no online placement, and no measurement of viewers is given",
+          "n": null,
+          "verified_on": "2026-11-15",
+          "note": "section 8.3: 'for 9 words or fewer, the recognition period is 2 seconds'; a particularly significant qualification adds at least 2 s more"
+        }
+      ]
+    },
+    {
+      "id": "supers.seconds_per_word",
+      "what": "Seconds a legal super holds on screen for each of its words, before the recognition time.",
+      "unit": "seconds per word",
+      "value": 0.2,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "CAP and BCAP, 'Use of superimposed text in television advertising', Advertising Guidance (broadcast), file Superimposed-text-BCAP-Guidance-0425.pdf (asa.org.uk/static/d0048ae3-1bc3-42b4-baebcda68b7bac88/Superimposed-text-BCAP-Guidance-0425.pdf), read 2026-11-15",
+          "population": "guidance on BCAP Code rule 3.11 for UK broadcast television advertising, in force since 2019-03-01; it binds no online placement, and no measurement of viewers is given",
+          "n": null,
+          "verified_on": "2026-11-15",
+          "note": "section 8.2: 5 words per second, 0.2 seconds per word; section 8.7 counts a URL or an email address as one word, and section 8.5 leaves a brand name or logo out of the count"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin decision, 2026-11-15",
+          "population": "the plugin's own choice, measured on no population",
+          "n": null,
+          "verified_on": null,
+          "note": "UNTESTED for online placements, for 9:16 frames and for supers of more than two lines, which BCAP holds at 4 words a second; the plugin applies the broadcast hold to every cut, counting the words of the legal line alone"
+        }
+      ]
+    },
+    {
+      "id": "tempo.eleven_v3",
+      "what": "Words the eleven_v3 voice says per second of sound, pauses inside the line included: the pooled rate with the slowest and the fastest line.",
+      "unit": "words per second",
+      "value": 2.584,
+      "low": 1.81,
+      "high": 4.17,
+      "binds": {
+        "voice": "eleven_v3"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "earlier pipeline of the same author: manifest of the benchmark of 2026-10-05",
+          "population": "14 English lines voiced with eleven_v3 in the benchmark of 2026-10-05 of an earlier pipeline of the same author (6 voices, stability 0.5, similarity 0.75, speed not set; 11 lip-sync lines and 3 voice-over lines, 116 words; the lines carry 22 bracketed tags between them, 2 of them [short pause], the rest delivery directions such as softly, gently or urgent); the sound of each stored mp3 with leading and trailing silence cut (ffmpeg silencedetect at -40 dB for 0.05 s) and pauses inside the line kept",
+          "n": 14,
+          "verified_on": "2026-10-24",
+          "note": "116 words in 44.9 s of sound give 2.584 words per second (155.1 per minute); the slowest line ran at 1.81, the fastest at 4.17 and the median line at 2.82, with a coefficient of variation of 0.26; estimating a line as its words over the pooled rate errs by 24% of the measured time on average (from -30% to +61%), by 27% for the eight lines of up to eight words and by 20% for the six longer ones; the approx_duration of the model was 0.06 s above the sound on average (0.44 s absolute); the stored files are padded after the speech, so only the trimmed sound counts"
+        },
+        {
+          "kind": "measured",
+          "source": "ffmpeg silencedetect over the same 14 stored mp3 files with a minimum silence of 0.2 s instead of 0.05 s, run 2026-10-29",
+          "population": "the same 14 eleven_v3 lines and 116 words as the entry above, the leading and trailing silence cut at -40 dB for 0.2 s and pauses inside the line kept; an earlier count of these lines reported 116 words in 46.2 s",
+          "n": 14,
+          "verified_on": "2026-10-29",
+          "note": "116 words in 46.2 s give 2.51 words per second (150.5 per minute), with a median line at 2.77 and a range from 1.72 to 3.86, the figures of the earlier count to the digit; running both silence rules over the stored files shows the whole difference: the longer minimum leaves 0.10 s of breath at the two edges of a line on average (1.35 s over the 14 lines, 0.19 s at most) where the shorter one trims it, so 2.51 and 2.584 are one measurement under two silence rules and not two experiments; the row keeps 2.584, the pace of the sound without the breath at the edges, because the unit test recomputes it from the 14 lines and the checks and documents of the plugin quote it; the 3% between the two values is small against the spread between lines (coefficient of variation 0.26) and the 24% mean error of an estimate per line"
+        }
+      ]
+    },
+    {
+      "id": "tempo.human_audiobook",
+      "what": "Words that a human performer narrates per second of finished audiobook.",
+      "unit": "words per second",
+      "value": 2.583,
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://help.acx.com/s/article/how-long-will-my-narrated-audiobook-be",
+          "population": "ACX help article on how long a narrated audiobook will be, fetched 2026-10-24; the date under the title is 'Aug 19, 2025' and the page has no last-modified label; the average is ACX's own statement about its performers and the page gives no sample size",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "most performers narrate about 9,300 words per hour, which is 2.583 words per second or 155 per minute; the article advises dividing the word count of a book by 9,300 to estimate its hours"
+        }
+      ]
+    },
+    {
+      "id": "tempo.qwen3_tts",
+      "what": "Words a qwen3_tts voice says per second of sound, pauses inside the line included; measured on one cloned voice, while three built-in voices ran 10 to 27 percent faster, so it binds no voice and carries no band.",
+      "unit": "words per second",
+      "value": 2.437,
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "one cloned voice, 6 narration lines made for one film, 2026-11-06",
+          "population": "6 English narration lines voiced on fal-ai/qwen-3-tts/text-to-speech/1.7b with one cloned voice embedding (96 words by the plugin's own word count: 10, 14, 18, 16, 18 and 20); the sound of each stored take with the leading and trailing silence trimmed and pauses inside the line kept, 5.0, 6.1, 7.6, 6.6, 7.1 and 7.0 s, which ffprobe of the stored files confirms to within 0.04 s",
+          "n": 6,
+          "verified_on": "2026-11-06",
+          "note": "96 words in 39.4 s of sound give 2.437 words per second (146.2 per minute); the lines ran from 2.00 to 2.86 words per second with a median of 2.40; the test line of the same clone, a line outside these six, ran at 187 words per minute (3.12 words per second), so one voice already spans more than the band of the six lines; the figure binds this cloned voice; three built-in voices measured on 2026-11-19 (the entry below) ran faster, which is why the row binds no voice and has no low and high, and TIM-015 stays skipped for qwen3_tts"
+        },
+        {
+          "kind": "measured",
+          "source": "UNTESTED pass of the plugin suite, item drama-059, 2026-11-19",
+          "population": "14 English narration lines of 14 to 20 words voiced on fal-ai/qwen-3-tts/text-to-speech/1.7b with three built-in voices, Ryan 6 lines, Serena 4 and Aiden 4 (251 words by the plugin's own word count); each stored take timed from the first to the last stretch that the faster-whisper voice detector calls speech, pauses inside the line kept",
+          "n": 14,
+          "verified_on": "2026-11-19",
+          "note": "pooled words per second: Ryan 2.773 (109 words in 39.30 s), Serena 2.691 (71 in 26.39 s), Aiden 3.104 (71 in 22.87 s), all 2.834; per line 2.39 to 3.59; the value of this row overstated the time of these lines by 17.6 percent on average (from -2 to +47 percent per line), and the built-in voices differ from each other by 15 percent; no designed voice and no other cloned voice was measured"
+        },
+        {
+          "kind": "theory",
+          "source": "plugin open question, 2026-11-06",
+          "population": "the stand-in that the row held before the measurement above: the pace of a human audiobook narrator (tempo.human_audiobook), 2.583 words per second, taken for a voice that had no generation run",
+          "n": null,
+          "verified_on": null,
+          "note": "replaced by the measured figure; a designed voice may speak faster or slower than the cloned one, so the plan sizes the token limit with half as much margin again"
+        }
+      ]
+    }
+  ]
+}

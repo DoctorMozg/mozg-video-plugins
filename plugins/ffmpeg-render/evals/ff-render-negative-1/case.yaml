@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: ff-render-negative-1
+description: "Near-miss: hand grading in Resolve belongs to resolve-colour (another plugin, so only silence is graded)."
+tags: [ff-render, negative]
+runs: 3
+execution:
+  prompt: >-
+    Grade the clips on my Resolve timeline by hand: warm up the skin tones and pull the highlights down on the beach shots.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?ff-render"'
+    min: 0
+    max: 0
+    arm: both

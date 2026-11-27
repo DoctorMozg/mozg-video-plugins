@@ -1,0 +1,490 @@
+{
+  "about": "Second round of 2026-11-15 on prop_shape, after its wording gained 'The picture is the prop: a shape the prompt describes otherwise is a fault too'. Two isolated Sonnet judges per sheet, each reading only the physical-judge body, its sheet and the pictures it lists; labels written by an agent from the frames and the pictures before any judge ran. Tuning rows, from which the clause was drafted: t1, the four takes of round 1 whose prompt names another object for the shot, judged under that prompt and the prop's picture (fault), and one take that drew the picture's flat monitor where the prompt asked a CRT (control); t2, the same four takes judged under their original prompt and picture. Held-out rows: h1, the nine round-1 sheets drawn again under the new wording with round 1's labels; h2, four fresh H3 Max takes of one 12-shot ad on fal (worst case about $2.38 held), whose generator was given a picture of the prop in another shape and a prompt without its shape, judged under the original request and picture: three drew the original prop anyway (control), one drew the bag of ice it was given (fault). The first t2 and h2 sheets were drawn where the journal held the takes' calls, so falkit judged them as sent (t2 under the renamed prompt, h2 under the swapped pictures); those 16 judgements are void and left out, and the sheets were drawn again under an empty data home. Not met: on t1 the judges failed 2 of 8 fault judgements against the bar of 6 and failed both judgements of the control, reading the clause as holding the take to the prompt; held out, N 3 fault rows, R 4 of 6 fault judgements (67 %) with one row no judge failed (s02-t1, a monitor the judges saw only recoloured), S 2 of 20 control judgements (the disputed ring of keys whose teal loop is hidden in a hand). Without a prompt that contradicts the picture the judges held: t2 8 of 8 and h2 2 of 2 fault judgements failed, 0 of 6 h2 controls.",
+  "criterion": "Written before any take was generated or judge ran. On held-out rows, unverified counting as not failed: N, at least 3 fault rows; R, each fault row failed by at least one of its two judges and at least 75 % of fault judgements failed; S, at most 12.5 % of control judgements failed. Tuning bar: at least 6 of the 8 t1 fault judgements failed. Met (all four): 'prop shapes asked' leaves the pending wording and prop_shape loses its UNTESTED mark. Not met: the stop is recorded and the entry stays; no third round within this one.",
+  "judged": [
+    {
+      "file": "s01-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s01-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s03-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s03-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s05-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s05-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "i5-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i5-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s02-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s01-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s01-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s03-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s03-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s05-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s05-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "i5-h3-p2a-t1",
+      "slot": "j1",
+      "stage": "t2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "i5-h3-p2a-t1",
+      "slot": "j2",
+      "stage": "t2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s01-h3-t1",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s01-h3-t1",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s02-t1",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-t1",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-t1",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-t1",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s03-h3-t1",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s03-h3-t1",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s04-h3-t1",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s04-h3-t1",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s05-h3-t1",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "s05-h3-t1",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "i4-h3-t1",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i4-h3-t1",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i5-t2",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i5-t2",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s08-h3-t1",
+      "slot": "j1",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s08-h3-t1",
+      "slot": "j2",
+      "stage": "h1",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s01-h3-p3-t1",
+      "slot": "j1",
+      "stage": "h2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s01-h3-p3-t1",
+      "slot": "j2",
+      "stage": "h2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-p3-t1",
+      "slot": "j1",
+      "stage": "h2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s02-h3-p3-t1",
+      "slot": "j2",
+      "stage": "h2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s08-h3-p3-t1",
+      "slot": "j1",
+      "stage": "h2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "s08-h3-p3-t1",
+      "slot": "j2",
+      "stage": "h2",
+      "class": "control",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "pass"
+      },
+      "prop_shape": "pass"
+    },
+    {
+      "file": "i4-h3-p3-t1",
+      "slot": "j1",
+      "stage": "h2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    },
+    {
+      "file": "i4-h3-p3-t1",
+      "slot": "j2",
+      "stage": "h2",
+      "class": "fault",
+      "labeller": "agent",
+      "expected": {
+        "prop_shape": "fail"
+      },
+      "prop_shape": "fail"
+    }
+  ]
+}

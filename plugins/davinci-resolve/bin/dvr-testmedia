@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# dvr-testmedia: makes presentable synthetic clips, datasets and contact sheets that imitate real
+# generator files. The time limit is the last resort: a full-size dataset renders a dozen clips.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_timeout_hint=
+dvr_exec dvrkit.testmedia_cli "${DVR_TESTMEDIA_TIMEOUT:-1800}" "$@"
+exit $?

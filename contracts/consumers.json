@@ -1,0 +1,73 @@
+{
+  "production-package": [
+    "dramaturgy",
+    "publish"
+  ],
+  "series-bible": [
+    "dramaturgy",
+    "fal-media"
+  ],
+  "generation-plan": [
+    "dramaturgy",
+    "fal-media"
+  ],
+  "generation-ledger": [
+    "davinci-resolve",
+    "dramaturgy"
+  ],
+  "assembly-manifest": [
+    "davinci-resolve",
+    "dramaturgy",
+    "publish",
+    "ffmpeg-render"
+  ],
+  "song-analysis": [
+    "davinci-resolve",
+    "dramaturgy"
+  ],
+  "review-page": [
+    "davinci-resolve",
+    "dramaturgy"
+  ],
+  "upload-listing": [
+    "publish"
+  ],
+  "film-viewing": [
+    "dramaturgy",
+    "ffmpeg-render"
+  ],
+  "review-page writers": [
+    "animation",
+    "davinci-resolve",
+    "dramaturgy",
+    "fal-media"
+  ],
+  "mediarun users": [
+    "animation",
+    "davinci-resolve",
+    "dramaturgy",
+    "fal-media",
+    "ffmpeg-render",
+    "publish"
+  ],
+  "mediaprobe users": [
+    "dramaturgy",
+    "publish"
+  ],
+  "weights users": [
+    "animation",
+    "davinci-resolve",
+    "ffmpeg-render"
+  ],
+  "pagerender users": [
+    "ffmpeg-render",
+    "animation"
+  ],
+  "three users": [
+    "animation",
+    "dramaturgy"
+  ],
+  "bvh users": [
+    "animation"
+  ]
+}

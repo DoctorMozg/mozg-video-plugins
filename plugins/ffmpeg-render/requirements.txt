@@ -1,0 +1,27 @@
+# Python packages the ffkit commands import. Install them into the python3 that Claude Code finds on PATH:
+#   python3 -m pip install -r requirements.txt
+# The floors are the versions tested on Python 3.11.9 (Linux, 2026-11-12). On 2026-11-19 the whole
+# test suite (938 tests) also passed with numpy 2.2.6, opencv-contrib-python 4.11.0.86, einops 0.7.0,
+# soxr 0.5.0.post1 and faster-whisper 1.1.0; older torch, beat-this and rotary-embedding-torch, and
+# any other Python, are UNTESTED.
+# Each command imports only what it uses, so a missing package fails the one command that needs it.
+# The render path (plan, render, verify, effects) needs none of them; scan, beats and beatfit need numpy,
+# reframe needs numpy and OpenCV, captions needs faster-whisper.
+numpy>=2.3
+opencv-contrib-python>=5.0
+# Optional: Beat This!, the primary tracker of `ffkit beats`. Without them it falls back to the
+# numpy tracker and says so. The checkpoint is read from the shared weights cache and fetched only by
+# `ffkit doctor weights --fetch beat-this-final0` (the davinci-resolve plugin fills the same cache).
+torch>=2.11
+beat-this>=1.1.0
+einops>=0.8
+soxr>=1.0
+rotary-embedding-torch>=0.9
+# Optional: faster-whisper, the speech model of `ffkit captions` (transcribe and check). It imports
+# only there; the floor is the version tested (1.2.1 with ctranslate2 4.8.5). The model is read from
+# the Hugging Face cache and fetched only when `--download-model` is given. The GPU needs the CUDA 12
+# cuBLAS runtime; without it the run falls back to the CPU and says so (`ffkit captions doctor`).
+faster-whisper>=1.2.1
+# Optional: jsonschema, which `ffkit viewing` checks its film-viewing document with (4.26.0 was used;
+# that command also needs faster-whisper, above).
+jsonschema>=4.26

@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: colour-negative-1
+description: "Near-miss: proof of a finished picture belongs to resolve-verify."
+tags: [resolve-colour, negative]
+runs: 3
+execution:
+  prompt: >-
+    I graded the film and rendered it. Pull a frame from the rendered file and check
+    that the highlights are not clipped.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-colour"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-verify"'

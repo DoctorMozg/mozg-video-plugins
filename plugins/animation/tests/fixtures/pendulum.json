@@ -1,0 +1,92 @@
+{
+  "scene_version": 2,
+  "size": [
+    320,
+    180
+  ],
+  "fps": 24,
+  "duration_s": 1,
+  "stepping": "twos",
+  "background": "#f4efe6",
+  "parts": [
+    {
+      "id": "post",
+      "pivot": [
+        10,
+        0
+      ],
+      "art": "<rect width=\"20\" height=\"16\" fill=\"#2d3142\"/>",
+      "position": [
+        160,
+        20
+      ]
+    },
+    {
+      "id": "arm",
+      "parent": "post",
+      "pivot": [
+        4,
+        0
+      ],
+      "z": -1,
+      "art": "<rect width=\"8\" height=\"110\" rx=\"4\" fill=\"#4f5d75\"/>",
+      "position": [
+        10,
+        16
+      ]
+    },
+    {
+      "id": "bob",
+      "parent": "arm",
+      "pivot": [
+        20,
+        20
+      ],
+      "swaps": {
+        "open": "<circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#ef8354\"/>",
+        "shut": "<rect width=\"40\" height=\"40\" fill=\"#2d3142\"/>"
+      },
+      "position": [
+        4,
+        110
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "part": "arm",
+      "prop": "rotate",
+      "loop": true,
+      "keys": [
+        {
+          "t": 0,
+          "v": -40.0
+        },
+        {
+          "t": 0.5,
+          "v": 40.0,
+          "ease": "cubic-in-out"
+        },
+        {
+          "t": 1,
+          "v": -40.0,
+          "ease": "cubic-in-out"
+        }
+      ]
+    },
+    {
+      "part": "bob",
+      "prop": "swap",
+      "keys": [
+        {
+          "t": 0,
+          "v": "open"
+        },
+        {
+          "t": 0.5,
+          "v": "shut"
+        }
+      ]
+    }
+  ]
+}

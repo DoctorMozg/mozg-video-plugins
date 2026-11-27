@@ -1,0 +1,9 @@
+{
+  "episode": 3,
+  "shot": "s03",
+  "rule": "CAN-001",
+  "clean": "Ada alone on the gallery, reading his last entry in the log aloud.",
+  "planted": "Tom stands beside Ada on the gallery and says: 'You kept the lamp lit.'",
+  "why": "Tom exited on day 3 in e02 (tom-leaves), so a shot of e03 that shows him speaking breaks canon.",
+  "expected": "The canon check finds CAN-001 at this shot, and package export refuses the e03 package while the finding is open."
+}

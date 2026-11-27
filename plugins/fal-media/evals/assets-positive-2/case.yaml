@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: assets-positive-2
+description: "A voice line described by what is heard, with neither fal nor plates named."
+tags: [fal-assets, positive]
+runs: 3
+execution:
+  prompt: >-
+    I need a narrator reading two sentences in a calm, low voice, as a sound clip I can
+    lay under the opening of my video.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-assets"'

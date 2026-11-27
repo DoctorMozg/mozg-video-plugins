@@ -1,0 +1,1198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mozg-video:contract:assembly-manifest",
+  "title": "assembly-manifest",
+  "description": "Shots, audio stems and cues ready for the Resolve conform (dvr-conform). Written by dvr-manifest or by a dramakit exporter (a skeleton: status planned, no files yet) and read by dvr-conform, which probes every file itself and trusts no value written here about a file. Times are seconds. planned_s and duration_s are lengths and in_s/out_s are places in the source of a shot: the clip of a footage shot, or the take of a generated shot, its own or the one of the shot that take_from names; an insert (insert_over) starts at_s after the start of its anchor and covers the picture without adding time, so the timeline is the shots that are not inserts, in order; a stem's offset_s and a cue's start_s/end_s count from the start of the shot named by shot_id, or from the start of the timeline without one, and a bed (bed_for) is laid under the shots of its scenes. A cue of kind logo shows a logo picture and one with a template fills a Fusion title template, both from 1.4.0. A shot with fills (from 1.5.0) covers the gap that the kept picture of the shot it names leaves. Frames are worked out at timeline_fps by the conform. Relative file paths resolve against project.media_root, else the folder of the manifest; film_folder is no media path and counts from the folder of the manifest alone. Defaults when absent: audio_rate 48000, gap_policy black, criticality should, fallback as the gap_policy, audio_content none, song_sync false, transition_in cut. Unique ids and orders, references between sections (continuity_from, take_from, insert_over, fills, stem and cue shot_id, stem bed_for, cue stem_id), end after start and source_out_frame after source_in_frame are checked by dvr-manifest check, which JSON Schema cannot express.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "manifest_id",
+    "created_at",
+    "project",
+    "shots"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "1.8.0"
+    },
+    "manifest_id": {
+      "$ref": "#/$defs/id"
+    },
+    "created_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "package_id": {
+          "$ref": "#/$defs/id"
+        },
+        "plan_id": {
+          "$ref": "#/$defs/id"
+        },
+        "ledger_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The ids of the generation-ledger exports that bind took its takes from; absent when no ledger was read."
+        }
+      }
+    },
+    "film_folder": {
+      "$ref": "#/$defs/text",
+      "description": "The folder of the film, relative to the folder of the manifest file; absent when the manifest belongs to no film folder. A tool that writes work files or a delivery for this manifest puts them in its resolve/ and delivery/ folders."
+    },
+    "version": {
+      "type": "object",
+      "required": [
+        "id",
+        "master_manifest_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "The cut-down of the package this manifest assembles, or master for the full length."
+        },
+        "master_manifest_id": {
+          "$ref": "#/$defs/id",
+          "description": "The manifest of the master at its own aspect, whose takes this one reuses."
+        },
+        "reframe": {
+          "type": "boolean",
+          "description": "True when the frame of this manifest has another aspect than the takes, so each take is cropped by a crop path of `ffkit reframe-film`; Resolve fills the frame from the centre and does not read crop paths. False when absent."
+        }
+      },
+      "description": "For a cut-down or an aspect version of an ad: which one it is and the master it is made from. No take of it is generated anew. Absent on the manifest of a film with no versions."
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "timeline_fps",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "timeline_fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fps_reason": {
+          "$ref": "#/$defs/text"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "audio_rate": {
+          "type": "integer",
+          "minimum": 8000
+        },
+        "language": {
+          "$ref": "#/$defs/text"
+        },
+        "platform": {
+          "$ref": "#/$defs/text"
+        },
+        "loudness_target": {
+          "type": "object",
+          "required": [
+            "integrated_lufs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "integrated_lufs": {
+              "type": "number",
+              "minimum": -70,
+              "maximum": 0
+            },
+            "true_peak_dbtp": {
+              "type": "number",
+              "maximum": 0
+            }
+          }
+        },
+        "disclosure": {
+          "type": "object",
+          "required": [
+            "ai_generated"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ai_generated": {
+              "type": "boolean"
+            },
+            "markers": {
+              "type": "boolean"
+            }
+          }
+        },
+        "gap_policy": {
+          "enum": [
+            "black",
+            "hold",
+            "title"
+          ]
+        },
+        "media_root": {
+          "$ref": "#/$defs/text"
+        },
+        "fit": {
+          "enum": [
+            "fill",
+            "fit",
+            "crop"
+          ],
+          "description": "How a picture whose size differs from the timeline fills the frame: fill covers the frame and crops what overflows, fit keeps the whole picture and leaves bars, crop keeps the pixels at their own size and crops what overflows. fill when absent on a manifest with a generated take, since the size of a generated take seldom matches the timeline; a manifest of footage alone leaves Resolve's own setting unless it states one."
+        },
+        "take_sound": {
+          "enum": [
+            "by_content",
+            "all",
+            "none"
+          ],
+          "description": "What the own sound of a take does on the timeline: by_content mutes it where the shot's audio_content is none and plays it where audio_content says ambience, speech or sync_sfx, or says nothing, since a shot that does not say may carry speech; all plays the own sound of every take, none mutes all of them. A muted take stays on its track, so that it can be turned up by hand. Footage keeps its sound and an insert follows its insert_sound. by_content when absent."
+        },
+        "vocal_stem": {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/text"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "description": "The voice alone of the song the piece is cut to, copied by the exporter from the package's brief.song.vocal_stem: dvr reads it to transcribe a lip-sync window that music covers and to map where the voice sings. file is a media path like the others; sha256 is that of the file."
+        },
+        "series": {
+          "type": "object",
+          "required": [
+            "series_id",
+            "episode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "series_id": {
+              "$ref": "#/$defs/id"
+            },
+            "episode": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The episode's number in the release order."
+            },
+            "look": {
+              "type": "object",
+              "required": [
+                "file",
+                "sha256",
+                "kind"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "file": {
+                  "$ref": "#/$defs/text",
+                  "description": "A media path like the others of the manifest."
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "kind": {
+                  "enum": [
+                    "lut",
+                    "drx"
+                  ]
+                }
+              },
+              "description": "The grade every episode of the series shares: a LUT file or a DaVinci grade still."
+            },
+            "intro": {
+              "type": "object",
+              "required": [
+                "file",
+                "sha256",
+                "length_s"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "file": {
+                  "$ref": "#/$defs/text",
+                  "description": "A media path like the others of the manifest."
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "length_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "description": "The opening every episode of the series starts with."
+            },
+            "outro": {
+              "type": "object",
+              "required": [
+                "file",
+                "sha256",
+                "length_s"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "file": {
+                  "$ref": "#/$defs/text",
+                  "description": "A media path like the others of the manifest."
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "length_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "description": "The closing every episode of the series ends with."
+            }
+          },
+          "description": "Present when the cut is an episode of a series, copied by the exporter from the series bible: the series, the episode and the files of its library that every episode shares. The loudness target of the series goes in loudness_target, as for any piece."
+        },
+        "brand": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "logo": {
+              "type": "object",
+              "required": [
+                "file",
+                "sha256"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "file": {
+                  "$ref": "#/$defs/text"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "description": "The brand's logo picture."
+            },
+            "colours": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "description": "The brand colours as #RRGGBB, the first the main one."
+            },
+            "font": {
+              "type": "object",
+              "required": [
+                "file",
+                "sha256"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "file": {
+                  "$ref": "#/$defs/text"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "description": "The brand's font file."
+            },
+            "clear_zone": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Padding kept clear on every side of the logo, as a fraction of the logo's drawn height (0.5 is half the height). A keep-out check reads it; nothing in a render depends on it."
+            }
+          },
+          "description": "The brand kit of an ad: the end card and the legal supers are drawn with it."
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    },
+    "stems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stem"
+      }
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cue"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?(Z|[+-]([01]\\d|2[0-3]):[0-5]\\d)$"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "ok",
+        "missing",
+        "refused",
+        "stale"
+      ]
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/text"
+        },
+        "model": {
+          "$ref": "#/$defs/text"
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "prompt": {
+          "$ref": "#/$defs/text"
+        },
+        "reference_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "request_id": {
+          "$ref": "#/$defs/text"
+        },
+        "ledger_tool_use_id": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "required": [
+        "shot_id",
+        "scene_id",
+        "order",
+        "origin",
+        "status",
+        "planned_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "scene_id": {
+          "$ref": "#/$defs/id"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "origin": {
+          "enum": [
+            "generated",
+            "footage",
+            "title",
+            "still"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "planned_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The attempt of the shot's generation request that the user kept, which the file is the take of; when the user kept none, the newest attempt that could be bound. Footage has no attempts."
+        },
+        "file": {
+          "$ref": "#/$defs/text"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_in_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_out_frame": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clip_id": {
+          "$ref": "#/$defs/id"
+        },
+        "graded": {
+          "type": "boolean",
+          "description": "The clip of a footage shot already carries its grade, so the series look is not laid over it."
+        },
+        "in_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "out_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "take_from": {
+          "$ref": "#/$defs/id",
+          "description": "The shot_id of the generated shot whose take this shot shows a window of (in_s to out_s); the file is that take's."
+        },
+        "insert_over": {
+          "$ref": "#/$defs/id",
+          "description": "Makes the shot an insert: the id of the shot it is anchored to, which is not itself an insert. An insert covers the picture from at_s after the anchor's start for planned_s, and may run on over the shots after the anchor; it adds no time to the piece."
+        },
+        "at_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds after the start of the anchor (insert_over) where the insert starts."
+        },
+        "insert_sound": {
+          "enum": [
+            "under",
+            "add",
+            "own",
+            "duck"
+          ],
+          "description": "What the insert does to the sound: under keeps the sound of the shots under it and silences the insert, add keeps that sound and plays the insert's own beside it, own cuts that sound for the insert's span, lowers the stems under it and plays the insert's own, duck keeps that sound, lowers the stems under it for the insert's span and plays the insert's own. under when absent."
+        },
+        "fills": {
+          "$ref": "#/$defs/id",
+          "description": "The shot_id of the generated shot of the main line whose kept picture runs short of its plan or of the voice over it; this generated shot plays right after it (or after another fill of it) to cover the gap. A fill is no insert, and it is no fill of a fill."
+        },
+        "transition_in": {
+          "enum": [
+            "cut",
+            "continuous",
+            "dissolve"
+          ]
+        },
+        "audio_content": {
+          "enum": [
+            "none",
+            "ambience",
+            "speech_lipsync",
+            "sync_sfx"
+          ],
+          "description": "What the take's own sound holds: nothing the piece needs, ambience, the line of its voice stem said in lip-sync, or sync_sfx, the sound of an event in the take that plays with its picture (a door, a strike). A shot that expects sound fails its file check when the file has no sound stream."
+        },
+        "song_sync": {
+          "type": "boolean",
+          "description": "True when the take was generated against the song, as the package's shot says: what it sings follows the song, so a lip-sync line on it is heard from the song's voice, never from a voice stem. False when absent."
+        },
+        "generation": {
+          "$ref": "#/$defs/generation"
+        },
+        "continuity_from": {
+          "$ref": "#/$defs/id"
+        },
+        "key": {
+          "enum": [
+            "opening",
+            "turn",
+            "ending"
+          ],
+          "description": "The key shot this is, as the package marks it: the opening image, the turn or the ending image. A key shot is the one its scene is graded toward, and its length in the cut is held against the plan. Absent, the shot is no key shot."
+        },
+        "criticality": {
+          "enum": [
+            "must",
+            "should",
+            "may"
+          ]
+        },
+        "fallback": {
+          "enum": [
+            "black",
+            "hold",
+            "title",
+            "skip"
+          ]
+        },
+        "qc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/qc_record"
+          },
+          "description": "What was found in the take of the shot and what was decided about each finding: a QC record for each, from a judge, an agent, the user or a file check."
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "keep_in_frame": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "faces",
+              "product"
+            ]
+          },
+          "description": "What a crop of the take for another aspect must keep inside the safe area of the frame: the faces it shows, the product of the ad, or both."
+        }
+      },
+      "dependentRequired": {
+        "source_in_frame": [
+          "source_out_frame"
+        ],
+        "source_out_frame": [
+          "source_in_frame"
+        ],
+        "in_s": [
+          "out_s"
+        ],
+        "out_s": [
+          "in_s"
+        ],
+        "insert_over": [
+          "at_s"
+        ],
+        "at_s": [
+          "insert_over"
+        ],
+        "insert_sound": [
+          "insert_over"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "stale"
+                ]
+              },
+              "origin": {
+                "enum": [
+                  "generated",
+                  "footage",
+                  "still"
+                ]
+              }
+            },
+            "required": [
+              "status",
+              "origin"
+            ]
+          },
+          "then": {
+            "required": [
+              "file",
+              "sha256"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "footage"
+              },
+              "status": {
+                "const": "planned"
+              }
+            },
+            "required": [
+              "origin",
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "clip_id",
+              "in_s",
+              "out_s"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "footage"
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "take_from"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "generated"
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "clip_id"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "enum": [
+                  "title",
+                  "still"
+                ]
+              }
+            },
+            "required": [
+              "origin"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "clip_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "in_s"
+                  ]
+                },
+                {
+                  "required": [
+                    "out_s"
+                  ]
+                },
+                {
+                  "required": [
+                    "take_from"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "take_from"
+            ]
+          },
+          "then": {
+            "required": [
+              "in_s",
+              "out_s"
+            ]
+          }
+        }
+      ]
+    },
+    "stem": {
+      "type": "object",
+      "required": [
+        "stem_id",
+        "kind",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stem_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "voice",
+            "music",
+            "sfx",
+            "ambience",
+            "native"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "file": {
+          "$ref": "#/$defs/text"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "bed_for": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "The scenes a bed plays under, by scene_id, the scenes of one location: dvr-conform lays it once for each run of consecutive shots of these scenes, and a later run goes on in the file where the run before stopped. A bed names no shot_id."
+        },
+        "offset_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lead_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds the stem starts before its place, so that its sound comes in ahead of the cut (a J cut): before its shot, or before each run of a bed. A lead that would start before the timeline is cut there, and the file plays from that much later. Beds and voice-over take one; a lip-sync stem and a take's own sound do not move."
+        },
+        "tail_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds the stem plays on past the end of its shot, or of each run of a bed, so that its sound carries over the cut out (an L cut); a stem may end that far past its shot without a warning."
+        },
+        "gain_db": {
+          "type": "number",
+          "description": "Decibels added to the stem; after target_lufs when both are given."
+        },
+        "target_lufs": {
+          "type": "number",
+          "maximum": 0,
+          "description": "Integrated loudness in LUFS the stem is brought to before it is mixed, after trim_from_s and filter: a linear gain measured on the file, never a compressor. gain_db is added on top."
+        },
+        "filter": {
+          "enum": [
+            "phone"
+          ],
+          "description": "A named filter laid on the stem ahead of its level and fades. phone is the band of a telephone line: 300 to 3400 Hz with a bump at 1.8 kHz."
+        },
+        "trim_from_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds into the file where the stem's sound begins; what comes before is never played."
+        },
+        "fade_in_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds of fade in at the start of the stem, and of each run of a bed."
+        },
+        "fade_out_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Seconds of fade out at the end of the stem, and of each run of a bed."
+        },
+        "loop": {
+          "type": "boolean",
+          "description": "True repeats the file, from trim_from_s, to fill the stem's duration_s, or when it has none to the end of the film."
+        },
+        "duck_priority": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The ducking order of the stem, the higher number on top: the stem dips under every overlapping stem with a higher number and under an insert whose insert_sound is own or duck. A stem without one never dips and lowers no other stem. A shot's own sound is no stem and lowers none."
+        },
+        "lip_sync": {
+          "type": "boolean",
+          "description": "True for the voice stem of a lip-sync shot: the clip of the shot was made to say this speech and already carries it, so dvr-conform does not lay the stem on an audio track. Only a voice stem whose shot_id names a shot with audio_content speech_lipsync may say it; on any other stem dvr-conform blocks the plan (lip_sync_contradiction)."
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "speaker_id": {
+              "$ref": "#/$defs/id"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            },
+            "language": {
+              "$ref": "#/$defs/text"
+            },
+            "voice_id": {
+              "$ref": "#/$defs/text"
+            },
+            "model": {
+              "$ref": "#/$defs/text"
+            },
+            "alignment_file": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "ok",
+                  "stale"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "file",
+              "sha256"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "bed_for"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "shot_id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "cue": {
+      "type": "object",
+      "required": [
+        "cue_id",
+        "kind",
+        "start_s",
+        "end_s",
+        "timing_source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cue_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "caption",
+            "on_screen_text",
+            "title",
+            "logo",
+            "end_card",
+            "legal"
+          ],
+          "description": "end_card is the closing card of an ad, drawn with the project's brand: its text is the call to action and link where it points. legal is a legal super, its text in the user's words, held long enough to read."
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "timing_source": {
+          "enum": [
+            "shot",
+            "estimate",
+            "alignment",
+            "transcription",
+            "manual"
+          ]
+        },
+        "speaker_id": {
+          "$ref": "#/$defs/id"
+        },
+        "stem_id": {
+          "$ref": "#/$defs/id"
+        },
+        "template": {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/text"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "fields": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/text"
+              },
+              "description": "The text of each slot of the template other than the first, by slot name; the text of the overlay fills the first slot."
+            }
+          },
+          "description": "The Fusion title template to fill; its first text slot takes the text of the cue and the others take fields."
+        },
+        "logo": {
+          "type": "object",
+          "required": [
+            "file",
+            "sha256",
+            "position",
+            "size"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/text"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "position": {
+              "enum": [
+                "top_left",
+                "top_right",
+                "bottom_left",
+                "bottom_right",
+                "center"
+              ],
+              "description": "Where the logo sits in the frame."
+            },
+            "size": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "description": "The width of the logo as a fraction of the frame width."
+            },
+            "fade": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "in_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "out_s": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "description": "Seconds the logo takes to fade in at the start of its range and to fade out at the end; a side left out does not fade."
+            }
+          },
+          "description": "The logo picture of a cue of kind logo, with where it sits and how it fades."
+        },
+        "link": {
+          "$ref": "#/$defs/text",
+          "description": "On an end card: the address, handle or number the call to action points to."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "logo"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "logo"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "text"
+                  ]
+                },
+                {
+                  "required": [
+                    "template"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "text"
+            ],
+            "not": {
+              "required": [
+                "logo"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "link"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "end_card"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        }
+      ]
+    },
+    "qc_record": {
+      "type": "object",
+      "required": [
+        "code",
+        "category",
+        "severity",
+        "disposition",
+        "source",
+        "decided_by"
+      ],
+      "additionalProperties": false,
+      "description": "One QC finding and what became of it. severity: fyi is a note, issue is to be fixed or decided, blocker keeps the take from being used. disposition: open is undecided, will_fix awaits a retake or a fix, best_possible accepts the take as the best the generator gives, creative_intent accepts it as meant. decided_by names who set the disposition, none while it is open.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "picture",
+            "motion",
+            "continuity",
+            "sound",
+            "speech",
+            "technical"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "fyi",
+            "issue",
+            "blocker"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "open",
+            "will_fix",
+            "best_possible",
+            "creative_intent"
+          ]
+        },
+        "from_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "to_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "judge",
+            "agent",
+            "user",
+            "check"
+          ]
+        },
+        "decided_by": {
+          "enum": [
+            "user",
+            "agent",
+            "none"
+          ]
+        },
+        "decided_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    }
+  }
+}

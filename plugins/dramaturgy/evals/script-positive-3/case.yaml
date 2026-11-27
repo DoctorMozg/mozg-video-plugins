@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: script-positive-3
+description: "A wordless piece: a purely visual screenplay."
+tags: [drama-script, positive]
+runs: 3
+execution:
+  prompt: >-
+    The key moments of my film are settled and it has no talking at all. Write it as a
+    purely visual screenplay, so the story is told by what we see and hear.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-script"'

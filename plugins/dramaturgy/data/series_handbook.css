@@ -1,0 +1,210 @@
+:root {
+  color-scheme: light dark;
+  --page: #f7f5f0;
+  --panel: #ffffff;
+  --ink: #1f2328;
+  --quiet: #5c6370;
+  --rule: #d8d4ca;
+  --accent: #1d5f8a;
+  --closed: #4f7a3a;
+  --open: #9a5b13;
+  --gone: #8a2f2f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #16181c;
+    --panel: #1f2329;
+    --ink: #e6e3dc;
+    --quiet: #a0a6b0;
+    --rule: #3a3f47;
+    --accent: #7db8e0;
+    --closed: #9cc786;
+    --open: #e2a85f;
+    --gone: #e08b8b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 16px 48px;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header,
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+header {
+  padding: 32px 0 8px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+
+h2 {
+  margin: 40px 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 20px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+.card {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) 1fr;
+  gap: 2px 14px;
+  margin: 0 0 10px;
+}
+
+dt {
+  color: var(--quiet);
+}
+
+dd {
+  margin: 0;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 12px;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--quiet);
+  font-weight: 600;
+}
+
+.plates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+figure {
+  margin: 0;
+  width: 132px;
+}
+
+figure img {
+  display: block;
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  background: var(--rule);
+  border-radius: 4px;
+}
+
+figcaption {
+  font-size: 12px;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+
+details {
+  margin: 0 0 8px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+summary {
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details > .page {
+  padding: 0 14px 10px;
+}
+
+.status-closed,
+.status-active,
+.status-intact {
+  color: var(--closed);
+}
+
+.status-open,
+.status-released,
+.status-planned {
+  color: var(--open);
+}
+
+.status-dead,
+.status-exited,
+.status-destroyed,
+.status-used_up,
+.superseded {
+  color: var(--gone);
+}
+
+.superseded {
+  text-decoration: line-through;
+}
+
+blockquote {
+  margin: 4px 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+}
+
+pre {
+  margin: 4px 0;
+  padding: 8px;
+  background: var(--page);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 13px;
+}

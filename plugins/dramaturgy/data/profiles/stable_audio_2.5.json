@@ -1,0 +1,54 @@
+{
+  "kind": "sound",
+  "name": "stable_audio_2.5",
+  "revision": 1,
+  "what": "Stable Audio 2.5 text-to-audio as served by fal.ai, the model that makes the generated ambience beds of a package.",
+  "facts": {
+    "endpoint": {
+      "what": "The fal endpoint that makes a sound from a prompt.",
+      "value": "fal-ai/stable-audio-25/text-to-audio",
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/stable-audio-25/text-to-audio/llms.txt",
+          "population": "fal.ai machine-readable page of the Stable Audio 2.5 text-to-audio endpoint, fetched 2026-11-05; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-05",
+          "note": "the model id is fal-ai/stable-audio-25/text-to-audio; the page states the price as 0.2 USD per audio and no price by length"
+        }
+      ]
+    },
+    "length_s": {
+      "what": "The lowest and the highest length of one sound, in seconds: the seconds_total one call makes.",
+      "value": {
+        "low": 1,
+        "high": 190
+      },
+      "evidence": [
+        {
+          "kind": "vendor",
+          "source": "https://fal.ai/models/fal-ai/stable-audio-25/text-to-audio/llms.txt",
+          "population": "fal.ai machine-readable page of the Stable Audio 2.5 text-to-audio endpoint, fetched 2026-11-05; the fetched text shows no revision date",
+          "n": null,
+          "verified_on": "2026-11-05",
+          "note": "seconds_total is an integer, the duration of the audio clip to generate, from 1 to 190 with 190 as the default"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "bed_prompt": {
+      "what": "How the prompt of an ambience bed is written.",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "plugin decision, 2026-11-05",
+          "population": "the plugin's own decision, tried on no generated bed",
+          "n": null,
+          "verified_on": null,
+          "note": "the prompt names the place and its hour, then what is heard as the cue's intent says it, and ends by asking for no voices and no music, since a bed lies under dialogue and a score; whether the model keeps voices and music out is UNTESTED"
+        }
+      ]
+    }
+  }
+}

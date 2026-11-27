@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>end card</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+:root { --u: calc(min(100vw, 100vh) / 100); }
+body { display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+#card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#logo { max-width: calc(var(--u) * 34); max-height: calc(var(--u) * 26); display: none;
+  margin-bottom: calc(var(--u) * 4); }
+#brand { font-weight: 700; line-height: 1.1; }
+#rule { height: calc(var(--u) * 0.45); width: calc(var(--u) * 18); margin: calc(var(--u) * 2.5) 0; }
+#tagline { opacity: 0.85; }
+#link { margin-top: calc(var(--u) * 2); letter-spacing: 0.04em; }
+</style></head><body>
+<div id="card"><img id="logo" alt="" data-keepout="logo"><div id="brand"></div><div id="rule"></div><div id="tagline"></div><div id="link"></div></div>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="/__ffkit/ffkit-motion.js"></script>
+<script>
+const p = ffkit.params, M = ffkitMotion;
+const card = document.getElementById('card');
+// The card is centred in the safe area, clear of the placement's own buttons and captions.
+const [safeTop, safeRight, safeBottom, safeLeft] = p.safe;
+Object.assign(document.body.style, {
+  paddingTop: safeTop + 'vh', paddingRight: safeRight + 'vw', paddingBottom: safeBottom + 'vh',
+  paddingLeft: safeLeft + 'vw',
+});
+const logo = document.getElementById('logo');
+const rule = document.getElementById('rule');
+const clip = p.reveal === 'mask';
+const brand = M.splitUnits(document.getElementById('brand'), p.brand, p.split, clip);
+const tagline = p.tagline ? M.splitUnits(document.getElementById('tagline'), p.tagline, 'none', false) : [];
+const link = p.link ? M.splitUnits(document.getElementById('link'), p.link, 'none', false) : [];
+card.style.color = p.color;
+rule.style.background = p.accent;
+document.body.style.background = p.background;
+document.getElementById('brand').style.fontSize = 'calc(var(--u) * ' + p.size + ')';
+document.getElementById('tagline').style.fontSize = 'calc(var(--u) * ' + p.size * 0.4 + ')';
+document.getElementById('link').style.fontSize = 'calc(var(--u) * ' + p.size * 0.32 + ')';
+document.getElementById('link').style.color = p.accent;
+const loads = [ffkit.loadFont().then((family) => { card.style.fontFamily = family; })];
+if (p.logo_url) {
+  logo.style.display = 'block';
+  logo.src = p.logo_url;
+  loads.push(logo.decode());
+}
+window.__ready = Promise.all(loads);
+
+// The logo builds on a spring, the brand follows it, the rule draws out, the tagline tracks in
+// and the link fades in last.
+const start = p.delay + (p.logo_url ? p.enter * 0.5 : 0);
+const words = { delay: start, stagger: p.stagger, enter: p.enter, exit: p.exit,
+  total: p.duration, ease_in: p.ease_in, ease_out: p.ease_out };
+window.render = (t) => {
+  const u = Math.min(innerWidth, innerHeight) / 100;
+  const gone = p.exit > 0 ? M.progress(t, p.duration - p.exit, p.exit, p.ease_out) : 0;
+  const build = M.progress(t, p.delay, p.enter * 1.2, 'spring');
+  const shown = M.progress(t, p.delay, p.enter * 0.5, 'cubic-out');
+  logo.style.transform = 'scale(' + (0.82 + 0.18 * build) + ')';
+  logo.style.opacity = String(shown * (1 - gone));
+  brand.forEach((unit, i) => {
+    const phase = M.phases(t, i, words);
+    Object.assign(unit.style, M.revealStyle(p.reveal, phase.enter, phase.exit, u));
+  });
+  const drawn = M.progress(t, start + p.enter * 0.6, p.enter, p.ease_in);
+  rule.style.transform = 'scaleX(' + Math.max(0, drawn) * (1 - gone) + ')';
+  const tracked = M.progress(t, start + p.enter * 0.8, p.enter * 1.4, p.ease_in);
+  tagline.forEach((unit) => Object.assign(unit.style, M.revealStyle('track', tracked, gone, u)));
+  const linked = M.progress(t, start + p.enter, p.enter, p.ease_in);
+  link.forEach((unit) => Object.assign(unit.style, M.revealStyle('fade', linked, gone, u)));
+};
+window.render(0);
+</script></body></html>

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: audio-positive-3
+description: "Item properties: pan, fade, volume."
+tags: [resolve-audio, positive]
+runs: 3
+execution:
+  prompt: >-
+    On my Resolve timeline, pan the narrator slightly left, fade the music in over two
+    seconds and take the dialogue clip down by 6 dB.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-audio"'

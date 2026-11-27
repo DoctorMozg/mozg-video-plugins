@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: audio-negative-4
+description: "Near-miss: new voice-over words, even when sized to the seconds of their shots, belong to drama-script."
+tags: [drama-audio, negative]
+runs: 3
+execution:
+  prompt: >-
+    Write the voice-over for my product teaser: one sentence per shot, calm and a little
+    amused, each short enough for the seconds its shot has.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-audio"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-script"'

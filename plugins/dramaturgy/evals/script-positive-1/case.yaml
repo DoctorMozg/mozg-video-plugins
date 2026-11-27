@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: script-positive-1
+description: "Approved moments turned into spoken words and what is only shown."
+tags: [drama-script, positive]
+runs: 3
+execution:
+  prompt: >-
+    The key moments of my 75-second film are locked: a street musician, a stolen violin, a
+    reunion. Turn them into the words: who says what, and what is only shown.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-script"'

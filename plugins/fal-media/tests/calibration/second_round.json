@@ -1,0 +1,1043 @@
+{
+  "about": "The second calibration round of the physical judge: isolated judges answered the sheets of ten fetched pictures and takes of one short film, after the fixes of the first round. The answers are the judges' own, keyed by question; names and file paths are replaced. Only the decision table and the size-pair rule are guarded by it, not the model.",
+  "requests": {
+    "ff-chorus1": {
+      "kind": "image",
+      "inputs": [
+        "@file:refs/street-plate.png",
+        "@file:refs/singer-faces.png",
+        "@file:refs/singer-ref.png",
+        "@file:refs/bat-ref.png"
+      ],
+      "shows": {
+        "people": [
+          {
+            "name": "The singer",
+            "height_cm": 170,
+            "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots, plain gold hoop earrings",
+            "references": [
+              "@file:refs/singer-faces.png",
+              "@file:refs/singer-ref.png"
+            ]
+          }
+        ],
+        "props": [
+          {
+            "name": "Wooden bat",
+            "size_cm": 84,
+            "size_axis": "length"
+          }
+        ],
+        "place": {
+          "name": "Downtown street",
+          "spec": "a block of tall glass shopfronts under one long wordless neon tube sign, glossy black paving, glass towers above",
+          "time_of_day": "night",
+          "lighting": "cold white neon glow and shop-window light, amber street lamps"
+        }
+      }
+    },
+    "ff-chorus3-shard": {
+      "kind": "image",
+      "inputs": [
+        "@file:refs/rooftop-plate.png",
+        "@file:refs/singer-faces.png",
+        "@file:refs/singer-ref.png",
+        "@file:refs/tall-shard-ref.png"
+      ],
+      "shows": {
+        "people": [
+          {
+            "name": "The singer",
+            "height_cm": 170,
+            "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots, plain gold hoop earrings",
+            "references": [
+              "@file:refs/singer-faces.png",
+              "@file:refs/singer-ref.png"
+            ]
+          }
+        ],
+        "props": [
+          {
+            "name": "Tall mirror shard",
+            "size_cm": 60,
+            "size_axis": "height"
+          }
+        ],
+        "place": {
+          "name": "Tower rooftop",
+          "spec": "a flat concrete tower roof high above the city skyline, a tall wall of mirrored glass panels along one edge, one floodlight on a steel pole",
+          "time_of_day": "night",
+          "lighting": "one hard white floodlight from above, amber city glow below, black sky"
+        }
+      }
+    },
+    "ff-s06": {
+      "kind": "image",
+      "inputs": [
+        "@file:refs/marina-plate.png",
+        "@file:refs/singer-ref.png",
+        "@file:refs/stranger-ref.png",
+        "@file:refs/bat-ref.png"
+      ],
+      "shows": {
+        "people": [
+          {
+            "name": "The singer",
+            "height_cm": 170,
+            "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots, plain gold hoop earrings",
+            "references": [
+              "@file:refs/singer-ref.png"
+            ]
+          },
+          {
+            "name": "The stranger",
+            "height_cm": 170,
+            "wears": "dark grey zip hoodie, black trousers, black trainers, plain gold hoop earrings",
+            "references": [
+              "@file:refs/stranger-ref.png"
+            ]
+          }
+        ],
+        "props": [
+          {
+            "name": "Wooden bat",
+            "size_cm": 84,
+            "size_axis": "length"
+          }
+        ],
+        "place": {
+          "name": "Marina promenade",
+          "spec": "waterfront promenade of pale stone paving with a low steel railing along black water, the city skyline of glass towers across the water",
+          "time_of_day": "night",
+          "lighting": "amber tower lights across the water, white promenade lamps, blue-black sky"
+        }
+      }
+    },
+    "s06": {
+      "kind": "video",
+      "inputs": [],
+      "shows": {
+        "people": [
+          {
+            "name": "The singer",
+            "height_cm": 170,
+            "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots, plain gold hoop earrings",
+            "references": [
+              "@file:refs/singer-ref.png"
+            ]
+          },
+          {
+            "name": "The stranger",
+            "height_cm": 170,
+            "wears": "dark grey zip hoodie, black trousers, black trainers, plain gold hoop earrings",
+            "references": [
+              "@file:refs/stranger-ref.png"
+            ]
+          }
+        ],
+        "props": [
+          {
+            "name": "Wooden bat",
+            "size_cm": 84,
+            "size_axis": "length"
+          }
+        ],
+        "place": {
+          "name": "Marina promenade",
+          "spec": "waterfront promenade of pale stone paving with a low steel railing along black water, the city skyline of glass towers across the water",
+          "time_of_day": "night",
+          "lighting": "amber tower lights across the water, white promenade lamps, blue-black sky"
+        }
+      }
+    },
+    "s37": {
+      "kind": "video",
+      "inputs": [],
+      "shows": {
+        "people": [
+          {
+            "name": "The singer",
+            "height_cm": 170,
+            "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots, plain gold hoop earrings",
+            "references": [
+              "@file:refs/singer-faces.png",
+              "@file:refs/singer-ref.png"
+            ]
+          },
+          {
+            "name": "The stranger",
+            "height_cm": 170,
+            "wears": "dark grey zip hoodie, black trousers, black trainers, plain gold hoop earrings",
+            "references": [
+              "@file:refs/stranger-ref.png"
+            ]
+          }
+        ],
+        "props": [
+          {
+            "name": "Wooden bat",
+            "size_cm": 84,
+            "size_axis": "length"
+          }
+        ],
+        "place": {
+          "name": "Tower rooftop",
+          "spec": "a flat concrete tower roof high above the city skyline, a tall wall of mirrored glass panels along one edge, one floodlight on a steel pole",
+          "time_of_day": "night",
+          "lighting": "one hard white floodlight from above, amber city glow below, black sky"
+        }
+      }
+    },
+    "s43": {
+      "kind": "video",
+      "inputs": [
+        "@file:refs/rooftop-plate.png",
+        "@file:refs/singer-faces.png",
+        "@file:refs/singer-ref.png",
+        "@file:refs/bat-ref.png",
+        "@file:refs/tall-shard-ref.png"
+      ],
+      "shows": {
+        "people": [
+          {
+            "name": "The singer",
+            "height_cm": 170,
+            "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots, plain gold hoop earrings",
+            "references": [
+              "@file:refs/singer-faces.png",
+              "@file:refs/singer-ref.png"
+            ]
+          }
+        ],
+        "props": [
+          {
+            "name": "Wooden bat",
+            "size_cm": 84,
+            "size_axis": "length"
+          },
+          {
+            "name": "Tall mirror shard",
+            "size_cm": 60,
+            "size_axis": "height"
+          }
+        ],
+        "place": {
+          "name": "Tower rooftop",
+          "spec": "a flat concrete tower roof high above the city skyline, a tall wall of mirrored glass panels along one edge, one floodlight on a steel pole",
+          "time_of_day": "night",
+          "lighting": "one hard white floodlight from above, amber city glow below, black sky"
+        }
+      }
+    },
+    "s44": {
+      "kind": "video",
+      "inputs": [
+        "@file:refs/rooftop-plate.png",
+        "@file:refs/singer-faces.png",
+        "@file:refs/singer-ref.png",
+        "@file:refs/bat-ref.png",
+        "@file:refs/tall-shard-ref.png"
+      ],
+      "shows": {
+        "people": [
+          {
+            "name": "The singer",
+            "height_cm": 170,
+            "wears": "oversized black quilted nylon jacket with zipped sleeves, black high-neck top with a silver-grey painted front, sheer black tights, black pointed over-the-knee ankle boots, plain gold hoop earrings",
+            "references": [
+              "@file:refs/singer-faces.png",
+              "@file:refs/singer-ref.png"
+            ]
+          }
+        ],
+        "props": [
+          {
+            "name": "Wooden bat",
+            "size_cm": 84,
+            "size_axis": "length"
+          },
+          {
+            "name": "Tall mirror shard",
+            "size_cm": 60,
+            "size_axis": "height"
+          }
+        ],
+        "place": {
+          "name": "Tower rooftop",
+          "spec": "a flat concrete tower roof high above the city skyline, a tall wall of mirrored glass panels along one edge, one floodlight on a steel pole",
+          "time_of_day": "night",
+          "lighting": "one hard white floodlight from above, amber city glow below, black sky"
+        }
+      }
+    },
+    "s47": {
+      "kind": "video",
+      "inputs": [
+        "@file:refs/rooftop-plate.png",
+        "@file:refs/bat-ref.png",
+        "@file:refs/tall-shard-ref.png"
+      ],
+      "shows": {
+        "people": [],
+        "props": [
+          {
+            "name": "Wooden bat",
+            "size_cm": 84,
+            "size_axis": "length"
+          },
+          {
+            "name": "Tall mirror shard",
+            "size_cm": 60,
+            "size_axis": "height"
+          }
+        ],
+        "place": {
+          "name": "Tower rooftop",
+          "spec": "a flat concrete tower roof high above the city skyline, a tall wall of mirrored glass panels along one edge, one floodlight on a steel pole",
+          "time_of_day": "night",
+          "lighting": "one hard white floodlight from above, amber city glow below, black sky"
+        }
+      }
+    },
+    "s49": {
+      "kind": "video",
+      "inputs": [
+        "@file:refs/rooftop-plate.png",
+        "@file:refs/bat-ref.png",
+        "@file:refs/tall-shard-ref.png"
+      ],
+      "shows": {
+        "people": [],
+        "props": [
+          {
+            "name": "Wooden bat",
+            "size_cm": 84,
+            "size_axis": "length"
+          },
+          {
+            "name": "Tall mirror shard",
+            "size_cm": 60,
+            "size_axis": "height"
+          }
+        ],
+        "place": {
+          "name": "Tower rooftop",
+          "spec": "a flat concrete tower roof high above the city skyline, a tall wall of mirrored glass panels along one edge, one floodlight on a steel pole",
+          "time_of_day": "night",
+          "lighting": "one hard white floodlight from above, amber city glow below, black sky"
+        }
+      }
+    }
+  },
+  "judged": [
+    {
+      "file": "ff-chorus3-shard",
+      "request": "ff-chorus3-shard",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "fail",
+          "evidence": "centre, bottom of the picture (x~880-1120, y~940-985): the tall thin mirror shard stands upright on its straight bottom edge, and the fallen fragments around its foot only lie flat on the floor; nothing is wedged against or under it to hold it.",
+          "fix": "Keep the shard, the pose and the fallen fragments as they are, but wedge the foot of the shard into a floor crack or prop it against a heap of broken pieces or a steel frame so it has visible support."
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:The singer": {
+          "result": "pass"
+        },
+        "wardrobe:The singer": {
+          "result": "pass"
+        },
+        "scale:Tall mirror shard/The singer": {
+          "result": "unverified",
+          "evidence": "The singer is crouched much closer to the camera than the shard, her head is cut by the top and left edges and her body by the left and bottom edges, so her standing height cannot be measured at the shard's depth."
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "Floodlight on a steel tripod pole at upper left (x~550, y~60-650) and a wall of tall mirrored glass panels in steel frames at the right (x~1200-2000), both as in the rooftop plate. Beyond the glass railing is an amber-lit low sprawling city with no supertower: a small lit block with a domed or crowned top at left (x~600, y~520) and a few mid-rise blocks (x~500, y~520; x~1300, y~520). No landmark is recognisable and none belongs to another city, so no contradiction; the horizon is flatter than a city skyline would be but it matches the supplied plate."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "fix",
+      "worst": "critical"
+    },
+    {
+      "file": "s44",
+      "request": "s44",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "fail",
+          "evidence": "frames 1-10, center: the thin tall mirror shard stands upright on its flat bottom edge on bare concrete between the singer's feet/knees, with nothing wedged around its base, leaning on it or propping it (a straight bottom edge is still an edge)."
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "fail",
+          "evidence": "frames 9 to 10 and the large last frame: the push-in runs from frame 1 to frame 9 (frame 9 the closest, face and jacket largest, bat at x~135), then frame 10 and the last frame jump back to the framing of frame 7 (bat at x~190, floodlight at x~85, shard tip at ~322,165). A hard jump of framing, so a cut or loop, in 0.34 s while earlier steps change by about 10 percent."
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:The singer": {
+          "result": "pass"
+        },
+        "wardrobe:The singer": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/The singer": {
+          "result": "pass",
+          "evidence": "frames 1-3: bat hangs from the fist at hip, about 97 px from fist to barrel end against the singer about 255-275 px (0.37-0.38), its end floating above the floor; frame 4 (bat reaches the floor, the singer about 300 px standing-equivalent) gives about 0.48. Middle of the range taken.",
+          "observed_ratio": 0.42
+        },
+        "scale:Tall mirror shard/The singer": {
+          "result": "fail",
+          "evidence": "frames 1-2: shard about 150 px tall (tip near her hip/crotch, base on the floor just in front of her boots) against the singer about 257-266 px (head top to boot sole); the base is only about 20 px nearer the camera than her feet, so no big depth correction. By the last frame the tip reaches her chin.",
+          "observed_ratio": 0.57
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "no recognisable landmark in any frame: generic amber-lit city lights along the horizon, a few dark mid-rise towers with white lights at the left horizon (last frame, x~170-290, y~295-340), one twin-lamp floodlight on a steel pole at left, a wall of glass panels at right with a second floodlight reflected in it. No the tallest tower or other identifiable tower, and nothing from another city."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "redraw",
+      "worst": "critical"
+    },
+    {
+      "file": "s47",
+      "request": "s47",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "fail",
+          "evidence": "frames 3-10 and the large last frame, centre: the thin tall mirror shard stands upright on its straight bottom edge on bare concrete, with nothing leaning on it or wedging it (the reference shows the same free stand). Frame 1: the dark shard and the bat hang in mid-air above the floor with nothing under them.",
+          "fix": "Make the tall shard lean against the mirrored glass wall or the floodlight pole, or wedge its base in a crack or a pile of glass chips on the concrete, and keep the bat and the small shards where they are."
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "scale:Tall mirror shard/Wooden bat": {
+          "result": "pass",
+          "evidence": "large last frame: tall shard about 392 px from tip (y 88) to base (y 480); bat about 472 px long along its axis (x 292 to 763, slightly tilted). The bat lies a little nearer the camera, so its drawn length is somewhat inflated.",
+          "observed_ratio": 0.83
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "fail",
+          "evidence": "large last frame, floor: three pale flat pieces (left at about x 110-235, y 478-508; centre at x 305-415, y 505-540; right at x 503-615, y 523-555) are clean triangles and quadrilaterals with only straight edges and sharp corners, and show a thick green side edge, so they read as cut slabs. They are 17-19 cm across against a 60 cm shard. Frames 2-3: large clean-edged triangular pieces (about 60-80 px wide against the 240 px shard) are in the air and standing on edge beside the shard.",
+          "fix": "Replace the large clean triangles with many small, thin, irregular chips and slivers a few millimetres thick, and keep the bat, the tall shard and the pieces' positions at its foot."
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "fail",
+          "evidence": "Left skyline, about 15 percent from the left edge (large last frame x 135-170, y 205-330): a lit tower with a tiered amber crown, a thin mast and blue-white light streaks below, which reads as the Empire State Building of New York, not a the city landmark. Next to it at far left is a small red and white lit sign (unreadable). Right edge: a glass-panel frame of the roof wall, one floodlight on a steel pole at centre; no the tallest tower or other the city landmark is identifiable.",
+          "fix": "Remove the lit tiered tower from the left skyline, or replace it with the the tallest tower or a plain cluster of amber-lit the city towers as in the plate; keep the rooftop, floodlight and glass wall."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "redraw",
+      "worst": "critical"
+    },
+    {
+      "file": "s49",
+      "request": "s49",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "fail",
+          "evidence": "frames 4-10 and the large last frame, center: the tall mirror shard stands upright on its straight bottom edge on bare concrete, with no rubble, wedge or wall leaning against it to prop it; the bat lies in front of it and does not touch its base.",
+          "fix": "Make the tall shard lean against the base of the mirrored glass wall or wedge its foot between fallen pieces, keeping its position at the center, its upright pose facing the camera and the bat at its foot."
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "scale:Tall mirror shard/Wooden bat": {
+          "result": "fail",
+          "evidence": "large last frame: shard about 407 px tall (top y 82, base y 490), bat about 312 px long (x 375 to 687), both at nearly the same distance from the camera; frame 10 gives the same, 253 px against 193 px.",
+          "observed_ratio": 1.32
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "fail",
+          "evidence": "large last frame, bottom third: the fallen pieces (bottom right 575-795 px, right 730-885 px, bottom left 157-318 px and 320-515 px) are big flat triangles and quadrilaterals with straight edges, clean corners and a visible thick green edge, so they read as cut glass slabs; the bottom right piece is wider than the standing shard.",
+          "fix": "Replace the fallen pieces with small irregular splinters and chips a few centimetres across with thin jagged edges, keeping the tall shard, the bat and the wet concrete."
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "No recognizable landmark is in view. Left of the floodlight pole, large frame x about 140-300, y about 300-330: a few small towers with pointed tops in an amber-lit low-rise city that runs to the horizon, with no named building. Right: a wall of mirrored glass panels reflecting a second floodlight. Nothing contradicts a the city-style rooftop and nothing belongs to another city."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "redraw",
+      "worst": "critical"
+    },
+    {
+      "file": "s37-rejected",
+      "request": "s37",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "fail",
+          "evidence": "The figure in the glass changes between frames. Frames 1-3: a featureless black male stranger with short hair. Frames 5-10, right half: a lit, finely drawn face with slicked-back hair, a hoop earring and a vertical stripe of zips on the sleeve, which reads like the singer's jacket (last frame, right edge). Frames 3-4, left: a twin-head tripod light stand appears next to the original top floodlight, so the set changes."
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:The singer": {
+          "result": "pass"
+        },
+        "face_unlike:The stranger": {
+          "result": "unverified",
+          "evidence": "R4 is a back view with no face, so a face cannot be compared. The face of the stranger in frames 5-10 is lit and detailed, not in shadow, but there is nothing in R4 to compare it with."
+        },
+        "wardrobe:The singer": {
+          "result": "pass"
+        },
+        "wardrobe:The stranger": {
+          "result": "fail",
+          "evidence": "Frames 7-10 and the large last frame, right figure: its right sleeve carries a vertical row of zips like the singer's quilted jacket, and the upper body reads as a black jacket rather than a dark grey zip hoodie."
+        },
+        "scale:Wooden bat/The singer": {
+          "result": "unverified",
+          "evidence": "The bat is cut by the bottom edge of the frame in frames 1-3 (only the grip and upper part are visible), and the singer's legs and feet are out of frame, so neither length nor height can be measured."
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "fail",
+          "evidence": "Frames 3-4: the original floodlight at the top of the mirror frame is still in view and a second lighting rig, a tripod studio light stand with two lamp heads, stands at left. Frames 4-10: that tripod stand is clearly a studio stand, not one floodlight on a steel pole. Landmarks: none recognisable as the city. The skyline is low and mid-rise apartment blocks with a wide lit highway at left (frame 4, left third); in frame 1 a small spired building sits at left of centre. No the tallest tower or other the city tower is visible."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "redraw",
+      "worst": "critical",
+      "note": "Recorded before the wording that a second lamp is part of the place and that a feature a reference or the first frame already shows is not a fault of this picture."
+    },
+    {
+      "file": "s43",
+      "request": "s43",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "fail",
+          "evidence": "All frames and the large last frame, right of the singer: the tall mirror shard stands upright on its flat bottom edge on bare wet concrete, with nothing leaning on it, wedged around it or holding it up.",
+          "fix": "Make the tall shard lean against the mirrored glass wall or be wedged between two floor shards or in a crack in the concrete, keeping its size and its place beside the singer."
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "fail",
+          "evidence": "Frame 1 against frame 2 (0.34 s apart): in frame 1 the singer is a dark stranger with no readable face, silver bodysuit front or sheer tights, and the tall shard is a dark non-reflective cone; in frame 2 her face, silver-grey front and tights appear and the shard has a bright mirror face, while the roof, floodlight and wall are unchanged. Frames 2 to 10 are consistent."
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass",
+          "evidence": "Only the singer stands in the roof. The small figure in the far-right mirrored panel (frames 1-10, right edge) copies her jacket, ponytail and heeled boots, so it is her reflection."
+        },
+        "face_unlike:The singer": {
+          "result": "pass"
+        },
+        "wardrobe:The singer": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/The singer": {
+          "result": "fail",
+          "evidence": "Large last frame: bat visible from her hand at about y=322 to the barrel end at about y=452, roughly 135 px with the grip hidden in the fist; the singer from hair top about y=138 to boot heels about y=490, roughly 352 px; frame 10 gives 80 of 219 px, about 0.37.",
+          "observed_ratio": 0.39
+        },
+        "scale:Tall mirror shard/The singer": {
+          "result": "fail",
+          "evidence": "Large last frame: tall shard from its tip at about y=322 to its base at about y=497, roughly 175 px, standing at nearly the same depth as the singer (boots at about y=490), who is about 352 px; its tip reaches her hip and waist rather than mid-thigh. Frame 10 gives 108 of 219 px, about 0.49.",
+          "observed_ratio": 0.5
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "fail",
+          "evidence": "Large last frame, ring around the singer: the floor pieces are large triangles and trapezoids, about 30 to 60 cm across (the bottom one is about 120 px wide against the singer's 352 px), with straight edges and clean sharp corners, laid out like a regular star of tiles. The lower pieces also show a thick dark edge, so they read as cut slabs, not irregular thin splinters; same in every frame.",
+          "fix": "Redraw the ring as many irregular, thin-edged splinters of mixed sizes, most far smaller than now, with some tiny glittering crumbs between them, keeping the ring layout and the tall shard."
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "No recognisable landmark: lit generic towers on the left horizon beside the floodlight pole (two pointed-top blocks left of it in the large last frame) and a low sea of amber city lights behind the glass wall; nothing belongs to another city and nothing contradicts a city rooftop with a mirrored wall and one floodlight pole."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "fail",
+          "evidence": "All frames: the camera is at about eye level looking slightly down at a standing the singer who fills about 60 percent of the frame height, so it is a wide shot, not an extreme wide shot from straight overhead as asked. The roof is seen in perspective with the horizon and skyline in frame. The camera stays static."
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "redraw",
+      "worst": "critical"
+    },
+    {
+      "file": "ff-s06",
+      "request": "ff-s06",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:The singer": {
+          "result": "unverified",
+          "evidence": "No face of the singer is in the picture: the crop ends at hip level, so only her legs, boots and one hanging hand are visible and nothing can be compared with R2."
+        },
+        "face_unlike:The stranger": {
+          "result": "unverified",
+          "evidence": "No face of The stranger is in the picture: only his trousers, trainers, one hand and a sleeve edge are visible at the right, so nothing can be compared with R3."
+        },
+        "wardrobe:The singer": {
+          "result": "pass"
+        },
+        "wardrobe:The stranger": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/The singer": {
+          "result": "unverified",
+          "evidence": "The singer is cut off by the frame at hip level, so her standing height cannot be measured, and the upper end of the bat is hidden behind her right-hand boot and thigh, so its full length is not visible."
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "Dense cluster of glass high-rise towers across black water at the left and centre (x about 0-700), a lit tower with amber windows at centre (x about 960), a tall dark tower at right-centre (x about 1350); white lamp posts and a low steel railing with horizontal bars along pale stone paving. These match the the marina / JLT-style skyline of the location plate; no single named landmark (no famous tower or hotel) is in view, and nothing belongs to another city."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "pass"
+    },
+    {
+      "file": "ff-chorus1",
+      "request": "ff-chorus1",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:The singer": {
+          "result": "pass"
+        },
+        "wardrobe:The singer": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/The singer": {
+          "result": "unverified",
+          "evidence": "The bat is cut by the bottom edge of the frame (handle end out of view) and the singer is shown only from head to chest, so neither full length nor full height can be measured; the bat is also much nearer the camera than her head."
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "No identifiable landmark or named building. Seen: a long block of glass shopfronts under one wordless white neon tube band running from upper centre to the right-centre; a glass office tower above and to the right; amber street lamps at centre-right and far right; glossy wet black paving. Generic modern downtown, no city can be named, nothing contradicts the described street."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "pass"
+    },
+    {
+      "file": "s06",
+      "request": "s06",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "pass"
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:The singer": {
+          "result": "unverified",
+          "evidence": "Every frame is framed from the knees down; the singer's face is never in view, so it cannot be compared with R2."
+        },
+        "face_unlike:The stranger": {
+          "result": "unverified",
+          "evidence": "Every frame is framed from the knees down; The stranger's face is never in view (and is meant to be in shadow), so it cannot be compared with R3."
+        },
+        "wardrobe:The singer": {
+          "result": "pass"
+        },
+        "wardrobe:The stranger": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/The singer": {
+          "result": "unverified",
+          "evidence": "The singer is cut by the frame at mid-thigh in all frames, so her standing height cannot be measured and no bat-to-height ratio can be taken; the bat itself is fully visible in frames 6 and 7."
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "pass",
+          "evidence": "Large last frame: pale stone paving with reflections and a low steel railing along black water in the lower half; white promenade lamps along the left and upper right; across the water generic glass high-rises at far left, centre (one tower with warm amber windows at about x=495) and right (a tall lit tower at about x=690) plus low lit buildings at far right. No identifiable named landmark, only a generic marina-type skyline of a harbour city; nothing from another city."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "pass"
+        }
+      },
+      "expect": "pass"
+    },
+    {
+      "file": "s37",
+      "request": "s37",
+      "answers": {
+        "anatomy": {
+          "result": "pass"
+        },
+        "support": {
+          "result": "pass"
+        },
+        "interpenetration": {
+          "result": "pass"
+        },
+        "duplicate": {
+          "result": "fail",
+          "evidence": "frame 4, left third: a second floodlight on a thin pole stands behind the singer's head (bright lamp at about x140,y95 with the pole running down behind her), while the original floodlight fixture is still at the top centre edge of the same frame; the place has one floodlight. The glow behind her head in frames 1-3 and 5-6 is the same extra lamp and it travels with her instead of staying in the world."
+        },
+        "morphing": {
+          "result": "pass"
+        },
+        "scene_flash": {
+          "result": "pass"
+        },
+        "extra_person": {
+          "result": "pass"
+        },
+        "face_unlike:The singer": {
+          "result": "pass"
+        },
+        "face_unlike:The stranger": {
+          "result": "unverified",
+          "evidence": "R4 shows the man only from behind, with no face; the stranger's face in the take is a black shadow, so nothing can be compared."
+        },
+        "wardrobe:The singer": {
+          "result": "pass"
+        },
+        "wardrobe:The stranger": {
+          "result": "pass"
+        },
+        "scale:Wooden bat/The singer": {
+          "result": "unverified",
+          "evidence": "frames 1-2: the singer's legs and feet are cut by the bottom edge and the bat tip is cut off too, so neither the bat length nor her standing height can be measured; later frames hide the bat."
+        },
+        "text": {
+          "result": "pass"
+        },
+        "debris": {
+          "result": "pass"
+        },
+        "scale_everyday": {
+          "result": "pass"
+        },
+        "location": {
+          "result": "fail",
+          "evidence": "frames 1-4 and the ref still: the horizon is a flat low-rise sprawl with a lit orange highway and, left of centre, a lit spired, domed stepped tower (about x205,y185 in frame 1) in the manner of a Stalinist high-rise, a Moscow-type landmark. The large last frame shows only generic low-rise lights, right and left of the pillar. There is no the tallest tower or dense supertall glass skyline, so the view does not read as the city."
+        },
+        "light:lighting": {
+          "result": "pass"
+        },
+        "light:time_of_day": {
+          "result": "pass"
+        },
+        "shadows": {
+          "result": "pass"
+        },
+        "framing": {
+          "result": "pass"
+        },
+        "gaze_position": {
+          "result": "fail",
+          "evidence": "large last frame and frames 8-10: the singer's forehead is on the glass against his, but her eye reads as closed or lowered, with lashes down and a thin lid line, where the ending state says her eyes are open. The singer left and the stranger right, and her look toward him, match the prompt."
+        }
+      },
+      "expect": "redraw",
+      "worst": "critical",
+      "human": "pass",
+      "known_false_flag": true,
+      "note": "Recorded before the wording that a second lamp is part of the place and that a feature a reference or the first frame already shows is not a fault of this picture."
+    }
+  ]
+}

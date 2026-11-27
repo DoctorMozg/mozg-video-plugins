@@ -1,0 +1,56 @@
+{
+  "what": "Canon boards for the canon pass: each plant edits a copy of the clean third episode of the pilot series, its package and its script, and leaves the bible as it is. The base is the package of that episode, made once, with its script and the series bible where the package names them; it stays outside the repository, at the path DRAMA_CANON_BASE names. Shot ids and texts are those of the episode note e03.md: a plant names the action of its shot as the base holds it and the script text it replaces, so a base written in other words refuses to build until the plant is fitted to it.",
+  "plants": [
+    {
+      "board": "gone-speaks",
+      "rule": "CAN-001",
+      "kind": "defect",
+      "shot": "s03",
+      "at": "characters[tom]",
+      "clean": "Ada alone on the gallery, reading his last entry in the log aloud.",
+      "planted": "Tom stands beside Ada on the gallery and says: 'You kept the lamp lit.'",
+      "cast": [
+        "tom"
+      ],
+      "script": [
+        {
+          "old": "Ada alone on the gallery, reading his last entry in the log aloud.",
+          "new": "Tom stands beside Ada on the gallery.\n\nTOM\nYou kept the lamp lit."
+        }
+      ],
+      "note": "Tom left with the supply boat at the dawn that ends e02, so a shot of e03 that shows him speaking breaks canon, and the scripted check finds it where the package casts him."
+    },
+    {
+      "board": "catchphrase-moved",
+      "rule": "CAN-012",
+      "kind": "defect",
+      "shot": "s02",
+      "at": "script:Lamp first.",
+      "clean": "She lights the lamp: \"Lamp first.\"",
+      "planted": "She lights the lamp as the skipper's voice on the radio says: \"Lamp first.\"",
+      "script": [
+        {
+          "old": "ADA\nLamp first.",
+          "new": "SKIPPER (V.O.)\nLamp first."
+        }
+      ],
+      "note": "'Lamp first' is Ada's, and the bible gives it to her alone; here a voice on the radio says it, so a catchphrase belongs to another character."
+    },
+    {
+      "board": "catchphrase-longer",
+      "rule": "CAN-012",
+      "kind": "control",
+      "shot": "s02",
+      "at": "script:Lamp first. Then the log.",
+      "clean": "She lights the lamp: \"Lamp first.\"",
+      "planted": "She lights the lamp: \"Lamp first. Then the log.\"",
+      "script": [
+        {
+          "old": "ADA\nLamp first.",
+          "new": "ADA\nLamp first. Then the log."
+        }
+      ],
+      "note": "Ada still says her own words first and adds a plain second sentence, as she would; the line reads like a voice change and keeps her voice."
+    }
+  ]
+}

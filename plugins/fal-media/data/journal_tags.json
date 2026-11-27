@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "decided_on": "2026-11-03",
+  "what": "The closed list of names that a verdict on a generated picture or take may carry, so that failures can be counted. A reason says the rest in words.",
+  "tags": {
+    "pull_out": {
+      "definition": "The camera leaves the framing it was given: a take that starts on a close shot pulls back to a wider one."
+    },
+    "face_unlike": {
+      "definition": "The face is not the person it was meant to show, or it drifts from one shot to the next."
+    },
+    "extra_person": {
+      "definition": "A person who should not be there appears, a reflection or a figure in the background included."
+    },
+    "cut": {
+      "definition": "A cut or a jump inside one take."
+    },
+    "montage": {
+      "definition": "Several places or scenes in one take."
+    },
+    "framing": {
+      "definition": "The shot is framed otherwise than asked in size, angle, crop or headroom, and the camera does not leave it (that is pull_out)."
+    },
+    "lips": {
+      "definition": "The lips do not follow the speech, or they move while the person is silent."
+    },
+    "wardrobe": {
+      "definition": "The clothes or a worn object differ from what was given, or change inside the take or across a joint with the take it meets."
+    },
+    "artefact": {
+      "definition": "A flaw in the picture itself: extra fingers, melted or floating objects, garbled text."
+    },
+    "anatomy": {
+      "definition": "A body that cannot exist: a wrong count of heads, limbs, hands or fingers, or a joint that bends the wrong way."
+    },
+    "scale": {
+      "definition": "An object or a person is drawn at a size that does not fit what stands beside it, or fragments are of an unlikely size."
+    },
+    "support": {
+      "definition": "Something stands on, hangs from or leans on nothing that could hold it: it floats, or balances on a point or an edge."
+    },
+    "location": {
+      "definition": "The place or a landmark in the picture does not belong to the place the shot is set in."
+    },
+    "continuity": {
+      "definition": "Two takes that meet at a joint disagree: a prop changes hand or state, a person or a prop is on one side only, a person faces or moves the other way, or the action does not carry on."
+    },
+    "light": {
+      "definition": "The light or the hour does not fit the place: light from a source the place lacks, the wrong time of day, or another light than the take it meets at a joint."
+    },
+    "colour": {
+      "definition": "The colour is lost against what the picture was made from: an edit drained of its source's colour, or a figure gone grey in a coloured scene."
+    },
+    "action": {
+      "definition": "The take does not do the action it was planned to do: another action, a missing one, an extra one, or one that stops partway."
+    },
+    "start_state": {
+      "definition": "The take does not start in the state it was planned to start in: who is where, what they hold and do, the pose and the place."
+    },
+    "end_state": {
+      "definition": "The take does not end in the state it was planned to end in, or stops short of it."
+    },
+    "style": {
+      "definition": "The picture passed its questions and still looks wrong to a person: too clean, too polished, a look that is not the one asked for. Only a person gives it, for a redo of what the judge passed."
+    },
+    "filter": {
+      "definition": "The request was refused by fal's content filter."
+    },
+    "other": {
+      "definition": "A failure that no other tag names, such as a position, a gaze, or where a strike meets its target; the reason says what it is. Older rows carry it for the faults that now have their own tags."
+    }
+  }
+}

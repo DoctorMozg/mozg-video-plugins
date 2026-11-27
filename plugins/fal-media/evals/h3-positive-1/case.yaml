@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: h3-positive-1
+description: "Literal H3 Max trigger: an image-to-video clip with length and resolution."
+tags: [fal-h3, positive]
+runs: 3
+execution:
+  prompt: >-
+    Make an H3 Max image-to-video clip on fal from my first frame of the lighthouse:
+    eight seconds at 768P, the beam sweeping once across the fog.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-h3"'

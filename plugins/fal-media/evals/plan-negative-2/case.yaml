@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: plan-negative-2
+description: "Near-miss: the Seedance endpoint and how a prompt names its references belong to fal-seedance."
+tags: [fal-plan, negative]
+runs: 3
+execution:
+  prompt: >-
+    Which Seedance endpoint should I use when I have three reference pictures of the
+    same character, and how do I refer to each of them in the prompt?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-plan"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-seedance"'

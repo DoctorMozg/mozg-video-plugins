@@ -1,0 +1,820 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queue OpenAPI for meshy/t2/image-to-3d",
+    "version": "1.0.0",
+    "description": "The OpenAPI schema for the meshy/t2/image-to-3d queue.",
+    "x-fal-metadata": {
+      "endpointId": "meshy/t2/image-to-3d",
+      "category": "image-to-3d",
+      "thumbnailUrl": "https://v3b.fal.media/files/b/0ab16c98/QtFIM0dcuBYWoCzXB50Bi.jpg",
+      "playgroundUrl": "https://fal.ai/models/meshy/t2/image-to-3d",
+      "documentationUrl": "https://fal.ai/models/meshy/t2/image-to-3d/api",
+      "about": "Convert an image to a clean, triangle-only 3D model with Smart Topology T2."
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Fal Key"
+      }
+    },
+    "schemas": {
+      "QueueStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The request id."
+          },
+          "response_url": {
+            "type": "string",
+            "description": "The response url."
+          },
+          "status_url": {
+            "type": "string",
+            "description": "The status url."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "The cancel url."
+          },
+          "logs": {
+            "type": "object",
+            "description": "The logs.",
+            "additionalProperties": true
+          },
+          "metrics": {
+            "type": "object",
+            "description": "The metrics.",
+            "additionalProperties": true
+          },
+          "queue_position": {
+            "type": "integer",
+            "description": "The queue position."
+          }
+        },
+        "required": [
+          "status",
+          "request_id"
+        ]
+      },
+      "T2ImageTo3dInput": {
+        "properties": {
+          "target_polycount": {
+            "title": "Target Polycount",
+            "minimum": 100,
+            "default": 4000,
+            "description": "Target number of triangles in the generated model. Smart Topology output is triangle-only.",
+            "type": "integer",
+            "maximum": 15000
+          },
+          "pose_mode": {
+            "title": "Pose Mode",
+            "default": "",
+            "description": "Pose mode for the generated model. 'a-pose' generates an A-pose, 't-pose' generates a T-pose, empty string for no specific pose.",
+            "enum": [
+              "a-pose",
+              "t-pose",
+              ""
+            ],
+            "type": "string"
+          },
+          "texture_prompt": {
+            "title": "Texture Prompt",
+            "description": "Text prompt to guide the texturing process. Maximum 800 characters.",
+            "anyOf": [
+              {
+                "maxLength": 800,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rigging_height_meters": {
+            "exclusiveMinimum": 0,
+            "default": 1.7,
+            "description": "Approximate height of the character in meters. Only used when enable_rigging is true.",
+            "type": "number",
+            "title": "Rigging Height Meters"
+          },
+          "enable_pbr": {
+            "default": false,
+            "description": "Generate PBR Maps (metallic, roughness, normal) in addition to base color",
+            "type": "boolean",
+            "title": "Enable Pbr"
+          },
+          "texture_model": {
+            "title": "Texture Model",
+            "default": "default",
+            "description": "Model that textures the generated mesh, in the same task. 'default' uses Meshy's default texture model for T2/T2.5 (Meshy 7). Ignored when should_texture is false. meshy-n1 makes a 2K base color texture from reference images only: it rejects texture_prompt and enable_pbr. With meshy-n1, texture_image_url is used as the front view, or the input image when it is unset.",
+            "enum": [
+              "default",
+              "meshy-7",
+              "meshy-n1",
+              "meshy-6-lite"
+            ],
+            "type": "string"
+          },
+          "image_url": {
+            "examples": [
+              "https://v3b.fal.media/files/b/zebra/3osHJDI8IZ2wl6sGtEUeB_image.png"
+            ],
+            "max_file_size": 20971520,
+            "title": "Image Url",
+            "type": "string",
+            "description": "Image URL or base64 data URI for 3D model creation. Supports .jpg, .jpeg, and .png formats. Also supports AVIF and HEIF formats which will be automatically converted.",
+            "max_pixels": 178956970
+          },
+          "enable_safety_checker": {
+            "default": true,
+            "description": "If set to true, input data will be checked for safety before processing.",
+            "type": "boolean",
+            "title": "Enable Safety Checker"
+          },
+          "enable_rigging": {
+            "default": false,
+            "description": "Automatically rig the generated model as a humanoid character. Includes basic walking and running animations. Best results with humanoid characters that have clearly defined limbs.",
+            "type": "boolean",
+            "title": "Enable Rigging"
+          },
+          "texture_image_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "ui": {
+                  "field": "image"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "max_pixels": 178956970,
+            "title": "Texture Image Url",
+            "description": "2D image to guide the texturing process",
+            "max_file_size": 20971520
+          },
+          "enable_animation": {
+            "default": false,
+            "description": "Apply an animation preset to the rigged model. Requires enable_rigging to be true.",
+            "type": "boolean",
+            "title": "Enable Animation"
+          },
+          "animation_action_id": {
+            "examples": [
+              92
+            ],
+            "default": 92,
+            "description": "Animation preset ID from Meshy's library. Only used when enable_animation is true; in that case it must be in [0, 696]. See https://docs.meshy.ai/en/api/animation-library for available action IDs.",
+            "type": "integer",
+            "title": "Animation Action Id"
+          },
+          "should_texture": {
+            "default": true,
+            "description": "Whether to generate textures",
+            "type": "boolean",
+            "title": "Should Texture"
+          }
+        },
+        "x-fal-order-properties": [
+          "image_url",
+          "target_polycount",
+          "should_texture",
+          "texture_model",
+          "enable_pbr",
+          "pose_mode",
+          "texture_prompt",
+          "texture_image_url",
+          "enable_rigging",
+          "rigging_height_meters",
+          "enable_animation",
+          "animation_action_id",
+          "enable_safety_checker"
+        ],
+        "title": "SmartTopologyT2ImageTo3DInput",
+        "description": "Input for Smart Topology T2 Image to 3D conversion",
+        "type": "object",
+        "required": [
+          "image_url"
+        ]
+      },
+      "T2ImageTo3dOutput": {
+        "properties": {
+          "rigged_character_glb": {
+            "description": "Rigged character in GLB format. Only present when enable_rigging is true.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "texture_urls": {
+            "examples": [
+              [
+                {
+                  "base_color": {
+                    "file_size": 4328755,
+                    "content_type": "image/png",
+                    "url": "https://v3b.fal.media/files/b/tiger/NkgxcEom_42V4_8UUXiRR_texture_0.png",
+                    "file_name": "texture_0.png"
+                  }
+                }
+              ]
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TextureFiles"
+            },
+            "title": "Texture Urls",
+            "description": "Array of texture file objects, matching Meshy API structure",
+            "type": "array"
+          },
+          "seed": {
+            "examples": [
+              2009275957
+            ],
+            "title": "Seed",
+            "description": "The seed used for generation (if available)",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_glb": {
+            "examples": [
+              {
+                "file_size": 9242744,
+                "content_type": "model/gltf-binary",
+                "url": "https://v3b.fal.media/files/b/zebra/OXF1e1bO3JddPTaugv0eL_model.glb",
+                "file_name": "model.glb"
+              }
+            ],
+            "description": "Generated 3D object in GLB format.",
+            "$ref": "#/components/schemas/File"
+          },
+          "basic_animations": {
+            "description": "Basic walking and running animations. Only present when enable_rigging is true.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BasicAnimations"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rigged_character_fbx": {
+            "description": "Rigged character in FBX format. Only present when enable_rigging is true.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "animation_glb": {
+            "description": "Animated 3D model in GLB format. Only present when enable_animation is true.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rig_task_id": {
+            "title": "Rig Task Id",
+            "description": "Rigging task ID. Only present when enable_rigging is true.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_urls": {
+            "examples": [
+              {
+                "glb": {
+                  "file_size": 9242744,
+                  "content_type": "model/gltf-binary",
+                  "url": "https://v3b.fal.media/files/b/zebra/OXF1e1bO3JddPTaugv0eL_model.glb",
+                  "file_name": "model.glb"
+                },
+                "fbx": {
+                  "file_size": 5427052,
+                  "content_type": "application/octet-stream",
+                  "url": "https://v3b.fal.media/files/b/kangaroo/4Q2qdpTvfLVdzAKH1-72v_model.fbx",
+                  "file_name": "model.fbx"
+                },
+                "usdz": {
+                  "file_size": 9991969,
+                  "content_type": "model/vnd.usdz+zip",
+                  "url": "https://v3b.fal.media/files/b/lion/RgJG9EBQ_GAHMVWV3wCis_model.usdz",
+                  "file_name": "model.usdz"
+                },
+                "obj": {
+                  "file_size": 2744413,
+                  "content_type": "model/obj",
+                  "url": "https://v3b.fal.media/files/b/koala/_Vg0d084-hd3EdpIJDf7U_model.obj",
+                  "file_name": "model.obj"
+                }
+              }
+            ],
+            "description": "URLs for different 3D model formats",
+            "$ref": "#/components/schemas/ModelUrls"
+          },
+          "animation_fbx": {
+            "description": "Animated 3D model in FBX format. Only present when enable_animation is true.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thumbnail": {
+            "examples": [
+              {
+                "file_size": 54279,
+                "content_type": "image/png",
+                "url": "https://v3b.fal.media/files/b/penguin/rfnS6ClmeEWgDXp_oD5tN_preview.png",
+                "file_name": "preview.png"
+              }
+            ],
+            "description": "Preview thumbnail of the generated model",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "x-fal-order-properties": [
+          "animation_glb",
+          "animation_fbx",
+          "model_glb",
+          "thumbnail",
+          "model_urls",
+          "texture_urls",
+          "seed",
+          "rigged_character_glb",
+          "rigged_character_fbx",
+          "basic_animations",
+          "rig_task_id"
+        ],
+        "title": "ImageTo3DOutput",
+        "description": "Output for Image to 3D conversion",
+        "type": "object",
+        "required": [
+          "model_glb",
+          "model_urls"
+        ]
+      },
+      "File": {
+        "properties": {
+          "file_size": {
+            "examples": [
+              4404019
+            ],
+            "title": "File Size",
+            "description": "The size of the file in bytes.",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "content_type": {
+            "examples": [
+              "image/png"
+            ],
+            "title": "Content Type",
+            "description": "The mime type of the file.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "url": {
+            "title": "Url",
+            "description": "The URL where the file can be downloaded from.",
+            "type": "string"
+          },
+          "file_name": {
+            "examples": [
+              "z9RV14K95DvU.png"
+            ],
+            "title": "File Name",
+            "description": "The name of the file. It will be auto-generated if not provided.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size"
+        ],
+        "title": "File",
+        "type": "object",
+        "required": [
+          "url"
+        ]
+      },
+      "TextureFiles": {
+        "properties": {
+          "base_color": {
+            "description": "Base color texture",
+            "$ref": "#/components/schemas/File"
+          },
+          "normal": {
+            "description": "Normal texture (PBR)",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metallic": {
+            "description": "Metallic texture (PBR)",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roughness": {
+            "description": "Roughness texture (PBR)",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "x-fal-order-properties": [
+          "base_color",
+          "metallic",
+          "normal",
+          "roughness"
+        ],
+        "title": "TextureFiles",
+        "description": "Texture files downloaded and uploaded to CDN",
+        "type": "object",
+        "required": [
+          "base_color"
+        ]
+      },
+      "BasicAnimations": {
+        "properties": {
+          "running_armature_glb": {
+            "description": "Running armature only in GLB format",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "running_fbx": {
+            "description": "Running animation in FBX format",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "walking_glb": {
+            "description": "Walking animation in GLB format",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "walking_fbx": {
+            "description": "Walking animation in FBX format",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "running_glb": {
+            "description": "Running animation in GLB format",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "walking_armature_glb": {
+            "description": "Walking armature only in GLB format",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "x-fal-order-properties": [
+          "walking_glb",
+          "walking_fbx",
+          "walking_armature_glb",
+          "running_glb",
+          "running_fbx",
+          "running_armature_glb"
+        ],
+        "title": "BasicAnimations",
+        "description": "Basic animation files included with the rigging result",
+        "type": "object"
+      },
+      "ModelUrls": {
+        "properties": {
+          "glb": {
+            "description": "GLB format 3D model",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stl": {
+            "description": "STL format 3D model",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fbx": {
+            "description": "FBX format 3D model",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "usdz": {
+            "description": "USDZ format 3D model",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "blend": {
+            "description": "Blender format 3D model",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "obj": {
+            "description": "OBJ format 3D model",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "x-fal-order-properties": [
+          "glb",
+          "fbx",
+          "obj",
+          "usdz",
+          "blend",
+          "stl"
+        ],
+        "title": "ModelUrls",
+        "description": "3D model files in various formats",
+        "type": "object"
+      }
+    }
+  },
+  "paths": {
+    "/meshy/t2/image-to-3d/requests/{request_id}/status": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          },
+          {
+            "name": "logs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": "Whether to include logs (`1`) in the response or not (`0`)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meshy/t2/image-to-3d/requests/{request_id}/cancel": {
+      "put": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request was cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the request was cancelled successfully."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meshy/t2/image-to-3d": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/T2ImageTo3dInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/meshy/t2/image-to-3d/requests/{request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result of the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/T2ImageTo3dOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://queue.fal.run"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ]
+}

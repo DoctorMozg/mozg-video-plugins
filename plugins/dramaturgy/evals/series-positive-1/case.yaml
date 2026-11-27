@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: series-positive-1
+description: "A new series from nothing: the interview that fills the bible."
+tags: [drama-series, positive]
+runs: 3
+execution:
+  prompt: >-
+    I want to turn my night-ferry idea into a series of forty-second episodes. We need one place that remembers the world, the people and what has happened, so that every episode agrees with the last. Where do we begin?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-series"'

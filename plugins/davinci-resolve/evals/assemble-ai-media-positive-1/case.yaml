@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: assemble-ai-media-positive-1
+description: "Assemble generated clips: the core trigger."
+tags: [resolve-assemble-ai-media, positive]
+runs: 3
+execution:
+  prompt: >-
+    I have 24 Seedance clips, one per shot, plus a voiceover and a music track. Assemble
+    them into one cut in Resolve.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-assemble-ai-media"'

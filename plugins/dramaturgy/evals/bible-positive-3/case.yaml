@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: bible-positive-3
+description: "Which reference pictures to make first, described by their purpose."
+tags: [drama-bible, positive]
+runs: 3
+execution:
+  prompt: >-
+    Which reference pictures do I need to generate first so the hero, the bakery and the red
+    kettle look the same in every shot? List them with what each one must show.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-bible"'

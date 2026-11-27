@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "what": "The Python packages and model weights that falkit's measures use. A package is imported only by the command that measures with it; the hooks and the plan, estimate and doctor commands never import one. A package optional_for a measure is needed by that measure alone: falkit doctor warns without it, and only that measure fails. A weight is fetched on first use into the per-user cache and kept only when its size and sha256 match the values below.",
+  "packages": [
+    {
+      "module": "numpy",
+      "pip": "numpy",
+      "for": "sound envelopes, the audio-follow and lip offsets, and the arrays the other packages hand back",
+      "licence": "BSD-3-Clause",
+      "source": "https://pypi.org/project/numpy/ (2.3.5 installed and read on the day)",
+      "read_on": "2026-11-05"
+    },
+    {
+      "module": "cv2",
+      "pip": "opencv-contrib-python",
+      "for": "face boxes (YuNet), face similarity (AuraFace) and the skin colour in a face box",
+      "licence": "Apache-2.0",
+      "source": "https://pypi.org/project/opencv-contrib-python/ (5.0.0.93 installed and read on the day); the one cv2 distribution mediapipe accepts, since two cv2 distributions on one interpreter break each other",
+      "read_on": "2026-11-05"
+    },
+    {
+      "module": "mediapipe",
+      "pip": "mediapipe",
+      "for": "the opening of the mouth (Face Landmarker) and the sound classes of a take (YAMNet)",
+      "licence": "Apache-2.0",
+      "source": "https://pypi.org/project/mediapipe/ (1.2.2 installed and read on the day)",
+      "read_on": "2026-11-05"
+    },
+    {
+      "module": "torch",
+      "pip": "torch",
+      "for": "the tensors the speaker model runs on, on the CPU",
+      "licence": "BSD-3-Clause",
+      "source": "https://pypi.org/project/torch/ (2.11.0 installed and read on the day; the wheel's metadata says BSD-3-Clause). On Linux the wheel brings about 2.7 GB of NVIDIA libraries beside its own 1.2 GB, measured on this install",
+      "read_on": "2026-11-05",
+      "optional_for": "speaker"
+    },
+    {
+      "module": "torchaudio",
+      "pip": "torchaudio",
+      "for": "speechbrain imports it; the measure decodes its sound with ffmpeg instead",
+      "licence": "BSD-2-Clause",
+      "source": "https://pypi.org/project/torchaudio/ (2.11.0 installed and read on the day; its LICENSE file is the BSD 2-Clause License)",
+      "read_on": "2026-11-05",
+      "optional_for": "speaker"
+    },
+    {
+      "module": "speechbrain",
+      "pip": "speechbrain==1.1.1",
+      "for": "the speaker embedding (ECAPA-TDNN) that falkit measure sound --speaker compares by cosine similarity",
+      "licence": "Apache-2.0",
+      "source": "https://pypi.org/project/speechbrain/ (1.1.1 installed and read on the day; Apache-2.0 in its metadata). 1.0.3 cannot be imported beside torchaudio 2.11, which dropped list_audio_backends; 1.1.0 and later guard that call (wheel sources read on the day). 1.1.1 is the one version tried",
+      "read_on": "2026-11-05",
+      "optional_for": "speaker"
+    }
+  ],
+  "weights": [
+    {
+      "name": "yunet",
+      "file": "face_detection_yunet_2026may.onnx",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/26cc381e4d2594bb9f47a26eb8fd96c94a13660d/models/face_detection_yunet/face_detection_yunet_2026may.onnx",
+      "sha256": "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0",
+      "bytes": 229738,
+      "module": "cv2",
+      "for": "face boxes and five points (eyes, nose, mouth corners), at any picture size",
+      "licence": "MIT",
+      "source": "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet: its LICENSE is the MIT License, and its README calls this file the default model with dynamic input shape for OpenCV 5; size and sha256 from the git LFS pointer of commit 26cc381e",
+      "read_on": "2026-11-05"
+    },
+    {
+      "name": "auraface",
+      "file": "glintr100.onnx",
+      "url": "https://huggingface.co/fal/AuraFace-v1/resolve/af6d057c9b0ec4071d4c49c80e3539258798b609/glintr100.onnx",
+      "sha256": "a7933ea5330113b01c9b60351d8f4c33003f145d8470ac5f0e52ee2effe25c60",
+      "bytes": 260694151,
+      "module": "cv2",
+      "for": "a 512-number face description from a 112 by 112 crop aligned on the five points, compared by cosine similarity",
+      "licence": "Apache-2.0",
+      "source": "https://huggingface.co/fal/AuraFace-v1: the card and LICENSE.md say Apache License 2.0; size and sha256 from the Hugging Face file listing of commit af6d057c. The card's example runs through insightface, whose own model packs are non-commercial, so none of them is used",
+      "read_on": "2026-11-05"
+    },
+    {
+      "name": "face_landmarker",
+      "file": "face_landmarker.task",
+      "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "bytes": 3758596,
+      "module": "mediapipe",
+      "for": "478 face points, from which the lips' opening over the mouth's width is read",
+      "licence": "Apache-2.0",
+      "source": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Face%20Mesh%20V2.pdf says Licensed under Apache License, Version 2.0; version 1 of the float16 bundle, the same bytes as latest on the day; size and sha256 measured on a download of it",
+      "read_on": "2026-11-05"
+    },
+    {
+      "name": "yamnet",
+      "file": "yamnet.tflite",
+      "url": "https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite",
+      "sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+      "bytes": 4126810,
+      "module": "mediapipe",
+      "for": "521 AudioSet sound classes in windows of 0.975 s of 16 kHz sound, from which talk in a take that plans none is found",
+      "licence": "Apache-2.0",
+      "source": "https://developers.google.com/edge/mediapipe/solutions/audio/audio_classifier names the model; https://github.com/tensorflow/models/blob/master/LICENSE puts its folder research/ under the Apache License 2.0; version 1 of the float32 model, the same bytes as latest on the day; size and sha256 measured on a download of it",
+      "read_on": "2026-11-14"
+    },
+    {
+      "name": "ecapa_hyperparams",
+      "file": "hyperparams.yaml",
+      "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/hyperparams.yaml",
+      "sha256": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41",
+      "bytes": 1919,
+      "module": "speechbrain",
+      "for": "how speechbrain builds the ECAPA model and which of the files below it loads",
+      "licence": "Apache-2.0",
+      "source": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb: the card's metadata says apache-2.0; ECAPA-TDNN trained on VoxCeleb 1 and 2 at 16 kHz mono, EER 0.80 % on VoxCeleb1-test (cleaned), no decision threshold given. Size from the Hugging Face file listing of commit 0f99f2d0; sha256 measured on a download whose git blob id matches the listing's",
+      "read_on": "2026-11-05"
+    },
+    {
+      "name": "ecapa_embedding",
+      "file": "embedding_model.ckpt",
+      "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/embedding_model.ckpt",
+      "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+      "bytes": 83316686,
+      "module": "speechbrain",
+      "for": "the ECAPA-TDNN network: 16 kHz mono speech in, a 192-number speaker embedding out",
+      "licence": "Apache-2.0",
+      "source": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb: the card's metadata says apache-2.0; ECAPA-TDNN trained on VoxCeleb 1 and 2 at 16 kHz mono, EER 0.80 % on VoxCeleb1-test (cleaned), no decision threshold given. Size and sha256 from the Hugging Face file listing of commit 0f99f2d0 (a git LFS file)",
+      "read_on": "2026-11-05"
+    },
+    {
+      "name": "ecapa_norm",
+      "file": "mean_var_norm_emb.ckpt",
+      "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/mean_var_norm_emb.ckpt",
+      "sha256": "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33",
+      "bytes": 1921,
+      "module": "speechbrain",
+      "for": "the embedding normalisation the hyperparameters load; the cosine reads the embedding before it",
+      "licence": "Apache-2.0",
+      "source": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb: the card's metadata says apache-2.0; ECAPA-TDNN trained on VoxCeleb 1 and 2 at 16 kHz mono, EER 0.80 % on VoxCeleb1-test (cleaned), no decision threshold given. Size from the Hugging Face file listing of commit 0f99f2d0; sha256 measured on a download whose git blob id matches the listing's",
+      "read_on": "2026-11-05"
+    },
+    {
+      "name": "ecapa_classifier",
+      "file": "classifier.ckpt",
+      "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/classifier.ckpt",
+      "sha256": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535",
+      "bytes": 5534328,
+      "module": "speechbrain",
+      "for": "the VoxCeleb speaker classifier the hyperparameters load; the measure never asks it",
+      "licence": "Apache-2.0",
+      "source": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb: the card's metadata says apache-2.0; ECAPA-TDNN trained on VoxCeleb 1 and 2 at 16 kHz mono, EER 0.80 % on VoxCeleb1-test (cleaned), no decision threshold given. Size and sha256 from the Hugging Face file listing of commit 0f99f2d0 (a git LFS file)",
+      "read_on": "2026-11-05"
+    },
+    {
+      "name": "ecapa_labels",
+      "file": "label_encoder.txt",
+      "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/label_encoder.txt",
+      "sha256": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9",
+      "bytes": 128619,
+      "module": "speechbrain",
+      "for": "the VoxCeleb speaker labels the hyperparameters load; the measure never reads them",
+      "licence": "Apache-2.0",
+      "source": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb: the card's metadata says apache-2.0; ECAPA-TDNN trained on VoxCeleb 1 and 2 at 16 kHz mono, EER 0.80 % on VoxCeleb1-test (cleaned), no decision threshold given. Size from the Hugging Face file listing of commit 0f99f2d0; sha256 measured on a download whose git blob id matches the listing's",
+      "read_on": "2026-11-05"
+    }
+  ]
+}

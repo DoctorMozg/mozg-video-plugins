@@ -1,0 +1,73 @@
+# cut-v3: upload fields
+
+- **DECIDE** marks a choice that is yours to make, or a value the listing cannot know. Nothing here is uploaded.
+- The AI toggles are switched on for every platform: this suite made the film.
+- There is no listing.json beside the film, so every text field is DECIDE: run publish-listing and deliver again.
+
+## Files
+
+| Platform | File | QC | Cover |
+| -- | -- | -- | -- |
+| YouTube Shorts | `youtube_shorts.mp4` | 1080x1920 30.00 fps, 12.00 s, -14.0 LUFS, true peak -1.8 dBTP; ok | none |
+| Instagram Reels | `instagram_reels.mp4` | 1080x1920 30.00 fps, 12.00 s, -14.0 LUFS, true peak -1.8 dBTP; ok | none |
+| TikTok | `tiktok.mp4` | 1080x1920 30.00 fps, 12.00 s, -14.0 LUFS, true peak -1.8 dBTP; ok | none |
+| YouTube | `youtube.mp4` | 1920x1080 30.00 fps, 12.00 s, -14.0 LUFS; ok | none |
+
+## YouTube Shorts
+
+- **File:** `youtube_shorts.mp4`
+- **QC:** 1080x1920 30.00 fps, 12.00 s, -14.0 LUFS, true peak -1.8 dBTP; ok
+- **Cover:** DECIDE (none was made)
+- **Title:** DECIDE
+- **Description:** DECIDE
+- **Hashtags in the text:** DECIDE
+- **Related video:** DECIDE
+- **Altered or synthetic content:** On
+- **Made for kids:** DECIDE
+- **Category:** DECIDE
+- **License:** DECIDE
+- **Comments:** DECIDE
+- **Shorts remixing:** DECIDE
+- **Visibility and schedule:** DECIDE
+
+## Instagram Reels
+
+- **File:** `instagram_reels.mp4`
+- **QC:** 1080x1920 30.00 fps, 12.00 s, -14.0 LUFS, true peak -1.8 dBTP; ok
+- **Cover:** DECIDE (none was made)
+- **Caption:** DECIDE
+- **Hashtags in the text:** DECIDE
+- **AI label:** On
+- **Comments:** DECIDE
+- **Remixing:** DECIDE
+- **Trial reel:** DECIDE
+- **Schedule:** DECIDE
+
+## TikTok
+
+- **File:** `tiktok.mp4`
+- **QC:** 1080x1920 30.00 fps, 12.00 s, -14.0 LUFS, true peak -1.8 dBTP; ok
+- **Cover:** DECIDE (none was made)
+- **Caption:** DECIDE
+- **Hashtags in the text:** DECIDE
+- **AI-generated content:** On
+- **Who can watch:** DECIDE
+- **Comments, Duet and Stitch:** DECIDE
+- **Schedule:** DECIDE
+
+## YouTube
+
+- **File:** `youtube.mp4`
+- **QC:** 1920x1080 30.00 fps, 12.00 s, -14.0 LUFS; ok
+- **Cover:** DECIDE (none was made)
+- **Titles:** DECIDE
+- **Description:** DECIDE
+- **Hashtags in the text:** DECIDE
+- **Tags:** DECIDE
+- **Default language:** DECIDE
+- **Altered or synthetic content:** On
+- **Made for kids:** DECIDE
+- **Category:** DECIDE
+- **License:** DECIDE
+- **Comments:** DECIDE
+- **Visibility and schedule:** DECIDE

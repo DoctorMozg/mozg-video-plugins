@@ -1,0 +1,414 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queue OpenAPI for fal-ai/sam-audio/separate",
+    "version": "1.0.0",
+    "description": "The OpenAPI schema for the fal-ai/sam-audio/separate queue.",
+    "x-fal-metadata": {
+      "endpointId": "fal-ai/sam-audio/separate",
+      "category": "audio-to-audio",
+      "thumbnailUrl": "https://v3b.fal.media/files/b/0a88664f/wKE1EUP15yGhKAFhCA_7C_f889f14440d64e70b1c0b08403dfb3bf.jpg",
+      "playgroundUrl": "https://fal.ai/models/fal-ai/sam-audio/separate",
+      "documentationUrl": "https://fal.ai/models/fal-ai/sam-audio/separate/api",
+      "about": "Separate audio using text description.\n\nIsolates a specific sound from an audio mixture based on a natural language\ndescription. Returns the isolated target sound and the residual (everything else)."
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Fal Key"
+      }
+    },
+    "schemas": {
+      "QueueStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The request id."
+          },
+          "response_url": {
+            "type": "string",
+            "description": "The response url."
+          },
+          "status_url": {
+            "type": "string",
+            "description": "The status url."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "The cancel url."
+          },
+          "logs": {
+            "type": "object",
+            "description": "The logs.",
+            "additionalProperties": true
+          },
+          "metrics": {
+            "type": "object",
+            "description": "The metrics.",
+            "additionalProperties": true
+          },
+          "queue_position": {
+            "type": "integer",
+            "description": "The queue position."
+          }
+        },
+        "required": [
+          "status",
+          "request_id"
+        ]
+      },
+      "SamAudioSeparateInput": {
+        "required": [
+          "audio_url",
+          "prompt"
+        ],
+        "description": "Input for text-based audio separation.",
+        "x-fal-order-properties": [
+          "audio_url",
+          "prompt",
+          "predict_spans",
+          "reranking_candidates",
+          "acceleration",
+          "max_chunk_duration",
+          "chunk_overlap",
+          "output_format"
+        ],
+        "properties": {
+          "acceleration": {
+            "default": "balanced",
+            "description": "The acceleration level to use.",
+            "type": "string",
+            "enum": [
+              "fast",
+              "balanced",
+              "quality"
+            ],
+            "title": "Acceleration"
+          },
+          "audio_url": {
+            "examples": [
+              "https://v3b.fal.media/files/b/0a88511f/tUUCI9eDmeC2RqJEOXrZk_assets_avatar_multi_sing_woman.WAV"
+            ],
+            "description": "URL of the audio file to process (WAV, MP3, FLAC supported)",
+            "type": "string",
+            "title": "Audio Url"
+          },
+          "prompt": {
+            "examples": [
+              "piano playing"
+            ],
+            "description": "Text prompt describing the sound to isolate.",
+            "type": "string",
+            "title": "Prompt"
+          },
+          "predict_spans": {
+            "default": false,
+            "description": "Automatically predict temporal spans where the target sound occurs.",
+            "type": "boolean",
+            "title": "Predict Spans"
+          },
+          "output_format": {
+            "default": "wav",
+            "description": "Output audio format.",
+            "type": "string",
+            "enum": [
+              "wav",
+              "mp3"
+            ],
+            "title": "Output Format"
+          },
+          "reranking_candidates": {
+            "default": 1,
+            "minimum": 1,
+            "description": "Number of candidates to generate and rank. Higher improves quality but increases latency and cost.",
+            "type": "integer",
+            "title": "Reranking Candidates",
+            "maximum": 7
+          },
+          "max_chunk_duration": {
+            "default": 60,
+            "minimum": 10,
+            "description": "Maximum audio duration (in seconds) to process in a single pass. Longer audio will be chunked with overlap and blended.",
+            "type": "number",
+            "title": "Max Chunk Duration",
+            "maximum": 60
+          },
+          "chunk_overlap": {
+            "default": 5,
+            "minimum": 0,
+            "description": "Overlap duration (in seconds) between chunks for crossfade blending.",
+            "type": "number",
+            "title": "Chunk Overlap",
+            "maximum": 30
+          }
+        },
+        "title": "SAMAudioInput",
+        "type": "object"
+      },
+      "SamAudioSeparateOutput": {
+        "required": [
+          "target",
+          "residual",
+          "duration"
+        ],
+        "description": "Output for text-based audio separation.",
+        "x-fal-order-properties": [
+          "target",
+          "residual",
+          "duration",
+          "sample_rate"
+        ],
+        "properties": {
+          "residual": {
+            "examples": [
+              {
+                "url": "https://v3b.fal.media/files/b/0a88512b/xqDIegkZuLPPlufZ9RLP8_tmpos7b9db_.wav",
+                "content_type": "audio/wav"
+              }
+            ],
+            "description": "Everything else in the audio.",
+            "$ref": "#/components/schemas/File"
+          },
+          "duration": {
+            "examples": [
+              26.6
+            ],
+            "description": "Duration of the output audio in seconds.",
+            "type": "number",
+            "title": "Duration"
+          },
+          "target": {
+            "examples": [
+              {
+                "url": "https://v3b.fal.media/files/b/0a8853af/bxm0-bZp5tH46Qp5PMwl6_tmpus5ep6vl.wav",
+                "content_type": "audio/wav"
+              }
+            ],
+            "description": "The isolated target sound.",
+            "$ref": "#/components/schemas/File"
+          },
+          "sample_rate": {
+            "default": 48000,
+            "description": "Sample rate of the output audio in Hz.",
+            "type": "integer",
+            "title": "Sample Rate"
+          }
+        },
+        "title": "SAMAudioSeparateOutput",
+        "type": "object"
+      },
+      "File": {
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "description": "The URL where the file can be downloaded from.",
+            "type": "string",
+            "title": "Url"
+          },
+          "content_type": {
+            "examples": [
+              "image/png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mime type of the file.",
+            "title": "Content Type"
+          },
+          "file_size": {
+            "examples": [
+              4404019
+            ],
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The size of the file in bytes.",
+            "title": "File Size"
+          },
+          "file_name": {
+            "examples": [
+              "z9RV14K95DvU.png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name of the file. It will be auto-generated if not provided.",
+            "title": "File Name"
+          }
+        },
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size"
+        ],
+        "type": "object",
+        "title": "File"
+      }
+    }
+  },
+  "paths": {
+    "/fal-ai/sam-audio/separate/requests/{request_id}/status": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          },
+          {
+            "name": "logs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": "Whether to include logs (`1`) in the response or not (`0`)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/sam-audio/separate/requests/{request_id}/cancel": {
+      "put": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request was cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the request was cancelled successfully."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/sam-audio/separate": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamAudioSeparateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/sam-audio/separate/requests/{request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result of the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SamAudioSeparateOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://queue.fal.run"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ]
+}

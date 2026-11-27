@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: assemble-ai-media-positive-3
+description: "Prepare AAC and drifted clips, then conform."
+tags: [resolve-assemble-ai-media, positive]
+runs: 3
+execution:
+  prompt: >-
+    My Kling clips have no sound once they are in Resolve and a few are at the wrong
+    frame rate. Prepare them properly and build the timeline.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-assemble-ai-media"'

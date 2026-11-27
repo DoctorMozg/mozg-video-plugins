@@ -1,0 +1,101 @@
+{
+  "contract_version": "0.13.0",
+  "ledger_id": "ad-hoc-ledger-1",
+  "created_at": "2026-10-20T10:10:00Z",
+  "entries": [
+    {
+      "tool_use_id": "toolu_example_adhoc_1",
+      "provider": "fal",
+      "endpoint": "bytedance/seedance-2.5/text-to-video",
+      "input_sha256": "90fe42a6dadbcc80412e812934a8ecb1f57733bd230a45b7609147ce6bf5c668",
+      "marker": "adhoc-1",
+      "state": "released",
+      "usd_reserved": 1.9866,
+      "usd_charged": 0,
+      "started_at": "2026-10-19T17:40:00Z",
+      "ended_at": "2026-10-20T09:45:00Z",
+      "cwd": "/srv/video/scratch"
+    },
+    {
+      "tool_use_id": "toolu_example_adhoc_2",
+      "endpoint": "bytedance/seedance-2.5/text-to-video",
+      "input_sha256": "2bd56f189dda2d1685f50d69873cf2619e7938a1aa0d198ab4367a7c0187c41f",
+      "marker": "adhoc-2",
+      "state": "orphaned",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.9866,
+      "started_at": "2026-10-20T09:30:00Z",
+      "ended_at": "2026-10-20T09:33:05Z",
+      "error": {
+        "kind": "no_reply_recorded"
+      },
+      "cwd": "/srv/video/scratch"
+    },
+    {
+      "tool_use_id": "toolu_example_adhoc_3",
+      "endpoint": "bytedance/seedance-2.5/text-to-video",
+      "input_sha256": "f5a3405847e8f2ab6fda23bcb6838748059f9668fcb90cae3846902837992462",
+      "marker": "adhoc-3",
+      "request_id": "req-0301",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0301/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0301",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0301/cancel",
+      "state": "completed",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.9866,
+      "started_at": "2026-10-20T09:50:00Z",
+      "cwd": "/srv/video/scratch"
+    },
+    {
+      "tool_use_id": "toolu_example_adhoc_4",
+      "endpoint": "bytedance/seedance-2.5/image-to-video",
+      "input_sha256": "cc3ac92d5c26cba157b0051b88eb1d0e97a4d99c139413ce3903aac99e6553c8",
+      "marker": "adhoc-4",
+      "request_id": "req-0302",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0302/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0302",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0302/cancel",
+      "state": "fetched",
+      "usd_reserved": 1.9866,
+      "usd_charged": 1.9866,
+      "started_at": "2026-10-20T09:52:00Z",
+      "ended_at": "2026-10-20T09:57:30Z",
+      "files": [
+        {
+          "path": "adhoc/clip-4.mp4",
+          "name": "clip-4.mp4",
+          "bytes": 5102330,
+          "sha256": "60fc292445b112eb363cfb252b2315b0dba25691fd75943846dcc0ffda99243e",
+          "url": "https://v3.fal.media/files/example/clip-4.mp4"
+        }
+      ],
+      "cwd": "/srv/video/scratch"
+    },
+    {
+      "tool_use_id": "toolu_example_adhoc_5",
+      "endpoint": "bytedance/seedance-2.5/text-to-video",
+      "input_sha256": "1fa8d2efa871716d9aeeaa1597cf858f0b8cc797e54e6045f38833e754b55e1e",
+      "marker": "adhoc-5",
+      "request_id": "req-0303",
+      "status_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0303/status",
+      "response_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0303",
+      "cancel_url": "https://queue.fal.run/bytedance/seedance-2.5/requests/req-0303/cancel",
+      "state": "pending",
+      "usd_reserved": 1.9866,
+      "usd_charged": 0,
+      "started_at": "2026-10-20T10:05:00Z",
+      "cwd": "/srv/video/scratch"
+    },
+    {
+      "tool_use_id": "toolu_example_adhoc_6",
+      "endpoint": "bytedance/seedance-2.5/text-to-video",
+      "input_sha256": "f1162f9f65702045e862659cdc00e321aad404b783c308f4ea391ee6f2c250df",
+      "marker": "adhoc-6",
+      "state": "reserved",
+      "usd_reserved": 1.9866,
+      "usd_charged": 0,
+      "started_at": "2026-10-20T10:09:30Z",
+      "cwd": "/srv/video/scratch"
+    }
+  ]
+}

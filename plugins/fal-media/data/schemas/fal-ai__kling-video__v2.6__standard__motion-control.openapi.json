@@ -1,0 +1,395 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Queue OpenAPI for fal-ai/kling-video/v2.6/standard/motion-control",
+    "version": "1.0.0",
+    "description": "The OpenAPI schema for the fal-ai/kling-video/v2.6/standard/motion-control queue.",
+    "x-fal-metadata": {
+      "endpointId": "fal-ai/kling-video/v2.6/standard/motion-control",
+      "category": "video-to-video",
+      "thumbnailUrl": "https://v3b.fal.media/files/b/0a875717/JVmIsgjXggpbFC-Szsr7q_8e01139cd9a1445facec60b125ca32c9.jpg",
+      "playgroundUrl": "https://fal.ai/models/fal-ai/kling-video/v2.6/standard/motion-control",
+      "documentationUrl": "https://fal.ai/models/fal-ai/kling-video/v2.6/standard/motion-control/api",
+      "about": "Kling V2.6 (standard) Motion Control API.\n\nGenerate videos where character actions match a reference video while\nthe visual appearance is based on a reference image. Standard mode is\ncost-effective.\n\nThe character in the reference image will perform the same actions as\nthe character in the reference video. This is useful for:\n- Transferring dance moves to different characters\n- Applying specific gestures or movements to portraits\n- Creating consistent character animations across different visuals\n\nCharacter orientation controls output pose direction and video limits:\n- 'video': Matches reference video orientation - better for complex motions (max 30s)\n- 'image': Matches reference image orientation - better for camera movements (max 10s)"
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Fal Key"
+      }
+    },
+    "schemas": {
+      "QueueStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_QUEUE",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "description": "The request id."
+          },
+          "response_url": {
+            "type": "string",
+            "description": "The response url."
+          },
+          "status_url": {
+            "type": "string",
+            "description": "The status url."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "The cancel url."
+          },
+          "logs": {
+            "type": "object",
+            "description": "The logs.",
+            "additionalProperties": true
+          },
+          "metrics": {
+            "type": "object",
+            "description": "The metrics.",
+            "additionalProperties": true
+          },
+          "queue_position": {
+            "type": "integer",
+            "description": "The queue position."
+          }
+        },
+        "required": [
+          "status",
+          "request_id"
+        ]
+      },
+      "KlingVideoV26StandardMotionControlInput": {
+        "title": "MotionControlRequest",
+        "properties": {
+          "prompt": {
+            "title": "Prompt",
+            "anyOf": [
+              {
+                "maxLength": 2500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              "An african american woman dancing"
+            ]
+          },
+          "character_orientation": {
+            "title": "Character Orientation",
+            "description": "Controls whether the output character's orientation matches the reference image or video. 'video': orientation matches reference video - better for complex motions (max 30s). 'image': orientation matches reference image - better for following camera movements (max 10s).",
+            "examples": [
+              "video"
+            ],
+            "enum": [
+              "image",
+              "video"
+            ],
+            "type": "string"
+          },
+          "enable_safety_checker": {
+            "title": "Enable Safety Checker",
+            "description": "Disabling safety checks requires account authorization; unauthorized requests are always checked.",
+            "type": "boolean",
+            "default": true
+          },
+          "keep_original_sound": {
+            "title": "Keep Original Sound",
+            "description": "Whether to keep the original sound from the reference video.",
+            "type": "boolean",
+            "default": true
+          },
+          "image_url": {
+            "title": "Image Url",
+            "examples": [
+              "https://v3b.fal.media/files/b/0a875302/8NaxQrQxDNHppHtqcchMm.png"
+            ],
+            "limit_description": "Max file size: 10.0MB, Min width: 340px, Min height: 340px, Max width: 3850px, Max height: 3850px, Min aspect ratio: 0.40, Max aspect ratio: 2.50, Timeout: 20.0s",
+            "_fal_ui_field": "image",
+            "type": "string",
+            "x-fal": {
+              "min_width": 340,
+              "max_file_size": 10485760,
+              "max_aspect_ratio": 2.5,
+              "max_height": 3850,
+              "max_width": 3850,
+              "timeout": 20,
+              "min_aspect_ratio": 0.4,
+              "min_height": 340
+            },
+            "description": "Reference image URL. The characters, backgrounds, and other elements in the generated video are based on this reference image. Characters should have clear body proportions, avoid occlusion, and occupy more than 5% of the image area."
+          },
+          "video_url": {
+            "title": "Video Url",
+            "description": "Reference video URL. The character actions in the generated video will be consistent with this reference video. Should contain a realistic style character with entire body or upper body visible, including head, without obstruction. Duration limit depends on character_orientation: 10s max for 'image', 30s max for 'video'.",
+            "_fal_ui_field": "video",
+            "limit_description": "Max file size: 100.0MB, Min width: 340px, Min height: 340px, Max width: 3850px, Max height: 3850px, Min duration: 3.0s, Max duration: 30.05s, Timeout: 30.0s",
+            "type": "string",
+            "x-fal": {
+              "min_duration": 3,
+              "max_file_size": 104857600,
+              "max_duration": 30.05,
+              "max_height": 3850,
+              "max_width": 3850,
+              "timeout": 30,
+              "min_width": 340,
+              "min_height": 340
+            }
+          }
+        },
+        "description": "Request model for motion control video generation.",
+        "required": [
+          "image_url",
+          "video_url",
+          "character_orientation"
+        ],
+        "x-fal-order-properties": [
+          "enable_safety_checker",
+          "prompt",
+          "image_url",
+          "video_url",
+          "keep_original_sound",
+          "character_orientation"
+        ],
+        "type": "object"
+      },
+      "KlingVideoV26StandardMotionControlOutput": {
+        "title": "MotionControlOutput",
+        "properties": {
+          "video": {
+            "description": "The generated video",
+            "examples": [
+              {
+                "url": "https://v3b.fal.media/files/b/0a875336/8p3rFiXtx3fE2TLoh59KP_output.mp4",
+                "file_name": "output.mp4",
+                "content_type": "video/mp4",
+                "file_size": 35299865
+              }
+            ],
+            "$ref": "#/components/schemas/File"
+          }
+        },
+        "description": "Output model for motion control video generation.",
+        "required": [
+          "video"
+        ],
+        "x-fal-order-properties": [
+          "video"
+        ],
+        "type": "object"
+      },
+      "File": {
+        "title": "File",
+        "properties": {
+          "file_size": {
+            "title": "File Size",
+            "description": "The size of the file in bytes.",
+            "examples": [
+              4404019
+            ],
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "file_name": {
+            "title": "File Name",
+            "description": "The name of the file. It will be auto-generated if not provided.",
+            "examples": [
+              "z9RV14K95DvU.png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "content_type": {
+            "title": "Content Type",
+            "description": "The mime type of the file.",
+            "examples": [
+              "image/png"
+            ],
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "url": {
+            "title": "Url",
+            "description": "The URL where the file can be downloaded from.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "x-fal-order-properties": [
+          "url",
+          "content_type",
+          "file_name",
+          "file_size"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "paths": {
+    "/fal-ai/kling-video/v2.6/standard/motion-control/requests/{request_id}/status": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          },
+          {
+            "name": "logs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "description": "Whether to include logs (`1`) in the response or not (`0`)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/kling-video/v2.6/standard/motion-control/requests/{request_id}/cancel": {
+      "put": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request was cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the request was cancelled successfully."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/kling-video/v2.6/standard/motion-control": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KlingVideoV26StandardMotionControlInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The request status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fal-ai/kling-video/v2.6/standard/motion-control/requests/{request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Request ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result of the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KlingVideoV26StandardMotionControlOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://queue.fal.run"
+    }
+  ],
+  "security": [
+    {
+      "apiKeyAuth": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: bible-positive-1
+description: "Characters described so that an image model repeats them."
+tags: [drama-bible, positive]
+runs: 3
+execution:
+  prompt: >-
+    Who is in my film and what do they look like? I need the two leads described so exactly
+    that an image model draws the same person every time.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-bible"'

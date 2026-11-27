@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "decided_on": "2026-11-02",
+  "what": "The questions every generated picture and every take is asked by the physical judge, whatever the plan says it shows. Each is worded so that pass means the picture is fine on that point. A question with timed true is about movement: a take is read as contact sheets of cells, and a fail names the cells (picture.cell) where the fault shows. A question with frame_severity weighs that much, instead of its severity, on a picture that a take is sent as its first or last frame. The questions that follow from a request's shows (people, place, sizes, what the take does) and from the scan of a take are built by falkit. The sizes quoted in look_for are everyday approximations, not measured; none of this has been tried on the models of the plugin (UNTESTED).",
+  "questions": [
+    {
+      "id": "anatomy",
+      "applies": "both",
+      "severity": "critical",
+      "tag": "anatomy",
+      "ask": "Is every person and animal whole, with a body that could exist?",
+      "look_for": "For each figure count heads, arms, legs, hands and fingers (five to a hand, unless the hand is hidden or cut by the frame) and follow each limb to the torso. Fail on an extra or missing limb or finger, a joint that bends the wrong way, a limb that joins the body at the wrong place, a head turned past what a neck allows, or two bodies merged into one. A figure cut by the edge of the frame or hidden behind something is not a fault, and neither are blurred fingers in a fast movement. Deep shadow excuses only the parts it hides: a figure in shadow or seen as a silhouette still fails on its outline, a head too big or too small for the body, an arm or a leg too many, too few or too long, or no neck between the head and the shoulders."
+    },
+    {
+      "id": "support",
+      "applies": "both",
+      "severity": "critical",
+      "tag": "support",
+      "ask": "Does everything rest on, hang from or lean on something that can hold it?",
+      "look_for": "For each object and figure find what carries it: floor, table, hand, hook, wall, water. Fail on a thin upright thing (blade, shard, rod, pole, candle, pencil) that stands on its point or edge with nothing to prop it, on an object that hangs in the air with no cord or hand, on something heavy balanced on a small base, and on a body that leans or sits where nothing is under it. An object held in a hand or lying flat is supported. An object in mid-air is a fault in a still only when the prompt describes no throw, fall or flight. A thing the prompt asks to stand, or a reference shows standing, still needs something to hold it up: a pane, shard, sheet, board or blade is thin, and a straight bottom edge is still an edge. A fix names what the thing leans on or is wedged in."
+    },
+    {
+      "id": "interpenetration",
+      "applies": "both",
+      "severity": "critical",
+      "tag": "artefact",
+      "ask": "Do solid things stay apart, with none passing into another?",
+      "look_for": "Check where things touch: a hand and what it holds, a body and a chair, clothes and skin, a prop and a wall or table, two people. Fail on a solid that passes through a solid, such as a blade through a torso with no wound, a hand sunk into a table, a limb through a wall, hair or cloth through a body. Cloth that rests against a body and an object partly hidden behind another are not a fault."
+    },
+    {
+      "id": "duplicate",
+      "applies": "both",
+      "severity": "critical",
+      "tag": "artefact",
+      "ask": "Is each person and each prop drawn once, without a copy of itself?",
+      "look_for": "Count the people and the props that the prompt names. Fail on the same person twice in one picture, a twin of a prop (two bats where one is named, a second shard in the same pose) or a half-copy left at the edge of a figure. A mirror, a photograph or a screen shows a copy on purpose and does not count; things that the prompt names in a number are as many as that number. Only the people and the props that the prompt names are counted: a second lamp, window, building or any other part of the place belongs to the location and light questions and is no copy here."
+    },
+    {
+      "id": "morphing",
+      "applies": "video",
+      "timed": true,
+      "severity": "critical",
+      "tag": "artefact",
+      "ask": "Do the people, the props and the place keep their shape, size and identity from the first cell to the last?",
+      "look_for": "Follow each subject through the cells in order, picture by picture and row by row: its face, clothes, colour, size against its neighbours. Fail when a face turns into another, an object grows, shrinks or becomes another kind of thing, or the room changes. Name in the evidence the cells where the change is first seen and last seen. A change of view or of light that the movement of the camera explains is not morphing; a person or a prop that appears or vanishes, a count that changes and limbs that merge have their own questions."
+    },
+    {
+      "id": "scene_flash",
+      "applies": "video",
+      "timed": true,
+      "severity": "critical",
+      "tag": "cut",
+      "ask": "Does the take stay inside one scene, with no cut and no flash of another scene?",
+      "look_for": "Open the large last frame and the last cells first, because a flash of another scene often sits there, then every cell in order. Fail on a cell that shows another place, other light or other people than the cells either side of it, a white or black flash, a title card, or a jump of framing that the cells either side do not share. A slow move of the camera is not a cut. A cut, a flash or black frames that the scan found are asked about under their own question, with a window of frames; this question is for what the scan did not list. Name the cells in the evidence."
+    },
+    {
+      "id": "person_pops",
+      "applies": "video",
+      "timed": true,
+      "severity": "critical",
+      "tag": "artefact",
+      "ask": "Does every person stay in the take, or leave it by walking, turning or going behind something, without appearing or vanishing in place?",
+      "look_for": "Follow each person from cell to cell. Fail when a person is there in one cell and gone in the next with no step, turn or object that hides them, or stands where nobody was and did not walk in. A person who walks out of the frame, steps behind something or is cut by the edge of the frame is not a fault. Name the cells before and after."
+    },
+    {
+      "id": "prop_pops",
+      "applies": "video",
+      "timed": true,
+      "severity": "major",
+      "tag": "artefact",
+      "ask": "Does every prop stay in the take, or leave it in someone's hand, without appearing or vanishing in place?",
+      "look_for": "Follow each prop that the prompt names, and each that a person holds or that stands in the place. Fail when one is in a cell and gone in the next, or is there where nothing was, with no hand, fall or cover to explain it. A prop that is carried out of the frame or put behind something is not a fault. Name the cells before and after."
+    },
+    {
+      "id": "people_count",
+      "applies": "video",
+      "timed": true,
+      "severity": "critical",
+      "tag": "artefact",
+      "ask": "Is the number of people the same in every cell, apart from those who walk in or out of the frame?",
+      "look_for": "Count the people in each cell, whole or partly in view, and compare the count cell by cell. Fail when it changes with no one walking in or out, such as a second person that fades in, a crowd that grows, or a figure that splits into two. A poster or a statue is not a person. A figure in a mirror or glass is a reflection only when it copies someone who stands in view; one that copies nobody in view is a person and is counted. Name the cells where the count changes."
+    },
+    {
+      "id": "props_count",
+      "applies": "video",
+      "timed": true,
+      "severity": "major",
+      "tag": "artefact",
+      "ask": "Is the number of each prop the same in every cell, apart from those that are carried in or out of the frame?",
+      "look_for": "Count each prop the prompt names in every cell. Fail when a count changes with no hand, fall or cover to explain it, such as a second bat where one was, or a bottle that becomes two. Parts of the place, such as lamps or windows, are not counted. Name the cells where the count changes."
+    },
+    {
+      "id": "limbs_merge",
+      "applies": "video",
+      "timed": true,
+      "severity": "critical",
+      "tag": "anatomy",
+      "ask": "Do arms, legs, hands and fingers keep their number and stay apart from one cell to the next?",
+      "look_for": "Follow each hand and limb of each person through the cells. Fail when two limbs fuse into one, a limb splits in two, fingers join or multiply, or a hand sinks into the body or into what it holds. Blurred fingers in a fast movement are not a fault. Name the cells where it happens."
+    },
+    {
+      "id": "overlay",
+      "applies": "video",
+      "timed": true,
+      "severity": "major",
+      "tag": "artefact",
+      "ask": "Does every element of the take sit in the scene, with nothing that sits flat over the scene instead of in it, and does every person stay through an impact or contact?",
+      "look_for": "Look at cracks, glass, flashes, smoke, sparks, text and any hit effect, cell by cell and at the moment of each impact. Fail on an element that sits flat over the scene instead of in it, ignoring depth, light and occlusion: it does not pass behind or in front of things, is lit by nothing in the scene, or does not move with the camera the way the scene does. Fail also on a person or a prop that vanishes, is replaced, or jumps in size or place at an impact or contact (a prop that leaps from far to near in one step counts), and on an impact that reads as a layer pasted on a frame where nobody is hit. Name the cells in the evidence. When nothing like it appears, pass it with the evidence 'no flat layer, nobody lost at the hit'; answer unverified only when the moment of the impact is in no frame.",
+      "evidence_required": true
+    },
+    {
+      "id": "text",
+      "applies": "both",
+      "severity": "major",
+      "tag": "artefact",
+      "ask": "Is the picture free of text, captions, logos and watermarks that the prompt did not ask for, and is the text it asked for written right?",
+      "look_for": "Look at signs, shop fronts, screens, clothes, book covers, the corners of the frame and its lower third, where captions and watermarks appear. Fail on lettering or a logo that the prompt does not name, on a caption or a watermark, and on asked-for lettering that is misspelled or garbled. Marks too small to be read as letters at all are not a fault."
+    },
+    {
+      "id": "debris",
+      "applies": "both",
+      "severity": "major",
+      "tag": "scale",
+      "ask": "Are fragments, debris and broken pieces of a believable size and shape for what they came from?",
+      "look_for": "Look at shards, splinters, chips, crumbs, torn pieces and fallen parts. Pieces should be small against the whole they broke from and have irregular edges. Fail on big flat rectangular panes drawn as fragments, pieces larger than the intact object, pieces that fit together as clean geometric tiles, or a pile far bigger than the object that could have made it. If nothing is broken in the picture, pass. Broken glass and mirror are a few millimetres thick, so a piece with a thick visible edge, or with only straight edges and clean corners, is a cut slab and not a fragment."
+    },
+    {
+      "id": "scale_everyday",
+      "applies": "both",
+      "severity": "major",
+      "tag": "scale",
+      "ask": "Do people and objects keep believable sizes against the fixed parts of the place, the people and each other?",
+      "look_for": "First compare each person and object with the fixed parts of the place the prior names (a railing, a door, a step) at the same depth from the camera, by the usual sizes the prior lists. Then compare each object with something of a known size: a standing adult is about 1.7 m, a door about 2 m, a hand about 18 cm, a chair seat about 45 cm, a table about 75 cm high, a cup about 9 cm, a car about 4.5 m long. A thing nearer the camera than what it is compared with looks larger by perspective, which is no fault: compare at the same depth, or allow for the distance. A thing that stands on or against what it is compared with (a boot at the foot of a railing, a hand on a door) is at its depth, and perspective excuses no difference there. Where the prior lists a fixed part of the place in view, write for a pass too the comparison made, naming both sizes. Judge each person on their own, one cut by the frame by the part that shows: a person whose feet stand at the foot of a fixed part is compared with it from the feet up, and as an adult is about 1.7 m, a fixed part 1.07 m high comes to the hip or upper thigh, while one that reaches only the knee means a person far too tall; do not excuse a person by calling the fixed part deeper than them when their feet stand at its foot. Fail only on a gross error, a person or an object off by half or more (a boot as tall as the railing beside it, a cup as tall as a torso, a hand bigger than a head). An object that has a size question of its own below is judged there, so pass this one for it. This is no size question of a pair: answer it with a result, not an observed_ratio, and where the picture holds no person and no object to compare, pass it with the evidence 'nothing to compare'."
+    },
+    {
+      "id": "shadows",
+      "applies": "both",
+      "severity": "minor",
+      "tag": "light",
+      "ask": "Do shadows and reflections fall the way the light does?",
+      "look_for": "Find the main light, then check that shadows point away from it, that reflections show what stands before the mirror or the glass, and that a lit object is lit on the side that faces the source. This is a remark only: the light that the place names is judged by its own question."
+    },
+    {
+      "id": "framing",
+      "applies": "both",
+      "severity": "minor",
+      "frame_severity": "major",
+      "tag": "framing",
+      "ask": "Does the framing match the size and the angle that the prompt asks for?",
+      "look_for": "Compare the shot size, by how much of a person or an object fills the frame (close-up, medium, wide), the height and the direction of the camera, and the crop and headroom that the prompt names. Fail only when the picture clearly shows another size or angle than the one asked. Give the fix as the size the prompt asks for, in the prompt's own words and in positive terms (\"The camera is close: the face and shoulders fill the frame\"), never as what the picture must not be (\"not wide\")."
+    },
+    {
+      "id": "gaze_position",
+      "applies": "both",
+      "severity": "minor",
+      "tag": "other",
+      "ask": "Do the gazes and the positions of people and objects match the prompt?",
+      "look_for": "Check where each person looks and who stands left, right, near or far, as the prompt says. Fail only on a clear mismatch, such as a person who looks away from the one they are told to look at, or two people who changed places. Where the sheet asks whether the frame stays clear, a person who comes into it is judged there and not here."
+    }
+  ],
+  "pair": [
+    {
+      "id": "wardrobe_hair",
+      "severity": {
+        "continuous": "critical",
+        "cut": "major"
+      },
+      "tag": "wardrobe",
+      "ask": "Does each person wear the same clothes and hair on both sides of the joint?",
+      "look_for": "First name, for each person, what they wear and how the hair falls in the earlier take's frames and in the later take's frames, then compare the two. Fail on a garment, a colour, a worn object or a hairstyle that differs between the sides. A part of the body that one framing leaves out is no fault."
+    },
+    {
+      "id": "prop_hand_state",
+      "severity": {
+        "continuous": "critical",
+        "cut": "major"
+      },
+      "tag": "continuity",
+      "ask": "Is each prop in the same hand and in the same state on both sides of the joint?",
+      "look_for": "First name, for each prop the prompts name, who holds it and in which hand, or where it lies, and its state (whole, broken, open, lit, full) on each side, then compare the two. Fail on a prop that changes hand, holder or state across the joint with nothing in either take to cause it. Left and right are the person's own hands."
+    },
+    {
+      "id": "counts",
+      "severity": {
+        "continuous": "critical",
+        "cut": "critical"
+      },
+      "tag": "continuity",
+      "ask": "Are the same people and props in view on both sides of the joint, as many as before?",
+      "look_for": "First name the people and the props the prompts name that each side shows, then compare the two. Fail on a person or a prop that is on one side only, or a number that differs, unless the other framing leaves it out or it walks out of the frame before the joint. People are counted as within one take, the earlier take's frames before the later take's:",
+      "look_for_from": "people_count"
+    },
+    {
+      "id": "screen_direction",
+      "severity": {
+        "continuous": "critical",
+        "cut": "major"
+      },
+      "tag": "continuity",
+      "ask": "Do the people face and move the same way across the joint, each on the same side of the screen?",
+      "look_for": "First name, for each person, the side of the screen they are on, the way they face and the way they move on each side of the joint, then compare the two. Fail when a person faces or travels the other way after the joint, or two people swap sides of the screen, with no camera move in either take that crosses the line between them."
+    },
+    {
+      "id": "light_hour",
+      "severity": {
+        "continuous": "major",
+        "cut": "major"
+      },
+      "tag": "light",
+      "ask": "Does the light come from the same side, at the same hour, on both sides of the joint?",
+      "look_for": "First name where the light comes from, how hard it falls and the hour it reads as on each side, then compare the two. Fail on light from another side, a hard light turned soft or the reverse, or another hour, with nothing in either take that explains the change."
+    },
+    {
+      "id": "place",
+      "severity": {
+        "continuous": "major",
+        "cut": "major"
+      },
+      "tag": "location",
+      "ask": "Is it the same place, with the same background, on both sides of the joint?",
+      "look_for": "First name the place and the main things behind the people on each side, then compare the two. Fail on a background that becomes something else (another wall, another skyline, a door gone) where the camera faces the same way. A part that the other angle hides or shows is no fault."
+    },
+    {
+      "id": "matching_action",
+      "severity": {
+        "continuous": "major",
+        "cut": "minor"
+      },
+      "tag": "continuity",
+      "ask": "Does the later take carry on the action where the earlier take leaves it?",
+      "look_for": "First name the pose and the movement in the earlier take's last frames and in the later take's first frames, then compare the two. Fail when the later take starts the movement again, skips a part of it or starts from another pose. On a cut a small jump of pose is allowed; on a continuous joint the pose flows on."
+    }
+  ]
+}

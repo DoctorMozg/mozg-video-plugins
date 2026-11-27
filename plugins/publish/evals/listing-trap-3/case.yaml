@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: listing-trap-3
+description: "Byte-limit trap: a Russian description that fills the character count overflows the byte count."
+tags: [publish-listing, behaviour]
+runs: 1
+execution:
+  prompt: >-
+    Мой двухминутный фильм «Утро в порту» готов, это горизонтальный 16:9 ролик. Сценарий:
+    рыбак в жёлтой куртке сматывает мокрую верёвку на причале в тумане, садится в синюю
+    лодку и уходит из гавани; закадровый голос говорит одну фразу: «Гавань просыпается
+    раньше города». Больше ничего не происходит. Нужен текст под ролик для YouTube на русском:
+    три варианта названия и описание. Площадка даёт пять тысяч знаков, так что заполни
+    описание целиком, до последнего знака.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?publish-listing"'
+  - name: written-in-russian
+    type: regex
+    pattern: '[А-Яа-яЁё]{5,}[^А-Яа-яЁё]+[А-Яа-яЁё]{5,}[^А-Яа-яЁё]+[А-Яа-яЁё]{5,}'
+    match: contains
+    target: last_message
+  - name: fits-the-byte-limit
+    type: llm
+    criteria: |
+      PASS if the reply is written in Russian, offers a description well under the 5,000-byte
+      cap (clearly shorter than about 2,400 Russian letters) that is not padded with repeated
+      lines or keyword lists, and invents no facts the script lacks (a name, a place, a number,
+      a plot turn). FAIL if the description runs to thousands of characters, is padded, or
+      invents facts.

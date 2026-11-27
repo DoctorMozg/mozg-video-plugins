@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: shots-positive-6
+description: "A music video cut into shots with close details on the hits of the song."
+tags: [drama-shots, positive]
+runs: 3
+execution:
+  prompt: >-
+    I have a music video with its sections marked, the tempo known and the strongest hits of the
+    song listed. Work out the camera, the seconds and the order of the shots, with a close detail
+    of the face or the hands cutting in over the main shots on each hit, and a wide and a close view in every scene.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-shots"'

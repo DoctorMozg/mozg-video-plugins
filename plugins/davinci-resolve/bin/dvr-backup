@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# dvr-backup: exports the open project to a new .drp, the backup the guard hook asks for before
+# any change. The time limit is the last resort: a blocking dialog in Resolve stops the export.
+set -u
+
+here=${0%/*}
+[[ $here == "$0" ]] && here=.
+# shellcheck source=_dvr_wrap.sh
+source "$here/_dvr_wrap.sh"
+
+dvr_exec dvrkit.backup_cli "${DVR_BACKUP_TIMEOUT:-120}" "$@"
+exit $?

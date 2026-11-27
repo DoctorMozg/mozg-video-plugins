@@ -1,0 +1,19 @@
+{
+  "name": "mozg-video-suite",
+  "version": "0.44.2",
+  "description": "Installs davinci-resolve, fal-media, dramaturgy, publish, ffmpeg-render and animation together",
+  "author": {
+    "name": "Stanislav Gonorovskii"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/DoctorMozg/mozg-video-plugins",
+  "repository": "https://github.com/DoctorMozg/mozg-video-plugins",
+  "dependencies": [
+    "davinci-resolve",
+    "fal-media",
+    "dramaturgy",
+    "publish",
+    "ffmpeg-render",
+    "animation"
+  ]
+}

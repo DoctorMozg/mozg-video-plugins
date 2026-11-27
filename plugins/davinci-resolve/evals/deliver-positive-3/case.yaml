@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: deliver-positive-3
+description: "A finished MP4 checked against platform limits, not against the render settings."
+tags: [resolve-deliver, positive]
+runs: 3
+execution:
+  prompt: >-
+    Will Instagram Reels and YouTube Shorts accept this MP4? Check the frame rate,
+    keyframe spacing, loudness and file size against what they ask for.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-deliver"'

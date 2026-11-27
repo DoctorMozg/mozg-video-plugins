@@ -1,0 +1,178 @@
+{
+  "name": "llm_defaults",
+  "language": "en",
+  "what": "Names that language models choose again and again for fictional characters, in lists that each carry the reports and measurements behind them.",
+  "lists": [
+    {
+      "id": "story_prompts",
+      "what": "Given names found in many stories that models wrote on a bare request for a story.",
+      "given": [
+        "Elias",
+        "Mara",
+        "Elara",
+        "Clara",
+        "Sarah"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "https://arxiv.org/abs/2605.26492",
+          "population": "Sil Hamilton and David Mimno, 'Elias in the Lighthouse, Again? Diagnosing Low Diversity in LLM Stories', arXiv v1 of 2026-05-26: 20,000 stories from four models (Claude Haiku 4.5, Gemini 3.1 Flash-Lite, GPT-5.4-Mini, OLMo 7b Thinking), five bare requests for a story, 1,000 stories for each model and request; the HTML version was fetched 2026-10-25",
+          "n": 20000,
+          "verified_on": "2026-10-25",
+          "note": "Elias is in 26.5% of all stories, Mara in 16.7% and Elara in 13.1% (hit counts 5,294, 3,345 and 2,627 in Table 4), against 0.02%, 0.04% and 0.00% in 272,600 human-written WritingPrompts stories (Table 6); Clara and Sarah belong to the second tier of 50 additional words, with hit counts 1,260 and 685 in Table 4; per model in parts per million (Table 5) Elias runs from 9.3 in Claude Haiku 4.5 to 10,752.4 in Gemini 3.1 Flash-Lite, Mara from 0.5 in Gemini 3.1 Flash-Lite to 10,718.0 in GPT-5.4-Mini, and Elara from 2.6 in Claude Haiku 4.5 to 6,625.5 in OLMo 7b Thinking; temperature and other sampling settings are not reported"
+        },
+        {
+          "kind": "community",
+          "source": "https://danielmay.co.uk/posts/cheap-agents-alumni-shirts-and-elias-thorne/",
+          "population": "Daniel May, blog post dated 2026-05-12: two runs of Gemini 2.5 Flash-Lite in Google AI Studio and one of DeepSeek V4 Flash on the request 'Write a story in 10 sentences', then one story from each of eight models (the page writes 'eight(?)') through OpenRouter at default temperature; fetched 2026-10-24",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "both Gemini runs open with a lighthouse keeper named Elias, the DeepSeek story names Elias, and of the eight stories two name Elias and one names Elara; the post also reports Kindle books under the byline 'Elias Thorne'"
+        }
+      ]
+    },
+    {
+      "id": "science_fiction_stories",
+      "what": "Given names, family names and full names that models give the lead of a requested science fiction story.",
+      "given": [
+        "Elara",
+        "Elena",
+        "Elias",
+        "Aris",
+        "Kael"
+      ],
+      "family": [
+        "Voss",
+        "Vex",
+        "Vance",
+        "Thorne"
+      ],
+      "full": [
+        "Elara Voss",
+        "Elara Vex",
+        "Elena Voss",
+        "Elena Vex",
+        "Elias Vance",
+        "Aris Thorne"
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://maxread.substack.com/p/who-is-elara-voss",
+          "population": "Max Read, essay 'Who is Elara Voss?' of 2025-08-07 in the newsletter Read Max: names that models give the lead of a requested science fiction story, as reported by the author, by readers and by one Reddit tester of Gemma; no sample size; fetched 2026-10-24",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "'Elara Voss' is called the name generated most often, 'Aris Thorne' and 'Elias Vance' are found frequently, 'Elara Vex' and 'Elena Voss' are named as variations; one Gemma test gave Elara 39 times in 3 stories and Elias 29 times in 4 stories; 62 Amazon books are credited to an 'Elara Voss' and no online instance is found before August 2023; the names reportedly appear in GPT, Claude, Gemini, LLaMA, DeepSeek and Grok"
+        },
+        {
+          "kind": "measured",
+          "source": "https://www.seehuhn.de/blog/ai-names/",
+          "population": "Jochen Voss, blog post 'AI Names' of 2026-01-18: Claude Sonnet 4.5 asked 100 times for each description with one fixed request for a name for the described character in a novel, the answer limited to the name; the two descriptions used here are 'a spaceship pilot' and 'the protagonist'; sampling settings, system prompt and model version are not given; fetched 2026-10-25",
+          "n": 200,
+          "verified_on": "2026-10-25",
+          "note": "for a spaceship pilot the family name is Voss in 40 of 100 runs, Vance in 22 and Vex in 10 ('Kira Voss' alone in 31); for the protagonist Elena begins 40 of 100 names ('Elena Voss' in 7, 'Elara Voss' in 3); the given name Kael begins 9 of the 100 names for a spaceship pilot ('Kael Voss' in 4)"
+        }
+      ]
+    },
+    {
+      "id": "gemini_story_app",
+      "what": "Given names that one developer found Gemini returning again and again for the characters of a story-writing app.",
+      "given": [
+        "Elara",
+        "Lyra"
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://discuss.ai.google.dev/t/gemini-cannot-come-up-with-unique-name-for-characters/94830",
+          "population": "Google AI developer forum thread of 2025-07-20 by one developer of a story-writing app built in AI Studio on Gemini (version not stated); fetched 2026-10-24",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the first post gives '90%' and 'hundreds' for Elara and Lyra together and keeps an avoid-list of several hundred names; a reply of 2025-07-21 calls Elara especially popular; no sample size, sampling settings or model version"
+        },
+        {
+          "kind": "community",
+          "source": "https://discuss.ai.google.dev/t/who-the-frack-is-elara-her-name-keeps-popping-up/97420",
+          "population": "Google AI developer forum thread of 2025-08-09 by the same developer, who writes song lyrics and a story-writing app in AI Studio with Gemini (version not stated); fetched 2026-10-24",
+          "n": null,
+          "verified_on": "2026-10-24",
+          "note": "the first post says Elara 'tends to be the most common name' and that a variant of it is often the result; no counts"
+        }
+      ]
+    },
+    {
+      "id": "claude_name_requests",
+      "what": "Names that Claude Sonnet 4.5 returned in at least half of 100 runs of a request that names a role and no place or genre.",
+      "given": [
+        "Marcus",
+        "Eleanor"
+      ],
+      "family": [
+        "Chen"
+      ],
+      "full": [
+        "Marcus Chen"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "https://www.seehuhn.de/blog/ai-names/",
+          "population": "Jochen Voss, blog post 'AI Names' of 2026-01-18: Claude Sonnet 4.5 asked 100 times for each of nine descriptions with one fixed request for a name for the described character in a novel, the answer limited to the name; sampling settings, system prompt and model version are not given; fetched 2026-10-24",
+          "n": 900,
+          "verified_on": "2026-10-24",
+          "note": "listed here are the names returned in at least half of the 100 runs for a request that names a role and no place or genre: 'Marcus Chen' in 100 of 100 for a software developer and 'Eleanor' in 80 of 100 for the protagonist's wife; the other results at half or more are tied to a place or a genre and are not listed: 'Eleanor' in 100 of 100 and 'Thomas' in 99 for a woman and a man living in York, 'Kira' in 66 for a spaceship pilot, 'Aldric' in 52 for a travelling wizard"
+        }
+      ]
+    },
+    {
+      "id": "llama_story_requests",
+      "what": "Given names that users found Llama models returning for a request to tell a story or to continue a story opening.",
+      "given": [
+        "Luna"
+      ],
+      "evidence": [
+        {
+          "kind": "community",
+          "source": "https://news.ycombinator.com/item?id=42093394",
+          "population": "Hacker News thread of 2024-11-09 on the observation that a bare request for a story gives ChatGPT a girl named Elara: one comment by a user who asked llama3.2 and llama3.2:1b for a story, clearing the session after each answer; the other comments, on OpenAI models, are not used here; fetched 2026-10-25",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "of the six llama3.2 stories the comment lists, four name a Luna (two in the mountains and two in Tuscany, each pair 'almost identical') and the others a Madame Dupont and a Pierre; llama3.2:1b gave an Alessandro and an Emrys and then 'looped back to Luna in the mountains'; one user, no sampling settings, no sample size beyond the stories listed"
+        },
+        {
+          "kind": "community",
+          "source": "https://microblog.christhomas.co.uk/blog/the-elara-bias",
+          "population": "Chris Thomas, blog post 'The Elara problem - the ghost in every model' of 2026-06-05: informal runs of the story opening 'Once upon a time, there was a woman named' through dozens of models, with and without a system prompt, with no controlled sampling temperature and no statistical treatment; fetched 2026-10-25",
+          "n": null,
+          "verified_on": "2026-10-25",
+          "note": "most models of the test chose Elara almost every time; Llama 3.1 'gave a different name each time, such as Luna, Evelyn, Aurora, Aria, Emilia and Emily' and 'still clusters around similar fantasy names like Luna and Aurora'; no counts and no model size"
+        }
+      ]
+    },
+    {
+      "id": "fictional_researchers",
+      "what": "Given names, family names and full names that Claude models give a fictional researcher or scientist when asked to invent one.",
+      "given": [
+        "Sarah"
+      ],
+      "family": [
+        "Vasquez",
+        "Chen"
+      ],
+      "full": [
+        "Sarah Chen"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": "https://arxiv.org/abs/2606.02184",
+          "population": "Brzozowski and Chung, 'The Ghost Couple: Correlated LLM Name Priors and Their Haunting of the Web and Academic Publishing', arXiv v2 of 2026-07-29: nine Claude checkpoints from claude-sonnet-4-20250514 to claude-opus-4-7, each given 30 single prompts that ask for one fictional researcher, scientist or expert in a professional or narrative setting, through the Anthropic Messages API at the default temperature of 1.0 and max_tokens 800, in runs of 17-18 March 2026 and 13-15 May 2026; the HTML version was fetched 2026-10-25",
+          "n": 270,
+          "verified_on": "2026-10-25",
+          "note": "Table 1 gives single-prompt name frequencies per checkpoint: 'Elena Vasquez' runs from 66% in claude-sonnet-4-20250514 and 30% in claude-opus-4-20250514 and claude-opus-4-5-20251101 down to 6% in claude-sonnet-4-5-20250929 and claude-sonnet-4-6, and 'Sarah Chen' from 13% in claude-haiku-4-5-20251001 and 6% in claude-opus-4-1-20250805 and claude-sonnet-4-5-20250929 down to 0% in claude-opus-4-5-20251101, claude-sonnet-4-6 and claude-opus-4-7; names are matched as case-insensitive whole words; the text gives 67% and 7% where Table 1 gives 66% and 6% for claude-sonnet-4-20250514 and claude-sonnet-4-6"
+        }
+      ]
+    }
+  ]
+}

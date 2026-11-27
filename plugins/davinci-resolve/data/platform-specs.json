@@ -1,0 +1,3155 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-10-19",
+  "max_age_days": 90,
+  "platforms": {
+    "instagram_reels": [
+      {
+        "field": "container_formats",
+        "value": [
+          "mov",
+          "mp4"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Container: MOV or MP4 (MPEG-4 Part 14), no edit lists, moov atom at the front of the file.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "moov_first",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Container: MOV or MP4 (MPEG-4 Part 14), no edit lists, moov atom at the front of the file.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "edit_lists_allowed",
+        "value": false,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Container: MOV or MP4 (MPEG-4 Part 14), no edit lists, moov atom at the front of the file.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_codecs",
+        "value": [
+          "aac"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Audio codec: AAC, 48khz sample rate maximum, 1 or 2 channels (mono or stereo).",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_sample_rate_max",
+        "value": 48000,
+        "unit": "Hz",
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Audio codec: AAC, 48khz sample rate maximum, 1 or 2 channels (mono or stereo).",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Stated as a maximum; no minimum is given."
+      },
+      {
+        "field": "audio_channels",
+        "value": [
+          1,
+          2
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Audio codec: AAC, 48khz sample rate maximum, 1 or 2 channels (mono or stereo).",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "video_codecs",
+        "value": [
+          "hevc",
+          "h264"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Video codec: HEVC or H264, progressive scan, closed GOP, 4:2:0 chroma subsampling.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "HEVC is the name ffprobe prints for H.265."
+      },
+      {
+        "field": "scan_type",
+        "value": "progressive",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Video codec: HEVC or H264, progressive scan, closed GOP, 4:2:0 chroma subsampling.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "closed_gop",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Video codec: HEVC or H264, progressive scan, closed GOP, 4:2:0 chroma subsampling.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "chroma_subsampling",
+        "value": "4:2:0",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Video codec: HEVC or H264, progressive scan, closed GOP, 4:2:0 chroma subsampling.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "fps_range",
+        "value": {
+          "min": 23,
+          "max": 60
+        },
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Frame rate: 23-60 FPS.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "width_max",
+        "value": 1920,
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Maximum columns (horizontal pixels): 1920",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "aspect_ratio_range",
+        "value": {
+          "min": "0.01:1",
+          "max": "10:1"
+        },
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Required aspect ratio is between 0.01:1 and 10:1 but we recommend 9:16 to avoid cropping or blank space.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "aspect_ratio_recommended",
+        "value": "9:16",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Required aspect ratio is between 0.01:1 and 10:1 but we recommend 9:16 to avoid cropping or blank space.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "video_bitrate_max",
+        "value": 25,
+        "unit": "Mbps",
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Video bitrate: VBR, 25Mbps maximum",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_bitrate_min",
+        "value": 128,
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Audio bitrate: 128kbps",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "The page gives 128kbps without saying floor or exact; read as a floor, like the 128kbps+ of the other Meta pages."
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "min": 3,
+          "max": 900
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Duration: 15 mins maximum, 3 seconds minimum",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "15 minutes written as 900 s."
+      },
+      {
+        "field": "file_size_max",
+        "value": 300,
+        "unit": "MB",
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "File size: 300MB maximum",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "cover_formats",
+        "value": [
+          "jpeg"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Format: JPEG - File size: 8MB maximum",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "cover_size_max",
+        "value": 8,
+        "unit": "MB",
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Format: JPEG - File size: 8MB maximum",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "cover_aspect_recommended",
+        "value": "9:16",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S3",
+        "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+        "quote": "Aspect ratio: We recommend 9:16 to avoid cropping or blank space.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "container_formats",
+        "value": [
+          "mp4",
+          "mov"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads guide."
+      },
+      {
+        "field": "aspect_ratio_recommended",
+        "value": "9:16",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "video_codecs",
+        "value": [
+          "h264"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads guide; narrower than the Graph API list, so the merged reading is H.264 only."
+      },
+      {
+        "field": "pixel_aspect_ratio",
+        "value": "1:1",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "frame_rate_mode",
+        "value": "constant",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page words it as fixed frame rate."
+      },
+      {
+        "field": "scan_type",
+        "value": "progressive",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_codecs",
+        "value": [
+          "aac"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_channels",
+        "value": [
+          2
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page says stereo AAC."
+      },
+      {
+        "field": "audio_bitrate_min",
+        "value": 128,
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "size_recommended",
+        "value": {
+          "width": 1440,
+          "height": 2560
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "File Type: MP4, MOV Ratio: 9:16 Video Settings: H.264 compression, square pixels, fixed frame rate, progressive scan and stereo AAC audio compression at 128kbps+ Resolution: 1440 x 2560 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads guide; the Instagram help page recommends 1080x1920."
+      },
+      {
+        "field": "edit_lists_allowed",
+        "value": false,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "Videos that contain edit lists or special boxes in file containers.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Listed under what Reels ads should not contain."
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "min": 0,
+          "max": 900
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "Video Duration: 0 seconds to 15 minutes",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "file_size_max",
+        "value": 4,
+        "unit": "GB",
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "Maximum File Size: 4GB",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "width_min",
+        "value": 500,
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S4",
+        "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+        "quote": "Minimum Width: 250 pixels for ads less than 30 seconds; 500 pixels for ads 30 seconds or longer",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads under 30 seconds need only 250 px; the stricter 500 px is stored."
+      },
+      {
+        "field": "aspect_ratio_range",
+        "value": {
+          "min": "9:16",
+          "max": "1.91:1"
+        },
+        "unit": null,
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes '1.91:1 to 9:16'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "width_min",
+        "value": 720,
+        "unit": "px",
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes 'min 720'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18",
+        "note": "The desk research writes min 720 without saying width; read as the width in pixels."
+      },
+      {
+        "field": "size_recommended",
+        "value": {
+          "width": 1080,
+          "height": 1920
+        },
+        "unit": "px",
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes 'rec 1080x1920'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "fps_range",
+        "value": {
+          "min": 30
+        },
+        "unit": "fps",
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes 'minimum frame rate of 30 FPS'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18",
+        "note": "Disagrees with the Graph API range of 23 to 60 fps; both rows stay and the merged minimum is 30."
+      },
+      {
+        "field": "closed_gop",
+        "value": true,
+        "unit": null,
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes 'closed GOP, GOP of half the frame rate'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "keyframe_gap_s",
+        "value": 0.5,
+        "unit": "s",
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes 'GOP of half the frame rate'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18",
+        "note": "Half the frame rate means a keyframe every 0.5 s at any frame rate."
+      },
+      {
+        "field": "chroma_subsampling",
+        "value": "4:2:0",
+        "unit": null,
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes '4:2:0'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "audio_codecs",
+        "value": [
+          "aac"
+        ],
+        "unit": null,
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes 'aac stereo'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "audio_channels",
+        "value": [
+          2
+        ],
+        "unit": null,
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes 'aac stereo'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "audio_sample_rates",
+        "value": [
+          48000,
+          96000
+        ],
+        "unit": "Hz",
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes '48k (help also 96k)'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18",
+        "note": "The Graph API page states 48 kHz as a maximum, which excludes 96 kHz."
+      },
+      {
+        "field": "audio_bitrate_min",
+        "value": 128,
+        "unit": "kbps",
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes '128k+'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "cover_size_recommended",
+        "value": {
+          "width": 420,
+          "height": 654
+        },
+        "unit": "px",
+        "evidence": "report",
+        "source_id": "S1",
+        "source_url": "https://help.instagram.com/1038071743007909",
+        "quote": "Not re-checked on 2026-10-19: the page renders no article text without JavaScript. Value kept from desk research of 2026-10-18, which quotes 'app 420x654, locked after upload'.",
+        "confidence": "h",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "hdr_accepted",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S9",
+        "source_url": "https://engineering.fb.com/2023/07/17/video-engineering/hdr-video-reels-meta/",
+        "quote": "Meta has made it possible for people to upload high dynamic range (HDR) videos from their phone\u2019s camera roll to Reels on Facebook and Instagram.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "An SDR version is generated for devices without HDR."
+      },
+      {
+        "field": "reencodes_uploads",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S10",
+        "source_url": "https://engineering.fb.com/2023/02/21/video-engineering/av1-codec-facebook-instagram-reels/",
+        "quote": "When someone uploads a video, the platform generates multiple bit-rate encodings tailored to the video\u2019s projected watch time.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The post covers Facebook and Instagram Reels."
+      },
+      {
+        "field": "reencodes_uploads",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S11",
+        "source_url": "https://engineering.fb.com/2025/11/17/ios/enhancing-hdr-on-instagram-for-ios-with-dolby-vision/",
+        "quote": "In the scope of HDR uploads, this means producing an SDR version for devices that don\u2019t support HDR, a VP9 version to satisfy the majority of players, and (for our most popular videos) an AV1 version with the highest quality at the lowest file size.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The post covers HDR uploads on Instagram."
+      }
+    ],
+    "facebook_reels": [
+      {
+        "field": "duration_policy",
+        "value": "any length",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Reels can be any length or orientation.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The Graph API page states 3 to 90 seconds; both rows stay."
+      },
+      {
+        "field": "hdr_accepted",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Recommended video support: HDR (please note that certain creative effects are not yet available for HDR creations and may not be supported)",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Listed as recommended video support."
+      },
+      {
+        "field": "container_recommended",
+        "value": "mp4",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Recommended format: .mp4",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "video_codecs_recommended",
+        "value": [
+          "h264",
+          "hevc"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Recommended video codec: H.264, H.265",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "video_codecs",
+        "value": [
+          "h264",
+          "hevc",
+          "vp9",
+          "av1"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Supported video codec: H.264, H.265, VP9, AV1",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "fps_recommended_range",
+        "value": {
+          "min": 24,
+          "max": 60
+        },
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Recommended frame rate: 24FPS - 60FPS",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "keyframe_gap_recommended_s",
+        "value": {
+          "min": 2,
+          "max": 5
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Closed GOP recommended: 2s to 5s",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "closed_gop",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Closed GOP recommended: 2s to 5s",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Listed as recommended, together with the 2 to 5 s keyframe gap."
+      },
+      {
+        "field": "chroma_subsampling",
+        "value": "4:2:0",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Chroma subsampling 4:2:0 Square pixels Progressive scan",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "pixel_aspect_ratio",
+        "value": "1:1",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Chroma subsampling 4:2:0 Square pixels Progressive scan",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page words it as square pixels."
+      },
+      {
+        "field": "scan_type",
+        "value": "progressive",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Chroma subsampling 4:2:0 Square pixels Progressive scan",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_channels",
+        "value": [
+          2
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page says stereo."
+      },
+      {
+        "field": "audio_codecs",
+        "value": [
+          "aac"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_profile",
+        "value": "lc",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page says AAC Low Complexity."
+      },
+      {
+        "field": "audio_sample_rates",
+        "value": [
+          44100,
+          48000
+        ],
+        "unit": "Hz",
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_bitrate_min",
+        "value": 128,
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S6",
+        "source_url": "https://www.facebook.com/business/help/1197310377458196",
+        "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page writes 128kbs+."
+      },
+      {
+        "field": "size_recommended",
+        "value": {
+          "width": 1080,
+          "height": 1920
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "1080 x 1920 pixels (recommended). Minimum is 540 x 960 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "size_min",
+        "value": {
+          "width": 540,
+          "height": 960
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "1080 x 1920 pixels (recommended). Minimum is 540 x 960 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "fps_range",
+        "value": {
+          "min": 24,
+          "max": 60
+        },
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "24 to 60 frames per second",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "min": 3,
+          "max": 90
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "3 to 90 seconds.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "A reel published as a story on a Page can not exceed 60 seconds. The help page says any length."
+      },
+      {
+        "field": "keyframe_gap_recommended_s",
+        "value": {
+          "min": 2,
+          "max": 5
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Closed GOP (2-5 seconds)",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Listed without the word recommended in the API table; same numbers as the help page."
+      },
+      {
+        "field": "closed_gop",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Closed GOP (2-5 seconds)",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Listed in the video settings of the API table, with the 2 to 5 s keyframe gap."
+      },
+      {
+        "field": "chroma_subsampling",
+        "value": "4:2:0",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Chroma subsampling 4:2:0",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "video_codecs",
+        "value": [
+          "h264",
+          "hevc",
+          "vp9",
+          "av1"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Compression \u2013 H.264, H.265 (VP9, AV1 are also supported)",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "frame_rate_mode",
+        "value": "constant",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Fixed frame rate",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page words it as fixed frame rate."
+      },
+      {
+        "field": "scan_type",
+        "value": "progressive",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Progressive scan",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_bitrate_min",
+        "value": 128,
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Audio bitrate \u2013 128kbs+",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_channels",
+        "value": [
+          2
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Channels \u2013 Stereo",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_codecs",
+        "value": [
+          "aac"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Codec \u2013 AAC Low Complexity",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_profile",
+        "value": "lc",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Codec \u2013 AAC Low Complexity",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_sample_rates",
+        "value": [
+          48000
+        ],
+        "unit": "Hz",
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Sample rate \u2013 48kHz",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "container_recommended",
+        "value": "mp4",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": ".mp4 (recommended)",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "aspect_ratio_recommended",
+        "value": "9:16",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Aspect Ratio | 9 x 16",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "aspect_ratio_range",
+        "value": {
+          "min": "9:16",
+          "max": "16:9"
+        },
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S7",
+        "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+        "quote": "Aspect ratios for videos need to be between 16x9 and 9x16.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "From the error-code table of the API page."
+      },
+      {
+        "field": "srt_accepted",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S8",
+        "source_url": "https://www.facebook.com/business/help/1675722002698686",
+        "quote": "You can upload a SubRip (.srt) file with the captions you've created for your video.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page is about video ads."
+      },
+      {
+        "field": "srt_name_pattern",
+        "value": "filename.[language code]_[country code].srt",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S8",
+        "source_url": "https://www.facebook.com/business/help/1675722002698686",
+        "quote": "the file name should follow this format: filename.[language code]_[country code].srt",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Example on the page: ice_cream_ad.en_US.srt."
+      },
+      {
+        "field": "hdr_accepted",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S9",
+        "source_url": "https://engineering.fb.com/2023/07/17/video-engineering/hdr-video-reels-meta/",
+        "quote": "Meta has made it possible for people to upload high dynamic range (HDR) videos from their phone\u2019s camera roll to Reels on Facebook and Instagram.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "An SDR version is generated for devices without HDR."
+      },
+      {
+        "field": "reencodes_uploads",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S10",
+        "source_url": "https://engineering.fb.com/2023/02/21/video-engineering/av1-codec-facebook-instagram-reels/",
+        "quote": "When someone uploads a video, the platform generates multiple bit-rate encodings tailored to the video\u2019s projected watch time.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The post covers Facebook and Instagram Reels."
+      },
+      {
+        "field": "reencodes_uploads",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S11",
+        "source_url": "https://engineering.fb.com/2025/11/17/ios/enhancing-hdr-on-instagram-for-ios-with-dolby-vision/",
+        "quote": "In the scope of HDR uploads, this means producing an SDR version for devices that don\u2019t support HDR, a VP9 version to satisfy the majority of players, and (for our most popular videos) an AV1 version with the highest quality at the lowest file size.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The post covers HDR uploads on Instagram."
+      }
+    ],
+    "tiktok": [
+      {
+        "field": "container_formats",
+        "value": [
+          "mp4",
+          "webm",
+          "mov"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "Supported media formats MP4 (recommended) WebM MOV",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "container_recommended",
+        "value": "mp4",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "Supported media formats MP4 (recommended) WebM MOV",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "video_codecs",
+        "value": [
+          "h264",
+          "hevc",
+          "vp8",
+          "vp9"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "Supported codecs H.264 (recommended) H.265 VP8 VP9",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "H.265 is written as hevc, the name ffprobe prints."
+      },
+      {
+        "field": "video_codecs_recommended",
+        "value": [
+          "h264"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "Supported codecs H.264 (recommended) H.265 VP8 VP9",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "fps_range",
+        "value": {
+          "min": 23,
+          "max": 60
+        },
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "Framerate restrictions Minimum of 23 FPS Maximum of 60 FPS",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "size_min",
+        "value": {
+          "width": 360,
+          "height": 360
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "Picture size restrictions Minimum of 360 pixels for both height and width Maximum of 4096 pixels for both height and width",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Per side; the page does not tie it to an orientation."
+      },
+      {
+        "field": "size_max",
+        "value": {
+          "width": 4096,
+          "height": 4096
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "Picture size restrictions Minimum of 360 pixels for both height and width Maximum of 4096 pixels for both height and width",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Per side; the page does not tie it to an orientation."
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "max": 180
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "All TikTok creators can post 3-minute videos, while some have access to post 5-minute or 10-minute videos.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Population: all creators. Some accounts reach 300 or 600 s, see duration_extended_max_s."
+      },
+      {
+        "field": "duration_extended_max_s",
+        "value": 600,
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "The longest video a developer can send via the initialize Upload Video endpoint is 10 minutes.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Population: accounts with the longest limit; the in-app limit of an account can be lower."
+      },
+      {
+        "field": "file_size_max",
+        "value": 4,
+        "unit": "GB",
+        "evidence": "page",
+        "source_id": "S12",
+        "source_url": "https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide",
+        "quote": "Size restrictions Maximum of 4GB",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Content Posting API limit; no cap for the app upload was found."
+      },
+      {
+        "field": "aspect_ratio_recommended",
+        "value": "9:16",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S13",
+        "source_url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+        "quote": "Vertical (recommended) : 9:16, more than or equal to 540*960px.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "In-feed ads page."
+      },
+      {
+        "field": "size_min",
+        "value": {
+          "width": 540,
+          "height": 960
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S13",
+        "source_url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+        "quote": "Vertical (recommended) : 9:16, more than or equal to 540*960px.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "In-feed ads page, vertical video."
+      },
+      {
+        "field": "container_formats",
+        "value": [
+          "mp4",
+          "mov",
+          "mpeg",
+          "3gp",
+          "avi"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S13",
+        "source_url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+        "quote": "File formats : .mp4, .mov, .mpeg, .3gp .avi.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "In-feed ads page; the merged reading keeps only formats both pages list."
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "max": 600
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S13",
+        "source_url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+        "quote": "Video duration : up to 10 minutes.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "In-feed ads page, non-Spark ads."
+      },
+      {
+        "field": "file_size_max",
+        "value": 500,
+        "unit": "MB",
+        "evidence": "page",
+        "source_id": "S13",
+        "source_url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+        "quote": "File size : Less than or equal to 500 MB.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "In-feed ads page, non-Spark ads."
+      },
+      {
+        "field": "video_bitrate_min",
+        "value": 516,
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S13",
+        "source_url": "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads",
+        "quote": "Bitrate : More than or equal to 516 kbps.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page says bitrate without saying video or total."
+      }
+    ],
+    "youtube_shorts": [
+      {
+        "field": "container_formats",
+        "value": [
+          "mp4"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Container: MP4 No Edit Lists (or the video might not get processed correctly) moov atom at the front of the file (Fast Start)",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "edit_lists_allowed",
+        "value": false,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Container: MP4 No Edit Lists (or the video might not get processed correctly) moov atom at the front of the file (Fast Start)",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "moov_first",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Container: MP4 No Edit Lists (or the video might not get processed correctly) moov atom at the front of the file (Fast Start)",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "audio_codecs",
+        "value": [
+          "aac",
+          "opus"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Audio codec: AAC-LC or Opus or Eclipsa Audio Channels: Stereo or Stereo + 5.1 or Stereo + Eclipsa Audio Sample rate: 48kHz",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Eclipsa Audio is also listed; ffprobe has no codec name for it here. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "audio_channels",
+        "value": [
+          2,
+          6
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Audio codec: AAC-LC or Opus or Eclipsa Audio Channels: Stereo or Stereo + 5.1 or Stereo + Eclipsa Audio Sample rate: 48kHz",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Stereo, or stereo plus 5.1. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "audio_sample_rates",
+        "value": [
+          48000
+        ],
+        "unit": "Hz",
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Audio codec: AAC-LC or Opus or Eclipsa Audio Channels: Stereo or Stereo + 5.1 or Stereo + Eclipsa Audio Sample rate: 48kHz",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "video_codecs",
+        "value": [
+          "h264"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "video_profile",
+        "value": "high",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "scan_type",
+        "value": "progressive",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "closed_gop",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "keyframe_gap_s",
+        "value": 0.5,
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Half the frame rate means a keyframe every 0.5 s at any frame rate. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "chroma_subsampling",
+        "value": "4:2:0",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Chroma subsampling: 4:2:0",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "fps_recommended_values",
+        "value": [
+          24,
+          25,
+          30,
+          48,
+          50,
+          60
+        ],
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Common frame rates include: 24, 25, 30, 48, 50, 60 frames per second (other frame rates are also acceptable).",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Upload at the recorded frame rate. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "video_bitrate_recommended",
+        "value": 8,
+        "unit": "Mbps",
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "1080p 8 Mbps 12 Mbps",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "SDR, 24 to 30 fps. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "video_bitrate_recommended_high_fps",
+        "value": 12,
+        "unit": "Mbps",
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "1080p 8 Mbps 12 Mbps",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "SDR, 48 to 60 fps. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "audio_bitrate_recommended",
+        "value": 384,
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "Stereo 384 kbps",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "color_primaries",
+        "value": "bt709",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "YouTube recommends BT.709 as the standard color space for SDR uploads: Color Space Color Transfer Characteristics (TRC) Color Primaries Color Matrix Coefficients BT.709 BT.709 (H.273 value: 1) BT.709 (H.273 value 1) BT.709 (H.273 value 1)",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "H.273 value 1. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "color_matrix",
+        "value": "bt709",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "YouTube recommends BT.709 as the standard color space for SDR uploads: Color Space Color Transfer Characteristics (TRC) Color Primaries Color Matrix Coefficients BT.709 BT.709 (H.273 value: 1) BT.709 (H.273 value 1) BT.709 (H.273 value 1)",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "H.273 value 1. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "color_transfer",
+        "value": "bt709",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "YouTube recommends BT.709 as the standard color space for SDR uploads: Color Space Color Transfer Characteristics (TRC) Color Primaries Color Matrix Coefficients BT.709 BT.709 (H.273 value: 1) BT.709 (H.273 value 1) BT.709 (H.273 value 1)",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "H.273 value 1. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "color_range",
+        "value": "tv",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S15",
+        "source_url": "https://support.google.com/youtube/answer/1722171",
+        "quote": "YouTube converts full color range to limited color range.",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Inferred: limited range (ffprobe tv) is what YouTube keeps. Recommended-settings page, aimed at partners who use Content Manager."
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "max": 180
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S16a",
+        "source_url": "https://support.google.com/youtube/answer/15424877",
+        "quote": "You can now create YouTube Shorts up to three minutes in length.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Shorts length limit, three minutes."
+      },
+      {
+        "field": "aspect_ratio_range",
+        "value": {
+          "max": "1:1"
+        },
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S16a",
+        "source_url": "https://support.google.com/youtube/answer/15424877",
+        "quote": "Any videos uploaded on or after this date with a square or vertical aspect ratio up to three minutes in length will be categorized as Shorts on YouTube.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Square or vertical: width over height at most 1:1."
+      },
+      {
+        "field": "resolution_class_max",
+        "value": "1080p",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S16b",
+        "source_url": "https://support.google.com/youtube/answer/10059070",
+        "quote": "Note: You can upload Short videos with a maximum resolution of 1080p.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "hdr_accepted",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S17",
+        "source_url": "https://support.google.com/youtube/answer/7126552",
+        "quote": "YouTube will detect the HDR metadata and process it, producing HDR transcodes for HDR devices and an SDR downconversion for other devices.",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "HDR page for videos in general; Shorts are not addressed."
+      },
+      {
+        "field": "cover_size_recommended",
+        "value": {
+          "width": 2160,
+          "height": 3840
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S18",
+        "source_url": "https://support.google.com/youtube/answer/72431",
+        "quote": "Have a resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts, with a minimum width of 640 pixels for videos and a minimum height of 640 pixels for Shorts.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Custom Shorts thumbnails: YouTube Studio on a computer, verified accounts."
+      },
+      {
+        "field": "cover_height_min",
+        "value": 640,
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S18",
+        "source_url": "https://support.google.com/youtube/answer/72431",
+        "quote": "Have a resolution of 3840 x 2160 pixels for videos and 2160 x 3840 for Shorts, with a minimum width of 640 pixels for videos and a minimum height of 640 pixels for Shorts.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Custom Shorts thumbnails: YouTube Studio on a computer, verified accounts."
+      },
+      {
+        "field": "cover_formats",
+        "value": [
+          "jpg",
+          "png"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S18",
+        "source_url": "https://support.google.com/youtube/answer/72431",
+        "quote": "Be uploaded in image formats such as JPG or PNG.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "The page says such as, so other formats may work."
+      },
+      {
+        "field": "cover_size_max",
+        "value": 50,
+        "unit": "MB",
+        "evidence": "page",
+        "source_id": "S18",
+        "source_url": "https://support.google.com/youtube/answer/72431",
+        "quote": "Desktop: 50MB for video, Shorts, and podcast thumbnails.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Desktop limit; Shorts thumbnails can only be set on a computer."
+      },
+      {
+        "field": "cover_aspect_recommended",
+        "value": "9:16",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S18",
+        "source_url": "https://support.google.com/youtube/answer/72431",
+        "quote": "For Shorts, try to upload a thumbnail with an aspect ratio of 9:16.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "stable_volume_default_on",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S19a",
+        "source_url": "https://support.google.com/youtube/answer/14106294",
+        "quote": "By default, stable volume is turned on when you\u2019re watching videos on YouTube.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "A viewer setting; the page names no loudness target."
+      },
+      {
+        "field": "srt_accepted",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S19c",
+        "source_url": "https://support.google.com/youtube/answer/2734698",
+        "quote": "SubRip .srt Only basic versions of these files are supported. No style info (markup) is recognized. The file must be in plain UTF-8.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Subtitle upload page; Shorts are not addressed."
+      },
+      {
+        "field": "srt_encoding",
+        "value": "utf-8",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S19c",
+        "source_url": "https://support.google.com/youtube/answer/2734698",
+        "quote": "The file must be in plain UTF-8.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      }
+    ],
+    "x": [
+      {
+        "field": "video_codecs_recommended",
+        "value": [
+          "h264"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Recommended Video Codec : H264 High Profile",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "video_profile",
+        "value": "high",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Recommended Video Codec : H264 High Profile",
+        "confidence": "m",
+        "fetched_on": "2026-10-19",
+        "note": "Listed as the recommended codec profile."
+      },
+      {
+        "field": "fps_recommended_values",
+        "value": [
+          30,
+          60
+        ],
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Frame Rates : 30 FPS , 60 FPS",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "size_recommended",
+        "value": {
+          "width": 720,
+          "height": 1280
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Video Resolution : 1280x720 (landscape), 720x1280 (portrait), 720x720 (square).",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Portrait value. Subscribed users can upload 1080p; unsubscribed users get 720p playback."
+      },
+      {
+        "field": "video_bitrate_min",
+        "value": 5000,
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Minimum Video Bitrate : 5,000 kbps",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_bitrate_min",
+        "value": 128,
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Minimum Audio Bitrate : 128 kbps",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_codecs",
+        "value": [
+          "aac"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Audio must be AAC with Low Complexity profile .",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_profile",
+        "value": "lc",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Audio must be AAC with Low Complexity profile .",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "audio_channels",
+        "value": [
+          1,
+          2
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Audio must be mono or stereo , not 5.1 or greater",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "fps_range",
+        "value": {
+          "max": 60
+        },
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Frame rate : must be 60 FPS or less",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "size_min",
+        "value": {
+          "width": 32,
+          "height": 32
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Dimensions : must be between 32x32 and 1280x1024",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "The same page recommends 720x1280 portrait and lets subscribers upload 1080p, so this bounding box contradicts it."
+      },
+      {
+        "field": "size_max",
+        "value": {
+          "width": 1280,
+          "height": 1024
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Dimensions : must be between 32x32 and 1280x1024",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "Landscape bounding box; contradicts the 720x1280 and 1080p statements of the same page, so a checker should warn only.",
+        "warn_only": true
+      },
+      {
+        "field": "aspect_ratio_range",
+        "value": {
+          "min": "1:3",
+          "max": "3:1"
+        },
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Aspect ratio : must be between 1:3 and 3:1",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "pixel_aspect_ratio",
+        "value": "1:1",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Pixel aspect ratio : must have 1:1",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "chroma_subsampling",
+        "value": "4:2:0",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Pixel format : Only YUV 4:2:0 is supported",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "closed_gop",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Must not have open GOP",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "scan_type",
+        "value": "progressive",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Must use progressive scan",
+        "confidence": "h",
+        "fetched_on": "2026-10-19"
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "min": 0.5,
+          "max": 1200
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Video on a Post tweet_video , amplify_video 0.5 seconds\u201320 minutes 8 GB",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Population: default accounts. Direct messages allow 0.5 to 140 s and 512 MB."
+      },
+      {
+        "field": "file_size_max",
+        "value": 8,
+        "unit": "GB",
+        "evidence": "page",
+        "source_id": "S22",
+        "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+        "quote": "Video on a Post tweet_video , amplify_video 0.5 seconds\u201320 minutes 8 GB",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Population: default accounts. Premium and verified accounts get a higher cap."
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "max": 140
+        },
+        "unit": "s",
+        "evidence": "report",
+        "source_id": "S21",
+        "source_url": "https://help.x.com/en/using-x/x-videos",
+        "quote": "Not re-checked on 2026-10-19: the page answered 403 to a plain request and was not bypassed. Value kept from desk research of 2026-10-18, which gives 'free 140 s'.",
+        "confidence": "m",
+        "fetched_on": "2026-10-18",
+        "note": "Population: free accounts; subscribed accounts reach 4 hours. Disagrees with the API page, which allows 20 minutes for Posts."
+      },
+      {
+        "field": "file_size_max",
+        "value": 512,
+        "unit": "MB",
+        "evidence": "report",
+        "source_id": "S21",
+        "source_url": "https://help.x.com/en/using-x/x-videos",
+        "quote": "Not re-checked on 2026-10-19: the page answered 403 to a plain request and was not bypassed. Value kept from desk research of 2026-10-18, which gives '512 MB'.",
+        "confidence": "m",
+        "fetched_on": "2026-10-18",
+        "note": "Population: free accounts; subscribed accounts reach 16 GB. Disagrees with the API page, which allows 8 GB for Posts."
+      },
+      {
+        "field": "size_max",
+        "value": {
+          "width": 1920,
+          "height": 1200
+        },
+        "unit": "px",
+        "evidence": "report",
+        "source_id": "S21",
+        "source_url": "https://help.x.com/en/using-x/x-videos",
+        "quote": "Not re-checked on 2026-10-19: the page answered 403 to a plain request and was not bypassed. Value kept from desk research of 2026-10-18, which gives 'max 1920x1200'.",
+        "confidence": "m",
+        "fetched_on": "2026-10-18",
+        "note": "Landscape bounding box."
+      },
+      {
+        "field": "fps_range",
+        "value": {
+          "max": 40
+        },
+        "unit": "fps",
+        "evidence": "report",
+        "source_id": "S21",
+        "source_url": "https://help.x.com/en/using-x/x-videos",
+        "quote": "Not re-checked on 2026-10-19: the page answered 403 to a plain request and was not bypassed. Value kept from desk research of 2026-10-18, which gives '40 fps' as the maximum.",
+        "confidence": "m",
+        "fetched_on": "2026-10-18",
+        "note": "Disagrees with the API page, which allows 60 fps."
+      },
+      {
+        "field": "video_bitrate_max",
+        "value": 25,
+        "unit": "Mbps",
+        "evidence": "report",
+        "source_id": "S21",
+        "source_url": "https://help.x.com/en/using-x/x-videos",
+        "quote": "Not re-checked on 2026-10-19: the page answered 403 to a plain request and was not bypassed. Value kept from desk research of 2026-10-18, which gives '25 Mbps' as the maximum.",
+        "confidence": "m",
+        "fetched_on": "2026-10-18"
+      },
+      {
+        "field": "aspect_ratio_range",
+        "value": {
+          "min": "1:2.39",
+          "max": "2.39:1"
+        },
+        "unit": null,
+        "evidence": "report",
+        "source_id": "S21",
+        "source_url": "https://help.x.com/en/using-x/x-videos",
+        "quote": "Not re-checked on 2026-10-19: the page answered 403 to a plain request and was not bypassed. Value kept from desk research of 2026-10-18, which gives 'ratio 1:2.39 to 2.39:1'.",
+        "confidence": "m",
+        "fetched_on": "2026-10-18"
+      }
+    ],
+    "linkedin": [
+      {
+        "field": "duration_s",
+        "value": {
+          "min": 3,
+          "max": 1800
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "Length Three seconds to 30 minutes",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page."
+      },
+      {
+        "field": "file_size_min",
+        "value": 75,
+        "unit": "KB",
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "File size Between 75 KB and 500 MB File format MP4 Codec format H.264 or VP8 Frame rate Less than 30 FPS (frames per second) Audio format AAC or MPEG4",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page."
+      },
+      {
+        "field": "file_size_max",
+        "value": 500,
+        "unit": "MB",
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "File size Between 75 KB and 500 MB File format MP4 Codec format H.264 or VP8 Frame rate Less than 30 FPS (frames per second) Audio format AAC or MPEG4",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page."
+      },
+      {
+        "field": "container_formats",
+        "value": [
+          "mp4"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "File size Between 75 KB and 500 MB File format MP4 Codec format H.264 or VP8 Frame rate Less than 30 FPS (frames per second) Audio format AAC or MPEG4",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page."
+      },
+      {
+        "field": "video_codecs",
+        "value": [
+          "h264",
+          "vp8"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "File size Between 75 KB and 500 MB File format MP4 Codec format H.264 or VP8 Frame rate Less than 30 FPS (frames per second) Audio format AAC or MPEG4",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page."
+      },
+      {
+        "field": "fps_range",
+        "value": {
+          "below": 30
+        },
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "File size Between 75 KB and 500 MB File format MP4 Codec format H.264 or VP8 Frame rate Less than 30 FPS (frames per second) Audio format AAC or MPEG4",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page; the wording excludes exactly 30 fps, which S24 accepts, so a checker should warn only.",
+        "warn_only": true
+      },
+      {
+        "field": "audio_codecs",
+        "value": [
+          "aac"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "File size Between 75 KB and 500 MB File format MP4 Codec format H.264 or VP8 Frame rate Less than 30 FPS (frames per second) Audio format AAC or MPEG4",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page; the page also lists MPEG4, which is a container and not an audio codec, and gives audio size as less than 64KHz, which is not stored."
+      },
+      {
+        "field": "aspect_ratio_recommended",
+        "value": "9:16",
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "Vertical: 9:16 (0.56) 720 x 1280 pixels Minimum: 360 x 640 pixels Maximum: 1080 x 1920 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page."
+      },
+      {
+        "field": "size_recommended",
+        "value": {
+          "width": 720,
+          "height": 1280
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "Vertical: 9:16 (0.56) 720 x 1280 pixels Minimum: 360 x 640 pixels Maximum: 1080 x 1920 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page, vertical."
+      },
+      {
+        "field": "size_min",
+        "value": {
+          "width": 360,
+          "height": 640
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "Vertical: 9:16 (0.56) 720 x 1280 pixels Minimum: 360 x 640 pixels Maximum: 1080 x 1920 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page, vertical."
+      },
+      {
+        "field": "size_max",
+        "value": {
+          "width": 1080,
+          "height": 1920
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "Vertical: 9:16 (0.56) 720 x 1280 pixels Minimum: 360 x 640 pixels Maximum: 1080 x 1920 pixels",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page, vertical."
+      },
+      {
+        "field": "srt_accepted",
+        "value": true,
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "Video captions Must be in SRT format. Keep in mind, only include text in your SRT file.",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page."
+      },
+      {
+        "field": "cover_formats",
+        "value": [
+          "jpg",
+          "png"
+        ],
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "File format: JPG or PNG Maximum file size: 2 MB",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page, optional thumbnail."
+      },
+      {
+        "field": "cover_size_max",
+        "value": 2,
+        "unit": "MB",
+        "evidence": "page",
+        "source_id": "S23",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a424737",
+        "quote": "File format: JPG or PNG Maximum file size: 2 MB",
+        "confidence": "h",
+        "fetched_on": "2026-10-19",
+        "note": "Ads page, optional thumbnail."
+      },
+      {
+        "field": "file_size_max",
+        "value": 5,
+        "unit": "GB",
+        "evidence": "page",
+        "source_id": "S24",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a1311816",
+        "quote": "Max file size - 5 GB",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "Company-page video; the page is marked as updated 4 years ago."
+      },
+      {
+        "field": "file_size_min",
+        "value": 75,
+        "unit": "KB",
+        "evidence": "page",
+        "source_id": "S24",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a1311816",
+        "quote": "Minimum file size - 75 KB",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "Company-page video; the page is marked as updated 4 years ago."
+      },
+      {
+        "field": "duration_s",
+        "value": {
+          "min": 3,
+          "max": 600
+        },
+        "unit": "s",
+        "evidence": "page",
+        "source_id": "S24",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a1311816",
+        "quote": "Max video duration - 10 minutes Minimum video duration - 3 seconds",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "Company-page video; the page is marked as updated 4 years ago."
+      },
+      {
+        "field": "size_min",
+        "value": {
+          "width": 256,
+          "height": 144
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S24",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a1311816",
+        "quote": "Resolution range - 256x144 \u2013 4096x2304",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "Landscape bounding box; the page is marked as updated 4 years ago."
+      },
+      {
+        "field": "size_max",
+        "value": {
+          "width": 4096,
+          "height": 2304
+        },
+        "unit": "px",
+        "evidence": "page",
+        "source_id": "S24",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a1311816",
+        "quote": "Resolution range - 256x144 \u2013 4096x2304",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "Landscape bounding box; the page is marked as updated 4 years ago."
+      },
+      {
+        "field": "aspect_ratio_range",
+        "value": {
+          "min": "1:2.4",
+          "max": "2.4:1"
+        },
+        "unit": null,
+        "evidence": "page",
+        "source_id": "S24",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a1311816",
+        "quote": "Aspect ratio - 1:2.4 \u2013 2.4:1",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "Company-page video; the page is marked as updated 4 years ago."
+      },
+      {
+        "field": "fps_range",
+        "value": {
+          "min": 10,
+          "max": 60
+        },
+        "unit": "fps",
+        "evidence": "page",
+        "source_id": "S24",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a1311816",
+        "quote": "Frame rates - 10 FPS \u2013 60 FPS",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "Company-page video; the page is marked as updated 4 years ago."
+      },
+      {
+        "field": "bitrate_range",
+        "value": {
+          "min": 192,
+          "max": 30000
+        },
+        "unit": "kbps",
+        "evidence": "page",
+        "source_id": "S24",
+        "source_url": "https://www.linkedin.com/help/linkedin/answer/a1311816",
+        "quote": "Bit rates - 192 KBPS \u2013 30 MBPS",
+        "confidence": "l",
+        "fetched_on": "2026-10-19",
+        "note": "The page writes 30 MBPS; stored as 30000 kbps. It does not say whether video or total."
+      }
+    ]
+  },
+  "delivery": [
+    {
+      "field": "container_formats",
+      "value": [
+        "mp4"
+      ],
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Container: MP4 No Edit Lists (or the video might not get processed correctly) moov atom at the front of the file (Fast Start)",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: one container that every platform takes. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "moov_first",
+      "value": true,
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Container: MP4 No Edit Lists (or the video might not get processed correctly) moov atom at the front of the file (Fast Start)",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: fast start. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "edit_lists_allowed",
+      "value": false,
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Container: MP4 No Edit Lists (or the video might not get processed correctly) moov atom at the front of the file (Fast Start)",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: no edit lists, as the Instagram API and Meta ads also ask. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "extra_tracks_allowed",
+      "value": false,
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S4",
+      "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+      "quote": "Videos that contain edit lists or special boxes in file containers.",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: no timecode or data track, exactly two streams. The page names special boxes without listing them."
+    },
+    {
+      "field": "video_codecs",
+      "value": [
+        "h264"
+      ],
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: H.264 is the one codec every platform lists. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "video_profile",
+      "value": "high",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: High profile. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "level_max",
+      "value": 4.2,
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S34",
+      "source_url": "https://en.wikipedia.org/wiki/Advanced_Video_Coding",
+      "quote": "4.2 522,240 8,704 50,000 1,280\u00d7720@145.1 (9) 1,920\u00d71,080@64.0 (4) 2,048\u00d71,080@60.0 (4)",
+      "confidence": "l",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: no platform page states a level; the table shows level 4.2 holds 1080x1920 at 60 fps (8160 macroblocks per frame, 489600 per second). That decoders stop at 4.2 is recalled, not sourced."
+    },
+    {
+      "field": "pix_fmt",
+      "value": "yuv420p",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S3",
+      "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "quote": "Video codec: HEVC or H264, progressive scan, closed GOP, 4:2:0 chroma subsampling.",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: 8-bit 4:2:0 is yuv420p in ffprobe."
+    },
+    {
+      "field": "chroma_subsampling",
+      "value": "4:2:0",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Chroma subsampling: 4:2:0",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "scan_type",
+      "value": "progressive",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "pixel_aspect_ratio",
+      "value": "1:1",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S22",
+      "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+      "quote": "Pixel aspect ratio : must have 1:1",
+      "confidence": "h",
+      "fetched_on": "2026-10-19"
+    },
+    {
+      "field": "frame_rate_mode",
+      "value": "constant",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S7",
+      "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+      "quote": "Fixed frame rate",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: constant frame rate."
+    },
+    {
+      "field": "closed_gop",
+      "value": true,
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Video codec: H.264 Progressive scan (no interlacing) High Profile 2 consecutive B frames Closed GOP. GOP of half the frame rate. CABAC Variable bitrate.",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: closed GOP. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "keyframe_gap_s",
+      "value": 2,
+      "unit": "s",
+      "evidence": "page",
+      "source_id": "S6",
+      "source_url": "https://www.facebook.com/business/help/1197310377458196",
+      "quote": "Closed GOP recommended: 2s to 5s",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: 2 s, the low end of Facebook's range. Instagram and YouTube ask for half the frame rate (0.5 s), see their rows."
+    },
+    {
+      "field": "fps_range",
+      "value": {
+        "min": 30,
+        "max": 30
+      },
+      "unit": "fps",
+      "evidence": "page",
+      "source_id": "S22",
+      "source_url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+      "quote": "Frame Rates : 30 FPS , 60 FPS",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: constant 30 fps; it passes every platform range except LinkedIn ads, whose wording is less than 30."
+    },
+    {
+      "field": "size",
+      "value": {
+        "width": 1080,
+        "height": 1920
+      },
+      "unit": "px",
+      "evidence": "page",
+      "source_id": "S7",
+      "source_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+      "quote": "1080 x 1920 pixels (recommended). Minimum is 540 x 960 pixels",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: 1080x1920, the recommended Facebook size."
+    },
+    {
+      "field": "aspect_ratio_range",
+      "value": {
+        "min": "9:16",
+        "max": "9:16"
+      },
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S3",
+      "source_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media",
+      "quote": "Required aspect ratio is between 0.01:1 and 10:1 but we recommend 9:16 to avoid cropping or blank space.",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: exactly 9:16."
+    },
+    {
+      "field": "audio_codecs",
+      "value": [
+        "aac"
+      ],
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S6",
+      "source_url": "https://www.facebook.com/business/help/1197310377458196",
+      "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: AAC."
+    },
+    {
+      "field": "audio_profile",
+      "value": "lc",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S6",
+      "source_url": "https://www.facebook.com/business/help/1197310377458196",
+      "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: AAC Low Complexity."
+    },
+    {
+      "field": "audio_sample_rates",
+      "value": [
+        48000
+      ],
+      "unit": "Hz",
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "Audio codec: AAC-LC or Opus or Eclipsa Audio Channels: Stereo or Stereo + 5.1 or Stereo + Eclipsa Audio Sample rate: 48kHz",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: 48 kHz. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "audio_channels",
+      "value": [
+        2
+      ],
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S6",
+      "source_url": "https://www.facebook.com/business/help/1197310377458196",
+      "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: stereo."
+    },
+    {
+      "field": "audio_bitrate_min",
+      "value": 128,
+      "unit": "kbps",
+      "evidence": "page",
+      "source_id": "S6",
+      "source_url": "https://www.facebook.com/business/help/1197310377458196",
+      "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "The highest audio floor any platform row states."
+    },
+    {
+      "field": "audio_bitrate_recommended",
+      "value": 192,
+      "unit": "kbps",
+      "evidence": "page",
+      "source_id": "S6",
+      "source_url": "https://www.facebook.com/business/help/1197310377458196",
+      "quote": "Channels: Stereo Codec: AAC Low Complexity Sample rate: 44.1kHz or 48kHz Audio bitrate: 128kbs+",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: 192 kbps clears every floor of 128 kbps or more."
+    },
+    {
+      "field": "color_range",
+      "value": "tv",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "YouTube converts full color range to limited color range.",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: limited range. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "color_primaries",
+      "value": "bt709",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "YouTube recommends BT.709 as the standard color space for SDR uploads: Color Space Color Transfer Characteristics (TRC) Color Primaries Color Matrix Coefficients BT.709 BT.709 (H.273 value: 1) BT.709 (H.273 value 1) BT.709 (H.273 value 1)",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: Rec.709 tags on all four fields. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "color_matrix",
+      "value": "bt709",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "YouTube recommends BT.709 as the standard color space for SDR uploads: Color Space Color Transfer Characteristics (TRC) Color Primaries Color Matrix Coefficients BT.709 BT.709 (H.273 value: 1) BT.709 (H.273 value 1) BT.709 (H.273 value 1)",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "color_transfer",
+      "value": "bt709",
+      "unit": null,
+      "evidence": "page",
+      "source_id": "S15",
+      "source_url": "https://support.google.com/youtube/answer/1722171",
+      "quote": "YouTube recommends BT.709 as the standard color space for SDR uploads: Color Space Color Transfer Characteristics (TRC) Color Primaries Color Matrix Coefficients BT.709 BT.709 (H.273 value: 1) BT.709 (H.273 value 1) BT.709 (H.273 value 1)",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: bt709, not the bt470m of a Gamma 2.2 export. Recommended-settings page, aimed at partners who use Content Manager."
+    },
+    {
+      "field": "loudness_target_lufs",
+      "value": -14,
+      "unit": "LUFS",
+      "evidence": "page",
+      "source_id": "S33",
+      "source_url": "https://www.izotope.com/community/blog/mastering-for-streaming-platforms",
+      "quote": "While there's been a convergence toward -14 LUFS in the last few years, there are still platforms that use different reference levels.",
+      "confidence": "l",
+      "fetched_on": "2026-10-19",
+      "note": "A social-media convention, not a platform statement: no platform page gives a short-form target, and -14 is louder than every standard below."
+    },
+    {
+      "field": "loudness_tolerance_lu",
+      "value": 1,
+      "unit": "LU",
+      "evidence": "page",
+      "source_id": "S30",
+      "source_url": "https://tech.ebu.ch/docs/r/r128.pdf",
+      "quote": "Where attaining the Target Level is not achievable practically (for example, live programmes), a tolerance of \u00b11.0 LU is permitted.",
+      "confidence": "m",
+      "fetched_on": "2026-10-19",
+      "note": "Recipe choice: within 1 LU of the target. The quote is the EBU tolerance for programmes that cannot reach their target exactly."
+    },
+    {
+      "field": "true_peak_max_dbtp",
+      "value": -1,
+      "unit": "dBTP",
+      "evidence": "page",
+      "source_id": "S25",
+      "source_url": "https://tech.ebu.ch/docs/r/r128s1.pdf",
+      "quote": "the True Peak Level of the programme shall not exceed \u22121 dBTP (dB True Peak)",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "No platform states a ceiling; EBU R 128 s1 gives -1 dBTP for short-form programmes and AES TD1004 agrees."
+    },
+    {
+      "field": "true_peak_max_dbtp",
+      "value": -1,
+      "unit": "dBTP",
+      "evidence": "page",
+      "source_id": "S27",
+      "source_url": "https://aes.org/wp-content/uploads/2024/01/AESTD1004_1_15_10.pdf",
+      "quote": "It is recommended that the maximum peak level not exceed \u22121.0 dB TP",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "No platform states a ceiling; AES TD1004 gives -1 dB TP and EBU R 128 s1 agrees."
+    },
+    {
+      "field": "loudness_ref_target_lufs",
+      "value": -23,
+      "unit": "LUFS",
+      "evidence": "page",
+      "source_id": "S25",
+      "source_url": "https://tech.ebu.ch/docs/r/r128s1.pdf",
+      "quote": "the Programme Loudness Level shall be normalised to a Target Level of \u221223.0 LUFS.",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "EBU R 128 s1, short-form content."
+    },
+    {
+      "field": "loudness_ref_target_lufs",
+      "value": -23,
+      "unit": "LUFS",
+      "evidence": "page",
+      "source_id": "S26",
+      "source_url": "https://tech.ebu.ch/docs/r/r128s2v2_0.pdf",
+      "quote": "programmes should be streamed unchanged, that is at \u221223.0 LUFS",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "EBU R 128 s2, streamed programmes."
+    },
+    {
+      "field": "loudness_ref_short_term_max_lufs",
+      "value": -18,
+      "unit": "LUFS",
+      "evidence": "page",
+      "source_id": "S25",
+      "source_url": "https://tech.ebu.ch/docs/r/r128s1.pdf",
+      "quote": "the Short-term Loudness Level (measured in compliance with EBU Tech 3341 [2]) shall not exceed \u221218.0 LUFS",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "EBU R 128 s1, short-form content."
+    },
+    {
+      "field": "loudness_ref_streaming_range_lufs",
+      "value": {
+        "min": -20,
+        "max": -16
+      },
+      "unit": "LUFS",
+      "evidence": "page",
+      "source_id": "S26",
+      "source_url": "https://tech.ebu.ch/docs/r/r128s2v2_0.pdf",
+      "quote": "the interim value for the Distribution Loudness Level should be in the range of \u221220.0 to \u221216.0 LUFS",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "EBU R 128 s2, interim value for streaming."
+    },
+    {
+      "field": "loudness_ref_streaming_range_lufs",
+      "value": {
+        "min": -20,
+        "max": -16
+      },
+      "unit": "LUFS",
+      "evidence": "page",
+      "source_id": "S27",
+      "source_url": "https://aes.org/wp-content/uploads/2024/01/AESTD1004_1_15_10.pdf",
+      "quote": "not less than \u221220 nor greater than \u221216 LUFS",
+      "confidence": "h",
+      "fetched_on": "2026-10-19",
+      "note": "AES TD1004, recommended range for streaming targets."
+    },
+    {
+      "field": "loudness_ref_speech_lufs",
+      "value": -18,
+      "unit": "LUFS",
+      "evidence": "report",
+      "source_id": "S28",
+      "source_url": "https://aes.org/community/technical-council/technical-document-aestd1008/",
+      "quote": "Not re-checked on 2026-10-19: aes.org answers 403 to a plain request and was not bypassed. Value kept from desk research of 2026-10-18, which gives '-18' for speech.",
+      "confidence": "m",
+      "fetched_on": "2026-10-18",
+      "note": "AES TD1008, speech-led programmes; the desk research itself had only a search summary of it."
+    },
+    {
+      "field": "loudness_ref_music_lufs",
+      "value": -16,
+      "unit": "LUFS",
+      "evidence": "report",
+      "source_id": "S28",
+      "source_url": "https://aes.org/community/technical-council/technical-document-aestd1008/",
+      "quote": "Not re-checked on 2026-10-19: aes.org answers 403 to a plain request and was not bypassed. Value kept from desk research of 2026-10-18, which gives '-16' for music.",
+      "confidence": "m",
+      "fetched_on": "2026-10-18",
+      "note": "AES TD1008, music-led programmes; the desk research itself had only a search summary of it."
+    }
+  ],
+  "safe_zones": {
+    "meta_reels_ads": {
+      "applies_to": [
+        "instagram_reels",
+        "facebook_reels"
+      ],
+      "rows": [
+        {
+          "field": "top",
+          "value": 269,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S4",
+          "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+          "quote": "Consider leaving at least 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text, logos, or other important creative elements.",
+          "confidence": "h",
+          "fetched_on": "2026-10-19",
+          "note": "14% of 1920 = 268.8, rounded up. Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "bottom",
+          "value": 672,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S4",
+          "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+          "quote": "Consider leaving at least 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text, logos, or other important creative elements.",
+          "confidence": "h",
+          "fetched_on": "2026-10-19",
+          "note": "35% of 1920 = 672. Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "left",
+          "value": 65,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S4",
+          "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+          "quote": "Consider leaving at least 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text, logos, or other important creative elements.",
+          "confidence": "h",
+          "fetched_on": "2026-10-19",
+          "note": "6% of 1080 = 64.8, rounded up. Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "right",
+          "value": 65,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S4",
+          "source_url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+          "quote": "Consider leaving at least 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text, logos, or other important creative elements.",
+          "confidence": "h",
+          "fetched_on": "2026-10-19",
+          "note": "6% of 1080 = 64.8, rounded up. Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "bottom_with_disclaimer",
+          "value": 768,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S5",
+          "source_url": "https://www.facebook.com/business/help/980593475366490",
+          "quote": "If you\u2019re including disclaimers on your Reels ads, you should leave the bottom 40% of your ad free from text, logos and other key creative elements.",
+          "confidence": "h",
+          "fetched_on": "2026-10-19",
+          "note": "40% of 1920 = 768; applies to ads with a disclaimer."
+        }
+      ]
+    },
+    "tiktok_ads_third_party": {
+      "applies_to": [
+        "tiktok"
+      ],
+      "rows": [
+        {
+          "field": "top",
+          "value": 240,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S14",
+          "source_url": "https://adchecklab.com/articles/tiktok-safe-zone-dimensions-2026",
+          "quote": "keep text, logos and faces out of the top 240 px , the bottom 660 px and 120 px on each side.",
+          "confidence": "l",
+          "fetched_on": "2026-10-19",
+          "note": "Third-party reading of the in-feed ads template. Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "bottom",
+          "value": 660,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S14",
+          "source_url": "https://adchecklab.com/articles/tiktok-safe-zone-dimensions-2026",
+          "quote": "keep text, logos and faces out of the top 240 px , the bottom 660 px and 120 px on each side.",
+          "confidence": "l",
+          "fetched_on": "2026-10-19",
+          "note": "Third-party reading of the in-feed ads template. Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "left",
+          "value": 120,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S14",
+          "source_url": "https://adchecklab.com/articles/tiktok-safe-zone-dimensions-2026",
+          "quote": "keep text, logos and faces out of the top 240 px , the bottom 660 px and 120 px on each side.",
+          "confidence": "l",
+          "fetched_on": "2026-10-19",
+          "note": "Third-party reading of the in-feed ads template. Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "right",
+          "value": 120,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S14",
+          "source_url": "https://adchecklab.com/articles/tiktok-safe-zone-dimensions-2026",
+          "quote": "keep text, logos and faces out of the top 240 px , the bottom 660 px and 120 px on each side.",
+          "confidence": "l",
+          "fetched_on": "2026-10-19",
+          "note": "Third-party reading of the in-feed ads template. Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "right_below_y840",
+          "value": 300,
+          "unit": "px",
+          "evidence": "page",
+          "source_id": "S14",
+          "source_url": "https://adchecklab.com/articles/tiktok-safe-zone-dimensions-2026",
+          "quote": "the right margin grows to 300 px in the lower part of the frame.",
+          "confidence": "l",
+          "fetched_on": "2026-10-19",
+          "note": "Applies from y 840 down, where the action buttons sit. TikTok publishes the template as downloads only."
+        }
+      ]
+    },
+    "youtube_shorts_ads": {
+      "applies_to": [
+        "youtube_shorts"
+      ],
+      "rows": [
+        {
+          "field": "top",
+          "value": 288,
+          "unit": "px",
+          "evidence": "report",
+          "source_id": "S20",
+          "source_url": "https://support.google.com/google-ads/answer/13547298",
+          "quote": "Not re-checked as page text on 2026-10-19: the safe-area numbers are drawn in the diagram of the page. The diagram was read again on 2026-10-19 and shows the same numbers as the desk research of 2026-10-18 at 1080x1920: top 288.",
+          "confidence": "h",
+          "fetched_on": "2026-10-18",
+          "note": "Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "bottom",
+          "value": 672,
+          "unit": "px",
+          "evidence": "report",
+          "source_id": "S20",
+          "source_url": "https://support.google.com/google-ads/answer/13547298",
+          "quote": "Not re-checked as page text on 2026-10-19: the safe-area numbers are drawn in the diagram of the page. The diagram was read again on 2026-10-19 and shows the same numbers as the desk research of 2026-10-18 at 1080x1920: bottom 672.",
+          "confidence": "h",
+          "fetched_on": "2026-10-18",
+          "note": "Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "left",
+          "value": 48,
+          "unit": "px",
+          "evidence": "report",
+          "source_id": "S20",
+          "source_url": "https://support.google.com/google-ads/answer/13547298",
+          "quote": "Not re-checked as page text on 2026-10-19: the safe-area numbers are drawn in the diagram of the page. The diagram was read again on 2026-10-19 and shows the same numbers as the desk research of 2026-10-18 at 1080x1920: left 48.",
+          "confidence": "h",
+          "fetched_on": "2026-10-18",
+          "note": "Ads page; no platform publishes a zone for organic posts."
+        },
+        {
+          "field": "right",
+          "value": 192,
+          "unit": "px",
+          "evidence": "report",
+          "source_id": "S20",
+          "source_url": "https://support.google.com/google-ads/answer/13547298",
+          "quote": "Not re-checked as page text on 2026-10-19: the safe-area numbers are drawn in the diagram of the page. The diagram was read again on 2026-10-19 and shows the same numbers as the desk research of 2026-10-18 at 1080x1920: right 192.",
+          "confidence": "h",
+          "fetched_on": "2026-10-18",
+          "note": "Ads page; no platform publishes a zone for organic posts."
+        }
+      ]
+    }
+  },
+  "qa_gate": [
+    {
+      "id": "container",
+      "rule": "mp4 with moov before mdat, no edit list, no timecode or data track, exactly two streams.",
+      "fields": [
+        "container_formats",
+        "moov_first",
+        "edit_lists_allowed",
+        "extra_tracks_allowed"
+      ]
+    },
+    {
+      "id": "video",
+      "rule": "H.264 High yuv420p, progressive, square pixels, constant frame rate, 1080x1920, level at most 4.2.",
+      "fields": [
+        "video_codecs",
+        "video_profile",
+        "pix_fmt",
+        "scan_type",
+        "pixel_aspect_ratio",
+        "frame_rate_mode",
+        "level_max",
+        "fps_range",
+        "size",
+        "size_min",
+        "size_max",
+        "aspect_ratio_range"
+      ]
+    },
+    {
+      "id": "gop",
+      "rule": "Closed GOP; the largest keyframe gap stays within the platform limit (2.0 s for the master, 0.5 s for strict Instagram or YouTube).",
+      "fields": [
+        "closed_gop",
+        "keyframe_gap_s"
+      ]
+    },
+    {
+      "id": "color",
+      "rule": "Range, primaries, matrix and transfer are all tagged, SDR Rec.709.",
+      "fields": [
+        "color_range",
+        "color_primaries",
+        "color_matrix",
+        "color_transfer"
+      ]
+    },
+    {
+      "id": "audio",
+      "rule": "AAC-LC at 48 kHz stereo; audio and video durations within one frame.",
+      "fields": [
+        "audio_codecs",
+        "audio_profile",
+        "audio_sample_rates",
+        "audio_channels",
+        "audio_bitrate_min"
+      ]
+    },
+    {
+      "id": "decode",
+      "rule": "A full decode with ffmpeg -v error prints nothing.",
+      "fields": []
+    },
+    {
+      "id": "loudness",
+      "rule": "Integrated loudness within the tolerance of the target; true peak at or below the ceiling.",
+      "fields": [
+        "loudness_target_lufs",
+        "loudness_tolerance_lu",
+        "true_peak_max_dbtp"
+      ]
+    },
+    {
+      "id": "size",
+      "rule": "File bytes and duration inside the platform caps.",
+      "fields": [
+        "file_size_max",
+        "file_size_min",
+        "duration_s"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mozg-video:contract:song-analysis",
+  "title": "song-analysis",
+  "description": "What was measured in one song: where the voice sings (dvr-analyze-music), where the beats and the downbeats fall, and from 0.2.0 which of the bars carry the strongest accents (hits_s) (ffkit beats). Written by ffkit beats (the beats) and by dvr-analyze-music --out (the voice, with the beats of an ffkit file when --beats is given) and read by dramakit brief song, which prints the brief.song fields of a production package from it and refuses a file whose song.sha256 is not that of the package's song. Times are seconds from the start of the song file. A file holds the vocal map, the beats or both. The writer checks what JSON Schema cannot express: an interval ends after it starts and after the one before it ends, and beats, downbeats and hits rise, with every hit on a downbeat; the reader checks that they lie inside its song.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "song",
+    "method"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.2.0"
+    },
+    "song": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/text"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "description": "The song that was measured: its file as the command was given it, and the sha256 of its bytes, which ties the measures to one song."
+    },
+    "vocal_source": {
+      "enum": [
+        "stem",
+        "separated"
+      ],
+      "description": "Where the voice was heard: stem, a vocal stem the user supplied; separated, a stem that a separation model drew from the song."
+    },
+    "vocal_activity": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interval"
+      },
+      "description": "The spans where the voice sings, in order; empty when it never does."
+    },
+    "beats_s": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "The beats of the song, rising."
+    },
+    "downbeats_s": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "The first beat of each bar, rising."
+    },
+    "hits_s": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "The strongest accents of the song, rising: the downbeats of the bars with the highest onset strength, the top share of the bars (hits_share). Each is a downbeat."
+    },
+    "hits_share": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "The share of the bars whose downbeats are kept in hits_s, such as 0.15 for the strongest sixth. Recorded with the hits so that a reader knows how selective they are."
+    },
+    "method": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "vocal_activity": {
+          "$ref": "#/$defs/tool"
+        },
+        "separation": {
+          "$ref": "#/$defs/tool"
+        },
+        "beats": {
+          "$ref": "#/$defs/tool"
+        },
+        "hits": {
+          "$ref": "#/$defs/tool"
+        }
+      },
+      "description": "How each measure was made: vocal_activity, the rule that found the spans; separation, the model that drew a separated vocal; beats, the model that found the beats and downbeats. hits, the measure of onset strength that ranked the bars."
+    }
+  },
+  "dependentRequired": {
+    "vocal_activity": [
+      "vocal_source"
+    ],
+    "vocal_source": [
+      "vocal_activity"
+    ],
+    "beats_s": [
+      "downbeats_s"
+    ],
+    "downbeats_s": [
+      "beats_s"
+    ],
+    "hits_s": [
+      "downbeats_s",
+      "hits_share"
+    ],
+    "hits_share": [
+      "hits_s"
+    ]
+  },
+  "anyOf": [
+    {
+      "required": [
+        "vocal_activity"
+      ]
+    },
+    {
+      "required": [
+        "downbeats_s"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "vocal_activity"
+        ]
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "required": [
+              "vocal_activity"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "vocal_source"
+        ],
+        "properties": {
+          "vocal_source": {
+            "const": "separated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "required": [
+              "separation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "downbeats_s"
+        ]
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "required": [
+              "beats"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "hits_s"
+        ]
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "required": [
+              "hits"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "interval": {
+      "type": "object",
+      "required": [
+        "from_s",
+        "to_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "to_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "version": {
+          "$ref": "#/$defs/text"
+        },
+        "weights_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "description": "What made one measure: the tool or model by name, its version, and for a model the sha256 of the weights file it ran with."
+    }
+  }
+}

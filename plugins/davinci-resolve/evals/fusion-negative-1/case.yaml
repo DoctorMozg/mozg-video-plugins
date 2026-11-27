@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: fusion-negative-1
+description: "Near-miss: SRT subtitles belong to resolve-captions."
+tags: [resolve-fusion, negative]
+runs: 3
+execution:
+  prompt: >-
+    Add subtitles to my Resolve timeline from this SRT file so the dialogue shows on
+    screen.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-fusion"'
+    min: 0
+    max: 0
+    arm: both
+  - name: owner-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-captions"'

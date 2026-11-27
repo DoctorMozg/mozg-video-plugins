@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: listing-negative-1
+description: "Near-miss: rewriting the words spoken in the film is not an upload text."
+tags: [publish-listing, negative]
+runs: 3
+execution:
+  prompt: >-
+    The narrator's lines in my film sound stiff. Rewrite them so they sound like a person
+    talking, and keep each one about the same length.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?publish-listing"'
+    min: 0
+    max: 0
+    arm: both

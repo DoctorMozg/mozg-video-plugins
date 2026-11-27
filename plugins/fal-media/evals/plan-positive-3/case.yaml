@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: plan-positive-3
+description: "One changed word in a paid prompt, and the paid work it brings back."
+tags: [fal-plan, positive]
+runs: 3
+execution:
+  prompt: >-
+    I changed one word in the prompt of shot 3 of a plan that has already been run.
+    Which requests does that turn into paid work again, and what does the plan cost now?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-plan"'

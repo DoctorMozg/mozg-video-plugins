@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: h3-positive-3
+description: "A finished take wrong only in the face: the recast weighed against a new take."
+tags: [fal-h3, positive]
+runs: 3
+execution:
+  prompt: >-
+    The H3 Max take of the market scene is right in everything except the vendor's face.
+    Can that be fixed without paying for a whole new clip?
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?fal-h3"'

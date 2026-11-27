@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: rework-positive-1
+description: "A tone change that reaches every layer of a written film."
+tags: [drama-rework, positive]
+runs: 3
+execution:
+  prompt: >-
+    My film is fully written and planned. I decided the whole thing should feel warm and gentle instead of dry and sarcastic. Carry that through the story, the lines, the shots and the sound, and let me approve it once.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-rework"'

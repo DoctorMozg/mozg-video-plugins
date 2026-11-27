@@ -1,0 +1,273 @@
+{
+  "contract_version": "0.12.0",
+  "section": "drama",
+  "written_at": "2026-10-18T16:20:00Z",
+  "writer": "dramakit 0.5.0",
+  "needs": [
+    {
+      "level": "error",
+      "text": "s03 shows the fisherman as he was before day 2; from then on he wears the oilskin.",
+      "rule": "CAN-004",
+      "shot": "s03",
+      "where": "assets[1].plate_id"
+    },
+    {
+      "level": "warning",
+      "text": "The coat is named in the shot and in the plate; keep one.",
+      "rule": "SHT-012",
+      "shot": "s02",
+      "where": "shots[1].action"
+    }
+  ],
+  "gate": {
+    "id": "G5",
+    "asks": "Approve the shot list, so that the plan can be exported.",
+    "message": "G4 - shots and sound for harbour-morning (16 s, generated)\n\nChecks: 0 errors, 1 warning; skipped: none.\nPrice: $1.20 for 4 takes (falkit estimate --plan).\nApprove commits to: the shots and the sound plan as shown."
+  },
+  "film": {
+    "title": "Harbour morning",
+    "package_id": "harbour-morning",
+    "mode": "generated",
+    "runtime_s": 16,
+    "aspect_ratio": "9:16",
+    "resolution": "720p",
+    "brief": {
+      "idea": "A harbour wakes at dawn and one fisherman puts out to sea.",
+      "outcome": "The viewer feels the calm of the first boat leaving.",
+      "tone": "quiet, warm",
+      "audience": "adults who like slow mornings",
+      "platform": "vertical short",
+      "language": "en",
+      "style_line": "Soft dawn light and low mist, muted blues with one yellow accent."
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 8,
+      "function": "hook",
+      "text": "The empty harbour comes to life."
+    },
+    {
+      "id": "b2",
+      "start_s": 8,
+      "end_s": 16,
+      "function": "ending",
+      "text": "The boat leaves and the mist closes behind it."
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "scene_id": "sc1",
+      "beat_id": "b1",
+      "order": 0,
+      "track": "V1",
+      "start_s": 0,
+      "end_s": 4,
+      "origin": "generated",
+      "text": "Mist lies on flat water and the sun clears it; moored fishing boats rock gently.",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "push in"
+      },
+      "characters": [],
+      "props": [],
+      "location": "harbour",
+      "refs": [
+        "harbour-plate"
+      ],
+      "sketch": "sketches/s01-t1.png",
+      "findings": []
+    },
+    {
+      "id": "s02",
+      "scene_id": "sc1",
+      "beat_id": "b1",
+      "order": 1,
+      "track": "V1",
+      "start_s": 4,
+      "end_s": 8,
+      "origin": "generated",
+      "text": "A fisherman in a yellow oilskin coat coils a wet rope on the quay.",
+      "camera": {
+        "size": "medium",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "characters": [
+        "fisherman"
+      ],
+      "props": [],
+      "location": "harbour",
+      "refs": [
+        "harbour-plate",
+        "fisherman-ref"
+      ],
+      "sketch": "sketches/s02-t1.png",
+      "findings": [
+        {
+          "rule": "SHT-012",
+          "level": "warning",
+          "text": "The coat is named in the shot and in the plate; keep one."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "scene_id": "sc2",
+      "beat_id": "b2",
+      "order": 2,
+      "track": "V1",
+      "start_s": 8,
+      "end_s": 12,
+      "origin": "generated",
+      "text": "The fisherman steps into the small blue boat and pushes off from the quay.",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "characters": [
+        "fisherman"
+      ],
+      "props": [
+        "boat"
+      ],
+      "location": "harbour",
+      "refs": [
+        "harbour-plate",
+        "fisherman-ref"
+      ],
+      "sketch": "sketches/s03-t1.png",
+      "findings": [],
+      "change": "changed"
+    },
+    {
+      "id": "s04",
+      "scene_id": "sc2",
+      "beat_id": "b2",
+      "order": 3,
+      "track": "V1",
+      "start_s": 12,
+      "end_s": 16,
+      "origin": "generated",
+      "text": "The boat drifts out through the harbour mouth into low mist.",
+      "camera": {
+        "size": "wide",
+        "angle": "eye level",
+        "movement": "static"
+      },
+      "characters": [],
+      "props": [],
+      "location": "harbour",
+      "refs": [
+        "harbour-plate"
+      ],
+      "sketch": "sketches/s04-t1.png",
+      "findings": []
+    }
+  ],
+  "audio": [
+    {
+      "id": "narration_s01",
+      "kind": "speech",
+      "label": "narration s01",
+      "start_s": 0.5,
+      "end_s": 3.5
+    },
+    {
+      "id": "cue_bed",
+      "kind": "music",
+      "label": "harbour bed",
+      "start_s": 0,
+      "end_s": 16
+    }
+  ],
+  "assets": [
+    {
+      "id": "harbour-plate",
+      "kind": "location plate",
+      "subject_id": "harbour",
+      "source": "generate",
+      "generated": true,
+      "file": "../media/plates/harbour-plate-t1.png",
+      "used_by": [
+        "s01",
+        "s02",
+        "s03",
+        "s04"
+      ]
+    },
+    {
+      "id": "fisherman-ref",
+      "kind": "character reference",
+      "subject_id": "fisherman",
+      "source": "generate",
+      "generated": true,
+      "file": "../media/plates/fisherman-ref-t1.png",
+      "used_by": [
+        "s02",
+        "s03"
+      ]
+    }
+  ],
+  "changes": {
+    "against": "G4",
+    "approved_at": "2026-10-18T15:02:00Z",
+    "new": [],
+    "changed": [
+      "s03"
+    ],
+    "removed": []
+  },
+  "observed": [
+    {
+      "shot": "s03",
+      "at_s": 3.96,
+      "differences": [
+        {
+          "about": "fisherman: screen position",
+          "planned": "left",
+          "observed": "center"
+        },
+        {
+          "about": "fisherman: right hand",
+          "planned": "nothing named",
+          "observed": "an oar"
+        },
+        {
+          "about": "Small blue boat: where",
+          "planned": "a body length from the pier",
+          "observed": "half a body length from the pier"
+        }
+      ],
+      "proposal": {
+        "kind": "carried_sentence",
+        "text": "The fisherman sits in the stern of the small blue boat with an oar in his right hand.",
+        "target": "s04",
+        "status": "open"
+      }
+    }
+  ],
+  "canon": [
+    {
+      "rule": "CAN-004",
+      "kind": "scripted",
+      "level": "error",
+      "text": "s03 shows the fisherman as he was before day 2; from then on he wears the oilskin.",
+      "path": "assets[1].plate_id",
+      "fix": "Cast the fisherman's oilskin plate for s03."
+    },
+    {
+      "rule": "CAN-012",
+      "kind": "judged",
+      "level": "warning",
+      "text": "The harbour master says the fisherman's catchphrase.",
+      "path": "script.file",
+      "cleared_by": "ruling-1 of the series bible: the echo is meant"
+    }
+  ]
+}

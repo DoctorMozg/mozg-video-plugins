@@ -1,0 +1,67 @@
+{
+  "contract_version": "0.2.0",
+  "listing_id": "harbour-morning-l1",
+  "package_id": "harbour-morning",
+  "language": "en",
+  "targets": {
+    "youtube_short": {
+      "title": "A fisherman leaves a misty harbour",
+      "description": "Before the town wakes, a fisherman coils his rope, steps into a small blue boat and slips out through the mist.\n\n#harbour #morning #shortfilm",
+      "hashtags": [
+        "#harbour",
+        "#morning",
+        "#shortfilm"
+      ],
+      "ai_use": true
+    },
+    "instagram_reel": {
+      "caption": "Mist on flat water, a coiled rope, a small blue boat leaving. A quiet morning that belongs to someone else.\n\n#harbour #morning #shortfilm",
+      "hashtags": [
+        "#harbour",
+        "#morning",
+        "#shortfilm"
+      ],
+      "ai_info": true
+    },
+    "tiktok": {
+      "caption": "A quiet morning at a small harbour, and the boat that leaves it. #harbour #morning #shortfilm",
+      "hashtags": [
+        "#harbour",
+        "#morning",
+        "#shortfilm"
+      ],
+      "is_aigc": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "A fisherman coils his rope before the town wakes.",
+      "refs": [
+        "b1",
+        "narration_s01"
+      ]
+    },
+    {
+      "claim": "He steps into a small blue boat and leaves the harbour through the mist.",
+      "refs": [
+        "b2",
+        "f2",
+        "f3"
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "term": "harbour",
+      "origin": "user"
+    }
+  ],
+  "rejected": [
+    {
+      "target": "youtube_short",
+      "field": "title",
+      "text": "You will not believe what leaves this harbour",
+      "reason": "promises a surprise the script does not hold"
+    }
+  ]
+}

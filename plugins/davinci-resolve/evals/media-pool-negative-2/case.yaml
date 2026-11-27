@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: media-pool-negative-2
+description: "Near-miss: sorting clips, but into folders on disk, not bins."
+tags: [resolve-media-pool, negative]
+runs: 3
+execution:
+  prompt: >-
+    Sort my downloaded Kling clips into one folder per scene on disk and add the scene
+    number to every file name.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-silent
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?resolve-media-pool"'
+    min: 0
+    max: 0
+    arm: both

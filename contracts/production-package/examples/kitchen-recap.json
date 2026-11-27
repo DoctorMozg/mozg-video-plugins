@@ -1,0 +1,264 @@
+{
+  "contract_version": "0.26.0",
+  "package_id": "kitchen-recap",
+  "brief": {
+    "mode": "footage",
+    "family": "social",
+    "runtime_s": 15,
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "platform": "instagram_reels",
+    "idea": "Show our kitchen renovation, from the old cabinets coming off the wall to the finished room.",
+    "outcome": "People should see that the six weeks were worth it.",
+    "tone": "dry, satisfied",
+    "language": "en",
+    "text_mode": "balanced",
+    "structure_template": "recap@1",
+    "voice_profile": "eleven_v3@1",
+    "claims": [
+      "The renovation took six weeks."
+    ],
+    "constraints": [
+      "Use only the two clips and the after photo."
+    ],
+    "assumptions": [
+      "The editor picks the after photo."
+    ],
+    "inserts": "none",
+    "film_folder": "."
+  },
+  "script": {
+    "format": "fountain",
+    "file": "kitchen-recap.fountain",
+    "sha256": "167c3d90ddc0211a34391266247de8f0affbb9a2704643cc08bbf1887ba025ca",
+    "words": 55,
+    "beats": [
+      {
+        "id": "b1",
+        "start_s": 0,
+        "end_s": 10,
+        "function": "teardown",
+        "state_change": "the old kitchen is gone",
+        "carried_by": "visual",
+        "anchor": "The old cabinets come off the wall"
+      },
+      {
+        "id": "b2",
+        "start_s": 10,
+        "end_s": 15,
+        "function": "result",
+        "state_change": "the finished kitchen is shown with the time it took",
+        "carried_by": "narration",
+        "anchor": "The finished kitchen stands in daylight"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "after-photo",
+      "kind": "photo",
+      "brief": "The finished kitchen in daylight, picked by the editor.",
+      "priority": 1,
+      "source": "user",
+      "file": "after-photo.jpg"
+    }
+  ],
+  "footage": [
+    {
+      "id": "A001_C003",
+      "file": "A001_C003.mov",
+      "duration_s": 41.2,
+      "fps": 30,
+      "has_audio": true,
+      "transcript_ref": "A001_C003.srt",
+      "tags": [
+        "demolition",
+        "wide"
+      ],
+      "graded": true
+    },
+    {
+      "id": "A001_C007",
+      "file": "A001_C007.mov",
+      "duration_s": 18.5,
+      "fps": 30,
+      "has_audio": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "demolition",
+      "title": "Teardown",
+      "beat_ids": [
+        "b1"
+      ],
+      "duration_s": 10
+    },
+    {
+      "id": "result",
+      "title": "The result",
+      "beat_ids": [
+        "b2"
+      ],
+      "duration_s": 5
+    }
+  ],
+  "shots": [
+    {
+      "id": "f01",
+      "scene_id": "demolition",
+      "order": 1,
+      "beat_id": "b1",
+      "planned_s": 5,
+      "origin": "footage",
+      "clip_id": "A001_C003",
+      "in_s": 12,
+      "out_s": 17,
+      "audio_content": "ambience",
+      "criticality": "must",
+      "fallback": "skip"
+    },
+    {
+      "id": "f02",
+      "scene_id": "demolition",
+      "order": 2,
+      "beat_id": "b1",
+      "planned_s": 5,
+      "transition": "cut",
+      "origin": "footage",
+      "clip_id": "A001_C007",
+      "in_s": 3,
+      "out_s": 8,
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "skip"
+    },
+    {
+      "id": "f03",
+      "scene_id": "result",
+      "order": 3,
+      "beat_id": "b2",
+      "planned_s": 3,
+      "origin": "still",
+      "action": "The after photo; the file is chosen by the editor.",
+      "audio_content": "none",
+      "criticality": "should",
+      "fallback": "hold"
+    },
+    {
+      "id": "f04",
+      "scene_id": "result",
+      "order": 4,
+      "beat_id": "b2",
+      "planned_s": 2,
+      "origin": "title",
+      "action": "End card over black.",
+      "audio_content": "none",
+      "criticality": "may",
+      "fallback": "title"
+    }
+  ],
+  "narration": [
+    {
+      "id": "narration_f03",
+      "shot_id": "f03",
+      "text": "Six weeks, one wall, no regrets.",
+      "tts_text": "[dry] Six weeks, one wall, no regrets.",
+      "delivery_mode": "voice_over",
+      "est_duration_s": 2.4
+    }
+  ],
+  "audio_cues": [
+    {
+      "id": "cue_crash",
+      "kind": "sfx",
+      "shot_id": "f01",
+      "intent": "cabinets hitting the floor, close and dry",
+      "intensity": 2,
+      "duck_priority": 2,
+      "source": "library"
+    },
+    {
+      "id": "cue_bed",
+      "kind": "music",
+      "range_s": {
+        "start_s": 0,
+        "end_s": 15
+      },
+      "intent": "light percussive bed that opens up on the result",
+      "intensity": 1,
+      "duck_priority": 1,
+      "source": "user"
+    }
+  ],
+  "overlays": [
+    {
+      "id": "end_card",
+      "kind": "title",
+      "text": "New kitchen, six weeks",
+      "range_s": {
+        "start_s": 13,
+        "end_s": 15
+      },
+      "rendered_in": "post"
+    },
+    {
+      "id": "label_f01",
+      "kind": "on_screen_text",
+      "text": "Week 1",
+      "shot_id": "f01"
+    }
+  ],
+  "tail": {
+    "findings": [
+      {
+        "rule": "TIM-020",
+        "tier": "reviewed_invariant",
+        "severity": "error",
+        "message": "From f01 at 0 s to f01 at 5 s the picture plays 5 s with no cut, over the 4 s a stretch may last.",
+        "quote": "shots[].planned_s and shots[].transition put 5 s between two cuts, from 0 s to 5 s of the piece; the limit of the family table is 4 s",
+        "skill": "drama-shots",
+        "path": "shots[0].planned_s",
+        "fix_kind": "creative",
+        "suggested_fix": "Add an insert over f01 to break the stretch, or split f01 into two shots of different sizes cut together.",
+        "status": "verified",
+        "refs": [
+          "f01"
+        ],
+        "waiver": {
+          "reason": "The clip is one unbroken demolition take of five seconds, and the recap keeps it whole.",
+          "on": "2026-11-07",
+          "by": "user"
+        }
+      },
+      {
+        "rule": "TIM-020",
+        "tier": "reviewed_invariant",
+        "severity": "error",
+        "message": "From f02 at 5 s to f02 at 10 s the picture plays 5 s with no cut, over the 4 s a stretch may last.",
+        "quote": "shots[].planned_s and shots[].transition put 5 s between two cuts, from 5 s to 10 s of the piece; the limit of the family table is 4 s",
+        "skill": "drama-shots",
+        "path": "shots[1].planned_s",
+        "fix_kind": "creative",
+        "suggested_fix": "Add an insert over f02 to break the stretch, or split f02 into two shots of different sizes cut together.",
+        "status": "verified",
+        "refs": [
+          "f02"
+        ],
+        "waiver": {
+          "reason": "The clip is one unbroken demolition take of five seconds, and the recap keeps it whole.",
+          "on": "2026-11-07",
+          "by": "user"
+        }
+      }
+    ],
+    "provenance": {
+      "tool_versions": {
+        "dramakit": "0.1.0"
+      },
+      "input_hashes": {
+        "script": "167c3d90ddc0211a34391266247de8f0affbb9a2704643cc08bbf1887ba025ca"
+      }
+    }
+  }
+}

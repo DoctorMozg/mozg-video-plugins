@@ -1,0 +1,25 @@
+{
+  "cwd": "/home/user/project",
+  "duration_ms": 2,
+  "effort": {
+    "level": "max"
+  },
+  "hook_event_name": "PostToolUse",
+  "mcp_server": {
+    "name": "plugin:toy:toy",
+    "source": "plugin"
+  },
+  "permission_mode": "default",
+  "prompt_id": "66666666-7777-4888-8999-000000000000",
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "tool_input": {
+    "endpoint_id": "toy/model",
+    "input": {
+      "prompt": "structured"
+    }
+  },
+  "tool_name": "mcp__plugin_toy_toy__submit_structured",
+  "tool_response": "{\"request_id\":\"req-0002\",\"status_url\":\"https://example.invalid/status/2\",\"recipe\":{\"endpoint_id\":\"toy/model\",\"input\":{\"prompt\":\"structured\"}}}",
+  "tool_use_id": "toolu_01H5oPwLEyz3dnGPeDR1Lcs6",
+  "transcript_path": "/home/user/.claude/projects/-home-user-project/11111111-2222-4333-8444-555555555555.jsonl"
+}

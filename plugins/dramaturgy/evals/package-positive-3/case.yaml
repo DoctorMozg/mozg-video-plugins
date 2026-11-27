@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: package-positive-3
+description: "Hand-over to generation and to the editor, by the two documents."
+tags: [drama-package, positive]
+runs: 3
+execution:
+  prompt: >-
+    Hand my finished film over: I need the plan the image and video models will generate
+    from and the list the editor will conform from.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-package"'

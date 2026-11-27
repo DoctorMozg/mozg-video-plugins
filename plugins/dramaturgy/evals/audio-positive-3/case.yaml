@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: audio-positive-3
+description: "Captions planned against reading time."
+tags: [drama-audio, positive]
+runs: 3
+execution:
+  prompt: >-
+    Plan the captions for my film: which words appear on screen, when they appear and how
+    long each stays so that a person can actually read it.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-audio"'

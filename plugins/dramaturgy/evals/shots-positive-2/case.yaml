@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: shots-positive-2
+description: "Footage mode: which clip to use and where to start and stop it."
+tags: [drama-shots, positive]
+runs: 3
+execution:
+  prompt: >-
+    I have logged thirty clips for a 60-second recap. For each moment, say which clip to use
+    and where in it to start and stop.
+  max_turns: 8
+  timeout_seconds: 240
+  allowed_tools: [Skill]
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?drama-shots"'
