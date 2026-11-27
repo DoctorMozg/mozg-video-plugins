@@ -169,6 +169,17 @@ class TestSwap:
         assert message in err
         assert package.read_bytes() == before
 
+    def test_a_retired_plate_is_no_plate_to_swap_to(self, package: Path, bible_path: Path) -> None:
+        retired = ["plates", "retire", NEW_PLATE, "--words", "Rejected.", "--series"]
+        assert run(*retired, str(bible_path.parents[1]))[0] == EXIT_OK
+        before = package.read_bytes()
+
+        status, _, err = swap(package)
+
+        assert status == EXIT_USAGE
+        assert f"the plate {NEW_PLATE} is retired" in err
+        assert package.read_bytes() == before
+
 
 class TestTheExportAfterASwap:
     def test_only_the_shots_that_show_the_subject_change_their_request(

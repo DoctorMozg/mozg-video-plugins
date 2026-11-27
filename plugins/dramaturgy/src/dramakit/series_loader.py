@@ -42,6 +42,7 @@ from dramakit.series_model import (
     Person,
     Plate,
     Retcon,
+    Retirement,
     Ruling,
     RuntimeBand,
     Secret,
@@ -385,7 +386,12 @@ def _plate(fields: Fields) -> Plate:
         made_by=fields.maybe_text("made_by"),
         pending_episode=fields.maybe_whole("pending_episode"),
         place_view=fields.maybe_item("place_view", read_place_view),
+        retired=fields.maybe_item("retired", _retirement),
     )
+
+
+def _retirement(fields: Fields) -> Retirement:
+    return Retirement(words=fields.text("words"), replaced_by=fields.maybe_text("replaced_by"))
 
 
 def _look(fields: Fields) -> SeriesLook:
@@ -621,6 +627,10 @@ def _library_problems(bible: Bible) -> Iterator[str]:
             yield from _pending_problems(place, plate, bible)
         elif plate.state not in state_ids(subject):
             yield _names_none(f"{place}.state", f"state of {plate.subject}", plate.state)
+        if plate.retired is not None and plate.retired.replaced_by not in {None, *by_id}:
+            yield _names_none(
+                f"{place}.retired.replaced_by", "plate", str(plate.retired.replaced_by)
+            )
         if plate.parent_plate is None:
             continue
         parent = by_id.get(plate.parent_plate)

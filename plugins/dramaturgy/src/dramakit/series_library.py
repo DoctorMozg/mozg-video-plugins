@@ -171,6 +171,10 @@ def plates_action(context: SeriesContext) -> Command:
         add.add_argument("--faces", help="a view of a place: what it looks toward, in words")
         add.set_defaults(handler=_handler(context, "plates", _plate))
         swap_parser(actions)
+        # series_retire records files through this module, so it is imported once it is needed.
+        from dramakit.series_retire import retire_parsers
+
+        retire_parsers(actions, context)
 
     return Command("plates", "record the plates of a series library", configure)
 

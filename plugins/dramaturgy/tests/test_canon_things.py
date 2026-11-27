@@ -260,6 +260,23 @@ class TestPlateStates:
 
         assert plate_states(make_episode(plated(BASE), bible=stateless)) == []
 
+    def test_a_retired_plate_is_found_with_the_swap_that_mends_it(
+        self, make_episode: MakeEpisode
+    ) -> None:
+        def retired(plates: list[dict[str, object]]) -> list[dict[str, object]]:
+            return [
+                {**each, "retired": {"words": "The likeness is wrong."}}
+                if each["id"] == OILSKIN
+                else each
+                for each in plates
+            ]
+
+        issues = plate_states(make_episode(plated(OILSKIN), bible={"library.plates": retired}))
+
+        assert paths(issues) == ["assets[2].plate_id"]
+        assert "is retired" in issues[0].message
+        assert "plates swap" in str(issues[0].suggested_fix)
+
     def test_a_plate_the_library_does_not_hold_is_found(self, make_episode: MakeEpisode) -> None:
         issues = plate_states(make_episode(plated("noor-wet-front")))
 

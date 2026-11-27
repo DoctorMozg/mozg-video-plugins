@@ -159,6 +159,14 @@ def _unplaced_facts(canon: CanonFacts, package: Package, delta: SeriesDelta | No
 def _plate_faults(
     canon: CanonFacts, delta: SeriesDelta | None, path: str, plate: Plate, plates: dict[str, Plate]
 ) -> Iterator[Issue]:
+    if not plate.in_use:
+        yield Issue(
+            path,
+            f"The plate {plate.id} is retired: the owner took it out of use.",
+            f"{path} is {plate.id}, which library.plates marks retired",
+            FixKind.MECHANICAL,
+            "Swap it for the plate that replaces it with `dramakit series plates swap`.",
+        )
     held = canon.bible.subjects[plate.subject]
     states = {each.id: each for each in held.states}
     allowed = _states_during(canon, delta, plate.subject, held.states)

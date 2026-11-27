@@ -303,7 +303,9 @@ def _plates(bible: Bible, span: StorySpan, episode: int) -> Iterator[Plate]:
     )
     for subject in everyone:
         yield from index.plates_over(subject.id, span)
-    yield from (each for each in bible.library.plates if each.pending_episode == episode)
+    yield from (
+        each for each in bible.library.plates if each.pending_episode == episode and each.in_use
+    )
 
 
 def library_asset(plate: Plate, bible: Bible, bible_folder: str) -> dict[str, object]:

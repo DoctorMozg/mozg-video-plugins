@@ -200,6 +200,14 @@ class SeriesProp:
 
 
 @dataclass(frozen=True, kw_only=True)
+class Retirement:
+    """Why a plate is out of use, and the plate that took its place, if one was recorded."""
+
+    words: str
+    replaced_by: str | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
 class Plate:
     id: str
     subject: str
@@ -213,6 +221,12 @@ class Plate:
     pending_episode: int | None = None
     # On a plate of a place: the structured view it shows, beside the free text of `view`.
     place_view: PlaceView | None = None
+    # A retired plate keeps its record, and no episode takes it.
+    retired: Retirement | None = None
+
+    @property
+    def in_use(self) -> bool:
+        return self.retired is None
 
 
 @dataclass(frozen=True, kw_only=True)

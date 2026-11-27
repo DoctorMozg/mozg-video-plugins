@@ -75,6 +75,8 @@ def swap_plate(
             f"the plate {new} shows {plate.subject}, and {old} shows {subject}; a swap keeps the "
             "subject"
         )
+    if not plate.in_use:
+        raise SeriesBibleError(f"the plate {new} is retired; swap to a plate in use")
     if plate.pending_episode is not None:
         raise PackageError(f"the plate {new} waits for the close of e{plate.pending_episode:02d}")
     held_new = [each for each in assets if each.get("id") == new]

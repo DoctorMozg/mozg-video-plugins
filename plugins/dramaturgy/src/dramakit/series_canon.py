@@ -257,6 +257,8 @@ def _running_levels(states: Sequence[SubjectState]) -> tuple[Mapping[str, int], 
 def _plates_by_state(plates: Iterable[Plate]) -> dict[tuple[str, str], tuple[Plate, ...]]:
     found: dict[tuple[str, str], list[Plate]] = {}
     for plate in plates:
+        if not plate.in_use:
+            continue
         found.setdefault((plate.subject, plate.state), []).append(plate)
     return {key: tuple(each) for key, each in found.items()}
 

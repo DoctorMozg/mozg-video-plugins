@@ -392,7 +392,8 @@ def _order_check(bible: Bible) -> Check:
 
 def _recorded_files(bible: Bible) -> Iterator[tuple[str, str]]:
     library = bible.library
-    yield from ((plate.file, plate.sha256) for plate in library.plates)
+    # A retired plate's file may be archived, so only the plates in use must still be there.
+    yield from ((plate.file, plate.sha256) for plate in library.plates if plate.in_use)
     for clip in (library.look, library.intro, library.outro):
         if clip is not None:
             yield clip.file, clip.sha256
