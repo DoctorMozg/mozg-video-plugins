@@ -2,106 +2,96 @@
 
 # mozg-video-plugins
 
-Claude Code plugins for AI-generated video, from the first idea to a finished edit.
+Claude Code plugins for AI-generated video, from the first idea to a finished edit and its upload text. Each plugin works alone, and together they share versioned JSON contracts instead of code.
 
 ```mermaid
 flowchart TB
     idea(["idea or song"]) --> drama
     clips(["filmed clips"]) -. "dvr-probe report" .-> drama
-    drama["<b>dramaturgy</b><br>brief → story → cast → script → shots → sound"]
-    drama -- "generation plan" --> fal["<b>fal-media</b><br>plan check → spend guard → run → fetch"]
-    drama -- "manifest skeleton" --> dvr
-    fal -- "ledger + files" --> dvr["<b>davinci-resolve</b><br>manifest bind → conform → grade, captions → render → delivery"]
+    drama["<b>dramaturgy</b><br>brief, story, cast, script, shots, sound"]
+    drama -- "generation plan" --> fal["<b>fal-media</b><br>plan check, spend guard, run, fetch"]
+    drama -- "animated shots" --> anim["<b>animation</b><br>2D scenes, 3D stages, takes"]
+    drama -- "manifest skeleton" --> bind
+    fal -- "ledger + files" --> bind
+    anim -- "ledger + takes" --> bind
+    bind(["bound manifest"]) --> ff["<b>ffmpeg-render</b><br>headless master + review file"]
+    bind --> dvr["<b>davinci-resolve</b><br>conform, grade, captions, render, delivery"]
+    ff --> pub
+    dvr --> pub["<b>publish</b><br>titles, descriptions, captions"]
 ```
 
-The dashed arrow is filmed footage: `dvr-probe` reads the clips and dramaturgy plans the edit from its report. Each plugin works alone: dramaturgy writes plans without generating anything, fal-media runs any plan, and Resolve assembles any manifest, built or hand-written.
+The dashed arrow is filmed footage: `dvr-probe` reads the clips and dramaturgy plans the edit from its report. Dramaturgy writes plans without generating anything, fal-media runs any plan, and both renderers take any bound manifest, built or hand-written. [docs/workflows.md](docs/workflows.md) walks each route.
 
-| Plugin             | Purpose                                                                                                                                                           | Needs                                                                                                                                                                                               |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dramaturgy`       | Script, pacing, characters, camera, dialogue and narration for 30 s to 5 min video; checks; a production package                                                  | Claude Code, Python 3.11+                                                                                                                                                                           |
-| `fal-media`        | Generation on fal.ai through its MCP server, with a spend guard, a ledger and resumable plans                                                                     | Linux, Claude Code 2.1.295+, a fal.ai account (browser sign-in, or a key header on the user's own `fal` server), Python 3.11+, ffprobe; for the measures numpy, opencv-contrib-python and mediapipe |
-| `davinci-resolve`  | Guarded control of DaVinci Resolve Studio, conform of AI-generated and filmed media, grading, captions, delivery                                                  | Resolve Studio on Linux (measured on 21.1.1.10), Python 3.11+ with the packages of its `requirements.txt`, ffmpeg                                                                                   |
-| `publish`          | Upload text of a finished film (YouTube titles and descriptions, Reel and TikTok captions), checked against the film and each platform's limits                   | Claude Code, Python 3.11+, ffprobe                                                                                                                                                                  |
-| `ffmpeg-render`    | Headless render of a bound edit manifest with ffmpeg alone: a ProRes master and an H.264 review file, checked after the render; Resolve stays for hand grading    | Python 3.11+, ffmpeg and ffprobe (measured on 6.1.1)                                                                                                                                                |
-| `animation`        | 2D animation and 3D stage takes, no generative video: cutout rigs with lip-sync, motion graphics, multiplane parallax, drawn frames, three.js stages of GLB props | Python 3.11+, ffmpeg, Chrome or Chromium; Rhubarb Lip Sync for lip-sync; onnxruntime and the MoGe-2 weights for the stage camera (optional)                                                         |
-| `mozg-video-suite` | Bundle that installs the six above                                                                                                                                | —                                                                                                                                                                                                   |
+## Plugins
 
-## Install
+| Plugin                                                 | What it does                                                                                              |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| [`dramaturgy`](plugins/dramaturgy/README.md)           | Script, pacing, cast, camera and sound plan for 30 s to 5 min video, with checks and a production package |
+| [`fal-media`](plugins/fal-media/README.md)             | Generation on fal.ai with a spend guard, a ledger and resumable plans                                     |
+| [`animation`](plugins/animation/README.md)             | 2D cutout animation and 3D stage takes drawn locally, no generative video                                 |
+| [`davinci-resolve`](plugins/davinci-resolve/README.md) | Guarded control of DaVinci Resolve Studio: conform, grading, captions, delivery                           |
+| [`ffmpeg-render`](plugins/ffmpeg-render/README.md)     | Headless render of a bound manifest with ffmpeg, and reels cut from footage                               |
+| [`publish`](plugins/publish/README.md)                 | Upload text of a finished film, checked against the film and each platform's limits                       |
+| [`mozg-video-suite`](plugins/mozg-video-suite)         | Bundle that installs the six above                                                                        |
+
+Requirements per plugin are in [docs/getting-started.md](docs/getting-started.md).
+
+## Quick start
 
 ```bash
 claude plugin marketplace add DoctorMozg/mozg-video-plugins
-claude plugin install mozg-video-suite@mozg-video     # all six
-claude plugin install davinci-resolve@mozg-video      # or one at a time
+claude plugin install mozg-video-suite@mozg-video --scope project
 ```
 
-A local clone works the same way: `claude plugin marketplace add /path/to/mozg-video-plugins`.
+Run the install inside the folder where the video work happens. `--scope project` keeps the plugins, and their guards, to that folder. A local clone works too: `claude plugin marketplace add /path/to/mozg-video-plugins`.
 
-The default install is for every folder of the machine. The Resolve hook inspects every Bash call, passes most at once and blocks one it cannot check, so add `--scope project` (or `--scope local`) to `claude plugin install` to keep the plugins, and both guards, to the folder where the video work happens.
+Restart Claude Code, then try a first prompt:
 
-Linux only. `mozg-video-suite` installs both guards, and each runs `bash` or `python3` as a hook that fails closed: on macOS or Windows they still load, and without `bash` or Python 3.11 or newer on `PATH` they block every call they guard (this follows from `onFailure: "block"` and was not tried on either system). There, install `dramaturgy` alone; its one hook only refreshes the review page and exits 0 whatever happens.
+```text
+Plan a 60 second explainer about how sourdough rises. Start with the brief.
+```
 
-First run, once per machine:
-
-- `fal-media`: `/fal-media:fal-init` checks the setup, walks through the browser sign-in (`/mcp`) and sets a spend budget before anything billable can run. That budget, with the guard's confirm ask, is the user's consent to spend.
-- `davinci-resolve`: `/davinci-resolve:resolve-init` sets the render folders for the guard and the permission rules for the read-only checks.
-- `publish`: ask for the upload text of a finished film; the `publish-listing` skill loads by its description.
-- `ffmpeg-render`: ask for a headless render of a bound manifest (`ff-render`) or a reel from long footage (`ff-montage`); both load by their descriptions, and need `ffmpeg` and `ffprobe` on `PATH`.
-- `dramaturgy`: describe the video; the `drama-*` skills load by their descriptions, starting with `drama-brief`, or `drama-series` for a series of episodes.
-
-Each plugin carries a `version`, and an installed copy changes only when that string does (Claude Code docs, "Keep users up to date", read 2026-10-31). To update: `claude plugin marketplace update mozg-video`, then `claude plugin update <plugin>@mozg-video` for each of `dramaturgy`, `fal-media`, `davinci-resolve`, `publish`, `ffmpeg-render` and `animation`, and restart Claude Code. Updating the bundle alone leaves its plugins at their old version (seen 2026-10-31).
+The `drama-brief` skill loads from its description and interviews you. To generate clips, run `/fal-media:fal-init` once for the sign-in and a spend budget. Linux only, see [docs/getting-started.md](docs/getting-started.md) for platforms and first runs of the other plugins.
 
 ## Status
 
-Version 0.44.2 of 2026-11-27 for all seven plugins (0.44.2 lets a picture be redrawn after a re-export when the shots built on it were called only under the old plan; 0.44.1 lets a stage camera stand within an open-topped box or a room; 0.44.0 warns of a close-up of hands that holds an unstaged character, asks the judge whether a face staged out of the frame stays out, and words the face measure plainly; 0.43.3 asks a chain's earlier fault in its whole words on a judge sheet; 0.43.2 adds two `animkit cut` spec keys and keeps a number's sign in captions; 0.43.1 lets the series check take a plate of the implicit state of a subject with no states; 0.43.0 adds animkit's `stage scale`, `stage cards`, `cut` and the probe's card crossing; 0.42.6 fixes the count of file records `falkit ledger export` leaves out; 0.42.5 binds a trimmed voice line in place of its fetched file; 0.42.4 renews a series ruling whose finding a later canon round reworded; 0.42.3 keeps the lip-sync lines of animated shots in the mix; 0.42.2 keeps quote pairs whole in burned captions; 0.42.1 lets `series cast` take a brand logo overlay; 0.42.0 puts animkit's 2D scenes and 3D stages on one node rule with `animkit migrate` for older files, and lets `series close` take a planned loop; 0.41.2 lets a redraw chain finish in fal-media and adds `judge fix --by user` and `--drop`; 0.41.1 moves manifest captions off faces, warns of a logo too small to read, stops a chroma-green plate brief from also asking for grey, prices ElevenLabs sound effects v2 and names the falkit that wrote each ledger row; 0.41.0 lets a voice line made by hand on fal stand for its plan request, and has ffkit draw logo cues and burn caption cues from the manifest; no contract changed shape; 0.40.0 has the 3D stage probe warn of an overlap between two solids only where their meshes cross, with three-mesh-bvh vendored; no contract changed shape; 0.39.0 tilts 3D stage objects about a pivot with `pitch` and `roll`, keeping hinged parts on their mounts, lets an object start scaled down or hidden, and adds world boxes to the stage probe's JSON; no contract changed shape; 0.38.1 has dramaturgy time voiced lines by their measured length in the export, the plan checks, the audio view and the review page; no contract changed shape; 0.38.0 moves 3D stage objects by keys, with relations solved on every frame and card playback, adds depth of field with focus pulls and a tilted plane of focus for miniature's tilt-shift, and probes moving objects at their key times; no contract changed shape; 0.37.1 fixes the gaps the first 3D stage match loops found: a card's box in the occlusion pass, a room light that drowned the sun, a judge that did not count a prop cut by the frame edge, a toon outline too wide for small props; 0.37.0 adds 3D stage takes to animation: three.js stages of GLB set pieces, cutout cards and primitives in three looks, a camera estimated from a reference frame, a probe, a compare and a judge for matching rounds, and the `anim-stage` skill; fal-media prices and inspects set-piece meshes; WebGL pages draw on the graphics card; one match loop per look ran and none yet reads as its reference; no contract changed shape; 0.36.2 loosens the viewer round's outcome rule and adds narration open runs; 0.36.1 grades a film's outcome in the blind viewer round through open recall; 0.36.0 fixes the findings of three earlier productions and chains the drama stages; 0.35.0 adds a blind viewer round that checks a film's narration carries every meaning of its package, with `ffkit viewing` and the film-viewing contract; 0.34.0 takes an animkit film to ffkit, adds stem processing under assembly-manifest 1.7.0, now owned by ffmpeg-render, shared graphics caches, overlay boxes, per-shot freeze findings, animkit authoring basics and four fal-media fixes; 0.33.0 adds painted layers, local depth on onnxruntime (optional), `animkit panel split` and scene effects to animation, and renders an episode of a series into its series folder in ffkit; 0.32.0 has the fal guard refuse, in the auto and bypassPermissions modes, a call it would ask about, since there the ask ran with no prompt, and adds `falkit allow-once` for the user's yes from the chat; animkit flags a limb sheet more than twice its parent's size, places pivots in the joint band and measures a sheet's ground before keying; no contract changed shape; 0.31.0 adds SHT-099 in dramaturgy, which stops a tight shot in a place with no close view before export, and applies the late results of the UNTESTED pass to the docs; no contract changed shape; 0.30.0 measures the suite's UNTESTED claims and fixes what the pass found: transitions that played the next shot first, judge sheets whose frames were up to half a step late, Devanagari captions without conjuncts, Resolve crash recovery under another HOME, unsettable timeline sizes and title macros that crashed Resolve; no contract changed shape; its Resolve batches stay UNTESTED; 0.29.0 adds a judge for animated takes: `animkit scene visibility`, rest-pose and sleeve-stub rig checks, a judge sheet answered by the `anim-judge` agent, calibrated on one film with precision spot-checked only, and a part's `draw_in`; no contract changed shape; 0.28.1 fixes the gaps a 60 s cutout cartoon found: graphics pages under symlinked folders and blank renders that exited 0, sound effects settled at their asked length, and adds `animkit takes manifest` for a film of takes alone, `import --mirror`, one-piece-leg walks and a part's own scale and rotate; no contract changed shape; 0.28.0 adds `animation`, classic 2D animation drawn by animkit from a scene with no generative video: cutout rigs from SVG, PSD or keyed AI part sheets, principles presets, Rhubarb lip-sync, multiplane, motion graphics and drawn frames, its takes bound beside fal's in one manifest, with production-package 0.25.0, generation-ledger 0.13.0 and review-page 0.12.0; the lip-sync heard against its words and AI-art parts beyond one character are UNTESTED; 0.27.0 supports ads: a call to action, legal supers, a brand kit, the product and its packshot, cut-downs and aspect versions planned in dramaturgy, drawn and reframed in ffmpeg-render and marked in Resolve, with production-package 0.24.0 and assembly-manifest 1.6.0; fal-media fetches 3D calls and judges get an answer skeleton and `falkit judge ingest`; the answer skeleton and `prop_shape` are waived and UNTESTED against a calibration round, and ad support is UNTESTED on a real ad; 0.26.0 holds a take against its set and staging: floor plans and blockouts drawn in dramaturgy, eyelines and held props, and judge questions on the set, the facing, the eyes and prop shapes, with generation-plan 0.19.0, production-package 0.23.0, series-bible 0.6.0, generation-ledger 0.12.0 and review-page 0.11.0; `set_layout`, `facing_whom` and `eyes_off_lens` held their calibration rounds, `prop_shape` is waived and UNTESTED; 0.25.0 counts prompt budgets in characters: a soft budget of 3,000 that warns, a trim only past 6,000 under MiniMax's 7,000 for H3, writer caps of 3,000 characters and `prompt_chars` in generation-plan 0.16.0; the budgets are UNTESTED as thresholds; 0.24.0 keeps the run contract in fal-run's run state, prunes the guard's offer log, warns on spoken cuts within 60 ms of a word and drops output-time caption words outside the voiced shots; no contract changed shape; 0.23.0 cuts approval prompts: consent to upload is given by default, `dramakit autonomy` records a run contract asked once that merges the gates, asks only flagged takes and hands recommended fixes to their owners, and the fal guard skips the share-of-budget question for an input `plan next` offered; no contract changed shape; the effect on a whole run is UNTESTED; 0.22.1 gives hooks one command string, adds `ffkit doctor weights` and `ffkit music check-plan` (`dvr-analyze-music --plan` is removed), fixes fal-media estimate, judge and `plan next` gaps and shares one media probe; no contract changed shape; new paths are UNTESTED beyond the changelogs; 0.22.0 finishes reels in `ffmpeg-render` (`ffkit cuts check|snap` replace `ffkit reel snap`, trial-encode loudness fitting replaces `loudnorm`), moves beat analysis from davinci-resolve to `ffkit beats` (`dvr-analyze-music --beats FILE` replaces `--downbeats` and `--hits-share`) and gives all five plugins one ffmpeg runner; no contract changed shape; every new path is UNTESTED beyond the measurements in the changelogs; 0.21.0 grows `ffmpeg-render` for short vertical edits from the user's own clips: the `ffkit-reel/1` edit format, captions with `ffkit captions`, a static font roster, transition grammar, an opt-in speech mode for `scan` and `ffkit music`; fal-media tells the model to submit each job on its own; no contract changed; every new path is UNTESTED beyond the measurements in the changelog; 0.20.0 adds the `ffmpeg-render` plugin (`ffkit`: headless render of the bound manifest, grading, effects, HTML graphics, footage scan, reframe and beat fit; its skills are UNTESTED with a model), Kling motion control and restage advice in fal-media, brief allowances, `hold_required`, measured narration and a producibility class in dramaturgy, and the Resolve route's grading of every video track, with generation-plan 0.15.0, production-package 0.20.0, series-bible 0.5.0 and review-page 0.10.0; three judge wordings are waived and UNTESTED against a calibration round; 0.19.2 fixes field gaps of a series episode: insert positions, a body core kept by the word-budget trim, no face words for a face out of frame, printed props drawn from words, a `resolve` review decision, a colour check on the subject, voice embeddings in plan check, and sharper judge questions; 0.19.1 fixes four gaps found on a film: a lone view plate keeps its place words, a frame over its word budget keeps the style, a user's redo gets a redraw with a new prompt, and `plan adopt` carries a judge's fix chain across a re-export; 0.19.0 keeps the film's review page current between gates: `<film>/review.html` at the film root, `--refresh` on the three review-page commands, a refresh hook in each plugin and an open tab that redraws itself, checked in headless Chrome; 0.18.2 prices Seedream v5 Pro and six 3D endpoints in fal-media, which the guard denied before; 0.18.1 fixes `series close` on the second episode of a series: canon fact ids and subjects the bible lacks; 0.18.0 aims at feedback that sticks: a redraw writer agent, `keep_out` and owner notes, state plates that carry through a series, `seen_in` and measured checks on the judge sheet, with generation-plan 0.14.0, production-package 0.18.0 and review-page 0.9.0; the first-draft writer tied in its A/B (4/10 against 4/10) and is not the default; the mirror, scale-mark, figure-colour and spread checks are UNTESTED or do not catch yet, see the changelog for the two calibration rounds; 0.17.0 aims at generations that pass first time: prompts per model, an identity master with a face gate, looks built from it, a redraw hold, per-view light, `dramakit rework`, a quick-look review page and rules SHT-089 to SHT-092, CHR-028 and CHR-029, with generation-plan 0.13.0; its gains are UNTESTED beyond the A/B results in the changelog; 0.16.1 fixes `falkit plan fill` and keeps a cut on its song with planned fills and frame-exact cuts; 0.16.0 adds `publish` for the upload text, a platform folder per video with covers made on fal, reaction cut-ins and take markers scoped by plan; 0.15.2 refuses more than 4 s without a cut; 0.15.1 fixes the likeness flag of a source photo and SHT-081 on windows): views of a place, positions of subjects, inserts and far/close coverage for every kind of video, cut-ins proposed from the first pass, trims to the clean window of a take with generated fills for the gaps it leaves (never a hold or a zoom), and a `source photo` that feeds only its plate (series-bible 0.4.0, production-package 0.17.0, generation-plan 0.13.0, generation-ledger 0.9.0, song-analysis 0.2.0, assembly-manifest 1.5.0, upload-listing 0.1.0); measured live on one place and one take, the rest UNTESTED as each changelog says.
-
-- Checked offline: the marketplace, the six plugins and the suite bundle pass `claude plugin validate --strict`, and `make check` runs ruff, `mypy --strict`, the test suites, contract drift, validation and pre-commit.
-- Live use: one 3-minute music film: 103 takes, three judge calibration rounds and a fresh one on the 0.11.0 sheet (2026-11-04), 64 takes adopted in a dry run, 11 of 14 close-up retakes held their framing. Its 0.12.0 export and a dry-run adoption change no request, input or price (2026-11-05). Its 0.12.1 export changed only the prompts of its seven takes made against the song, and with no key shot it adopted and priced as under 0.12.0 (2026-11-05).
-- The judge's limit: on 13 faults a reviewer saw in the finished cut, the 0.9.0 judge caught the named fault in one and stopped eight more for other faults, and the 0.11.0 judge, in the fresh round with one isolated judge per take, caught it in four. A judge pass is not a quality claim. The cut pass of 0.12.1 ships uncalibrated: a pilot of two isolated judge runs on one film's bound cut (2026-11-05, about $0.8 a run) found its real late hook and showed that the planted boards need a redesign before a calibration round.
-- A series: three episodes of one fixture series made end to end on fal and in Resolve (2026-11-05 and 06, about $16): plates made once and reused, a state edit from its parent plate, a planted canon break refused at export before any take, canon closed after each episode, the series look, intro and outro conformed, and the speech a generator had put into six of 13 takes found and removed. Five blockers needed the user's word, and the pilot left the queue rows of 0.13.0.
-- fal.ai: the spend guard ran in live `claude -p` sessions against a stub fal server (eight scenarios, 2026-10-28).
-- Resolve: the guard was probed headless on Claude Code 2.1.303, and a sandbox session on Resolve Studio 21.1.1.10 (2026-11-04, a scratch project only) measured audio track subtypes, item ids through `DuplicateTimeline`, a mono clip on a stereo track, a volume above +6 dB, a one-sided fade and the page a render leaves, now in the traps ledger. A second sandbox session (2026-11-05) ran Demucs, Beat This! and faster-whisper on a real song and its voice lines, the skin and cut checks on real takes and `dvr-tracks apply` on a copy, and measured that a DRX applied to the timeline graph changes nothing; the limits of the new cut, skin, speech and vocal checks were set from that one film and song, UNTESTED beyond them.
-- Claims no person has checked yet are marked UNTESTED in each plugin's changelog and skills.
-
-## Contracts
-
-The plugins share eight versioned JSON Schemas in `contracts/` and one piece of code, the review page, and nothing else; `contracts/README.md` has the rules.
-
-| Contract             | Owner           | Written by                               | Read by                                                                           |
-| -------------------- | --------------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
-| `production-package` | dramaturgy      | `dramakit`                               | `dramakit`: its checks and exporters; `pubkit`: the facts of a listing            |
-| `series-bible`       | dramaturgy      | `dramakit`                               | `dramakit`: its canon checks and the export of an episode                         |
-| `generation-plan`    | fal-media       | `dramakit`, or by hand                   | `falkit`                                                                          |
-| `generation-ledger`  | fal-media       | `falkit`                                 | `dvr-manifest`, `dramakit takes`                                                  |
-| `assembly-manifest`  | davinci-resolve | `dvr-manifest`, `dramakit`               | `dvr-probe`, `dvr-prepare`, `dvr-conform`, `dramakit review view --cut`, `pubkit` |
-| `review-page`        | the suite       | each plugin, its own section             | `review/index.html` in the browser                                                |
-| `song-analysis`      | davinci-resolve | `dvr-analyze-music --out`, `ffkit beats` | `dramakit brief song`                                                             |
-| `upload-listing`     | publish         | `publish-listing`                        | `pubkit listing check`, `view`, `gate`                                            |
+Version 0.44.2 of 2026-11-27 for all seven plugins. The marketplace, the six plugins and the bundle pass `claude plugin validate --strict`, and `make check` runs ruff, `mypy --strict`, the test suites, contract drift, validation and pre-commit. All of this is offline. What ran live, on what and when is in [docs/evidence.md](docs/evidence.md), and each release is in [CHANGELOG.md](CHANGELOG.md). Claims no person has checked yet are marked UNTESTED.
 
 ## Safety
 
 - Resolve: a fail-closed hook blocks deletes, quits, unsafe renders and edits without a backup.
-- fal.ai: hooks reserve a worst-case cost before every paid call and record the outcome after it, and with no budget set every billable call is denied. This prevents accidents and runaway loops; it is not a security boundary. The budget cap with the guard's confirm ask is the spending consent, so the price needs no separate yes before the first billable call.
-- Gates: each opens the film's review page, and the chat carries 5 to 10 lines with the path of the page. Only an explicit Approve through `AskUserQuestion` counts; silence or no answer (a subagent, `claude -p`, `dontAsk`) stops the run.
-- Uploads: a file sent to fal's storage is public to anyone with its address by default, and fal states no default lifetime for it. `falkit upload` refuses a file whose tags name a place. Consent to upload is given by default: the skills name each file that goes up and do not ask.
-- Prompts and media references that Claude sends to fal travel to `mcp.fal.ai` under [fal's privacy policy](https://fal.ai/privacy).
+- fal.ai: hooks reserve a worst-case cost before every paid call, and with no budget set every billable call is denied. The budget cap is the spending consent. It prevents accidents and runaway loops and is not a security boundary.
+- Gates: each opens the film's review page. Only an explicit Approve counts, and silence stops the run.
+- Uploads: a file sent to fal's storage is public to anyone with its address. Prompts and media travel to `mcp.fal.ai` under [fal's privacy policy](https://fal.ai/privacy).
 
-## Development
+Details are in [docs/safety.md](docs/safety.md).
+
+## Documentation
+
+| Page                                               | Covers                                                            |
+| -------------------------------------------------- | ----------------------------------------------------------------- |
+| [docs/getting-started.md](docs/getting-started.md) | Requirements, install, scopes, first run per plugin, updating     |
+| [docs/workflows.md](docs/workflows.md)             | End-to-end routes: generated film, footage, animation, ad, series |
+| [docs/safety.md](docs/safety.md)                   | Guards, budget consent, gates, uploads, privacy                   |
+| [docs/contracts.md](docs/contracts.md)             | The shared schemas and code, and who owns, writes and reads each  |
+| [docs/evidence.md](docs/evidence.md)               | What was measured, the evidence rule and UNTESTED marks           |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Guard refusals, missing tools, update gotchas                     |
+
+The full index is [docs/README.md](docs/README.md).
+
+## Contributing
+
+Working rules, setup and checks are in [`CONTRIBUTING.md`](CONTRIBUTING.md). In short:
 
 ```bash
-pip install --group dev    # pip 25.1 or newer; the group is in pyproject.toml
+pip install --group dev    # pip 25.1 or newer
 make check
 ```
 
-`make check` also needs the `claude` CLI for plugin validation, and `mypy` reads Blackmagic's typed scripting stubs from `/opt/resolve/Developer/Scripting`, which the repository does not ship. Working rules are in `CLAUDE.md`.
-
-## Contributing and licence
-
-Working rules, setup and the checks are in [`CONTRIBUTING.md`](CONTRIBUTING.md). Report vulnerabilities as described in [`SECURITY.md`](SECURITY.md). Vendored code, fonts and the models fetched at run time are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The project is MIT, see [`LICENSE`](LICENSE).
-
-## Not affiliated
-
-An independent project, not affiliated with or endorsed by fal.ai, Blackmagic Design or Anthropic. DaVinci Resolve is a trademark of Blackmagic Design.
+Report vulnerabilities as described in [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-MIT, see `LICENSE`.
+MIT, see [`LICENSE`](LICENSE). Vendored code, fonts and the models fetched at run time are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+An independent project, not affiliated with or endorsed by fal.ai, Blackmagic Design or Anthropic. DaVinci Resolve is a trademark of Blackmagic Design.

@@ -6,7 +6,7 @@ Plugin marketplace `mozg-video` with six plugins for AI-generated video: `dramat
 
 - `.claude-plugin/marketplace.json` — registry of the seven entries: the six plugins and the bundle.
 - `plugins/<name>/` — one self-contained plugin each: `.claude-plugin/plugin.json`, `skills/`, `hooks/`, `bin/`, `src/`, `data/`, `tests/`.
-- `contracts/` — the six shared schemas (`production-package`, `generation-plan`, `generation-ledger`, `assembly-manifest`, `review-page`, `song-analysis`) and the review page with its helper. `tools/sync_contracts.py` copies each schema into the `data/contracts/` of the plugins that `contracts/consumers.json` lists, and the page and helper into each plugin it lists under `review-page writers`; never edit a copy by hand.
+- `contracts/` — the nine shared schemas (`production-package`, `series-bible`, `generation-plan`, `generation-ledger`, `assembly-manifest`, `review-page`, `song-analysis`, `upload-listing`, `film-viewing`), the review page with its helper, and shared code (`mediaprobe`, `mediarun`, `pagerender`, `weights`, vendored three.js). `tools/sync_contracts.py` copies each schema into the `data/contracts/` of the plugins that `contracts/consumers.json` lists, and the page and helper into each plugin it lists under `review-page writers`; never edit a copy by hand.
 - `.mz/` — working notes (git-ignored).
 - `CLAUDE.local.md` — folders that belong to one machine, such as the render volume and the test-video folder (git-ignored).
 
