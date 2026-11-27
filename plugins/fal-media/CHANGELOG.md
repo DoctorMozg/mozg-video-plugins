@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.45.0 - 2026-11-28
+
+- No change of its own.
+
 ## 0.44.2 - 2026-11-27
 
 - A redraw, a fix, a keep or a relip moves a request that took the picture when that request's only calls were proven sent with another input, such as those of the plan before a re-export: they took nothing of this plan. Before, any call of the request counted, so after a re-export no picture its shots had been called on could be redrawn, not even at the user's word. A call whose input cannot be worked out yet (a request it waits on, a local file with no upload record) still counts.

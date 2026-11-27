@@ -1,6 +1,6 @@
 [project]
 name = "mozg-video-plugins-tooling"
-version = "0.44.2"
+version = "0.45.0"
 description = "Shared tooling and tests for the mozg-video plugin suite"
 license = "MIT"
 requires-python = ">=3.11"

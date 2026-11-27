@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.45.0 - 2026-11-28
+
+- No change of its own.
+
 ## 0.44.2 - 2026-11-27
 
 - No change of its own.

@@ -4,7 +4,7 @@
 
 Generate video, images, speech and music on fal.ai from Claude Code through fal's own MCP server, with a spend guard, a ledger and resumable plans. The plugin adds no generation tool of its own. It prices a `plan.json` before anything runs, holds every billable call to a budget, and judges, fetches and files what comes back.
 
-Version 0.44.2, under construction. The guard, plans, prices, judge and measures are in place and tested offline and on stubbed or recorded fal answers. Real calls were made on one 3-minute music film and in a few paid rounds. History is in [CHANGELOG.md](CHANGELOG.md).
+Version 0.45.0, under construction. The guard, plans, prices, judge and measures are in place and tested offline and on stubbed or recorded fal answers. Real calls were made on one 3-minute music film and in a few paid rounds. History is in [CHANGELOG.md](CHANGELOG.md).
 
 Back to the [root README](../../README.md) and the [docs](../../docs/README.md).
 

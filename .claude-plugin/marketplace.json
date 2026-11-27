@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Claude Code plugins for AI-generated video: dramaturgy, generation on fal.ai, 2D animation and 3D stage takes, assembly in DaVinci Resolve or ffmpeg, upload text",
-    "version": "0.44.2"
+    "version": "0.45.0"
   },
   "plugins": [
     {
       "name": "davinci-resolve",
       "source": "./plugins/davinci-resolve",
       "description": "Drive DaVinci Resolve Studio from Claude: guarded scripting, conform of AI-generated and filmed media, grading, captions, delivery",
-      "version": "0.44.2",
+      "version": "0.45.0",
       "category": "media",
       "keywords": [
         "davinci-resolve",
@@ -26,7 +26,7 @@
       "name": "fal-media",
       "source": "./plugins/fal-media",
       "description": "Generate video, images, speech and music on fal.ai through its MCP server with a spend guard, a ledger and resumable plans",
-      "version": "0.44.2",
+      "version": "0.45.0",
       "category": "media",
       "keywords": [
         "fal",
@@ -41,7 +41,7 @@
       "name": "dramaturgy",
       "source": "./plugins/dramaturgy",
       "description": "Script, pacing, characters, camera, dialogue and narration for 30 second to 5 minute AI-generated video, with checks and a production package",
-      "version": "0.44.2",
+      "version": "0.45.0",
       "category": "creative",
       "keywords": [
         "screenwriting",
@@ -54,7 +54,7 @@
       "name": "publish",
       "source": "./plugins/publish",
       "description": "Write and check the upload text of a finished film: YouTube titles and descriptions, Reel and TikTok captions, held to the film and to each platform's limits",
-      "version": "0.44.2",
+      "version": "0.45.0",
       "category": "media",
       "keywords": [
         "upload",
@@ -67,7 +67,7 @@
       "name": "ffmpeg-render",
       "source": "./plugins/ffmpeg-render",
       "description": "Render a finished film from the bound edit manifest with ffmpeg alone, headless: a ProRes master and an H.264 review file, checked after the render",
-      "version": "0.44.2",
+      "version": "0.45.0",
       "category": "media",
       "keywords": [
         "ffmpeg",
@@ -80,7 +80,7 @@
       "name": "animation",
       "source": "./plugins/animation",
       "description": "2D animation and 3D stage takes without generative video: rigged cutout characters, motion graphics, multiplane parallax, frame-by-frame drawing and three.js stages of GLB set pieces, rendered as takes for planned shots",
-      "version": "0.44.2",
+      "version": "0.45.0",
       "category": "creative",
       "keywords": [
         "animation",
@@ -93,7 +93,7 @@
       "name": "mozg-video-suite",
       "source": "./plugins/mozg-video-suite",
       "description": "Installs davinci-resolve, fal-media, dramaturgy, publish, ffmpeg-render and animation together",
-      "version": "0.44.2",
+      "version": "0.45.0",
       "category": "media",
       "keywords": [
         "bundle"

@@ -4,7 +4,7 @@
 
 Script, pacing, characters, camera, dialogue and narration for 30 second to 5 minute AI-generated video, with checks that run as code and a production package that the other plugins of the `mozg-video` marketplace read. The `dramakit` command holds the rules, the data behind them and the checks, and ten skills drive it from idea to export.
 
-Version 0.44.2, under construction. The skills, `dramakit` and its data are in place and tested on scratch packages and a few kept films. History is in [CHANGELOG.md](CHANGELOG.md).
+Version 0.45.0, under construction. The skills, `dramakit` and its data are in place and tested on scratch packages and a few kept films. History is in [CHANGELOG.md](CHANGELOG.md).
 
 Back to the [root README](../../README.md) and the [docs](../../docs/README.md).
 

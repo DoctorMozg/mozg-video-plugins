@@ -1,6 +1,6 @@
 {
   "name": "animation",
-  "version": "0.44.2",
+  "version": "0.45.0",
   "description": "2D animation and 3D stage takes without generative video: rigged cutout characters, motion graphics, multiplane parallax, frame-by-frame drawing and three.js stages of GLB set pieces, rendered as takes for planned shots",
   "author": {
     "name": "Stanislav Gonorovskii"
