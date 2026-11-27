@@ -7622,6 +7622,32 @@
       ]
     },
     {
+      "id": "SND-020",
+      "tier": "craft_default",
+      "statement": "A vertical piece with spoken lines plans at least one caption overlay, so the manifest carries caption cues from the first render; the export times each caption by the voice it writes down.",
+      "check": "speech.captions_planned",
+      "skill": "drama-audio",
+      "override": "with_reason",
+      "evidence": [
+        {
+          "kind": "definition",
+          "source": "contracts/production-package/schema.json (contract_version 0.25.0)",
+          "population": "every production package",
+          "n": null,
+          "verified_on": "2026-11-28",
+          "note": "fields: brief.aspect_ratio (vertical when the width is below the height), narration[].text and overlays[].kind caption; the export writes a caption cue for each caption overlay, timed by its voice as an estimate until the voice file is measured"
+        },
+        {
+          "kind": "definition",
+          "source": "plugins/ffmpeg-render/skills/ff-render/SKILL.md, hard rule on vertical short-form video",
+          "population": "the render rule of this suite",
+          "n": null,
+          "verified_on": "2026-11-28",
+          "note": "a vertical short-form video with speech always gets burned-in captions from its first render; that viewers watch such feeds muted is a common claim of the platforms, UNTESTED here"
+        }
+      ]
+    },
+    {
       "id": "TIM-001",
       "tier": "structural_invariant",
       "statement": "The length of a scene equals the sum of the planned lengths of its shots.",

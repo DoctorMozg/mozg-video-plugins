@@ -59,7 +59,7 @@ An end card exists only when the brief gives a call to action, and the user's wo
 
 A legal super shows one line of `brief.legal`, named in `legal_id`, and every line of it is shown in the master and in every version, by a super of the master over a shot the version keeps or by one of its own; a super naming a line the brief lacks is refused (PKG-023). Each super holds 0.2 s for each word of its line plus 2 s to be noticed, 3 s for a line of 10 words or more (`dramakit rates show supers.seconds_per_word`), in every cut it reaches (SND-019); the hold is BCAP's broadcast guidance, UNTESTED online.
 
-Captions are written when the brief or the user asks for them (a `constraints` entry, or a request in chat). When neither says anything, `overlays` stays `[]`, and the sound plan offers captions in one line at the gate, so that the answer is the user's.
+Captions are written when the brief or the user asks for them (a `constraints` entry, or a request in chat). A vertical piece with spoken lines always plans them, because the render burns captions in from its first render and only a caption overlay gives the manifest a caption cue (SND-020, `dramakit rules show SND-020`); each caption equal to a line is timed by the voice, as an estimate until the voice file is measured. Any other piece with no ask keeps `overlays` at `[]`, and the sound plan offers captions in one line at the gate, so that the answer is the user's.
 
 A word on a sign that the story needs and the generator draws is not an overlay: it is an action line of the script (`drama-script`) and a prompt matter (`drama-shots`).
 

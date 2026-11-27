@@ -45,7 +45,9 @@ class TestSubtitleLimits:
     def test_the_kitchen_example_has_no_caption_and_is_skipped_not_passed(
         self, make_subject: MakeSubject
     ) -> None:
-        assert skipped(lambda: subtitle_limits(make_subject(base="kitchen"))) == NO_CAPTION
+        subject = make_subject(overlays(), base="kitchen")
+
+        assert skipped(lambda: subtitle_limits(subject)) == NO_CAPTION
 
     def test_only_captions_are_held_to_the_limits(self, make_subject: MakeSubject) -> None:
         long_text = "word " * 60 + "\nsecond\nthird\nfourth"

@@ -312,11 +312,22 @@ class TestTheRulesThatYieldHoldWhereTheirKeepersDo:
 
 
 class TestTheExamples:
-    @pytest.mark.parametrize("base", ["harbour", "kitchen"])
+    # The kitchen example is vertical with a voice-over and plans no caption (SND-020); the
+    # test gives it the one caption that SND-020 asks for.
+    @pytest.mark.parametrize(
+        ("base", "edits"),
+        [
+            ("harbour", {}),
+            (
+                "kitchen",
+                overlays(caption("Six weeks, one wall, no regrets.", ident="cap_f03", shot="f03")),
+            ),
+        ],
+    )
     def test_no_speech_rule_finds_a_fault_in_an_example(
-        self, check_package: CheckPackage, shipped_registry: RuleRegistry, base: str
+        self, check_package: CheckPackage, shipped_registry: RuleRegistry, base: str, edits: Json
     ) -> None:
-        _, report, _ = check_package(base=base)
+        _, report, _ = check_package(edits, base=base)
 
         found = {f["rule"] for f in report["findings"]} & speech_rule_ids(shipped_registry)
         assert found == set()

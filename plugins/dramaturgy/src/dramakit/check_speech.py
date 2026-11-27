@@ -6,6 +6,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 
 from dramakit.speech_captions import subtitle_limits
+from dramakit.speech_captions_planned import captions_planned
 from dramakit.speech_density import band, speakers_per_minute
 from dramakit.speech_estimate import estimate_pace
 from dramakit.speech_narration import narration_in_script, script_voiced, voice_over_speaker
@@ -25,6 +26,7 @@ from dramakit.subject import Evaluator
 EVALUATORS: Mapping[str, Evaluator] = MappingProxyType(
     {
         "speech.band": band,
+        "speech.captions_planned": captions_planned,
         "speech.empty_phrases": empty_phrases,
         "speech.estimate_pace": estimate_pace,
         "speech.lipsync_speaker_in_shot": lipsync_speaker_in_shot,
