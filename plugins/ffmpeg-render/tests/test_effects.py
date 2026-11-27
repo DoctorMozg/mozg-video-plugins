@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -96,6 +98,11 @@ class TestCatalogue:
         ids = {each.effect_id for each in CATALOGUE}
         assert {"dissolve", "fadeblack", "fadewhite", "wipeleft", "slideup", "circleopen"} <= ids
         assert {"pixelize", "radial", "smoothleft", "whip-left", "flash"} <= ids
+
+    def test_the_written_out_3d_expressions_match_their_builder(self) -> None:
+        builder = Path(__file__).parents[1] / "scripts" / "build_dve.py"
+        done = subprocess.run([sys.executable, str(builder)], capture_output=True, text=True)
+        assert done.returncode == 0, done.stderr
 
     def test_no_entry_uses_zoompan(self) -> None:
         text = (Path(__file__).parents[1] / "data" / "effects.json").read_text(encoding="utf-8")

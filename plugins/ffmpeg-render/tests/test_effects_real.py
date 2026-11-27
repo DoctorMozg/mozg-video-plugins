@@ -319,6 +319,7 @@ class TestTransitionBehaviour:
             ("dip-white", 255),
             ("fadewhite", 255),
             ("flash", 255),
+            ("card-flip", 0),
         ],
     )
     @pytest.mark.parametrize("fps", [24, 30])
@@ -343,7 +344,11 @@ class TestTransitionBehaviour:
         assert abs(int((inside < peak).sum()) - int((inside > peak).sum())) <= 1
 
     @pytest.mark.parametrize(
-        "effect", ["dip-black", "fadeblack", "dip-white", "fadewhite", "flash", "zoom-punch"]
+        "effect",
+        [
+            *("dip-black", "fadeblack", "dip-white", "fadewhite", "flash", "zoom-punch"),
+            *("card-flip", "ripple"),
+        ],
     )
     def test_the_last_picture_leads_into_the_cut_and_the_next_leaves_it(
         self, tmp_path: Path, media: dict[str, Path], effect: str
@@ -414,7 +419,9 @@ class TestTransitionBehaviour:
             assert detail(frames[number]) > 0.5 * np.median([detail(f) for f in outside]), number
             assert abs(frames[number].mean() - outside[0].mean()) < 15, number
 
-    @pytest.mark.parametrize("effect", ["dip-white", "zoom-punch"])
+    @pytest.mark.parametrize(
+        "effect", ["dip-white", "zoom-punch", "card-flip", "spin-away", "ripple"]
+    )
     def test_a_written_out_transition_renders_the_same_every_time(
         self, tmp_path: Path, media: dict[str, Path], effect: str
     ) -> None:
@@ -425,6 +432,34 @@ class TestTransitionBehaviour:
             assert code == 0, text
             runs.append(gray_frames(master)[CUT - 4 : CUT + 4].tobytes())
         assert len(set(runs)) == 1
+
+    def test_a_spin_away_shrinks_the_last_picture_to_nothing_over_the_next(
+        self, tmp_path: Path, media: dict[str, Path]
+    ) -> None:
+        code, text, master = render(
+            tmp_path, two_shots(media, "red", "blue"), effects={"a>b": "spin-away"}
+        )
+        assert code == 0, text
+        shares = []
+        for number in range(CUT - 10, CUT + 11):
+            frame = frame_rgb_full(master, number).astype(int)
+            shares.append(float((frame[..., 0] > frame[..., 2] + 60).mean()))
+        assert shares[0] > 0.95, shares
+        assert shares[-1] < 0.01, shares
+        # The picture leaves the frame for good: its share never grows back by more than a sliver.
+        assert all(later <= earlier + 0.03 for earlier, later in pairwise(shares)), shares
+
+    def test_a_ripple_bends_the_pictures_where_a_dissolve_only_mixes_them(
+        self, tmp_path: Path, media: dict[str, Path]
+    ) -> None:
+        doc = two_shots(media, "moving", "moving")
+        mixes = {}
+        for effect in ("ripple", "dissolve"):
+            code, text, master = render(tmp_path, doc, effects={"a>b": effect})
+            assert code == 0, text
+            mixes[effect] = gray_frames(master).astype(float)
+        gap = np.abs(mixes["ripple"] - mixes["dissolve"]).mean(axis=(1, 2))
+        assert gap[CUT] > 4 * max(gap[CUT - 12], gap[CUT + 12], 0.25), gap[CUT - 12 : CUT + 13]
 
     def test_a_planned_fade_to_black_is_not_reported_as_unplanned_black(
         self, tmp_path: Path, media: dict[str, Path]
