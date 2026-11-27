@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.46.0 - 2026-11-28
+
+- Rules registry `data/rules.json`: 278 rules over eight areas with tier, owner skill, check name, scope and 585 dated evidence entries, 113 of them `UNTESTED`; SND-020 `speech.captions_planned` warns when a vertical piece has spoken lines and no caption overlay.
+- `series plates retire ID --words TEXT` and `series plates replace ID FILE --words TEXT` retire a library plate, or retire it and record its successor `ID-v2`; a retired plate leaves the canon, `series check` skips its files, and a package that still uses one is told to swap (series-bible 0.8.0).
+- `narration[].start_s` starts a line later in its shot; the stem's `offset_s`, the caption timing and the lines after it follow (production-package 0.27.0).
+- Reads generation-ledger 0.14.0.
+
 ## 0.45.0 - 2026-11-28
 
 - No change of its own.

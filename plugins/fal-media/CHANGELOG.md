@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.46.0 - 2026-11-28
+
+- `judge pair --join ID --answer F --supersede REASON` replaces a joint's record made for other takes, as `judge record --supersede` does for stills; the old record is kept beside it.
+- A root take drawn again by a redraw that passed is no longer gap-checked by `plan gaps` and `plan next`, nor shown chosen by `judge status`.
+- `ledger derive --step REQUEST` names the request a cut belongs to; `plan adopt --call` takes a call that stands for another request when a derived file names the new one; `ledger export` writes one entry per request of a call (generation-ledger 0.14.0). One voice call cut into two lines binds both.
+- `review --by user --verdict pass` without `--use` or `--no-trim` keeps the stretch the user typed earlier on the same file, and says so.
+- Reads series-bible 0.8.0.
+
 ## 0.45.0 - 2026-11-28
 
 - No change of its own.

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.46.0 - 2026-11-28
+
+- `venetian-blind`: a 1990s DVE transition of `strips` vertical slats that turn to black on the cut and open on the next picture (0.4 s), built by `scripts/build_dve.py` like the other three.
+- `template:slam_banner`: a tilted slogan bar that scales in from big with a small overshoot, lands at `slam` seconds (0.3) and holds.
+- A shot of origin `title` with the manifest's `end_card` cue and no title cue plans as black under the card; it was refused.
+- The end card of a portrait film grows by the frame's height over its width (size 16 at 9:16, from 9); landscape and square are unchanged. `verify` counts black under a `template:end_card` as planned.
+
 ## 0.45.0 - 2026-11-28
 
 - Three 1990s DVE transitions for `ffkit render`: `card-flip`, `spin-away` and `ripple`, written-out xfade expressions in perspective built by `scripts/build_dve.py`. A 6 s film at 1080x1920 with all three rendered in 137 s on one machine (2026-11-28).

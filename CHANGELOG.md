@@ -4,6 +4,27 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.46.0] - 2026-11-28
+
+Ten reported gaps closed, and two more cheap-TV pieces.
+
+### Added
+
+- ffmpeg-render: the `venetian-blind` transition and the `template:slam_banner` graphics page.
+- fal-media: `judge pair --supersede` for a joint retaken on one side; `ledger derive --step` for a cut that belongs to one request of a shared call.
+- dramaturgy: `series plates retire` and `replace`; `narration[].start_s` for a line that starts later in its shot; SND-020 for a vertical piece with speech and no captions.
+
+### Changed
+
+- Contracts: production-package 0.27.0, generation-ledger 0.14.0, series-bible 0.8.0, all additive.
+- fal-media: a later user pass keeps the stretch the user typed on the same take.
+- ffmpeg-render: a portrait end card is sized for the portrait frame.
+
+### Fixed
+
+- ffmpeg-render: a title shot that only carries an end card plans; black under an end card is not unplanned.
+- fal-media: a root take replaced by a passed redraw is not gap-checked; one voice call cut into two lines binds both.
+
 ## [0.45.0] - 2026-11-28
 
 Three cheesy transitions for a parody of local TV.

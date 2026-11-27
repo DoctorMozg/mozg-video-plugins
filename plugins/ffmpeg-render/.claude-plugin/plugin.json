@@ -1,6 +1,6 @@
 {
   "name": "ffmpeg-render",
-  "version": "0.45.0",
+  "version": "0.46.0",
   "description": "Render a finished film from the bound edit manifest with ffmpeg alone, headless: a ProRes master and an H.264 review file, checked after the render",
   "author": {
     "name": "Stanislav Gonorovskii"

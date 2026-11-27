@@ -4,7 +4,7 @@
 
 Writes and checks the upload text of a finished film: YouTube titles and descriptions, YouTube Shorts, Instagram Reel and TikTok captions. It reads the film through the shared contracts and uploads nothing. Part of the `mozg-video` marketplace. The package and command line are `pubkit`.
 
-Version 0.45.0. The skill, the scripted checks and the two reviewing agents are built. Every platform figure in the rules is vendor documentation that was not re-read when it was written, so each stays UNTESTED, and so does how well the judge agrees with a person on a misleading title. History is in [CHANGELOG.md](CHANGELOG.md).
+Version 0.46.0. The skill, the scripted checks and the two reviewing agents are built. Every platform figure in the rules is vendor documentation that was not re-read when it was written, so each stays UNTESTED, and so does how well the judge agrees with a person on a misleading title. History is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Requirements
 
