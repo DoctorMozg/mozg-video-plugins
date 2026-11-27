@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Write the xfade expressions of the 3D transitions (card-flip, spin-away, ripple) into
-data/effects.json, or check that the file holds them: python3 scripts/build_dve.py [--write].
+"""Write the xfade expressions of the DVE transitions (card-flip, spin-away, ripple, venetian-blind)
+into data/effects.json, or check that the file holds them: python3 scripts/build_dve.py [--write].
 
 xfade's custom expression has no variables that are safe across its slice threads, so every
 intermediate value is written out in full; this script keeps that text derivable."""
@@ -74,7 +74,24 @@ def ripple() -> str:
     return f"{last}*(1-{EASE})+{nxt}*{EASE}"
 
 
-BUILT = {"card-flip": card_flip, "spin-away": spin_away, "ripple": ripple}
+def venetian_blind() -> str:
+    """The frame is cut into {strips} vertical strips; each turns like a slat until it is edge-on
+    and black on the cut, then opens on the next picture."""
+    slat = "(W/{strips})"
+    left = f"(floor(X/{slat})*{slat})"
+    centre = f"({left}+{slat}/2)"
+    width = f"max(abs(cos(PI*{EASE})),0.001)"
+    inside = f"lte(abs(X-{centre}),{width}*{slat}/2)"
+    x = f"({centre}+(X-{centre})/{width})"
+    return f"if({inside},if(lt({EASE},0.5),{sample('a', x, 'Y')},{sample('b', x, 'Y')}),{BLACK})"
+
+
+BUILT = {
+    "card-flip": card_flip,
+    "spin-away": spin_away,
+    "ripple": ripple,
+    "venetian-blind": venetian_blind,
+}
 
 
 def main() -> int:

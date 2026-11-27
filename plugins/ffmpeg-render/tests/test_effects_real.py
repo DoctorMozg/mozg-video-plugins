@@ -320,6 +320,7 @@ class TestTransitionBehaviour:
             ("fadewhite", 255),
             ("flash", 255),
             ("card-flip", 0),
+            ("venetian-blind", 0),
         ],
     )
     @pytest.mark.parametrize("fps", [24, 30])
@@ -347,7 +348,7 @@ class TestTransitionBehaviour:
         "effect",
         [
             *("dip-black", "fadeblack", "dip-white", "fadewhite", "flash", "zoom-punch"),
-            *("card-flip", "ripple"),
+            *("card-flip", "ripple", "venetian-blind"),
         ],
     )
     def test_the_last_picture_leads_into_the_cut_and_the_next_leaves_it(
@@ -420,7 +421,8 @@ class TestTransitionBehaviour:
             assert abs(frames[number].mean() - outside[0].mean()) < 15, number
 
     @pytest.mark.parametrize(
-        "effect", ["dip-white", "zoom-punch", "card-flip", "spin-away", "ripple"]
+        "effect",
+        ["dip-white", "zoom-punch", "card-flip", "spin-away", "ripple", "venetian-blind"],
     )
     def test_a_written_out_transition_renders_the_same_every_time(
         self, tmp_path: Path, media: dict[str, Path], effect: str
@@ -448,6 +450,20 @@ class TestTransitionBehaviour:
         assert shares[-1] < 0.01, shares
         # The picture leaves the frame for good: its share never grows back by more than a sliver.
         assert all(later <= earlier + 0.03 for earlier, later in pairwise(shares)), shares
+
+    def test_a_venetian_blind_closes_the_picture_into_black_slats_before_the_cut(
+        self, tmp_path: Path, media: dict[str, Path]
+    ) -> None:
+        code, text, master = render(
+            tmp_path, two_shots(media, "grey", "grey"), effects={"a>b": "venetian-blind"}
+        )
+        assert code == 0, text
+        row = gray_frames(master)[CUT - 2, 27].astype(int)
+        dark = row < 40
+        # 8 strips over 96 px: every strip shows a lit slat with black beside it.
+        starts = int((dark[1:] & ~dark[:-1]).sum())
+        assert 7 <= starts <= 8, row.tolist()
+        assert 0.2 < dark.mean() < 0.95, row.tolist()
 
     def test_a_ripple_bends_the_pictures_where_a_dissolve_only_mixes_them(
         self, tmp_path: Path, media: dict[str, Path]

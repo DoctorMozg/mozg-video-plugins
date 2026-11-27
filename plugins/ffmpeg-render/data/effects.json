@@ -366,6 +366,22 @@
       }
     },
     {
+      "id": "venetian-blind",
+      "kind": "transition",
+      "description": "a 1990s DVE venetian blind: the picture is cut into `strips` vertical strips that each turn like a slat until they are edge-on and black on the cut, then open on the next picture",
+      "duration_s": 0.4,
+      "transition": "custom",
+      "requires": [
+        "xfade"
+      ],
+      "deterministic": true,
+      "expr": "if(lte(abs(X-((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2)),max(abs(cos(PI*((1-P)*(1-P)*(3-2*(1-P))))),0.001)*(W/{strips})/2),if(lt(((1-P)*(1-P)*(3-2*(1-P))),0.5),if(eq(PLANE,0),a0((((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2)+(X-((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2))/max(abs(cos(PI*((1-P)*(1-P)*(3-2*(1-P))))),0.001)),Y),if(eq(PLANE,1),a1((((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2)+(X-((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2))/max(abs(cos(PI*((1-P)*(1-P)*(3-2*(1-P))))),0.001)),Y),a2((((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2)+(X-((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2))/max(abs(cos(PI*((1-P)*(1-P)*(3-2*(1-P))))),0.001)),Y))),if(eq(PLANE,0),b0((((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2)+(X-((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2))/max(abs(cos(PI*((1-P)*(1-P)*(3-2*(1-P))))),0.001)),Y),if(eq(PLANE,1),b1((((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2)+(X-((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2))/max(abs(cos(PI*((1-P)*(1-P)*(3-2*(1-P))))),0.001)),Y),b2((((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2)+(X-((floor(X/(W/{strips}))*(W/{strips}))+(W/{strips})/2))/max(abs(cos(PI*((1-P)*(1-P)*(3-2*(1-P))))),0.001)),Y)))),if(eq(PLANE,0),16,128))",
+      "dip": "black",
+      "params": {
+        "strips": 8
+      }
+    },
+    {
       "id": "shake",
       "kind": "shot",
       "description": "camera shake from the start of the shot: summed sines with exponential decay, a small crop-in hides the edges",
