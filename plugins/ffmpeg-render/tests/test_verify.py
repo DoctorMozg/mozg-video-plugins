@@ -25,6 +25,7 @@ from ffkit.verify import (
     _excused_freezes,
     _freeze_findings,
     _voiceless_findings,
+    card_windows,
     check_logo_sizes,
     check_loudness_target,
     check_stem_lengths,
@@ -177,6 +178,38 @@ class TestGraphicWindows:
         plan = plan_of(write_manifest, shot("a", 1, planned_s=4))
         windows = graphic_windows(plan, [{"start": 1.0, "duration": 2.0, "_where": "x"}])
         assert unplanned([(1.2, 2.8), (3.0, 3.6)], windows, plan) == [(3.0, 3.6)]
+
+
+class TestCardWindows:
+    def test_only_the_end_card_entries_make_a_window(self, write_manifest: Write) -> None:
+        plan = plan_of(write_manifest, shot("a", 1, planned_s=4))
+        entries = [
+            {"page": "template:end_card", "start": 1.0, "duration": 2.0, "_where": "x"},
+            {"page": "template:lower_third", "start": 0.0, "duration": 1.0, "_where": "y"},
+        ]
+        assert card_windows(plan, entries) == [(1.0, 3.0)]
+
+
+@requires_ffmpeg
+class TestBlackUnderAnEndCard:
+    def found(
+        self, tmp_path: Path, write_manifest: Write, cards: list[tuple[float, float]]
+    ) -> list[str]:
+        clip = make_clip(
+            tmp_path / "dark.mp4", frames=72, tone=None, pattern="color", pattern_args="c=0x0E0E10"
+        )
+        plan = plan_of(write_manifest, shot("a", 1, planned_s=3))
+        return [each.code for each in Verifier(FakeProber())._gaps(clip, plan, (), cards)]
+
+    def test_a_dark_card_is_black_to_the_detector_and_unplanned_without_its_window(
+        self, tmp_path: Path, write_manifest: Write
+    ) -> None:
+        assert "unplanned_black" in self.found(tmp_path, write_manifest, [])
+
+    def test_black_inside_an_end_card_window_is_planned(
+        self, tmp_path: Path, write_manifest: Write
+    ) -> None:
+        assert "unplanned_black" not in self.found(tmp_path, write_manifest, [(0.0, 3.0)])
 
 
 def voiced_plan(write_manifest: Write, seconds: float = 4, length: float = 1.5) -> RenderPlan:

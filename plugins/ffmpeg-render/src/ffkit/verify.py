@@ -13,6 +13,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Any
 
+from ffkit.adgraphics import END_CARD_PAGE
 from ffkit.compose import start_of
 from ffkit.errors import FfkitError
 from ffkit.manifest import LogoCue
@@ -180,6 +181,14 @@ def graphic_windows(
         shown = entry.get("duration")
         windows.append((start, plan.seconds if shown is None else start + float(shown)))
     return windows
+
+
+def card_windows(
+    plan: RenderPlan, entries: Sequence[Mapping[str, Any]]
+) -> list[tuple[float, float]]:
+    """The windows of end cards: an opaque dark card is read as a black picture by blackdetect
+    while it builds, so the black inside one is the plan itself."""
+    return graphic_windows(plan, [each for each in entries if each.get("page") == END_CARD_PAGE])
 
 
 def _shot_at(plan: RenderPlan, start: float, end: float) -> str:
@@ -368,12 +377,13 @@ class Verifier:
         plan: RenderPlan,
         target_lufs: float | None = None,
         graphics: Sequence[tuple[float, float]] = (),
+        cards: Sequence[tuple[float, float]] = (),
     ) -> list[Finding]:
         facts = self._prober.probe(path)
         found = check_streams(facts, plan) + check_voice_cut(plan) + check_stem_lengths(plan)
         LOG.info("verify %s: %d stream finding(s)", path.name, len(found))
         if facts.has_video:
-            found += self._gaps(path, plan, graphics)
+            found += self._gaps(path, plan, graphics, cards)
             found += self._scopes(path, plan)
             found += self._poster(path)
         if facts.has_audio:
@@ -392,7 +402,11 @@ class Verifier:
             raise FfkitError(f"ffmpeg cannot measure {path.name}: {error}") from error
 
     def _gaps(
-        self, path: Path, plan: RenderPlan, graphics: Sequence[tuple[float, float]]
+        self,
+        path: Path,
+        plan: RenderPlan,
+        graphics: Sequence[tuple[float, float]],
+        cards: Sequence[tuple[float, float]] = (),
     ) -> list[Finding]:
         chain = (
             f"blackdetect=d={BLACK_MIN_S}:pix_th={BLACK_PIXEL_THRESHOLD},"
@@ -400,7 +414,8 @@ class Verifier:
         )
         black, frozen = parse_stretches(self._analyse(path, ["-an", "-vf", chain]))
         found: list[Finding] = []
-        for start, end in unplanned(black, _planned_stretches(plan, ("black",), False), plan):
+        dark = _planned_stretches(plan, ("black",), False) + list(cards)
+        for start, end in unplanned(black, dark, plan):
             found.append(
                 Finding(
                     Level.WARN, "unplanned_black", f"black picture at {_stretch_text(start, end)}"

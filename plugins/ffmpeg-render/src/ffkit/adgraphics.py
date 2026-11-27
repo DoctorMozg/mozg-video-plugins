@@ -8,12 +8,14 @@ from typing import Any
 
 from ffkit.manifest import AdCue, Brand, LogoCue, Manifest
 from ffkit.safe_area import strictest
+from ffkit.templates import TEMPLATES
 
 LOG = logging.getLogger(__name__)
 
 # The shortest page each template runs; a shorter cue is cut by its own length.
 _SHORTEST_PAGE_S = {"end_card": 1.0, "legal": 0.5}
-_TEMPLATES = {"end_card": "template:end_card", "legal": "template:legal_super"}
+END_CARD_PAGE = "template:end_card"
+_TEMPLATES = {"end_card": END_CARD_PAGE, "legal": "template:legal_super"}
 
 
 def ad_entries(manifest: Manifest) -> list[dict[str, Any]]:
@@ -58,7 +60,7 @@ def _entry(cue: AdCue, manifest: Manifest) -> dict[str, Any]:
     length = cue.end_s - cue.start_s
     page_s = max(length, _SHORTEST_PAGE_S[cue.kind])
     params = (
-        _card(cue, manifest.brand, page_s)
+        _card(cue, manifest, page_s)
         if cue.kind == "end_card"
         else _super(cue, manifest.brand, page_s)
     )
@@ -78,9 +80,13 @@ def _entry(cue: AdCue, manifest: Manifest) -> dict[str, Any]:
     return entry
 
 
-def _card(cue: AdCue, brand: Brand | None, page_s: float) -> dict[str, Any]:
+def _card(cue: AdCue, manifest: Manifest, page_s: float) -> dict[str, Any]:
     """The brand's name leads the card and the action follows; without a brand the action leads."""
+    brand = manifest.brand
     params: dict[str, Any] = {"duration": page_s}
+    size = _card_size(manifest)
+    if size is not None:
+        params["size"] = size
     if brand is None:
         params["brand"] = cue.text
     else:
@@ -95,6 +101,15 @@ def _card(cue: AdCue, brand: Brand | None, page_s: float) -> dict[str, Any]:
     if cue.link is not None:
         params["link"] = cue.link
     return params
+
+
+def _card_size(manifest: Manifest) -> float | None:
+    """The template's size is tuned on 16:9. A taller frame has a short side that is only its
+    width, so the type grows by the height-to-width ratio (9:16 gives 16 from 9, as set by hand). A
+    frame that is not taller keeps the template's own size."""
+    default = float(TEMPLATES["end_card"]["size"].default)  # type: ignore[arg-type]
+    width, height = manifest.project.width, manifest.project.height
+    return round(default * height / width, 2) if height > width else None
 
 
 def _super(cue: AdCue, brand: Brand | None, page_s: float) -> dict[str, Any]:

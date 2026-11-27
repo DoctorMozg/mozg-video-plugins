@@ -77,6 +77,24 @@ class TestTheEntries:
         assert (entry["params"]["duration"], entry["duration"]) == (1.0, 0.5)
 
 
+class TestTheCardSize:
+    def card_params(self, write_manifest: Write, width: int, height: int) -> dict[str, object]:
+        doc = ad(card())
+        doc["project"].update(width=width, height=height)
+        return ad_entries(write_manifest(doc))[0]["params"]  # type: ignore[no-any-return]
+
+    def test_a_landscape_frame_keeps_the_size_of_the_template(self, write_manifest: Write) -> None:
+        assert "size" not in self.card_params(write_manifest, 64, 36)
+
+    def test_a_portrait_frame_grows_the_type_by_its_height_to_width_ratio(
+        self, write_manifest: Write
+    ) -> None:
+        assert self.card_params(write_manifest, 36, 64)["size"] == 16.0
+
+    def test_a_square_frame_keeps_the_size_of_the_template(self, write_manifest: Write) -> None:
+        assert "size" not in self.card_params(write_manifest, 48, 48)
+
+
 class TestTheBrand:
     def test_the_brand_leads_and_the_action_and_link_follow_in_its_kit(
         self, write_manifest: Write, kit: Document, tmp_path: Path

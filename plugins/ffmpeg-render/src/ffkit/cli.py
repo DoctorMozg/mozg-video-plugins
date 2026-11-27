@@ -70,6 +70,7 @@ from ffkit.titles import DEFAULT_FONT
 from ffkit.verify import (
     Finding,
     Verifier,
+    card_windows,
     check_logo_sizes,
     check_reel_captions,
     graphic_windows,
@@ -620,10 +621,11 @@ def _run_render(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     out.write(f"review: {outputs.review}\ngraph: {outputs.graph}\n")
     verifier = Verifier(FfprobeProber())
     windows = graphic_windows(plan, entries)
+    cards = card_windows(plan, entries)
     findings = []
     for path in (each for each in (outputs.master, outputs.review) if each is not None):
         with _pass(err, f"verify: {path.name}"):
-            found = verifier.verify(path, plan, graphics=windows)
+            found = verifier.verify(path, plan, graphics=windows, cards=cards)
         out.write(f"\n{path.name}\n{report_text(found)}")
         findings += found
     rule = _reel_rules(args.manifest, plan)
@@ -667,8 +669,14 @@ def _reel_rules(path: Path, plan: RenderPlan) -> list[Finding]:
 def _run_verify(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     plan = _plan(args)
     manifest = _bound_manifest(args)
-    windows = graphic_windows(plan, _graphic_entries(args, manifest))
-    findings = Verifier(FfprobeProber()).verify(args.file, plan, args.target_lufs, windows)
+    entries = _graphic_entries(args, manifest)
+    findings = Verifier(FfprobeProber()).verify(
+        args.file,
+        plan,
+        args.target_lufs,
+        graphics=graphic_windows(plan, entries),
+        cards=card_windows(plan, entries),
+    )
     if manifest is not None:
         findings += check_logo_sizes(manifest.logo_cues, plan.width, plan.height)
         places = _caption_places(args, manifest)
