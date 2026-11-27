@@ -391,6 +391,39 @@ class TestWhatTheCutWouldTakeUnjudged:
         ]
 
 
+class TestARootDrawnAgain:
+    @pytest.fixture
+    def drawn(self, make_judge: MakeJudge) -> JudgeRig:
+        """A take and its redraw, both fetched; only the redraw is judged."""
+        rig = make_judge(
+            a_clip_request("shot"),
+            a_clip_request("shot-redraw1", redraws="shot"),
+        )
+        rig.lay(Laid("shot", kind="video"), Laid("shot-redraw1", kind="video"))
+        rig.keep_scan("shot", CALM)
+        rig.keep_scan("shot-redraw1", CALM)
+        return rig
+
+    def test_a_redraw_that_passed_is_the_one_chosen_take_of_the_shot(self, drawn: JudgeRig) -> None:
+        pass_take(drawn, "shot-redraw1")
+
+        files = judgement_of(drawn).files
+
+        assert [(each.step_id, each.chosen) for each in files] == [
+            ("shot", False),
+            ("shot-redraw1", True),
+        ]
+        assert judgement_of(drawn).unjudged == ()
+
+    def test_a_redraw_not_judged_yet_leaves_the_root_chosen(self, drawn: JudgeRig) -> None:
+        files = judgement_of(drawn).files
+
+        assert [(each.step_id, each.chosen) for each in files] == [
+            ("shot", True),
+            ("shot-redraw1", True),
+        ]
+
+
 UNJUDGED = [UNJUDGED_TAG]
 
 

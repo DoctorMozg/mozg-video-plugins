@@ -17,6 +17,7 @@ from falkit.journal_calls import join
 from falkit.journal_rows import Row
 from falkit.journal_store import JournalFactory
 from falkit.judge_actions import FileChoice, file_of, recorded_sheet
+from falkit.judge_chain import superseded_roots
 from falkit.judge_context import JudgeContext
 from falkit.judge_files import JudgedFile
 from falkit.judge_pair_record import pair_record_path
@@ -345,10 +346,13 @@ def judge_plan(sources: PlanSources, path: Path, journal: JournalFactory) -> Pla
     if note is not None:
         LOG.warning("no joint is due and no prefilter fail is cleared while %s", note)
     found: list[StepJudgement] = []
+    drawn_again = superseded_roots(status, rows)
     for item in status.steps:
         if item.step.kind in _JUDGED_KINDS:
             ctx = JudgeContext(path, what, plan, item.step, status, sources, calls)
             chosen, tries = _tries(item)
+            if item.step.id in drawn_again:
+                chosen = None
             files = tuple(_judgement(ctx, number, number == chosen, rows) for number in tries)
             found.append(StepJudgement(ctx, files))
     chosen_files = {each.step_id: each for step in found for each in step.files if each.chosen}

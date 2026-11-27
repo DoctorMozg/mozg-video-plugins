@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Sequence
 
+from falkit.journal_calls import join
+from falkit.journal_rows import Row
 from falkit.plan_input import dependencies_in
 from falkit.plan_model import Plan, Step
 from falkit.plan_status import PlanStatus
@@ -62,6 +65,27 @@ def chain_members(plan: Plan, step: Step) -> tuple[Step, ...]:
 def later_in_chain(plan: Plan, step: Step) -> tuple[str, ...]:
     """The ids of the chain's requests that stand after `step`: its output has been replaced."""
     return tuple(each.id for each in chain_members(plan, step) if each.index > step.index)
+
+
+def superseded_roots(status: PlanStatus, rows: Sequence[Row]) -> frozenset[str]:
+    """The requests drawn again by a redraw whose standing take passed: the redraw's take is the
+    one the cut uses, so the earlier take is neither judged nor gap-checked any more."""
+    own = [row for row in rows if "join" not in row.fields]
+    said = {call.call: call.standing() for call in join(own)}
+    plan = status.plan
+    found: set[str] = set()
+    for item in status.steps:
+        redraw, standing = item.step, item.chosen
+        if redraw.redraws is None or standing is None or standing.entry.state != "verified":
+            continue
+        if said.get(standing.entry.tool_use_id) != "pass":
+            continue
+        found.update(
+            member.id
+            for member in chain_members(plan, redraw)
+            if member.kind == "video" and member.index < redraw.index
+        )
+    return frozenset(found)
 
 
 def has_fix(plan: Plan, step: Step) -> bool:

@@ -243,6 +243,56 @@ class TestTheGapsOfAPlan:
         assert gaps_of(status_for(plan_of(plate(), clip_from("plate"))), []) == []
 
 
+REDRAW_SHA = "f" * 64
+
+
+class TestARootDrawnAgain:
+    @pytest.fixture
+    def calls(self, take: Path, tmp_path: Path) -> tuple[Call, Call]:
+        """The root cut to 2.2 s, and its redraw, whole and fetched."""
+        kept(take, 0.0, 2.2)
+        again = tmp_path / "clip-redraw1-t1.mp4"
+        again.write_bytes(b"a redraw; only its metrics are read")
+        kept(again, 0.0, 4.0, REDRAW_SHA)
+        payload = {"duration": "4", "end_user_id": "clip-redraw1-a1"}
+        return (
+            Call("t1", CLIP, CLIP_A1, file_path=str(take), file_sha256=SHA),
+            Call("t2", CLIP, payload, file_path=str(again), file_sha256=REDRAW_SHA),
+        )
+
+    @staticmethod
+    def plan_with_redraw() -> Plan:
+        return plan_of(
+            request(), request(id="clip-redraw1", input={"duration": "4"}, redraws="clip")
+        )
+
+    @staticmethod
+    def said(call: str, sha: str, verdict: str) -> Row:
+        fields = {"by": "agent", "verdict": verdict, "file_sha256": sha}
+        return Row("verdict", 10.0, Head(call, CLIP), fields)
+
+    def test_a_root_a_passed_redraw_took_the_place_of_has_no_gap(
+        self, calls: tuple[Call, Call]
+    ) -> None:
+        rows = [self.said("t2", REDRAW_SHA, "pass")]
+
+        found = gaps_of(status_for(self.plan_with_redraw(), *calls), rows)
+
+        assert found == []
+
+    def test_a_redraw_nobody_passed_leaves_the_roots_gap(self, calls: tuple[Call, Call]) -> None:
+        found = gaps_of(status_for(self.plan_with_redraw(), *calls), [])
+
+        assert [each.step_id for each in found] == ["clip"]
+
+    def test_a_redraw_sent_back_leaves_the_roots_gap(self, calls: tuple[Call, Call]) -> None:
+        rows = [self.said("t2", REDRAW_SHA, "redo")]
+
+        found = gaps_of(status_for(self.plan_with_redraw(), *calls), rows)
+
+        assert [each.step_id for each in found] == ["clip"]
+
+
 FILL_SHA = "e" * 64
 FILL = {"after": "clip", "kind": "continue", "seconds": 2}
 

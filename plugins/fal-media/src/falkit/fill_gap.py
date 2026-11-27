@@ -15,6 +15,7 @@ from falkit.estimate_core import usd
 from falkit.fill_request import FillSpec, asked_seconds, fill_endpoint, fill_input
 from falkit.handle_cost import requested_s
 from falkit.journal_rows import Row
+from falkit.judge_chain import superseded_roots
 from falkit.ledger_cli_write import Refusal
 from falkit.models import UnpricedError
 from falkit.plan_model import Step
@@ -142,9 +143,10 @@ def gaps_of(
     the fills made for it. `voice` maps a request or shot id to the seconds of the voice line
     over it."""
     found: list[Gap] = []
+    drawn_again = superseded_roots(status, rows)
     for item in status.steps:
         stands = _standing_file(item)
-        if stands is None:
+        if stands is None or item.step.id in drawn_again:
             continue
         step = item.step
         said = (voice or {}).get(step.id) or (voice or {}).get(step.links.shot_id or "")
