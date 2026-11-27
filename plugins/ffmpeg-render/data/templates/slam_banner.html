@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>slam banner</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+:root { --u: calc(min(100vw, 100vh) / 100); }
+body { display: flex; justify-content: center; box-sizing: border-box; padding: calc(var(--u) * 8) 0; }
+#bar { padding: calc(var(--u) * 1.6) calc(var(--u) * 4); max-width: 88vw; box-sizing: border-box;
+  font-weight: 800; line-height: 1.1; text-align: center; white-space: pre-wrap;
+  text-transform: uppercase; letter-spacing: 0.02em; opacity: 0; }
+</style></head><body>
+<div id="bar"></div>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="/__ffkit/ffkit-motion.js"></script>
+<script>
+const p = ffkit.params, M = ffkitMotion;
+const bar = document.getElementById('bar');
+bar.textContent = p.text;
+bar.style.color = p.color;
+bar.style.background = p.background;
+bar.style.fontSize = 'calc(var(--u) * ' + p.size + ')';
+bar.style.boxShadow = '0 calc(var(--u) * 0.8) calc(var(--u) * 2) rgba(0, 0, 0, 0.45)';
+document.body.style.alignItems = { top: 'flex-start', center: 'center', bottom: 'flex-end' }[p.position];
+window.__ready = ffkit.loadFont().then((family) => { bar.style.fontFamily = family; });
+
+// The bar drops in from `from_scale` times its size on a back curve, so it overshoots a little
+// before it settles; it is fully visible by a fifth of the slam and fades out at the end.
+window.render = (t) => {
+  const landed = M.progress(t, 0, p.slam, 'back-out');
+  const scale = p.from_scale + (1 - p.from_scale) * landed;
+  const shown = M.progress(t, 0, p.slam * 0.2, 'linear');
+  const gone = p.exit > 0 ? M.progress(t, p.duration - p.exit, p.exit, 'linear') : 0;
+  bar.style.opacity = String(shown * (1 - gone));
+  bar.style.transform = 'rotate(' + p.tilt + 'deg) scale(' + scale + ')';
+};
+window.render(0);
+</script></body></html>

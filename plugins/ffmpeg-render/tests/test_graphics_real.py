@@ -404,3 +404,27 @@ class TestTheLogoPage:
         found = GraphicsRenderer().sample(job, [0.5, 2.0, 3.5], probe=WHERE, screenshot=False)
 
         assert [each.probe[3] for each in found] == ["0.5", "1", "0.25"]
+
+
+BAR_WIDTH = "document.getElementById('bar').getBoundingClientRect().width"
+
+
+@requires_chrome
+class TestTheSlamBanner:
+    def widths(self, **given: object) -> list[float]:
+        made = resolve_template("slam_banner", {"text": "Call now", "duration": 2.0, **given})
+        job = PageJob(made.page, (360, 640), FPS, None, made.params, made.mounts)
+        found = GraphicsRenderer().sample(
+            job, [0.05, 0.15, 0.2, 0.25, 0.3, 1.0], probe=BAR_WIDTH, screenshot=False
+        )
+        return [float(each.probe) for each in found]
+
+    def test_it_comes_in_big_overshoots_and_has_landed_by_the_slam_time(self) -> None:
+        start, *middle, landed, held = self.widths()
+
+        assert start > 1.5 * held
+        assert min(middle) < 0.97 * held
+        assert landed == pytest.approx(held, rel=0.02)
+
+    def test_a_longer_slam_is_slower_to_come_down(self) -> None:
+        assert self.widths(slam=0.6)[0] > self.widths()[0]

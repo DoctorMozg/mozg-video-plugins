@@ -17,6 +17,7 @@ MINIMAL: dict[str, dict[str, object]] = {
     "counter": {"to": 167},
     "end_card": {"brand": "Harbour Dental"},
     "legal_super": {"text": "Terms apply."},
+    "slam_banner": {"text": "Call now"},
     # Any file stands for the logo here; only the page reads it.
     "logo": {"logo": __file__},
 }
@@ -138,3 +139,21 @@ class TestMotion:
     def test_a_counter_needs_where_it_counts_to(self) -> None:
         with pytest.raises(GraphicsError, match="needs the parameter to"):
             resolve_template("counter", {"from": 1})
+
+
+class TestSlamBanner:
+    def test_it_lands_after_a_third_of_a_second_unless_told_otherwise(self) -> None:
+        assert resolve_template("slam_banner", MINIMAL["slam_banner"]).params["slam"] == 0.3
+
+    @pytest.mark.parametrize(
+        ("given", "message"),
+        [
+            ({"position": "left"}, "one of top, center, bottom"),
+            ({"tilt": 45}, "slam_banner.tilt"),
+            ({"from_scale": 0.5}, "slam_banner.from_scale"),
+            ({"text": " "}, "must not be blank"),
+        ],
+    )
+    def test_a_bad_value_names_the_parameter(self, given: dict[str, object], message: str) -> None:
+        with pytest.raises(GraphicsError, match=message):
+            resolve_template("slam_banner", {"text": "x", **given})

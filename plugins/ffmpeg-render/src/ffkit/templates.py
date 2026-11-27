@@ -170,7 +170,7 @@ TEMPLATES: Mapping[str, Mapping[str, Param]] = {
     "kinetic_caption": {
         "words": Param(_words, required=True),
         "duration": Param(_number(0, 3600), 0.0),
-        "size": Param(_number(1, 30), 7.0),
+        "size": Param(_number(1, 30), 8.0),
         "position": Param(_choice("top", "center", "bottom"), "bottom"),
         "color": Param(_colour, "#FFFFFF"),
         "highlight": Param(_colour, "#FFD23F"),
@@ -220,6 +220,21 @@ TEMPLATES: Mapping[str, Mapping[str, Param]] = {
         "background": Param(_colour, "#0E0E10"),
         "safe": Param(_insets, _BROADCAST_SAFE),
         **_motion("mask", "word"),
+        **_FONT,
+    },
+    # A slogan bar that drops in from `from_scale` times its size and overshoots as it lands, `slam`
+    # seconds after its start.
+    "slam_banner": {
+        "text": Param(_line, required=True),
+        "duration": Param(_number(0.5, 600), 3.0),
+        "size": Param(_number(1, 30), 7.0),
+        "position": Param(_choice("top", "center", "bottom"), "center"),
+        "tilt": Param(_number(-30, 30), -6.0),
+        "color": Param(_colour, "#FFFFFF"),
+        "background": Param(_colour, "#D7141A"),
+        "slam": Param(_number(0.05, 5), 0.3),
+        "from_scale": Param(_number(1, 10), 3.0),
+        "exit": Param(_number(0, 10), 0.25),
         **_FONT,
     },
     # A logo held over the film, such as a watermark; `size` is its width in frame widths.
