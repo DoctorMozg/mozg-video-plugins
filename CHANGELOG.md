@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+### Added
+
+- ffmpeg-render: three 1990s DVE transitions, `card-flip`, `spin-away` and `ripple`, for a parody of a cheap local TV ad.
+
 ## [0.44.2] - 2026-11-27
 
 A redraw after a re-export.

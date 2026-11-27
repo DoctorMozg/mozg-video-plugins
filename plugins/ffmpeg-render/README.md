@@ -156,7 +156,7 @@ Traps of ffmpeg 6.1.1 that shape the chain: `noise` is wrong above 8 bit, so it 
 
 `ffkit effects list` prints the catalogue in `data/effects.json`.
 
-- Transitions (xfade): `dissolve`, `fadeblack`, `fadewhite`, `flash`, wipes, slides, `circleopen`, `circleclose`, `pixelize`, `radial`, `smooth*`, `whip-left`, `whip-right`.
+- Transitions (xfade): `dissolve`, `fadeblack`, `fadewhite`, `flash`, wipes, slides, `circleopen`, `circleclose`, `pixelize`, `radial`, `smooth*`, `whip-left`, `whip-right`, and the 1990s DVE moves `card-flip`, `spin-away` and `ripple`.
 - Shot effects: `shake`, `punch-in`, `speed-ramp`, `freeze`, `flash-in`, `light-leak`, `vhs`, `chromatic`, `glow`.
 - Sounds: `whoosh` and `hit`, made by ffmpeg from seeded noise or a sine, with no file.
 
@@ -186,6 +186,9 @@ Notes on single effects:
 - `shake`, `punch-in` and `freeze` use the time since the start of the shot. `shake` is a crop with summed sines and an exponential decay, so two renders give the same frames (checked by `framemd5`). `vhs` seeds its noise for the same reason.
 - `light-leak` and `glow` blend a layer with `screen` in 8-bit RGB, because blend works per plane and YUV would shift the colour. The leak's colours and opacity are a starting look, UNTESTED against taste.
 - `whip-*` is an xfade slide with a horizontal blur only inside the overlap, and a whoosh that starts 80 ms before it. The whoosh's level (-14 dB) is a guess. It showed 1 dB above the take's sound in a test, with no listening.
+- `card-flip`, `spin-away` and `ripple` are written-out xfade expressions in perspective, built by `scripts/build_dve.py`, which a test checks the catalogue against. `card-flip` turns the last picture half a turn about its vertical centre line, black behind it and edge-on on the cut, with the next picture on its back (params `lens`, `depth`). `spin-away` shrinks the last picture to nothing while it turns, tilts back and drifts up and right over the next (`lens`, `tilt`, `turns`, `drift`). `ripple` runs rings out from the centre while the last picture melts into the next (`amp`, `wavelength`).
+  - They are slow: each frame of the joint costs every pixel a long expression. A 6 s film at 1080x1920 and 24 fps with all three took 137 s to render on one machine (2026-11-28).
+  - How they look to a viewer is UNTESTED; one contact sheet of that film was looked at.
 - Not offered: Ken Burns by `zoompan`, which jitters on whole-pixel steps (ffmpeg ticket 4298), GLSL transitions, datamosh and interpolated slow motion. A slow push needs a sub-pixel warp (numpy and OpenCV) or `libplacebo`.
 
 `ffkit plan` also prints the shot lengths, their average and spread on stderr, with a note when the lengths are near-uniform. Shot lengths of finished films vary in a 1/f way and their average falls over the decades (Cutting et al.), which is the evidence. The 0.15 cut-off for "near-uniform" is a heuristic.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Three 1990s DVE transitions for `ffkit render`: `card-flip`, `spin-away` and `ripple`, written-out xfade expressions in perspective built by `scripts/build_dve.py`. A 6 s film at 1080x1920 with all three rendered in 137 s on one machine (2026-11-28).
+
 ## 0.44.2 - 2026-11-27
 
 - No change of its own.
