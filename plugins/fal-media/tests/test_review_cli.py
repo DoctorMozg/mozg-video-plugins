@@ -21,7 +21,7 @@ from fal_ledger_cli_docs import (
     rows_of_kind,
     run,
 )
-from fal_ledger_docs import OTHER_SHA, PutRaw, PutRows, budget_row, event, reserved
+from fal_ledger_docs import OTHER_SHA, FakeClock, PutRaw, PutRows, budget_row, event, reserved
 from fal_plan_docs import (
     CLIP,
     CLIP_A1,
@@ -1228,6 +1228,52 @@ class TestTheTrimIsTheDefault:
         judge(journaled, shot, "pass", "--by", "user")
 
         assert "usable" not in verdicts(journal)[0].fields
+
+
+class TestAStretchTheUserTypedStays:
+    def test_a_later_pass_with_no_stretch_keeps_it_over_the_measured_window(
+        self, journaled: ReviewCommand, journal: Journal, shot: Path, clock: FakeClock
+    ) -> None:
+        measured(shot, 0.0, 0.9)
+        keep(journaled, shot, "1-2.5")
+        clock.now += 10
+
+        result = judge(journaled, shot, "pass", "--by", "user")
+
+        assert result.status == EXIT_OK, result.err
+        assert "the stretch you chose, 1 s to 2.5 s, stands" in result.err + result.out
+        assert user_spans(journal.read().rows, digest(TAKE)) == (UsableSpan(1.0, 2.5, "user"),)
+
+    def test_a_pass_that_gives_another_stretch_replaces_it(
+        self, journaled: ReviewCommand, journal: Journal, shot: Path, clock: FakeClock
+    ) -> None:
+        keep(journaled, shot, "1-2.5")
+        clock.now += 10
+        keep(journaled, shot, "0.5-2")
+
+        assert user_spans(journal.read().rows, digest(TAKE)) == (UsableSpan(0.5, 2.0, "user"),)
+
+    def test_no_trim_still_keeps_the_whole_take(
+        self, journaled: ReviewCommand, journal: Journal, shot: Path, clock: FakeClock
+    ) -> None:
+        keep(journaled, shot, "1-2.5")
+        clock.now += 10
+
+        judge(journaled, shot, "pass", "--by", "user", "--no-trim")
+
+        [span] = user_spans(journal.read().rows, digest(TAKE)) or ()
+        assert (span.from_s, span.to_s, span.source) == (0.0, 3.0, "kept")
+
+    def test_a_window_the_measure_found_is_not_the_users_and_is_not_carried(
+        self, journaled: ReviewCommand, journal: Journal, shot: Path, clock: FakeClock
+    ) -> None:
+        measured(shot, 0.0, 0.9)
+        judge(journaled, shot, "pass", "--by", "user")
+        clock.now += 10
+
+        judge(journaled, shot, "pass", "--by", "user")
+
+        assert user_spans(journal.read().rows, digest(TAKE)) == (UsableSpan(0.0, 0.9, "measure"),)
 
 
 class TestDigestOf:

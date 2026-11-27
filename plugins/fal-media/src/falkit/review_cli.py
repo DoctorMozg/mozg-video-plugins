@@ -51,7 +51,7 @@ from falkit.run_state import (
 )
 from falkit.text import quoted
 from falkit.trim_window import kept_window
-from falkit.usable_spans import check_chosen, parse_span
+from falkit.usable_spans import check_chosen, parse_span, user_spans
 from falkit.validate import is_number
 
 LOG = logging.getLogger(__name__)
@@ -657,6 +657,8 @@ class ReviewCommand:
         except Refusal as error:
             return refuse(PROG, err, error, EXIT_REFUSED)
         digest = self._digest(verdict.file)
+        notes: list[str] = []
+        verdict = self._with_typed_stretch(verdict, digest, notes)
         try:
             chain_plan = (
                 self._checked_plan(args.plan).review.plan if args.plan and verdict.keep else None
@@ -665,7 +667,6 @@ class ReviewCommand:
             return refuse(PROG, err, error, EXIT_REFUSED)
         judged: list[Entry] = []
         written: list[FileVerdict] = []
-        notes: list[str] = []
 
         def findings(file: Path, sha256: str) -> FileQc:
             qc = file_qc(file, sha256, self._journal_rows(notes))
@@ -843,6 +844,26 @@ class ReviewCommand:
                 "record their pass with `--by user`"
             )
         return approval
+
+    def _with_typed_stretch(
+        self, verdict: FileVerdict, digest: str, notes: list[str]
+    ) -> FileVerdict:
+        """A user's pass that names no stretch keeps the one the user typed on these bytes before,
+        so a later pass never swaps it for the measured window; --use or --no-trim replace it."""
+        bare = verdict.verdict == "pass" and verdict.by == "user" and verdict.standing is None
+        if not bare or verdict.usable or verdict.keep_whole:
+            return verdict
+        # An unreadable journal is told by the findings read; here it only means no earlier word.
+        earlier = user_spans(self._journal_rows([]), digest)
+        if not earlier or any(span.source != "user" for span in earlier):
+            return verdict
+        stretches = ", ".join(f"{span.from_s:g} s to {span.to_s:g} s" for span in earlier)
+        LOG.info("%s: the stretch the user typed earlier, %s, stands", verdict.file.name, stretches)
+        notes.append(
+            f"the stretch you chose, {stretches}, stands; give --use for another or --no-trim "
+            "for the whole take"
+        )
+        return replace(verdict, usable=tuple((span.from_s, span.to_s) for span in earlier))
 
     def _journal_rows(self, notes: list[str]) -> tuple[Row, ...]:
         try:
