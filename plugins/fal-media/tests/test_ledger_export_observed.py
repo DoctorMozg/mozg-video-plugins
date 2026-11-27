@@ -296,6 +296,11 @@ class TestTheKeptTake:
 
         assert (mark_kept(entries), kept(entries)) == (1, ["t1"])
 
+    def test_a_passed_redraw_of_the_shot_is_kept_over_the_passed_root_take(self) -> None:
+        entries = [call("s01", clip("root-t2", "pass")), call("s01", clip("redraw2-t1", "pass"))]
+
+        assert (mark_kept(entries), kept(entries)) == (1, ["redraw2-t1"])
+
     def test_with_none_passed_the_newest_that_plays_is_kept(self) -> None:
         entries = [call("s02", clip("t1")), call("s02", clip("t2"))]
 
