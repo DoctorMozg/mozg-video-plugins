@@ -88,13 +88,14 @@ class Timeline:
 
 
 def line_starts(narration: Sequence[NarrationLine]) -> list[float | None]:
-    """Seconds into its shot at which each narration line starts: lines of one shot follow each
-    other in the order given, and a line after one of unknown length has no known start (None).
+    """Seconds into its shot at which each narration line starts: a line that names `start_s` starts
+    there, any other follows the line before it on its shot, and one after a line of unknown
+    length has no known start (None).
     """
     cursor: dict[str, float | None] = {}
     starts: list[float | None] = []
     for line in narration:
-        start = cursor.get(line.shot_id, 0.0)
+        start = line.start_s if line.start_s is not None else cursor.get(line.shot_id, 0.0)
         starts.append(start)
         length = line.spoken_s
         cursor[line.shot_id] = None if start is None or length is None else start + length

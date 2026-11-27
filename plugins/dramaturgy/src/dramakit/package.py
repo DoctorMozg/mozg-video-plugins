@@ -664,6 +664,8 @@ class NarrationLine:
     est_duration_s: float | None = None
     # Seconds of the voiced file, read from the file; it wins over the estimate where both are set.
     measured_duration_s: float | None = None
+    # Seconds into its shot at which the line starts; unset, it follows the line before it.
+    start_s: float | None = None
 
     @property
     def spoken_field(self) -> str | None:

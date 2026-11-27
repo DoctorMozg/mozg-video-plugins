@@ -56,6 +56,38 @@ class TestCaptionOfAVoice:
         found = cue(make_subject, "line_s02", edits)
         assert (found["stem_id"], found["start_s"], found["end_s"]) == ("narration_s02", 3.2, 3.7)
 
+    def test_a_line_that_starts_later_in_its_shot_has_its_stem_and_caption_start_there(
+        self, make_subject: MakeSubject
+    ) -> None:
+        edits = {"narration[0].start_s": 0.6, "narration[0].est_duration_s": 2}
+        manifest = manifest_of(make_subject, edits)
+
+        stem = entry(manifest, "stems", "stem_id", "narration_s01")
+        found = entry(manifest, "cues", "cue_id", CAPTION)
+
+        assert stem["offset_s"] == 0.6
+        assert timing(found) == ("s01", 0.6, 2.6, "estimate")
+
+    def test_the_line_after_a_late_one_follows_its_end(self, make_subject: MakeSubject) -> None:
+        edits = {
+            "narration[0].start_s": 0.6,
+            "narration[0].est_duration_s": 2,
+            "narration": lambda old: [
+                *old,
+                {
+                    **{key: value for key, value in old[0].items() if key != "start_s"},
+                    "id": "narration_s02",
+                    "text": "Gulls answer.",
+                    "est_duration_s": 0.5,
+                },
+            ],
+            "overlays": lambda old: [*old, {**old[0], "id": "line_s02", "text": "Gulls answer."}],
+        }
+
+        found = cue(make_subject, "line_s02", edits)
+
+        assert (found["start_s"], found["end_s"]) == (2.6, 3.1)
+
     def test_a_caption_of_a_line_without_an_estimate_keeps_the_shot_but_still_names_the_voice(
         self, make_subject: MakeSubject
     ) -> None:

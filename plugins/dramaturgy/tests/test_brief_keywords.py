@@ -40,7 +40,7 @@ class TestContract:
     def test_the_version_that_brought_them_is_read(self) -> None:
         assert reads_version("0.17.0")
         assert reads_version("0.16.0")
-        assert not reads_version("0.27.0")
+        assert not reads_version("0.28.0")
 
 
 class TestLoading:

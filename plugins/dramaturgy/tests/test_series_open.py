@@ -99,7 +99,7 @@ class TestOpen:
         package = folder_of(bible_path) / "drama" / "package.json"
         document = read(package)
         link = document["brief"]["series"]
-        assert document["contract_version"] == "0.26.0"
+        assert document["contract_version"] == "0.27.0"
         assert document["package_id"] == "last-ferry-e03"
         assert link == {
             "series_id": "last-ferry",

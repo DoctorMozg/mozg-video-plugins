@@ -66,6 +66,7 @@ UNWRITTEN_FIELDS = {
     "overlays[].version",
     "overlays[].logo.brand",
     "narration[].measured_duration_s",
+    "narration[].start_s",
     "tail.findings[].resolution",
     "tail.findings[].resolution.note",
     "tail.findings[].resolution.on",

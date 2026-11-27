@@ -129,9 +129,9 @@ from dramakit.tolerance import EPSILON
 
 LOG = logging.getLogger(__name__)
 
-# Before 1.0 the minor of the contract plays the part of the major. 0.2 to 0.26 only added fields
+# Before 1.0 the minor of the contract plays the part of the major. 0.2 to 0.27 only added fields
 # and widened planned_s to any length, so every older package is read as it stands.
-SUPPORTED_CONTRACTS: tuple[tuple[int, int], ...] = tuple((0, minor) for minor in range(1, 27))
+SUPPORTED_CONTRACTS: tuple[tuple[int, int], ...] = tuple((0, minor) for minor in range(1, 28))
 
 _VERSION = re.compile(r"(?P<major>[0-9]+)\.(?P<minor>[0-9]+)\.(?P<patch>[0-9]+)")
 
@@ -793,6 +793,7 @@ def _narration_line(fields: Fields) -> NarrationLine:
         delivery_mode=fields.choice("delivery_mode", DeliveryMode),
         est_duration_s=fields.maybe_number("est_duration_s"),
         measured_duration_s=fields.maybe_number("measured_duration_s"),
+        start_s=fields.maybe_number("start_s"),
     )
 
 

@@ -16,7 +16,7 @@
   "additionalProperties": false,
   "properties": {
     "contract_version": {
-      "const": "0.26.0"
+      "const": "0.27.0"
     },
     "package_id": {
       "type": "string",
@@ -2580,6 +2580,11 @@
         "measured_duration_s": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "start_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional, from 0.27.0. Seconds into its shot at which the line starts. Absent, the line starts where the line before it on its shot ends, or at the start of the shot. The export writes it as offset_s of the voice stem and times the caption of the line from it."
         }
       }
     },
