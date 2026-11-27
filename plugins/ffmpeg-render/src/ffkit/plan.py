@@ -412,6 +412,12 @@ class Planner:
             )
         return reframe
 
+    @staticmethod
+    def _has_end_card(manifest: Manifest, shot: Shot) -> bool:
+        return any(
+            cue.kind == "end_card" and cue.shot_id == shot.shot_id for cue in manifest.ad_cues
+        )
+
     def _card_text(self, manifest: Manifest, shot: Shot) -> str | None:
         cues = sorted(
             (cue for cue in manifest.titles if cue.shot_id == shot.shot_id),
@@ -435,6 +441,9 @@ class Planner:
         wanted = "title" if shot.origin == "title" else shot.fallback
         if wanted == "title":
             text = self._card_text(manifest, shot)
+            if (text is None or not text.strip()) and self._has_end_card(manifest, shot):
+                # The end card is drawn over this black, so it is the shot's picture.
+                return Piece(shot.shot_id, span.start, span.frames, "title", lines=())
             if text is None:
                 raise PlanError(f"shot {shot.shot_id}: a title card needs a title cue on the shot")
             return Piece(

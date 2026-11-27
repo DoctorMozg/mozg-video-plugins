@@ -110,6 +110,41 @@ class TestMainLine:
         with pytest.raises(PlanError, match="title cue"):
             Planner(FakeProber()).plan(write_manifest(doc))
 
+    def test_an_end_card_cue_is_the_picture_of_a_title_shot(self, write_manifest: Write) -> None:
+        doc = document([shot("t", 1, origin="title", status="planned", file=None)])
+        doc["cues"] = [
+            {
+                "cue_id": "c",
+                "kind": "end_card",
+                "text": "Buy now",
+                "shot_id": "t",
+                "start_s": 0,
+                "end_s": 1,
+            }
+        ]
+        (piece,) = Planner(FakeProber()).plan(write_manifest(doc)).pieces
+        assert (piece.kind, piece.lines) == ("title", ())
+
+    def test_an_end_card_on_another_shot_does_not_stand_in(self, write_manifest: Write) -> None:
+        doc = document(
+            [
+                shot("t", 1, origin="title", status="planned", file=None),
+                shot("u", 1, origin="title", status="planned", file=None),
+            ]
+        )
+        doc["cues"] = [
+            {
+                "cue_id": "c",
+                "kind": "end_card",
+                "text": "x",
+                "shot_id": "u",
+                "start_s": 0,
+                "end_s": 1,
+            }
+        ]
+        with pytest.raises(PlanError, match=r"shot t.*title cue"):
+            Planner(FakeProber()).plan(write_manifest(doc))
+
     @pytest.mark.parametrize(("content", "sound"), [("none", "muted"), ("sync_sfx", "own")])
     def test_take_sound_by_content(self, write_manifest: Write, content: str, sound: str) -> None:
         manifest = write_manifest(document([shot("a", 1, audio_content=content)]))
