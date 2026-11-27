@@ -54,7 +54,7 @@ class FactsSource(Protocol):
     ) -> JsonObject: ...
 
 
-CONTRACT_VERSION = "0.13.0"
+CONTRACT_VERSION = "0.14.0"
 # A job nobody has answered for yet is not charged; its worst case stays in `usd_reserved`.
 _NOT_BILLED_YET = frozenset({"reserved", "pending"})
 ORPHAN_ERROR_KIND = "no_reply_recorded"
@@ -108,6 +108,35 @@ def placements(statuses: Sequence[PlanStatus]) -> dict[str, Placement]:
                     Placement(plan.plan_id, item.step, take.attempt, series_of(plan)),
                 )
     return placed
+
+
+def shared_placements(statuses: Sequence[PlanStatus]) -> dict[str, list[Placement]]:
+    """Every request a call stands for, by call, in the order the plans and requests give them: a
+    call cut into files for several requests has one place for each."""
+    placed: dict[str, list[Placement]] = {}
+    for status in statuses:
+        plan = status.plan
+        for item in status.steps:
+            for take in item.takes:
+                found = placed.setdefault(take.entry.tool_use_id, [])
+                # The plan named first keeps a call that two plans take, as `placements` has it.
+                if found and found[0].plan_id != plan.plan_id:
+                    continue
+                if all(each.step.id != item.step.id for each in found):
+                    found.append(Placement(plan.plan_id, item.step, take.attempt, series_of(plan)))
+    return placed
+
+
+def _file_step(file: Mapping[str, object]) -> object:
+    """The request a derived file names, if any."""
+    source = file.get("derived_from")
+    return source.get("step_id") if isinstance(source, Mapping) else None
+
+
+def files_for(files: Sequence[JsonObject], step_id: str | None) -> list[JsonObject]:
+    """The files an entry of the request holds: a derived file that names another request belongs
+    to that request's entry."""
+    return [each for each in files if _file_step(each) in (None, step_id)]
 
 
 def altered_calls(statuses: Sequence[PlanStatus]) -> frozenset[str]:
@@ -366,6 +395,7 @@ def export_document(
         raise ValueError("statuses must hold at least one plan")
     plan_ids = tuple(status.plan.plan_id for status in statuses)
     placed = placements(statuses)
+    shared = shared_placements(statuses)
     wanted = placed.keys() | altered_calls(statuses) | named
     entries: list[JsonObject] = []
     left_out = 0
@@ -375,12 +405,25 @@ def export_document(
             skipped += 1
             continue
         files = _files(entry, qc, facts)
-        # The derived files ride along whole, so only fal's own records can be left out.
-        left_out += len(entry.files) + len(entry.derived) - len(files)
-        placement = placed.get(entry.tool_use_id)
-        for file in files:
-            tie_cover(file, None if placement is None else placement.step)
-        entries.append(entry_document(entry, placement, files))
+        places: list[Placement | None] = list(shared.get(entry.tool_use_id, [None]))
+        steps = {each.step.id for each in places if each is not None}
+        # A derived file that names a request the call does not stand for is in no entry.
+        stray = [each for each in files if _file_step(each) not in (None, *steps)] if steps else []
+        for each in stray:
+            LOG.warning(
+                "%s: %s is for request %s, which the call does not stand for; left out",
+                entry.tool_use_id,
+                each.get("path"),
+                _file_step(each),
+            )
+        left_out += len(entry.files) + len(entry.derived) - len(files) + len(stray)
+        for placement in places:
+            mine = files if placement is None else files_for(files, placement.step.id)
+            # Each entry owns its files, so a mark on one never shows on the entry beside it.
+            mine = [dict(each) for each in mine] if len(places) > 1 else mine
+            for file in mine:
+                tie_cover(file, None if placement is None else placement.step)
+            entries.append(entry_document(entry, placement, mine))
     applied = frozenset(
         (pick.plan_id, pick.step_id, pick.take, pick.sha256)
         for status in statuses
@@ -405,10 +448,11 @@ def export_document(
         left_out,
         kept,
     )
+    tied = sum(len(each) for each in shared.values())
     return Export(
         document,
-        len(placed),
-        len(entries) - len(placed),
+        tied,
+        len(entries) - tied,
         left_out,
         plan_ids,
         () if qc is None else qc.left_out,

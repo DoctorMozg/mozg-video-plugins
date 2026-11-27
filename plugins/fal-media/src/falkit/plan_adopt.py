@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import Final, Literal
 
 from falkit.journal_calls import JournalCall
+from falkit.ledger_derived import another_request, has_file_for
 from falkit.ledger_entry import Adoption, Entry
 from falkit.plan_adopt_chain import NoStand, OldChains
 from falkit.plan_input import MARKER_FIELD, planned_input
@@ -199,7 +200,7 @@ class Adoptions:
             if basis is not None:
                 why += f"; {_OTHER_PICTURES.format(name=basis.step.id)}"
             return _refused(step.id, why)
-        if entry.tool_use_id in seen.claimed:
+        if entry.tool_use_id in seen.claimed and not has_file_for(entry, step.id):
             return _refused(step.id, f"the old take {entry.tool_use_id} stands for another request")
         adoption = Adoption(
             tool_use_id=entry.tool_use_id,
@@ -273,8 +274,8 @@ class LoneAdoption:
             return _refused(step.id, f"its input refers to {targets}, which has no result yet")
         if seen.sent.unrecorded:
             return _refused(step.id, "a local file of its input has no recorded upload yet")
-        if call.tool_use_id in seen.claimed:
-            return _refused(step.id, f"the call {call.tool_use_id} stands for another request")
+        if call.tool_use_id in seen.claimed and not has_file_for(call, step.id):
+            return _refused(step.id, another_request(call.tool_use_id, step.id))
         adoption = Adoption(
             tool_use_id=call.tool_use_id,
             plan_id=self._run.plan_id,

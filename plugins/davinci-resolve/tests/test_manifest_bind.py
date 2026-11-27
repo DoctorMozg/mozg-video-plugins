@@ -371,6 +371,10 @@ class TestShotsOfALedger:
         assert result.attention[0].reason.endswith("is listed but not there")
 
 
+def derived(how: str, source: Doc) -> Doc:
+    return {"sha256": source["sha256"], "how": how}
+
+
 class TestStems:
     LINE = "narration_s01"
 
@@ -409,6 +413,30 @@ class TestStems:
         }
         assert (dict(result.stem_counts)["ok"], result.stem_attention) == (1, ())
         assert rig.check_written() == []
+
+    def test_one_call_cut_for_two_lines_gives_each_stem_the_cut_meant_for_it(
+        self, rig: Rig
+    ) -> None:
+        # The export writes the call once for each request it stands for, with that request's cut.
+        whole = delivered(rig.clip("whole.wav"))
+        first_cut = {**delivered(rig.clip("first.wav")), "derived_from": derived("trim", whole)}
+        second_cut = {**delivered(rig.clip("second.wav")), "derived_from": derived("trim", whole)}
+        first = ledger_entry(
+            "toolu_call", shot_id=None, files=[whole, first_cut], narration_id="line_3"
+        )
+        second = ledger_entry(
+            "toolu_call", shot_id=None, files=[whole, second_cut], narration_id="line_3b"
+        )
+        stems = [stem("line_3", shot_id="s1"), stem("line_3b", shot_id="s1", offset_s=0.5)]
+
+        result = self.bind(rig, stems, first, second)
+
+        bound = rig.stems()
+        assert [(bound[each]["status"], bound[each]["file"]) for each in ("line_3", "line_3b")] == [
+            ("ok", "clips/first.wav"),
+            ("ok", "clips/second.wav"),
+        ]
+        assert (dict(result.stem_counts)["ok"], result.stem_attention) == (2, ())
 
     def test_a_lip_sync_line_is_bound_like_any_voice_and_keeps_what_it_says(self, rig: Rig) -> None:
         line = exported_lipsync_stem("line_s1", "s1")

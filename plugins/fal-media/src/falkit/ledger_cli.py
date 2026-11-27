@@ -137,6 +137,12 @@ class LedgerCommand:
             "--from", dest="source", required=True, metavar="SOURCE", help="the fetched file"
         )
         derive.add_argument("--how", required=True, choices=HOWS, help="what was done to it")
+        derive.add_argument(
+            "--step",
+            metavar="REQUEST",
+            help="the request of the plan the file is for; needed when one call is cut into files "
+            "for several requests (adopt the call for each with `plan adopt --call`)",
+        )
 
     def run(self, args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
         if args.ledger_command == "show":
@@ -163,7 +169,7 @@ class LedgerCommand:
                 )
             try:
                 derived = DerivedFile(
-                    entry.tool_use_id, str(made), size, made_sha, source_sha, args.how
+                    entry.tool_use_id, str(made), size, made_sha, source_sha, args.how, args.step
                 )
             except ValueError as error:
                 raise Refusal(str(error)) from error

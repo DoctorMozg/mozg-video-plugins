@@ -9,6 +9,7 @@ from dataclasses import dataclass, field, replace
 from itertools import product
 from typing import Protocol
 
+from falkit.ledger_derived import has_file_for
 from falkit.ledger_entry import Adoption, Entry
 from falkit.ledger_money import Totals, totals_of
 from falkit.ledger_pick import TakePick
@@ -474,7 +475,7 @@ class _Matcher:
                 "adopted call %s is not a verified call of the ledger", adoption.tool_use_id
             )
             return []
-        if entry.tool_use_id in self._claimed:
+        if entry.tool_use_id in self._claimed and not has_file_for(entry, step.id):
             LOG.info(
                 "adopted call %s already stands for a request, so %s is left",
                 entry.tool_use_id,

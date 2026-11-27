@@ -45,6 +45,7 @@ A take that is right but for one thing can be mended instead of made again. The 
 - An insert smaller than the take is offered only at the size the user accepts (`--accept 768p`): the whole take comes back at that size, below the other takes of the film.
 - A take that speaks in its own sound has no voice to relip to, so a retake is the way for its lips.
 - A crop, trim, scale or retime made on this machine from a fetched take is no purchase: record it with `falkit ledger derive CALL FILE --from TAKE --how crop`, and the export lists it after the take with `derived_from`, so `dvr-manifest bind` ties it to the take's request instead of a hand-written id.
+- One call cut into files for several requests (a voice fetch cut at its pause into two lines): record each cut with `--step REQUEST`, then `falkit plan adopt PLAN --call CALL --step REQUEST` for each request. The call stands for a second request only when a file names it; the export then has one entry for each request, each with its own cut.
 
 ## Before another retake
 

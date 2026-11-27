@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.13.0",
+  "contract_version": "0.14.0",
   "ledger_id": "harbour-morning-ledger-3",
   "plan_id": "harbour-morning-plan",
   "created_at": "2026-10-19T09:20:00Z",
@@ -38,7 +38,8 @@
           },
           "derived_from": {
             "sha256": "3422a2375d02271870f1656aa8a7513f6e946c2b84829341bd26a6b7b971bd5f",
-            "how": "crop"
+            "how": "crop",
+            "step_id": "harbour-plate"
           }
         }
       ],

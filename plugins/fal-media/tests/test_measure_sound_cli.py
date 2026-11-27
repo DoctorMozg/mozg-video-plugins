@@ -508,7 +508,7 @@ class TestTheVoice:
         )
 
         assert exported["metrics"] == measured.kept()
-        assert pinned_version("generation-ledger") == "0.13.0"
+        assert pinned_version("generation-ledger") == "0.14.0"
         assert metrics_errors("generation-ledger", "metrics", exported["metrics"]) == []
         assert metrics_errors("review-page", "metrics", exported["metrics"]) == []
 

@@ -68,7 +68,7 @@ def _inputs(parser: argparse.ArgumentParser) -> None:
         "--ledger",
         required=True,
         metavar="EXPORT",
-        help="the file `falkit ledger export` writes, at generation-ledger 0.13.0",
+        help="the file `falkit ledger export` writes, at generation-ledger 0.14.0",
     )
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
 

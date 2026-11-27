@@ -21,7 +21,7 @@ from animkit.stage_model import Stage, StageReader
 
 LOG = logging.getLogger(__name__)
 
-CONTRACT_VERSION = "0.13.0"
+CONTRACT_VERSION = "0.14.0"
 PROVIDER = "animation"
 ENDPOINT = "animkit/render"
 PROBE_TIMEOUT_S = 60.0

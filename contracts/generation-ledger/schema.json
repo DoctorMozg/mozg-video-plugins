@@ -13,7 +13,7 @@
   "additionalProperties": false,
   "properties": {
     "contract_version": {
-      "const": "0.13.0"
+      "const": "0.14.0"
     },
     "ledger_id": {
       "type": "string",
@@ -446,7 +446,7 @@
             "how"
           ],
           "additionalProperties": false,
-          "description": "Optional, from 0.11.0. Set on a file made on this machine from another file of the same entry rather than by fal, such as a crop of a take: the file it was made from and how. Its request is the entry's own, so a reader that binds it can trace it to the take. Absent on a file fal made.",
+          "description": "Optional, from 0.11.0. Set on a file made on this machine from another file of the same entry rather than by fal, such as a crop of a take: the file it was made from and how. Its request is the entry's own unless it names another in step_id, so a reader that binds it can trace it to the take. Absent on a file fal made.",
           "properties": {
             "sha256": {
               "$ref": "#/$defs/sha256",
@@ -460,6 +460,11 @@
                 "retime"
               ],
               "description": "What was done to the source: a crop or a reframe of the picture, a trim of its time, a change of its size, or a change of its speed."
+            },
+            "step_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional, from 0.14.0. The request of the plan the file is for. One call may be cut into files for several requests; the export then has one entry for each request (same tool_use_id, its own step_id and links), each holding the take and the files that name its request or none."
             }
           }
         }
