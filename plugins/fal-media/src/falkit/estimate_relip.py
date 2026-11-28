@@ -8,6 +8,7 @@ from falkit.estimate import Estimator
 from falkit.estimate_core import KnownLengths
 from falkit.estimate_reserve import RelipLine, RelipReserve
 from falkit.judge_chain import chain_members
+from falkit.media_forms import FILE_PREFIX
 from falkit.media_kinds import SOUND, kind_of_field
 from falkit.models import Models, UnpricedError
 from falkit.plan_model import Plan, Step
@@ -37,11 +38,17 @@ def speakers(step: Step) -> tuple[ShownPerson, ...]:
 
 
 def voice_input(step: Step) -> str | None:
-    """A speaking person's voice as a sound field of the take's input holds it; None when the
-    speech is the take's own sound."""
-    voices = {person.voice for person in speakers(step)}
+    """The voice a speaking take holds in a sound field: a speaker's own voice, or a file, which
+    is a cut of one (a trimmed line has a path of its own); None when the speech is the take's
+    own sound."""
+    voices = {person.voice for person in speakers(step) if person.voice}
+    if not voices:
+        return None
     for field, value in step.input.items():
-        if isinstance(value, str) and value in voices and kind_of_field(field) == SOUND:
+        if not isinstance(value, str) or kind_of_field(field) != SOUND:
+            continue
+        # A file carries no link to the line it was cut from, so any file in a sound field is taken.
+        if value in voices or value.startswith(FILE_PREFIX):
             return value
     return None
 

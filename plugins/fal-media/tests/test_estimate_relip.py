@@ -166,6 +166,23 @@ class TestTheVoiceInput:
 
         assert voice_input(step) == LINE
 
+    def test_a_trimmed_file_of_the_line_is_the_voice_the_take_holds(self) -> None:
+        cut = "@file:voice/trimmed/line_a_1-t1.wav"
+        [_, _, step] = plan_with(take(target_audio_url=cut)).steps
+
+        assert voice_input(step) == cut
+        assert reserve_of(take(target_audio_url=cut)).lines == (RelipLine("shot", ONE_MINUTE),)
+
+    def test_a_file_in_a_voice_field_is_no_voice_when_nobody_with_a_voice_speaks(self) -> None:
+        mute = take("shot", {"name": "Mara", "speaks": True}, target_audio_url="@file:cut.wav")
+
+        assert reserve_of(mute).notes == (NATIVE,)
+
+    def test_a_file_in_a_field_that_takes_no_sound_is_no_voice_input(self) -> None:
+        pictured = take(target_audio_url=None, end_image_url="@file:end.png")
+
+        assert reserve_of(pictured).notes == (NATIVE,)
+
     def test_a_take_without_one_has_none(self) -> None:
         [_, _, step] = plan_with(take(target_audio_url=None)).steps
 
