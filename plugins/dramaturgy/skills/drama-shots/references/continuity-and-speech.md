@@ -175,6 +175,8 @@ A lip-sync shot is a shot with `audio_content: speech_lipsync`. What it needs, e
 
 That an uploaded voice drives the lips is a working rule of the earlier pipeline of the same author, and no vendor page and no run shows it on the fal endpoint (`dramakit data show profile seedance-2.5/audio_reference_lipsync`, UNTESTED). Whether the generator takes a voice with no picture is untested as well, and a probe is queued; until a clip settles it, SHT-038 warns and does not stop the export. The gate message lists every lip-sync shot and says so.
 
+On H3 and H3 Max the evidence runs the other way: one production (2026-11-28, three H3 Max image-to-video takes with the voice in `target_audio_url`) laid the voice on frame-exact as a soundtrack while the mouths ran free, so that voice does not drive the lips there (three takes, one production). Lips that follow a voice come from Kling AI Avatar v2 Pro (`fal-ai/kling-video/ai-avatar/v2/pro`) made from the approved still plus the voice, or from a relip; `falkit plan check` notes the case.
+
 ## Voice-over shots
 
 A voice-over line is carried by a shot of `ambience`, because nobody on screen speaks it. It still takes a window: the voice plays over the picture, and TIM-007 compares the estimated seconds with the window of its shot. One voiced segment per shot, so two voice-over lines are two shots, or one is shortened by the script. Between lines, the picture does the work: the night bakery runs its first voice-over over a wide shot of a man who does not answer it.

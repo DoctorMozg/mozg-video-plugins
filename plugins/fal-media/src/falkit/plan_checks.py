@@ -18,6 +18,7 @@ from falkit.plan_defaults import resolve_plan
 from falkit.plan_expect import expect_problems
 from falkit.plan_fills import fill_problems
 from falkit.plan_fixes import fix_problems
+from falkit.plan_h3_voice import h3_voice_notes
 from falkit.plan_input import REF_PREFIX, episode_scope, marked_id_room, planned_input
 from falkit.plan_library import library_problems
 from falkit.plan_loader import ParsedPlan
@@ -158,6 +159,7 @@ class PlanChecker:
             *copied_out_notes(ready),
             *self._motion.notes(ready),
             *self._motion.pose_notes(ready),
+            *h3_voice_notes(self._models, ready),
             *redraw_cap_notes(ready),
         )
         return Review(ready, tuple(found), notes, input_problems, tuple(stopping))
