@@ -37,8 +37,11 @@ HOME_VARIABLE = "FAL_MEDIA_HOME"
 # so a command run under another HOME still finds it. The variable exists for tests.
 LOGIN_HOME_VARIABLE = "FAL_MEDIA_LOGIN_HOME"
 HOOK_HOME_NAME = "fal-media-hook-home.json"
-# Beside it, the folder a shell pinned for the CLI, so the hooks write the one the CLI reads.
-CLI_HOME_NAME = "fal-media-cli-home.json"
+# Beside it, one file for each Claude Code session whose shell pinned a folder for the CLI, so the
+# hooks of that session write the folder the CLI reads.
+CLI_HOME_DIR = "fal-media-cli-home"
+CLI_HOME_KEEP_DAYS = 30
+SESSION_VARIABLE = "CLAUDE_CODE_SESSION_ID"
 LEDGER_NAME = "ledger.jsonl"
 LOCK_NAME = "ledger.lock"
 # The folded state of the ledger's first rows; deleting it only costs one whole replay.

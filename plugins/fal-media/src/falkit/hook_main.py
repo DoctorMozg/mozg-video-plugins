@@ -196,19 +196,24 @@ def _execute(argv: Sequence[str], stdin: BinaryIO, env: Mapping[str, str]) -> Ho
         shown = clipped(" ".join(argv), 80)
         return HookResult(EXIT_BLOCK, stderr=f"fal-media guard: {USAGE}, got {shown!r}\n")
     mode = argv[0]
-    from falkit.cli_home import hook_env
+    from falkit.cli_home import hook_env, session_of
 
+    # The input is read first: the session it names decides which pinned folder the hook reads.
+    raw: str | None = None
+    fault: Exception | None = None
+    homed = env
     try:
-        homed, fault = hook_env(env), None
-    except FalError as error:
-        homed, fault = env, error
+        raw = _read_input(stdin)
+        homed = hook_env(env, session_of(raw))
+    except (FalError, HookInputError) as error:
+        fault = error
     env = homed
     # Session ends and starts come with every session, fal or not, and must leave no folder.
     with _private_files(), _hook_log(env, make_folder=mode not in NO_FOLDER_MODES):
         try:
-            if fault is not None:
-                raise fault
-            return _run(mode, _read_input(stdin), env)
+            if fault is not None or raw is None:
+                raise fault or HookInputError("the hook input was not read")
+            return _run(mode, raw, env)
         except Exception as error:
             if mode == "start":
                 # Advisory: a brief that cannot be made is no error the user should see.

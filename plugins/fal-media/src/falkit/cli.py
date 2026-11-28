@@ -275,10 +275,10 @@ def _name_ledger(command: Command, err: TextIO) -> None:
 
 
 def _pin_home() -> None:
-    from falkit.cli_home import CliHomePin
+    from falkit.cli_home import pin_current_session
 
     try:
-        CliHomePin(os.environ).remember()
+        pin_current_session(os.environ)
     except (FalError, OSError) as error:
         LOG.warning("the data folder of this run could not be recorded for the hooks: %s", error)
 
