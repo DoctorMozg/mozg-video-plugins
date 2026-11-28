@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from fal_fetch_docs import audio_stream, probe_document, probed, video_stream
 from fal_ledger_docs import PutRows
 from fal_media_check_docs import A_PICTURE, ProbeByName, holding
 from fal_plan_cli_docs import TODAY, Counting
@@ -109,6 +110,31 @@ class TestWhatComesBack:
 
         assert found.review.problems == ()
         assert found.review.notes != ()
+
+    def test_a_lip_sync_of_local_files_is_priced_by_the_seconds_ffprobe_reads(
+        self, models: Counting[Models], make_file: MakeFile
+    ) -> None:
+        make_file("take.mp4", b"video")
+        make_file("line.wav", b"sound")
+        clip = probed(probe_document([video_stream(), audio_stream()], duration="5.000000"))
+        line = probed(probe_document([audio_stream()], duration="4.000000"))
+        sources = PlanSources(
+            models=models,
+            schemas=loose_schemas,
+            today=lambda: TODAY,
+            runner=lambda: ProbeByName({"take.mp4": clip, "line.wav": line}),
+        )
+        lips = request(
+            id="lips",
+            kind="video",
+            endpoint="fal-ai/sync-lipsync/v2/pro",
+            input={"video_url": "@file:take.mp4", "audio_url": "@file:line.wav"},
+        )
+        path = write_plan(make_file, plan(lips))
+
+        found = inspect_plan(path, sources)
+
+        assert found.review.problems == ()
 
     @pytest.mark.parametrize(
         ("today", "has_stale_rows"),

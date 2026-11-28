@@ -20,7 +20,7 @@ from falkit.plan_status import PlanStatus, status_as_sent
 from falkit.qc_record import journal_rows
 from falkit.strict_json import StrictJsonError
 from falkit.text import quoted
-from falkit.upload_lengths import UploadedLengths
+from falkit.upload_lengths import PlanFileLengths, UploadedLengths
 
 LOG = logging.getLogger(__name__)
 
@@ -57,9 +57,12 @@ def inspect_plan(path: Path, sources: PlanSources) -> Inspected:
 def inspect_parsed(parsed: ParsedPlan, path: str, sources: PlanSources) -> Inspected:
     """Checks a plan that was read already, or a document made in memory, as a file is checked."""
     models = sources.models()
-    estimator = Estimator(models, sources.today, UploadedLengths(sources.uploads))
-    schemas = PlanSchemas(sources.schemas())
     media = MediaChecker(models, sources.runner())
+    estimator = Estimator(models, sources.today, UploadedLengths(sources.uploads))
+    if parsed.plan is not None:
+        # A local reference is priced by the seconds ffprobe reads, as `estimate --plan` does.
+        estimator = estimator.with_lengths(PlanFileLengths(parsed.plan, media, estimator.lengths))
+    schemas = PlanSchemas(sources.schemas())
     review = PlanChecker(models, estimator, schemas, media).check(parsed)
     return Inspected(path, review, estimator, schemas, models)
 

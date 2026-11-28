@@ -18,6 +18,7 @@ from falkit.estimate_cli import price_plan
 from falkit.estimate_render import totals_of
 from falkit.media_links import links_for
 from falkit.plan_loader import read_plan
+from falkit.plan_media import MediaChecker
 from falkit.plan_model import Plan
 from falkit.plan_schema import PlanSchemas
 from falkit.plan_sources import PlanSources
@@ -26,7 +27,7 @@ from falkit.report_json import to_json
 from falkit.review_page_io import Gate, ReviewFolder, ReviewPageError, open_page
 from falkit.review_page_section import FalSection, FalSectionBuilder, SectionError
 from falkit.text import one_line, quoted
-from falkit.upload_lengths import UploadedLengths
+from falkit.upload_lengths import PlanFileLengths, UploadedLengths
 
 LOG = logging.getLogger(__name__)
 
@@ -187,6 +188,8 @@ class ReviewPageCommand:
         sources = self._sources
         models = sources.models()
         estimator = Estimator(models, sources.today, UploadedLengths(sources.uploads))
+        media = MediaChecker(models, sources.runner())
+        estimator = estimator.with_lengths(PlanFileLengths(plan, media, estimator.lengths))
         schemas = PlanSchemas(sources.schemas())
         status = status_as_sent(
             plan, sources.ledger().snapshot(), schemas, links_for(plan, sources.uploads)

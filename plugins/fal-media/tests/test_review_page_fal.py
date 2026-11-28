@@ -7,11 +7,15 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from fal_cmd_docs import run
 from fal_contract_docs import as_object
+from fal_fetch_docs import audio_stream, probe_document, probed, video_stream
 from fal_ledger_docs import NOON, PutRaw, PutRows, event
 from fal_ledger_export_docs import file_record, with_files
+from fal_media_check_docs import ProbeByName
 from fal_page_docs import (
     Film,
+    Opened,
     PageRig,
     estimated_total,
     harbour_film,
@@ -19,11 +23,15 @@ from fal_page_docs import (
     turned_away,
     verdict_row,
 )
-from fal_plan_docs import CLIP, Call, Json, MakeFile, request
+from fal_plan_cli_docs import TODAY
+from fal_plan_docs import CLIP, Call, Json, MakeFile, request, shipped_models
 from falkit.command import EXIT_OK
+from falkit.ledger import Ledger
 from falkit.ledger_events import Event
 from falkit.ledger_pick import PICK_TOPIC
 from falkit.metrics_file import Method, metrics_path, read_metrics, record_metrics
+from falkit.plan_sources import PlanSources
+from falkit.review_page_cli import ReviewPageCommand
 
 EXPLAINED = "The input was flagged by the content checker."
 TIMED_OUT = "Timed out after 600 s in the queue."
@@ -732,6 +740,35 @@ class TestWhatTheWriterAddsToTheNeeds:
         [need] = film.needs()
         assert need["level"] == "note"
         assert "1 of 6" in str(need["text"])
+
+    def test_a_lip_sync_of_local_files_is_priced_into_the_plan_total(
+        self, ledger: Ledger, opened: Opened, make_file: MakeFile
+    ) -> None:
+        lips = request(
+            id="lips",
+            kind="video",
+            endpoint="fal-ai/sync-lipsync/v2/pro",
+            input={"video_url": "@file:take.mp4", "audio_url": "@file:line.wav"},
+            out="media/takes/lips",
+        )
+        film = harbour_film(make_file, requests=[*harbour_requests(), lips])
+        make_file(f"{film.plan_file.parent}/take.mp4", b"video")
+        make_file(f"{film.plan_file.parent}/line.wav", b"sound")
+        clip = probed(probe_document([video_stream(), audio_stream()], duration="5.000000"))
+        line = probed(probe_document([audio_stream()], duration="4.000000"))
+        sources = PlanSources(
+            models=shipped_models,
+            ledger=lambda: ledger,
+            today=lambda: TODAY,
+            runner=lambda: ProbeByName({"take.mp4": clip, "line.wav": line}),
+        )
+        command = ReviewPageCommand(sources, clock=lambda: NOON, opener=opened)
+
+        run(command, "--plan", str(film.plan_file), "--no-open")
+
+        plan_part = film.section()["plan"]
+        assert isinstance(plan_part, dict)
+        assert "estimate_usd" in plan_part
 
 
 class TestMeasures:
