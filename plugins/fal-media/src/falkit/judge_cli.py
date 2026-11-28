@@ -41,7 +41,7 @@ from falkit.ledger_cli_args import call_id
 from falkit.ledger_cli_write import Refusal
 from falkit.plan_sources import PlanSources
 from falkit.report_json import to_json
-from falkit.text import quoted
+from falkit.text import one_line, quoted
 
 LOG = logging.getLogger(__name__)
 
@@ -57,6 +57,14 @@ def _reason(text: str) -> str:
         return require_reason(text)
     except ValueError as error:
         raise argparse.ArgumentTypeError(str(error)) from error
+
+
+def _sentence(text: str) -> str:
+    # The user's words go into a prompt, so they are folded to one line but never cut.
+    folded = one_line(text)
+    if not folded:
+        raise argparse.ArgumentTypeError("a sentence cannot be empty")
+    return folded
 
 
 def _two_tries(text: str) -> tuple[int, ...]:
@@ -265,7 +273,7 @@ class JudgeCommand:
         )
         fix.add_argument(
             "--sentence",
-            type=_reason,
+            type=_sentence,
             metavar="TEXT",
             help="with --by user: what the edit changes, one sentence after the repair opening",
         )
@@ -301,7 +309,7 @@ class JudgeCommand:
         )
         redraw.add_argument(
             "--sentence",
-            type=_reason,
+            type=_sentence,
             metavar="TEXT",
             help="with --by user: what the picture shows instead, one sentence added to the prompt",
         )

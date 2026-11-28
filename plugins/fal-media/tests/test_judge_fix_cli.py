@@ -448,6 +448,18 @@ class TestThePersonsChoice:
         assert prompt.startswith(f"{OPENING} {USER_EDIT}")
         assert rig.request_now("take")["input"]["image_urls"] == ["@ref:scene-fix1"]  # type: ignore[index]
 
+    def test_a_long_sentence_of_the_user_stays_whole(self, rig: JudgeRig) -> None:
+        words = " ".join(f"Word{n} of the change." for n in range(60))
+        assert len(words) > 900
+
+        done = rig.run(
+            "fix", str(rig.plan_path), "--step", "scene", "--by", "user", "--sentence", words
+        )
+
+        assert done.status == EXIT_OK, done.err
+        prompt = str(rig.request_now("scene-fix1")["input"]["prompt"])  # type: ignore[index]
+        assert prompt.endswith(f" {words}")
+
     def test_a_sentence_without_the_users_name_is_refused(self, rig: JudgeRig) -> None:
         done = rig.fix("scene", answer_for(rig), "--sentence", USER_EDIT)
 

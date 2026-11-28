@@ -564,6 +564,17 @@ class TestAUsersRedo:
             *extra,
         )  # fmt: skip
 
+    def test_a_long_sentence_stays_whole(self, rig: JudgeRig) -> None:
+        words = " ".join(f"Word{n} of the change." for n in range(60))
+
+        done = rig.run(
+            "redraw", str(rig.plan_path), "--step", "from", "--by", "user", "--sentence", words
+        )
+
+        assert done.status == EXIT_OK, done.err
+        prompt = str(rig.request_now("from-redraw1")["input"]["prompt"])  # type: ignore[index]
+        assert words in prompt
+
     def test_it_adds_a_redraw_with_the_users_sentence_whatever_the_judge_decided(
         self, rig: JudgeRig
     ) -> None:
