@@ -11,9 +11,10 @@ from falkit.judge_labels import (
     label_at,
     reference_labels,
     reference_texts,
+    root_text,
     sent_frames,
 )
-from falkit.plan_model import Step
+from falkit.plan_model import Plan, Step
 
 
 def step_with(input: Json) -> Step:
@@ -41,6 +42,43 @@ class TestWhichStringsAreNumbered:
 
     def test_a_request_with_no_such_string_has_no_labels(self) -> None:
         assert reference_labels(step_with({"prompt": "x"})) == {}
+
+
+class TestTheRootOfAnEdit:
+    def chain(self) -> Plan:
+        return parsed(
+            toy_plan(
+                still("a"),
+                still("a-fix1", fixes="a", input={"prompt": "x", "image_urls": ["@ref:a"]}),
+                still(
+                    "a-fix2",
+                    fixes="a-fix1",
+                    input={"prompt": "x", "image_urls": ["@ref:a-fix1"]},
+                ),
+            )
+        )
+
+    def test_the_root_comes_after_the_pictures_of_the_input(self) -> None:
+        plan = self.chain()
+        step = plan.step("a-fix2")
+        assert step is not None
+
+        assert root_text(plan, step) == "@ref:a"
+        assert reference_labels(step, "@ref:a") == {"@ref:a-fix1": "R1", "@ref:a": "R2"}
+
+    def test_a_root_the_input_holds_keeps_its_label(self) -> None:
+        plan = self.chain()
+        step = plan.step("a-fix1")
+        assert step is not None
+
+        assert reference_labels(step, root_text(plan, step)) == {"@ref:a": "R1"}
+
+    def test_a_request_that_fixes_nothing_has_no_root(self) -> None:
+        plan = self.chain()
+        step = plan.step("a")
+        assert step is not None
+
+        assert root_text(plan, step) is None
 
 
 class TestAFrameCutFromATake:

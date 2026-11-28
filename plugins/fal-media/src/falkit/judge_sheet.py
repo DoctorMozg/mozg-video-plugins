@@ -14,7 +14,7 @@ from falkit.judge_copies import copy_questions
 from falkit.judge_cover import cover_questions
 from falkit.judge_figures import figure_names
 from falkit.judge_identity import IDENTITY_KEY, IdentityMiss
-from falkit.judge_labels import SentFrames, is_frame, reference_labels, sent_frames
+from falkit.judge_labels import SentFrames, is_frame, reference_labels, root_text, sent_frames
 from falkit.judge_layout import Layout
 from falkit.judge_motion import (
     TakeFacts,
@@ -25,7 +25,7 @@ from falkit.judge_motion import (
     presets,
 )
 from falkit.judge_parts import part_questions
-from falkit.judge_prior_faults import fault_questions
+from falkit.judge_prior_faults import EditPictures, fault_questions
 from falkit.judge_questions import JudgeQuestions, Severity, shipped_questions
 from falkit.judge_reflection import reflection_questions, stays_clear_questions
 from falkit.judge_scale import PairScope, ScalePair, frame_span_cm
@@ -256,6 +256,17 @@ def person_references(plan: Plan, step: Step) -> dict[str, tuple[str, ...]]:
     return found
 
 
+def _edit_pictures(plan: Plan, step: Step) -> EditPictures | None:
+    """The sheet's labels of the picture an edit repairs and of its chain's root."""
+    root = root_text(plan, step)
+    if root is None or step.fixes is None:
+        return None
+    labels = reference_labels(step, root)
+    repaired = labels.get(f"{REF_PREFIX}{step.fixes}")
+    # An edit whose input does not hold the repaired picture has nothing to compare it with.
+    return None if repaired is None else EditPictures(repaired, labels[root])
+
+
 def _pair_scope(step: Step, frame: bool) -> PairScope:
     """What the request states of where both of a size pair can be in the picture."""
     size = None if step.context is None else step.context.size
@@ -402,7 +413,9 @@ def build_sheet(
     if take is not None:
         asked += event_questions(take, step.expect.window)
     if step.redraws is not None or step.fixes is not None:
-        asked += fault_questions(earlier_faults, asked, take=step.kind == "video")
+        asked += fault_questions(
+            earlier_faults, asked, take=step.kind == "video", pictures=_edit_pictures(plan, step)
+        )
     questions = _numbered(sorted(asked, key=_rank))
     LOG.info("%s: %d question(s) on the sheet", step.id, len(questions))
     if identity and step.kind != "image":

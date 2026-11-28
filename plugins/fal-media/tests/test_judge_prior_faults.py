@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fal_judge_docs import a_clip_request, still, toy_plan
+from fal_judge_docs import a_clip_request, refs, still, toy_plan
 from fal_plan_docs import parsed
 from falkit.judge_prior_faults import MAX_FAULT_QUESTIONS, fault_questions
 from falkit.judge_sheet import Sheet, build_sheet
@@ -45,6 +45,48 @@ class TestTheSheetOfARedraw:
         [asked] = [each for each in sheet.questions if each.key.startswith("earlier_")]
         assert not asked.timed
         assert "whole picture" in asked.look_for
+
+    def test_a_second_fix_is_compared_with_the_step_before_and_the_root(self) -> None:
+        plan = parsed(
+            toy_plan(
+                still("first"),
+                still("first-fix1", fixes="first", input={"prompt": "p", **refs("first")}),
+                still(
+                    "first-fix2", fixes="first-fix1", input={"prompt": "p", **refs("first-fix1")}
+                ),
+            )
+        )
+        step = plan.step("first-fix2")
+        assert step is not None
+
+        sheet = build_sheet(plan, step, earlier_faults=(SHOUT,))
+
+        [asked] = [each for each in sheet.questions if each.key.startswith("earlier_")]
+        assert "R1 (the picture this edit repairs)" in asked.ask
+        assert "R2 (the root, the picture before any fix)" in asked.ask
+        assert "against where it started" in asked.look_for
+        assert asked.labels == ("R1", "R2")
+
+    def test_a_first_fix_names_its_one_picture_as_both(self) -> None:
+        plan = parsed(
+            toy_plan(
+                still("first"),
+                still("first-fix1", fixes="first", input={"prompt": "p", **refs("first")}),
+            )
+        )
+        step = plan.step("first-fix1")
+        assert step is not None
+
+        sheet = build_sheet(plan, step, earlier_faults=(SHOUT,))
+
+        [asked] = [each for each in sheet.questions if each.key.startswith("earlier_")]
+        assert "R1 (the picture this edit repairs, which is also the root," in asked.ask
+        assert asked.labels == ("R1",)
+
+    def test_a_redraw_is_asked_without_a_root(self) -> None:
+        [asked] = [each for each in sheet_of_redraw(SHOUT).questions if each.key.endswith(":1")]
+
+        assert "root" not in asked.ask
 
     def test_a_long_fault_is_asked_whole_in_one_line(self) -> None:
         fault = "the baker's left hand holds the piping bag with six fingers\nand a bent thumb"

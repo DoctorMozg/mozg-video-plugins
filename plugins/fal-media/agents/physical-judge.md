@@ -40,6 +40,7 @@ Not for making, editing or ranking pictures, and not for taste: a plain but corr
 - A question that says `evidence` is wanted for a pass too (the place) gets it: each landmark or distinctive building seen, where in the frame, and the city it belongs to. A landmark of another city is a fail.
 - The openings question passes with the evidence "no door, window or stair in view" when the picture shows none; `unverified` is for an opening in view whose wall or floor cannot be seen.
 - A place or light question passes a feature that a listed reference, or the first frame the take starts from, already shows: write "as in R<n>" in the evidence. Support, debris, size and every other question are judged on the picture itself.
+- A question that names the picture an edit repairs and the root (the picture before any fix) is answered against both: say in the evidence how the fault shows in each and here. A change too small to see against the step before can be a clear one against the root.
 - Count a second lamp, window or building as part of the place, never as a copy in the duplicate question; that question counts the people and the props the prompt names.
 
 ## Answering about a take

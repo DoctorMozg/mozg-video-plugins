@@ -11,7 +11,7 @@ from pathlib import Path
 from falkit.config import MAX_DOWNLOAD_BYTES
 from falkit.fetch_attempt import attempt_of
 from falkit.fetch_process import ProcessRunner
-from falkit.judge_labels import label_at, reference_texts
+from falkit.judge_labels import label_at, reference_texts, root_text
 from falkit.judge_sent import SentCalls, SentRequest, looked_for, sent_by
 from falkit.judge_sent_input import LinkTracer
 from falkit.ledger_cli_write import Refusal
@@ -404,6 +404,7 @@ def reference_files(
     uploads: Callable[[], Records | None] | None = None,
 ) -> Sequence[ReferenceFile]:
     """The pictures in the request's input, in the order it names them, numbered R1, R2, ...
+    An edit's chain root comes after them, so the judge can compare with where the chain started.
 
     For a take judged as sent, a picture of another request is the one whose link the call sent;
     `uploads` reads the records that say where a frame cut from a take lies.
@@ -413,7 +414,7 @@ def reference_files(
     for form in forms_in(step.input):
         where.setdefault(form.text, form.path)
     found: list[ReferenceFile] = []
-    for place, text in enumerate(reference_texts(step)):
+    for place, text in enumerate(reference_texts(step, root_text(status.plan, step))):
         label = label_at(place)
         if text.startswith(REF_PREFIX):
             request, image = split_ref(text.removeprefix(REF_PREFIX))

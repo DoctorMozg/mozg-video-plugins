@@ -232,6 +232,29 @@ class TestTheReferences:
 
         assert found == ReferenceFile("R1", "@ref:sheet", "sheet", path)
 
+    def test_the_root_of_an_edit_chain_is_listed_after_the_pictures_of_its_input(
+        self, make_file: MakeFile
+    ) -> None:
+        root_file = make_file("media/root-t1.png", b"root")
+        step_file = make_file("media/root-fix1-t1.png", b"fix one")
+        plan = parsed(
+            toy_plan(
+                plate(id="root"),
+                still("root-fix1", fixes="root", input={"prompt": "x", **refs("root")}),
+                still("root-fix2", fixes="root-fix1", input={"prompt": "x", **refs("root-fix1")}),
+            )
+        )
+
+        found = references(
+            plan,
+            "root-fix2",
+            call_for(root_file, b"root", name="r1"),
+            call_for(step_file, b"fix one", name="r2"),
+        )
+
+        assert [each.label for each in found] == ["R1", "R2"]
+        assert [each.source for each in found] == ["@ref:root-fix1", "@ref:root"]
+
     def test_a_numbered_picture_is_the_file_of_that_place_in_the_call(
         self, make_file: MakeFile
     ) -> None:

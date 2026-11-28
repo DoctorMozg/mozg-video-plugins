@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from falkit.judge_chain import chain_root
 from falkit.media_forms import FILE_PREFIX, FRAME_PREFIX, FrameForm
 from falkit.plan_input import REF_PREFIX, forms_in, media_in, split_ref
 from falkit.plan_model import Plan, Step
@@ -22,12 +23,20 @@ def label_at(position: int) -> str:
     return f"R{position + 1}"
 
 
-def reference_texts(step: Step) -> tuple[str, ...]:
+def root_text(plan: Plan, step: Step) -> str | None:
+    """The `@ref:` of the picture before any fix, for an edit; None for a request fixing none."""
+    if step.fixes is None:
+        return None
+    return f"{REF_PREFIX}{chain_root(plan, step).id}"
+
+
+def reference_texts(step: Step, root: str | None = None) -> tuple[str, ...]:
     """The sheet's pictures: the input's `@ref:`, `@file:` and `@frame:` strings, then the others.
 
     The others are the references the plan lists for a person's face, and their identity master,
     that the input does not hold, as when a take starts from a first frame that was drawn from
-    them, and last the blockouts of the set. Each stands once.
+    them, and last the blockouts of the set. Each stands once. `root` is the picture an edit's
+    chain started from; it comes last, so the labels of every other picture stay where they were.
     """
     found: list[str] = []
     for form in forms_in(step.input):
@@ -39,6 +48,8 @@ def reference_texts(step: Step) -> tuple[str, ...]:
         if person.identity is not None and person.identity not in found:
             found.append(person.identity)
     found += [text for text in blockout_texts(step) if text not in found]
+    if root is not None and root not in found:
+        found.append(root)
     return tuple(found)
 
 
@@ -51,9 +62,9 @@ def blockout_texts(step: Step) -> tuple[str, ...]:
     return tuple(each for each in (blockouts.iso, blockouts.camera) if each is not None)
 
 
-def reference_labels(step: Step) -> dict[str, str]:
+def reference_labels(step: Step, root: str | None = None) -> dict[str, str]:
     """Each picture of the sheet with its label, so the sheet and its questions name it alike."""
-    return {text: label_at(place) for place, text in enumerate(reference_texts(step))}
+    return {text: label_at(place) for place, text in enumerate(reference_texts(step, root))}
 
 
 @dataclass(frozen=True)
