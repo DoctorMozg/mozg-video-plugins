@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 from typing import Protocol
 
@@ -16,7 +16,8 @@ from falkit.config import (
     UNHEARD_ASK_MODES,
 )
 from falkit.estimate import Estimate, Estimator
-from falkit.estimate_core import usd
+from falkit.estimate_core import PRECISION, usd
+from falkit.hook_batch import BATCH_TOOL, ITEM_TOOL, BatchItem, read_batch
 from falkit.hook_io import Decision, ToolCall
 from falkit.hook_messages import (
     ask_message,
@@ -122,8 +123,10 @@ class _Locked:
     session: LedgerSession
     call: ToolCall
     tool: str
-    # Set once a reservation is written, so the journal hears of it after the lock is let go.
-    held: Held | None = None
+    # Filled as reservations are written, so the journal hears of them after the lock is let go.
+    held: list[Held] = field(default_factory=list)
+    # The index of the batch item being judged, named in every refusal about it.
+    item: int | None = None
 
     def deny(
         self,
@@ -132,6 +135,8 @@ class _Locked:
         request: BillableRequest | None = None,
         cost: float | None = None,
     ) -> Verdict:
+        if self.item is not None:
+            message = f"Item {self.item}: {message}"
         fields: dict[str, object] = {
             "tool": self.tool,
             "rule": rule,
@@ -144,6 +149,18 @@ class _Locked:
             fields["usd_worst_case"] = cost
         self.session.append("denied", **fields)
         return Verdict("deny", message, rule)
+
+
+@dataclass(frozen=True)
+class _Quote:
+    """A request priced at the worst of the bundled and the live price, with its questions."""
+
+    priced: Estimate
+    asks: list[tuple[str, str]]
+
+    @property
+    def cost(self) -> float:
+        return self.priced.worst_case_usd
 
 
 class OfferedInputs(Protocol):
@@ -231,12 +248,14 @@ class PreGuard:
             return Verdict("deny", message, rule)
 
     def _billable(self, call: ToolCall, row: ToolRow) -> Verdict:
-        held: Held | None = None
+        held: list[Held] = []
         try:
             with self._ledger.locked() as session:
                 session.expire_reservations()
                 locked = _Locked(session, call, row.name)
-                verdict = self._decide(locked)
+                verdict = (
+                    self._decide_batch(locked) if row.name == BATCH_TOOL else self._decide(locked)
+                )
                 held = locked.held
         except LedgerStorageError as error:
             LOG.warning("the ledger cannot be used: %s", error)
@@ -249,30 +268,39 @@ class PreGuard:
         self._journal_sent(held)
         return verdict
 
-    def _journal_sent(self, held: Held | None) -> None:
-        """Hands the request that was reserved to the journal; the call goes on whatever happens."""
-        if held is None or self._sent is None:
+    def _journal_sent(self, held: list[Held]) -> None:
+        """Hands the reserved requests to the journal; the call goes on whatever happens."""
+        if self._sent is None:
             return
-        try:
-            self._sent.record(held)
-        except Exception:
-            # The journal is evidence and not the guard: no fault of it may block or fail a call.
-            LOG.warning(
-                "the journal did not take the input of %s; the call goes on",
-                held.call_id,
-                exc_info=True,
-            )
+        for each in held:
+            try:
+                self._sent.record(each)
+            except Exception:
+                # The journal is evidence and not the guard: no fault of it may block a call.
+                LOG.warning(
+                    "the journal did not take the input of %s; the call goes on",
+                    each.call_id,
+                    exc_info=True,
+                )
+
+    @staticmethod
+    def _damaged(locked: _Locked) -> Verdict | None:
+        state = locked.session.state
+        if not state.damaged:
+            return None
+        first = state.damaged[0]
+        return locked.deny(
+            "ledger_damaged",
+            f"The ledger has {len(state.damaged)} damaged line(s), the first at line "
+            f"{first.line_number}, so spending is stopped until it is checked. Run "
+            "`falkit doctor`.",
+        )
 
     def _decide(self, locked: _Locked) -> Verdict:
         state = locked.session.state
-        if state.damaged:
-            first = state.damaged[0]
-            return locked.deny(
-                "ledger_damaged",
-                f"The ledger has {len(state.damaged)} damaged line(s), the first at line "
-                f"{first.line_number}, so spending is stopped until it is checked. Run "
-                "`falkit doctor`.",
-            )
+        damaged = self._damaged(locked)
+        if damaged is not None:
+            return damaged
         try:
             request = read_request(locked.call.tool_input)
         except BadRequestError as error:
@@ -338,9 +366,8 @@ class PreGuard:
         except UnknownEndpointError:
             return None
 
-    def _price_and_reserve(
-        self, locked: _Locked, request: BillableRequest, budget: Budget
-    ) -> Verdict:
+    def _quote(self, locked: _Locked, request: BillableRequest) -> _Quote | Verdict:
+        """Steps 4 to 6 of the order: the price with its questions, and the earlier takes."""
         priced = self._price(locked, request)
         if isinstance(priced, Verdict):
             return priced
@@ -354,13 +381,21 @@ class PreGuard:
                 usd(live.worst_case_usd),
             )
             priced = replace(priced, worst_case_usd=live.worst_case_usd)
-        cost = priced.worst_case_usd
         duplicate = locked.session.state.duplicate_of(request.endpoint, request.input_sha256)
         if duplicate is not None:
-            found = self._duplicate(locked, request, duplicate, cost)
+            found = self._duplicate(locked, request, duplicate, priced.worst_case_usd)
             if isinstance(found, Verdict):
                 return found
             asks.append(found)
+        return _Quote(priced, asks)
+
+    def _price_and_reserve(
+        self, locked: _Locked, request: BillableRequest, budget: Budget
+    ) -> Verdict:
+        quote = self._quote(locked, request)
+        if isinstance(quote, Verdict):
+            return quote
+        priced, asks, cost = quote.priced, quote.asks, quote.cost
         spend = locked.session.spend()
         overrun = find_overrun(budget, spend, cost)
         if overrun is not None:
@@ -528,12 +563,17 @@ class PreGuard:
         return Verdict("ask", ask_message(locked.tool, request, priced, asks), asks[0][0])
 
     @staticmethod
-    def _record(locked: _Locked, request: BillableRequest, hold: _Hold) -> None:
+    def _record(
+        locked: _Locked, request: BillableRequest, hold: _Hold, key: str | None = None
+    ) -> None:
+        """Writes the reservation; a job of a batch has a key and the tool of a single call."""
         call = locked.call
+        tool = locked.tool if key is None else ITEM_TOOL
+        key = call.tool_use_id if key is None else key
         locked.session.append(
             "reserved",
-            tool_use_id=call.tool_use_id,
-            tool=locked.tool,
+            tool_use_id=key,
+            tool=tool,
             endpoint=request.endpoint,
             input_sha256=request.input_sha256,
             usd_reserved=hold.usd,
@@ -543,7 +583,7 @@ class PreGuard:
             session=call.session_id,
             approval=hold.approval,
         )
-        locked.held = Held(call.tool_use_id, locked.tool, request, asked=hold.asked)
+        locked.held.append(Held(key, tool, request, asked=hold.asked))
 
     def _reserve(
         self, locked: _Locked, request: BillableRequest, hold: _Hold, remaining: float
@@ -554,4 +594,155 @@ class PreGuard:
             f"Reserved up to {usd(hold.usd)} for {request.endpoint}; {usd(remaining)} of the "
             "budget remains.",
             "reserved",
+        )
+
+    def _decide_batch(self, locked: _Locked) -> Verdict:
+        """A submit_jobs call: every request is priced like a submit_job, and the batch is refused
+        whole unless all of them fit; each one is then held as a call of its own."""
+        damaged = self._damaged(locked)
+        if damaged is not None:
+            return damaged
+        state = locked.session.state
+        try:
+            items = read_batch(locked.call.tool_use_id, locked.call.tool_input)
+        except BadRequestError as error:
+            return locked.deny("bad_input", f"Cannot price this call: {error}.")
+        for item in items:
+            forms = forms_in(item.request.payload)
+            if forms:
+                locked.item = item.index
+                return locked.deny("unresolved_form", unresolved_forms_message(forms), item.request)
+        entries = [state.entry(item.key) for item in items]
+        if any(entry is not None for entry in entries):
+            return self._held_batch(locked, items, entries)
+        budget = state.budget
+        if budget is None:
+            return locked.deny(
+                "no_budget",
+                "No budget is set, so no billable fal call can run. Ask the user to set one: "
+                "`falkit budget set --total USD`.",
+                items[0].request,
+            )
+        refusal = self._trip_or_sync_problem(locked, items[0].request)
+        if refusal is not None:
+            return refusal
+        twin = self._twins(locked, items)
+        if twin is not None:
+            return twin
+        quotes = self._quote_all(locked, items)
+        if isinstance(quotes, Verdict):
+            return quotes
+        return self._reserve_batch(locked, items, quotes, budget)
+
+    @staticmethod
+    def _twins(locked: _Locked, items: tuple[BatchItem, ...]) -> Verdict | None:
+        """Two requests of one batch with the same input would be two bills for one take."""
+        first: dict[tuple[str, str], BatchItem] = {}
+        for item in items:
+            identity = (item.request.endpoint, item.request.input_sha256)
+            earlier = first.setdefault(identity, item)
+            if earlier is not item:
+                return locked.deny(
+                    "duplicate_in_batch",
+                    f"The batch sends the same request to {item.request.endpoint} twice, as items "
+                    f"{earlier.index} and {item.index}. Send it once.",
+                    item.request,
+                )
+        return None
+
+    def _quote_all(self, locked: _Locked, items: tuple[BatchItem, ...]) -> list[_Quote] | Verdict:
+        quotes: list[_Quote] = []
+        for item in items:
+            locked.item = item.index
+            quote = self._quote(locked, item.request)
+            if isinstance(quote, Verdict):
+                return quote
+            quotes.append(quote)
+        locked.item = None
+        return quotes
+
+    def _reserve_batch(
+        self, locked: _Locked, items: tuple[BatchItem, ...], quotes: list[_Quote], budget: Budget
+    ) -> Verdict:
+        spend = locked.session.spend()
+        total = 0.0
+        for item, quote in zip(items, quotes, strict=True):
+            total = round(total + quote.cost, PRECISION)
+            overrun = find_overrun(budget, spend, total)
+            if overrun is not None:
+                locked.item = item.index
+                return locked.deny(
+                    "cap_" + overrun.cap, overrun_message(overrun), item.request, total
+                )
+        asks = [
+            (rule, f"Item {item.index}: {text}")
+            for item, quote in zip(items, quotes, strict=True)
+            for rule, text in quote.asks
+        ]
+        confirmation = needs_confirmation(budget, spend, total)
+        if confirmation is not None and not all(
+            self._offered_share(confirmation, item.request, quote.cost)
+            for item, quote in zip(items, quotes, strict=True)
+        ):
+            asks.append(("confirm", confirmation_message(confirmation, total)))
+        expected = sum(quote.priced.expected_usd for quote in quotes)
+        head = (
+            f"{locked.tool} with {len(items)} request(s): up to {usd(total)} "
+            f"(expected {usd(expected)})."
+        )
+        message = " ".join([head, *(text for _, text in asks)])
+        if asks and locked.call.permission_mode in UNHEARD_ASK_MODES:
+            LOG.info("%s: the question of a batch would run unseen, so it is refused", locked.tool)
+            instruction = (
+                f"In {locked.call.permission_mode} mode the question of a hook reaches nobody, "
+                "and a batch has no approval from the chat. Send the requests one by one with "
+                "submit_job; nothing was reserved."
+            )
+            return locked.deny("batch_ask_unheard", f"{message} {instruction}")
+        for item, quote in zip(items, quotes, strict=True):
+            self._record(locked, item.request, _Hold(quote.cost, asked=bool(asks)), item.key)
+        LOG.info("%s: %d request(s) held, %s at worst case", locked.tool, len(items), usd(total))
+        if asks:
+            return Verdict("ask", message, asks[0][0])
+        remaining = remaining_usd(budget, spend) - total
+        return Verdict(
+            "allow",
+            f"Reserved up to {usd(total)} for {len(items)} request(s); {usd(remaining)} of the "
+            "budget remains.",
+            "reserved",
+        )
+
+    @staticmethod
+    def _held_batch(
+        locked: _Locked, items: tuple[BatchItem, ...], entries: list[Entry | None]
+    ) -> Verdict:
+        """A batch that was judged before keeps its reservations, no more; a changed or partly
+        held one is refused."""
+        held = [entry for entry in entries if entry is not None]
+        for item, entry in zip(items, entries, strict=True):
+            identity = (item.request.endpoint, item.request.input_sha256)
+            if entry is not None and (entry.endpoint, entry.input_sha256) != identity:
+                locked.item = item.index
+                return locked.deny(
+                    "tool_use_reused",
+                    f"The call id {locked.call.tool_use_id} already holds a reservation for "
+                    "another request.",
+                    item.request,
+                )
+        if len(held) != len(items):
+            return locked.deny(
+                "batch_partly_held",
+                f"Only {len(held)} of the {len(items)} requests of call "
+                f"{locked.call.tool_use_id} hold a reservation. Run `falkit doctor`, and send the "
+                "rest as new calls once the held ones are settled.",
+            )
+        total = usd(sum(entry.usd_reserved for entry in held))
+        if any(entry.unanswered_ask for entry in held):
+            message = (
+                f"{locked.tool} with {len(items)} request(s): up to {total}. This call was put to "
+                "the person already and holds that amount until it is answered."
+            )
+            return Verdict("ask", message, "already_asked")
+        return Verdict(
+            "allow", f"This call already holds its reservations of {total}.", "already_reserved"
         )
