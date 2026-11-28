@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from fal_contract_docs import pinned_version
@@ -19,6 +19,7 @@ from fal_ledger_export_docs import (
     fetched,
     file_record,
     reviewed,
+    with_files,
 )
 from fal_plan_cli_docs import PLATE_DONE, SHOT_DONE
 from fal_plan_docs import (
@@ -31,6 +32,7 @@ from fal_plan_docs import (
     demo_marker,
     plan_of,
     plate,
+    request,
     rows_of,
     shipped_schemas,
     shot_payload,
@@ -326,3 +328,42 @@ class TestTheEntries:
 
     def test_an_empty_ledger_fits_the_contract(self) -> None:
         assert contract_errors(export_of(PLAN)) == []
+
+
+VOICE_URL = "https://v3.fal.media/files/line.mp3"
+
+
+class RecordingFacts:
+    """Gives no facts, and remembers whether each file was asked for as a voice-pinned take."""
+
+    def __init__(self) -> None:
+        self.voice_pinned: list[bool] = []
+
+    def facts(
+        self, path: str, sha256: str, cwd: str | None, qc: Sequence[JsonObject], voice_pinned: bool
+    ) -> JsonObject:
+        self.voice_pinned.append(voice_pinned)
+        return {}
+
+
+def asked_for(sent: Mapping[str, object]) -> list[bool]:
+    people = [{"name": "Mara", "speaks": True, "voice": VOICE_URL}]
+    plan = plan_of(
+        request(id="shot", endpoint=FROM_IMAGES, input=dict(sent), shows={"people": people})
+    )
+    call = Call("c1", FROM_IMAGES, {**sent, "end_user_id": demo_marker("shot", 1)})
+    state = state_of(*with_files(call.rows(), [file_record()]))
+    status = status_as_sent(plan, state, shipped_schemas())
+    source = RecordingFacts()
+    export_document([status], state, NOON, facts=source, named=frozenset(state.entries))
+    return source.voice_pinned
+
+
+class TestVoicePinnedTakes:
+    def test_a_take_made_against_the_voice_of_a_speaker_is_asked_for_as_pinned(self) -> None:
+        sent = {"duration": "4", "image_urls": [LINK], "target_audio_url": VOICE_URL}
+
+        assert asked_for(sent) == [True]
+
+    def test_a_take_that_speaks_in_its_own_sound_is_not(self) -> None:
+        assert asked_for({"duration": "4", "image_urls": [LINK]}) == [False]

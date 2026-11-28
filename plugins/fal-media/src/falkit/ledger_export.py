@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass
 from typing import Protocol
 
 from falkit.estimate_core import PRECISION
+from falkit.estimate_relip import voice_input
 from falkit.estimate_render import JsonObject
 from falkit.fetch_policy import display_url
 from falkit.fetch_probe import Probe
@@ -50,7 +51,12 @@ class FactsSource(Protocol):
     """Gives the impact onsets, end states and usable stretches of each file that has them."""
 
     def facts(
-        self, path: str, sha256: str, cwd: str | None, qc: Sequence[JsonObject]
+        self,
+        path: str,
+        sha256: str,
+        cwd: str | None,
+        qc: Sequence[JsonObject],
+        voice_pinned: bool,
     ) -> JsonObject: ...
 
 
@@ -246,12 +252,14 @@ def _file(
     return found
 
 
-def _files(entry: Entry, qc: QcSource | None, facts: FactsSource | None) -> list[JsonObject]:
+def _files(
+    entry: Entry, qc: QcSource | None, facts: FactsSource | None, voice_pinned: bool
+) -> list[JsonObject]:
     def qc_of(path: str, digest: str) -> list[JsonObject]:
         return [] if qc is None else qc.records(path, digest, entry.cwd)
 
     def facts_of(path: str, digest: str, found: list[JsonObject]) -> JsonObject:
-        return {} if facts is None else facts.facts(path, digest, entry.cwd, found)
+        return {} if facts is None else facts.facts(path, digest, entry.cwd, found, voice_pinned)
 
     made = (_file(record, entry.review_of, qc_of, facts_of) for record in entry.files)
     # A crop or trim made here goes after the files fal made, so the source stays first.
@@ -404,8 +412,9 @@ def export_document(
         if entry.tool_use_id not in wanted:
             skipped += 1
             continue
-        files = _files(entry, qc, facts)
         places: list[Placement | None] = list(shared.get(entry.tool_use_id, [None]))
+        pinned = any(each is not None and voice_input(each.step) is not None for each in places)
+        files = _files(entry, qc, facts, pinned)
         steps = {each.step.id for each in places if each is not None}
         # A derived file that names a request the call does not stand for is in no entry.
         stray = [each for each in files if _file_step(each) not in (None, *steps)] if steps else []
