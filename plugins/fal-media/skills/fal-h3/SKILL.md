@@ -86,6 +86,7 @@ falkit fetch --plan plan.json --step s02 --out clips      # 0 verified; 75 still
 - An insert (`minimax/h3-max/insert-video`, 480p or 768p, billed by the new scene's seconds) replaces a stretch of a take with a new scene; an extension (`minimax/h3-max/extend-video`, 480P to 2K) continues it after its end (pages read 2026-11-05). Both mend a take the judge flagged: `falkit judge offer PLAN --step ID` prices each at the take's size, and an insert smaller than the take only at the size the user accepts. The yes is the user's, the request carries `repairs: {kind, of}`, and neither has been run on a billed call (UNTESTED).
 - Lips off a voice input on a passed take are the judge's relip (`fal-ai/sync-lipsync/v2/pro`, `fal-run`), not an H3 call.
 - The voice in `target_audio_url` is a soundtrack only: the lips are not driven by it (one production, three takes, 2026-11-28). A speaking picture driven by a voice file is `fal-ai/kling-video/ai-avatar/v2/pro` (a still plus `audio_url`, $0.115 a second of the audio, a kind `video` request), or a relip; `falkit plan check` notes the case.
+- A Kling avatar take is judged like any take: one of three burned garbled subtitle text into the lower third from 0.2 s on, which the `text` question caught (one production, 2026-11-28). It animates a still, so `shows.motion` copied from a walking or gesturing take fails the action questions; output was 30 fps, 1072x1920, 0.03 to 0.2 s longer than the audio.
 
 ### Where the details are
 
