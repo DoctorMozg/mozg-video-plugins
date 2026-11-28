@@ -4,6 +4,27 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.48.0] - 2026-11-28
+
+Batches through the spend guard, a lip-sync avatar model, and the first word of a speaking take kept.
+
+### Added
+
+- fal-media: the guard prices and holds `submit_jobs` batches item by item (reply parsing UNTESTED); Kling AI Avatar v2 Pro, priced by the seconds of its voice.
+- ffmpeg-render: `--take-gain FILE`, the level of a take's own sound by shot.
+
+### Changed
+
+- fal-media: `plan check` notes that an H3 voice in `target_audio_url` drives no lips.
+
+### Fixed
+
+- fal-media: a measure window no longer starts after the take's first speech, so a speaking take keeps its first word at the bind.
+
+### Known
+
+- The lip-sync price still counts a started minute; the billed figure of a settled relip would settle it.
+
 ## [0.47.0] - 2026-11-28
 
 Eleven reports from a production run of lip-synced takes closed; one stays open.

@@ -4,7 +4,7 @@
 
 Renders a finished film from the same bound edit manifest that the Resolve route assembles, with ffmpeg alone and no display. It makes the master and a review file in one headless run. The `davinci-resolve` plugin stays the place for hand grading and hand edits. Part of the `mozg-video` marketplace. The package and command line are `ffkit`.
 
-Version 0.47.0. The render, verify, grading, effects, graphics, reframe, beat-fit, scan, captions and viewing tools are built and tested on tiny clips and a few real films, and the two skills have never been run by a model on a real task (UNTESTED). History is in [CHANGELOG.md](CHANGELOG.md).
+Version 0.48.0. The render, verify, grading, effects, graphics, reframe, beat-fit, scan, captions and viewing tools are built and tested on tiny clips and a few real films, and the two skills have never been run by a model on a real task (UNTESTED). History is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Requirements
 

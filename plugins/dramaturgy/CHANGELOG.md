@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.48.0 - 2026-11-28
+
+- drama-shots: an H3 take with a voice in `target_audio_url` gets the voice as a soundtrack, not moving lips (one production, 2026-11-28).
+
 ## 0.47.0 - 2026-11-28
 
 - The generation plan carries a person's build from the identity anchors (`shows.people[].build`, generation-plan 0.20.0).

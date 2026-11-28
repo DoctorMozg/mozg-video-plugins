@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.48.0 - 2026-11-28
+
+- `--take-gain FILE` on `plan`, `render` and `verify`: a JSON of shot id to dB that sets the level of a take's own sound, a lip-synced voice included; a shot the manifest lacks is refused. Gain only, no loudness target; the manifest is unchanged.
+
 ## 0.47.0 - 2026-11-28
 
 - A custom graphics page (not a template) gets its `params.font_file` mounted and a `font_url`, as a template does; a relative path is read from the page's folder. `ffkit graphics render` on a custom page does not mount it yet.

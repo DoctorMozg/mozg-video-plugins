@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.48.0 - 2026-11-28
+
+- The guard accepts `mcp__fal__submit_jobs`: every item is priced as a `submit_job`, the batch is refused whole when an item is unpriced, repeated or breaks a cap (naming the item), and each item is held as its own entry. The reply is split by `index`; an item it cannot match keeps its worst case held as spent until `falkit orphans` settles it. A batch that would be asked is refused in auto and bypass modes. The parsing of the batch reply follows the tool description and is UNTESTED until a live batch.
+- `fal-ai/kling-video/ai-avatar/v2/pro` (Kling AI Avatar v2 Pro) is priced at $0.115 per second of the `audio_url` (page, 2026-11-28: "Your request will cost $0.115 per second"; output length matches the audio, per the page's table), with a pinned schema; an audio of unknown length is refused.
+- `plan check` notes that an H3 or H3 Max take with the speaker's voice in `target_audio_url` lays the voice on as a soundtrack and drives no lips (one production, three takes, 2026-11-28), and names Kling AI Avatar or a relip.
+- A measure window never starts after the first speech the take's metrics record: a held head or the recorded window moves back to the speech onset, also in `ledger export` of an existing ledger. A planned `in_s` after the onset still stands, with a warning in the window text. The onset comes from YAMNet windows of 0.975 s (UNTESTED against a listener).
+
 ## 0.47.0 - 2026-11-28
 
 - `judge record --relip --by user` files a relip on the user's word when no lip offset outside the bands was read (unread, or the reading cannot tell); an offset measured inside the bands still refuses, and the agent's word still needs a measured offset.

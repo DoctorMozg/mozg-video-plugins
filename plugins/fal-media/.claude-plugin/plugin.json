@@ -1,6 +1,6 @@
 {
   "name": "fal-media",
-  "version": "0.47.0",
+  "version": "0.48.0",
   "description": "Generate video, images, speech and music on fal.ai through its MCP server with a spend guard, a ledger and resumable plans",
   "author": {
     "name": "Stanislav Gonorovskii"

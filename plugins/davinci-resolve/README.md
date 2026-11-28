@@ -4,7 +4,7 @@
 
 Drive DaVinci Resolve Studio from Claude Code through its Python scripting API, behind a guard that stops the calls that lose work or crash Resolve. It binds a generation ledger to an assembly manifest, conforms the manifest into a timeline, renders a ProRes master and checks it, and delivers platform files from it.
 
-Version 0.47.0, frozen for development. The guard, the tools and the fourteen skills are in place, and most Resolve-facing tools ran live on a sandbox project (see What was run). History is in [CHANGELOG.md](CHANGELOG.md).
+Version 0.48.0, frozen for development. The guard, the tools and the fourteen skills are in place, and most Resolve-facing tools ran live on a sandbox project (see What was run). History is in [CHANGELOG.md](CHANGELOG.md).
 
 Back to the [root README](../../README.md) and the [docs](../../docs/README.md).
 

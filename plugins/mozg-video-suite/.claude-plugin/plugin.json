@@ -1,6 +1,6 @@
 {
   "name": "mozg-video-suite",
-  "version": "0.47.0",
+  "version": "0.48.0",
   "description": "Installs davinci-resolve, fal-media, dramaturgy, publish, ffmpeg-render and animation together",
   "author": {
     "name": "Stanislav Gonorovskii"
