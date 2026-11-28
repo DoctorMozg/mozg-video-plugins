@@ -10,6 +10,7 @@ The files that carry a choice the manifest has no field for. The manifest is rea
 | `--effects FILE`            | yes                                | `ffkit beatfit --effects-out` writes one |
 | `--texture NAME_OR_JSON`    | yes                                |                                          |
 | `--reframe FILE`            | yes                                | `ffkit reframe` writes a crop path       |
+| `--take-gain FILE`          | yes                                | see `stems.md`, level of a take's sound  |
 | `--cut-fade-ms N`, `--font` | yes                                |                                          |
 | `--graphics FILE`           | `plan` checks it, `render` lays it |                                          |
 | `--caption-places FILE`     | `plan` checks it, `render` uses it |                                          |

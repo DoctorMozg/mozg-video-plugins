@@ -75,7 +75,7 @@ ffkit music get ID --use commercial | add FILE ... | fit FILE --length S [--drop
 ffkit music check-plan BED... --plan REQUEST.json --bpm N [--beats SONG.json] [--json OUT]   # generated beds against the plan they were made from
 ```
 
-`plan`, `render` and `verify` share these options: `--grades FILE` (a grade for each shot), `--effects FILE` (effects and transitions), `--cut-fade-ms N` and `--font FILE`. `render` also takes `--graphics graphics.json`. `-v` logs the decisions and `-vv` the commands.
+`plan`, `render` and `verify` share these options: `--grades FILE` (a grade for each shot), `--effects FILE` (effects and transitions), `--take-gain FILE` (dB on the own sound of a take, by shot id), `--cut-fade-ms N` and `--font FILE`. `render` also takes `--graphics graphics.json`. `-v` logs the decisions and `-vv` the commands.
 
 `render` writes `NAME_master.mov` (ProRes 422 HQ, PCM 24-bit), `NAME_review.mp4` (H.264 and AAC, faststart) and `NAME.graph.txt`, the graph that made them. Both video files are tagged bt709, limited range.
 

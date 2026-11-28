@@ -18,6 +18,10 @@ Order in the chain: filter, trim and loop, `target_lufs` and `gain_db` as one ga
 
 On a mix of one stem the output measures within 1 LU of the target (tested on tones through the AAC review file, 2026-11-20; speech and music are UNTESTED). `--loudness` on the whole film still fits the final mix afterwards.
 
+## Level of a take's own sound
+
+`--take-gain FILE` (plan, render, verify) names a JSON object of shot id to decibels, for example `{"s1": -9}`, and adds that gain to the own sound of the shot's take before the mix. It lowers an ambience under a voice-over, and it also reaches a `lip_sync` voice, which plays from the take and so has no stem to give a gain. It applies where the take plays (a take muted by `audio_content` none stays muted) and to a retimed take. There is no loudness target for a take: measure it with ebur128 and state the difference as gain. A shot id the manifest lacks stops the plan and is named. The manifest is unchanged, so the Resolve route does not see it.
+
 ## The phone filter
 
 Two high-pass filters at 300 Hz, two low-pass filters at 3400 Hz and 4 dB at 1.8 kHz (Q 1.2). The band is the voice band of narrowband telephony (ITU-T G.711, 300 to 3400 Hz); the bump and the doubled edges are the chain of one production's mix script, which swapped dry voice lines for a filtered copy and checked by a null test that the dry voice cancelled out of the mix. The filter loses level on a voice with energy under 300 Hz: pair it with `target_lufs` to keep the line as loud as the dry one. A hand-written alternative with compression and makeup gain (320 to 3300 Hz) was used by another production; it is not a preset. `voice_chain: phone` of a reel edit is another thing: a clean-up of a close phone microphone, not a telephone line.

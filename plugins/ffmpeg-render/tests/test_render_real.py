@@ -377,6 +377,67 @@ class TestInsertsAndStems:
         assert gap == pytest.approx(12, abs=1.0)
 
 
+class TestTakeGain:
+    def level(
+        self,
+        tmp_path: Path,
+        media: dict[str, Path],
+        gains: dict[str, float] | None,
+        *args: str,
+        lip_sync: bool = False,
+    ) -> float:
+        fields: dict[str, object] = {"audio_content": "speech_lipsync"} if lip_sync else {}
+        stems = [stem("v", kind="voice", shot_id="s1", lip_sync=True)] if lip_sync else None
+        doc = document([entry(media, "a", "s1", 1, planned_s=1, **fields)], stems, **SIZE)
+        folder = tmp_path / f"gain_{gains}_{args}_{lip_sync}".replace("/", "_")[:80]
+        folder.mkdir()
+        extra = list(args)
+        if gains is not None:
+            side = folder / "take_gain.json"
+            side.write_text(json.dumps(gains))
+            extra += ["--take-gain", str(side)]
+        code, text, out = run(folder, doc, *extra)
+        assert code == 0, text
+        return mean_volume(out / "manifest_master.mov", 0.1, 0.8)
+
+    def test_a_negative_take_gain_lowers_the_take_sound_by_that_much(
+        self, tmp_path: Path, media: dict[str, Path]
+    ) -> None:
+        plain = self.level(tmp_path, media, None)
+        lowered = self.level(tmp_path, media, {"s1": -9})
+        assert plain - lowered == pytest.approx(9, abs=1.0)
+
+    def test_the_gain_reaches_a_lip_sync_voice_that_plays_from_the_take(
+        self, tmp_path: Path, media: dict[str, Path]
+    ) -> None:
+        plain = self.level(tmp_path, media, None, lip_sync=True)
+        lowered = self.level(tmp_path, media, {"s1": -9}, lip_sync=True)
+        assert plain - lowered == pytest.approx(9, abs=1.0)
+
+    def test_the_gain_applies_to_a_retimed_take(
+        self, tmp_path: Path, media: dict[str, Path]
+    ) -> None:
+        ramp = tmp_path / "effects.json"
+        ramp.write_text(json.dumps({"s1": {"effect": "speed-ramp", "retime": [[1.0, 0.8]]}}))
+        plain = self.level(tmp_path, media, None, "--effects", str(ramp))
+        lowered = self.level(tmp_path, media, {"s1": -9}, "--effects", str(ramp))
+        assert plain - lowered == pytest.approx(9, abs=1.0)
+
+    def test_a_shot_the_manifest_lacks_stops_the_plan_naming_it(
+        self, tmp_path: Path, media: dict[str, Path]
+    ) -> None:
+        doc = document([entry(media, "a", "s1", 1, planned_s=1)], **SIZE)
+        side = tmp_path / "take_gain.json"
+        side.write_text(json.dumps({"s1": -3, "ghost": -3}))
+        path = tmp_path / "manifest.json"
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        errors = io.StringIO()
+        code = main(["plan", str(path), "--take-gain", str(side)], io.StringIO(), errors)
+        assert code != 0
+        assert "ghost" in errors.getvalue()
+        assert "s1" not in errors.getvalue().split("lacks:")[1]
+
+
 class TestGapsAndCards:
     def test_a_planned_black_gap_and_a_hold_pass_the_checks(
         self, tmp_path: Path, media: dict[str, Path]
