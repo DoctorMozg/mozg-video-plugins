@@ -163,6 +163,11 @@ def redraw_text(redrawn: Redrawn) -> str:
             lines.append(f"    now take that redraw instead: {', '.join(frame.repointed)}")
     if edit.repointed:
         lines.append(f"  now take it instead: {', '.join(edit.repointed)}")
+    if edit.kept:
+        lines.append(
+            f"  kept on the old output (already called): {', '.join(edit.kept)}; "
+            "a retake of each is the person's decision"
+        )
     lines += [f"  note: {note}" for note in edit.notes]
     lines.append(_price_line(redrawn))
     lines += _restaging_lines(redrawn.restagings)
@@ -213,6 +218,7 @@ def redraw_document(redrawn: Redrawn) -> dict[str, object]:
         "endpoint": redrawn.endpoint,
         "prompt": edit.prompt,
         "repointed": list(edit.repointed),
+        "kept_with_calls": list(edit.kept),
         "first_frame_fix": _fix_document(redrawn),
         "first_frame_redraw": _redraw_document(redrawn),
         "notes": list(edit.notes),

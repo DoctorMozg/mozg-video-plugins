@@ -139,6 +139,11 @@ def fix_text(edit: FixEdit, estimate: Estimate, plan: Path, layout: str, before:
     ]
     if edit.repointed:
         lines.append(f"  now take it instead: {', '.join(edit.repointed)}")
+    if edit.kept:
+        lines.append(
+            f"  kept on the old picture (already called): {', '.join(edit.kept)}; "
+            "a retake of each is the person's decision"
+        )
     lines += [f"  note: {note}" for note in edit.notes]
     lines.append(
         f"  price: expected {usd(estimate.expected_usd)}, worst case {usd(estimate.worst_case_usd)}"
