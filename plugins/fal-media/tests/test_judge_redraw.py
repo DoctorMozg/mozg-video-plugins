@@ -41,7 +41,7 @@ from fal_redraw_docs import (
     take_of,
 )
 from falkit.judge_questions import JudgeQuestions, shipped_questions
-from falkit.judge_redraw import REDRAW_CONTRACT, RedrawEdit, plan_redraw
+from falkit.judge_redraw import REDRAW_CONTRACT, RedrawEdit, plan_redraw, plan_user_redraw
 from falkit.judge_redraw_prompt import amend_prompt
 from falkit.ledger_cli_write import Refusal
 
@@ -109,6 +109,17 @@ class TestAStill:
     def test_a_request_that_took_the_picture_and_has_a_call_stops_the_redraw(self) -> None:
         with pytest.raises(Refusal, match="taker took the output of scene and already has a call"):
             redraw_for(self.requests(), "scene", SCENE_CALL, TAKER_CALL, anatomy=fault())
+
+    def test_the_users_redraw_is_filed_and_the_called_taker_stays_on_the_old_picture(self) -> None:
+        document = toy_plan(*self.requests())
+        status = status_for(parsed(document), SCENE_CALL, TAKER_CALL)
+
+        edit = plan_user_redraw(document, status, status.plan.steps[0], "no extra hand")
+
+        assert edit.request_id == "scene-redraw1"
+        assert edit.kept == ("taker",)
+        assert edit.repointed == ()
+        assert request_in(edit, "taker")["input"]["image_urls"] == ["@ref:scene"]  # type: ignore[index]
 
     def test_a_taker_called_only_with_another_input_is_moved_onto_the_redraw(self) -> None:
         # A re-exported plan: the taker's only call was made from an older plan's picture.

@@ -74,6 +74,8 @@ class RedrawEdit:
     notes: tuple[str, ...]
     # Set where the first frame of the take is drawn again, for a fault of its framing.
     first_frame_redraw: RedrawEdit | None = None
+    # Takes that already have a call: they keep the old output and wait for the person's retake.
+    kept: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -85,6 +87,7 @@ class _Drawing:
     number: int
     name: str
     holders: tuple[Step, ...]
+    kept: tuple[str, ...] = ()
 
 
 def _new_id(status: PlanStatus, root: Step, number: int) -> tuple[str, int]:
@@ -176,9 +179,14 @@ def _base(step: Step, root: Step) -> Step:
 
 
 def _guarded(
-    status: PlanStatus, step: Step, unmoved: frozenset[str] = frozenset(), limit: int = MAX_REDRAWS
-) -> tuple[Step, int, tuple[Step, ...]]:
-    """The root, the number of the new redraw and the takers to move; refuses what cannot be."""
+    status: PlanStatus,
+    step: Step,
+    unmoved: frozenset[str] = frozenset(),
+    limit: int = MAX_REDRAWS,
+    keep_called: bool = False,
+) -> tuple[Step, int, tuple[Step, ...], tuple[str, ...]]:
+    """The root, the number of the new redraw, the takers to move and those that keep the old
+    output because they have a call (a refusal unless `keep_called`)."""
     plan = status.plan
     if step.kind not in REDRAWN_KINDS:
         raise Refusal(f"{step.id} makes {step.kind}; only a picture or a take is redrawn")
@@ -195,20 +203,26 @@ def _guarded(
         )
     # The requests in `unmoved` are being drawn again themselves, so they keep what they took.
     holders = tuple(each for each in holders_of(plan, step.id) if each.id not in unmoved)
-    if called := with_calls(status, holders):
+    called = with_calls(status, holders)
+    if called and not keep_called:
         raise Refusal(
             f"{', '.join(called)} took the output of {step.id} and already has a call, so it is "
             "not replaced under them; flag it for the person"
         )
-    return chain_root(plan, step), number, holders
+    moved = tuple(each for each in holders if each.id not in called)
+    return chain_root(plan, step), number, moved, called
 
 
 def _drawing(
-    status: PlanStatus, step: Step, unmoved: frozenset[str] = frozenset(), limit: int = MAX_REDRAWS
+    status: PlanStatus,
+    step: Step,
+    unmoved: frozenset[str] = frozenset(),
+    limit: int = MAX_REDRAWS,
+    keep_called: bool = False,
 ) -> _Drawing:
-    root, number, holders = _guarded(status, step, unmoved, limit)
+    root, number, holders, kept = _guarded(status, step, unmoved, limit, keep_called)
     name, number = _new_id(status, root, number)
-    return _Drawing(step, root, number, name, holders)
+    return _Drawing(step, root, number, name, holders, kept)
 
 
 def _without_files(request: Json, schemas: PlanSchemas) -> str | None:
@@ -285,6 +299,7 @@ def _draw_again(
         tuple(each.id for each in drawing.holders),
         None,
         () if note is None else (note,),
+        kept=drawing.kept,
     )
 
 
@@ -360,7 +375,7 @@ def plan_user_redraw(
     their sentence; the judge's decision is not read, so it works after a pass, a flag or a fix."""
     if not sentence.strip():
         raise Refusal(f"a redraw of {step.id} for the user needs the sentence to add to its prompt")
-    drawing = _drawing(status, step, limit=limit)
+    drawing = _drawing(status, step, limit=limit, keep_called=True)
     edited: Json = copy.deepcopy(dict(document))
     notes = tuple(note for note in [bump_contract(edited, REDRAW_CONTRACT, "redraws")] if note)
     return replace(_draw_again(edited, drawing, [sentence.strip()]), notes=notes)

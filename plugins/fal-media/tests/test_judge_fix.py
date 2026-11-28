@@ -19,7 +19,7 @@ from fal_judge_docs import (
 )
 from fal_plan_docs import FILE_URL, PLATE, Call, Json, parsed, shipped_schemas, status_for
 from falkit.judge_edit import EDIT_ENDPOINT, EDIT_MAX_IMAGES
-from falkit.judge_fix import FIX_CONTRACT, FixEdit, plan_fix
+from falkit.judge_fix import FIX_CONTRACT, FixEdit, plan_fix, plan_user_fix
 from falkit.judge_fix_prompt import OPENING
 from falkit.ledger_cli_write import Refusal
 from falkit.plan_model import MAX_ID_CHARS
@@ -324,6 +324,36 @@ class TestWhoMovesOntoTheFix:
 
         with pytest.raises(Refusal, match="take took the picture of scene and already has a call"):
             plan_fix(document, status, answer, shipped_schemas())
+
+
+class TestTheUsersFixOverCalledHolders:
+    SCENE_CALL = Call("s1", PLATE, {"prompt": "Mara on the pier at dawn", "resolution": "2K"})
+    TAKE_CALL = Call("t1", EDIT_ENDPOINT, {"prompt": "take, closer", "image_urls": [FILE_URL]})
+
+    def fix(self, document: Json, *calls: Call) -> FixEdit:
+        status = status_for(parsed(document), *calls)
+        return plan_user_fix(
+            document, status, status.plan.steps[0], "fewer fingers", shipped_schemas()
+        )
+
+    def test_the_fix_is_filed_and_the_called_holder_stays_on_the_old_picture(self) -> None:
+        document = toy_plan(scene(), editor("take", "scene"))
+
+        edit = self.fix(document, self.SCENE_CALL, self.TAKE_CALL)
+
+        assert edit.request_id == "scene-fix1"
+        assert edit.kept == ("take",)
+        assert edit.repointed == ()
+        assert request_in(edit, "take")["input"]["image_urls"] == ["@ref:scene"]  # type: ignore[index]
+
+    def test_a_holder_without_a_call_still_moves_beside_a_called_one(self) -> None:
+        document = toy_plan(scene(), editor("take", "scene"), editor("fresh", "scene"))
+
+        edit = self.fix(document, self.SCENE_CALL, self.TAKE_CALL)
+
+        assert edit.kept == ("take",)
+        assert edit.repointed == ("fresh",)
+        assert request_in(edit, "fresh")["input"]["image_urls"] == ["@ref:scene-fix1"]  # type: ignore[index]
 
 
 def edit_of(document: Json) -> FixEdit:

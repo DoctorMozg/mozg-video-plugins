@@ -42,6 +42,8 @@ class FixEdit:
     pictures: int
     repointed: tuple[str, ...]
     notes: tuple[str, ...]
+    # Takes that already have a call: they keep the old picture and wait for the person's retake.
+    kept: tuple[str, ...] = ()
 
 
 def _kept_images(original: Mapping[str, object], repaired: str | None) -> list[str]:
@@ -119,7 +121,7 @@ def plan_user_fix(
     is not read, so it works after a flag, a pass or a redraw limit."""
     if not sentence.strip():
         raise Refusal(f"a fix of {step.id} for the user needs the sentence of what to change")
-    return fix_picture(document, status, step, [sentence_of(sentence)], schemas)
+    return fix_picture(document, status, step, [sentence_of(sentence)], schemas, keep_called=True)
 
 
 def fix_picture(
@@ -130,10 +132,13 @@ def fix_picture(
     schemas: PlanSchemas,
     *,
     unmoved: frozenset[str] = frozenset(),
+    keep_called: bool = False,
 ) -> FixEdit:
     """The fix of the picture of `step`, its prompt repairing what each sentence names.
 
     The requests in `unmoved` keep the picture they took: they are the ones being drawn again.
+    With `keep_called` (the user's word) a holder that has a call stays on the old picture and
+    is named in the edit instead of stopping it.
     """
     plan = status.plan
     if step.kind != "image":
@@ -141,7 +146,7 @@ def fix_picture(
     name = _new_id(status, step)
     holders = tuple(each for each in holders_of(plan, step.id) if each.id not in unmoved)
     called = with_calls(status, holders)
-    if called:
+    if called and not keep_called:
         raise Refusal(
             f"{', '.join(called)} took the picture of {step.id} and already has a call, so the "
             "picture is not replaced under it; flag the picture for the person"
@@ -151,10 +156,18 @@ def fix_picture(
     at = position_of(requests, step.id)
     request, notes = _request(step, sentences, requests[at], name, schemas)
     requests.insert(at + 1, request)
-    for holder in holders:
+    moved = tuple(each for each in holders if each.id not in called)
+    for holder in moved:
         repoint(requests[position_of(requests, holder.id)], step.id, name)
     extra = [note for note in [bump_contract(edited, FIX_CONTRACT, "fixes")] if note is not None]
-    LOG.info("fix %s of %s: %d request(s) now take it", name, step.id, len(holders))
+    LOG.info(
+        "fix %s of %s: %d request(s) now take it, %d keep %s",
+        name,
+        step.id,
+        len(moved),
+        len(called),
+        step.id,
+    )
     fields = json_object(request["input"])
     pictures = fields["image_urls"]
     return FixEdit(
@@ -164,6 +177,7 @@ def fix_picture(
         fields,
         str(fields["prompt"]),
         len(pictures) if isinstance(pictures, list) else 0,
-        tuple(h.id for h in holders),
+        tuple(h.id for h in moved),
         (*notes, *extra),
+        called,
     )
