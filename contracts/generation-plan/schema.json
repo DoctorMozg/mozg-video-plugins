@@ -13,7 +13,7 @@
   "additionalProperties": false,
   "properties": {
     "contract_version": {
-      "const": "0.19.0"
+      "const": "0.20.0"
     },
     "plan_id": {
       "type": "string",
@@ -444,6 +444,11 @@
                     "type": "string",
                     "minLength": 1,
                     "description": "Where the person is in this picture when the package places them, such as inside the booth: the position in force at the shot. The physical judge asks whether the picture shows it. Absent, nothing is said of it."
+                  },
+                  "build": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Optional, from 0.20.0. The body build the package gives this person, such as `rugby-forward, about 90 kg`, written as the identity anchors word it. The physical judge asks whether the body in the picture matches it. Absent, nothing is said of the build."
                   }
                 }
               },

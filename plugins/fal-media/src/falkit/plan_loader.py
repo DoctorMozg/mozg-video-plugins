@@ -44,10 +44,10 @@ from falkit.validate import is_number
 
 LOG = logging.getLogger(__name__)
 
-# Before 1.0 the minor plays the role of the major, so any patch of a series is read. 0.2 to 0.19
+# Before 1.0 the minor plays the role of the major, so any patch of a series is read. 0.2 to 0.20
 # only added fields, so an earlier plan means the same, and it may carry them: they are read
 # whatever the version.
-_SERIES = tuple(f"0.{minor}" for minor in range(1, 20))
+_SERIES = tuple(f"0.{minor}" for minor in range(1, 21))
 _VERSION = re.compile(rf"(?:{'|'.join(map(re.escape, _SERIES))})\.[0-9]+")
 _TOP_FIELDS = (
     "contract_version",

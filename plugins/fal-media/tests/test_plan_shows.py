@@ -717,6 +717,28 @@ class TestBuildingShows:
         assert RequestShows() == RequestShows.read({}, WHERE)
 
 
+class TestTheBuildOfAPerson:
+    def test_it_is_read_and_written_back_after_the_position(self) -> None:
+        found = RequestShows.read({"people": [{"name": "A", "build": "heavy, about 90 kg"}]}, WHERE)
+
+        assert found.people is not None
+        assert found.people[0].build == "heavy, about 90 kg"
+        assert list(found.people[0].as_dict()) == ["name", "build"]
+
+    def test_a_person_without_one_says_nothing_of_it(self) -> None:
+        found = RequestShows.read({"people": [{"name": "A"}]}, WHERE)
+
+        assert found.people is not None
+        assert found.people[0].build is None
+        assert "build" not in found.people[0].as_dict()
+
+    def test_an_empty_one_is_refused(self) -> None:
+        with pytest.raises(
+            ShowsError, match="people\\[0\\]/build must be a non-empty text, got ''"
+        ):
+            RequestShows.read({"people": [{"name": "A", "build": ""}]}, WHERE)
+
+
 class TestWhereTheSubjectsAreAndWhichViewTheSettingIs:
     def test_a_person_and_a_prop_are_read_with_where_they_are(self) -> None:
         found = RequestShows.read(

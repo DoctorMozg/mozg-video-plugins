@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.19.0",
+  "contract_version": "0.20.0",
   "plan_id": "night-market-plan",
   "project": "night-market",
   "film_folder": "../../..",
@@ -167,6 +167,7 @@
             "name": "The fruit vendor",
             "height_cm": 172,
             "wears": "a striped apron",
+            "build": "stocky, broad shoulders, about 85 kg",
             "face": "out_of_frame"
           },
           {

@@ -56,6 +56,7 @@ PERSON_FIELDS = (
     "speaks",
     "voice",
     "placed",
+    "build",
 )
 EXTRAS_FIELDS = ("count", "where", "who")
 PROP_FIELDS = ("name", "size_cm", "size_axis", "placed", "held_by")
@@ -171,6 +172,8 @@ class ShownPerson:
     voice: str | None = None
     # Where the package places the person in this picture, such as inside the booth.
     placed: str | None = None
+    # The body build the package gives the person, as the identity anchors word it.
+    build: str | None = None
 
     def __post_init__(self) -> None:
         held(self.name, is_text, "name", TEXT)
@@ -184,6 +187,7 @@ class ShownPerson:
         held(self.speaks, is_flag, "speaks", _FLAG)
         held(self.voice, is_text, "voice", TEXT)
         held(self.placed, is_text, "placed", TEXT)
+        held(self.build, is_text, "build", TEXT)
 
     @property
     def face_seen(self) -> bool:
@@ -204,6 +208,7 @@ class ShownPerson:
             speaks=member(body, "speaks", where, is_flag, _FLAG),
             voice=member(body, "voice", where, is_text, TEXT),
             placed=member(body, "placed", where, is_text, TEXT),
+            build=member(body, "build", where, is_text, TEXT),
         )
 
     def as_dict(self) -> dict[str, object]:

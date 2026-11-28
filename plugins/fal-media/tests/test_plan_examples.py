@@ -469,7 +469,13 @@ class TestCoverage:
             ),
             "g02": RequestShows(
                 people=(
-                    ShownPerson("The fruit vendor", 172, "a striped apron", "out_of_frame"),
+                    ShownPerson(
+                        "The fruit vendor",
+                        172,
+                        "a striped apron",
+                        "out_of_frame",
+                        build="stocky, broad shoulders, about 85 kg",
+                    ),
                     ShownPerson(
                         "The buyer",
                         identity="@file:media/images/buyer-faces.png",

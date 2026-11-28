@@ -47,7 +47,7 @@ from falkit.strict_json import StrictJsonError
 
 VERSION = (
     "contract_version must be a 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.10, 0.11, "
-    "0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18 or 0.19 version such as 0.19.0, got "
+    "0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19 or 0.20 version such as 0.20.0, got "
 )
 # The first patch of every series the loader reads; a field of a later series is read in each.
 EVERY_SERIES = [
@@ -70,6 +70,7 @@ EVERY_SERIES = [
     "0.17.0",
     "0.18.0",
     "0.19.0",
+    "0.20.0",
 ]
 PREMISE_WORDS = "one of reflection, one_becomes_many, strike_break, body_part_closeup"
 KEY_WORDS = "one of opening, turn, ending"
@@ -259,14 +260,14 @@ TOP_FAULTS = [
     pytest.param([], ["the plan must be an object, got []"], id="a list for a plan"),
     pytest.param("x", ["the plan must be an object, got 'x'"], id="text for a plan"),
     pytest.param(plan(contract_version=ABSENT), [VERSION + "None"], id="no contract_version"),
-    pytest.param(plan(contract_version="0.20.0"), [VERSION + "'0.20.0'"], id="the next series"),
+    pytest.param(plan(contract_version="0.21.0"), [VERSION + "'0.21.0'"], id="the next series"),
     pytest.param(plan(contract_version="1.0.0"), [VERSION + "'1.0.0'"], id="version one"),
     pytest.param(plan(contract_version="0.1"), [VERSION + "'0.1'"], id="no patch"),
     pytest.param(plan(contract_version="0.1."), [VERSION + "'0.1.'"], id="a dot and no patch"),
     pytest.param(plan(contract_version="0.1.x"), [VERSION + "'0.1.x'"], id="a patch of letters"),
     pytest.param(plan(contract_version="0.1.0-beta"), [VERSION + "'0.1.0-beta'"], id="suffix"),
     pytest.param(plan(contract_version="0.100.0"), [VERSION + "'0.100.0'"], id="series 0.100"),
-    pytest.param(plan(contract_version="0.20.0"), [VERSION + "'0.20.0'"], id="series 0.20"),
+    pytest.param(plan(contract_version="0.21.0"), [VERSION + "'0.21.0'"], id="series 0.21"),
     pytest.param(plan(contract_version="0.0.1"), [VERSION + "'0.0.1'"], id="series 0.0"),
     pytest.param(plan(contract_version=0.1), [VERSION + "0.1"], id="version as number"),
     pytest.param(
