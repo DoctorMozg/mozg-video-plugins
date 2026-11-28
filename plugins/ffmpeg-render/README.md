@@ -237,7 +237,7 @@ What the page sees:
 
 - `window.__params` is the JSON of `--params`.
 - `window.__ready` may be set to a promise (fonts, images) that is awaited before the first frame.
-- `ffkit.loadFont()` loads `params.font_file` or uses `params.font_family`.
+- `ffkit.loadFont()` loads `params.font_file` or uses `params.font_family`. In a graphics file, a custom page's `font_file` (relative to the file's folder) is mounted as for a template, so the font loads without the page carrying a copy of it.
 - The page is served from its own folder on `127.0.0.1` and the helper from `/__ffkit/`. Nothing else is reachable and no web font is fetched.
 
 ### Templates

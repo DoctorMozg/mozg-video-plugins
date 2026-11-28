@@ -25,7 +25,7 @@ The renderer calls `window.__seek(t)` for each frame and takes a screenshot when
 
 - `__seek(t)` pauses every CSS animation, transition and Web Animations entry and sets its time, sets SMIL time in each `<svg>`, calls `window.render(t)` if it exists, and resolves after two animation frames.
 - `Math.random` is seeded (`params.seed`), and `Date` and `performance.now` are held to the frame time, so two renders of a page give the same frames. A library that reads the clock or random numbers on its own is not made deterministic.
-- The page reads `window.__params` (the JSON of `--params`), may set `window.__ready` to a promise (fonts, images) awaited before frame one, and may call `ffkit.loadFont()`, which loads `params.font_file` or uses `params.font_family`.
+- The page reads `window.__params` (the JSON of `--params`), may set `window.__ready` to a promise (fonts, images) awaited before frame one, and may call `ffkit.loadFont()`, which loads `params.font_file` or uses `params.font_family`. In a graphics file the render mounts a custom page's `params.font_file` (relative to the file's folder) as it does a template's; `ffkit graphics render` does not, so there the page loads its own font.
 - The page is served from its own folder on `127.0.0.1` and the helper from `/__ffkit/`; nothing else is reachable and no web font is fetched. Keep every file the page needs in its folder.
 - A page that cannot be rendered fails with a message naming the contract and the page errors Chrome saw.
 

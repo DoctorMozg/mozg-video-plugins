@@ -17,7 +17,14 @@ from ffkit.errors import GraphicsError
 from ffkit.graphics import GraphicsRenderer, PageJob
 from ffkit.plan import RenderPlan
 from ffkit.probe import FfprobeProber, Prober
-from ffkit.templates import FONT_MOUNT, LOGO_MOUNT, resolve_template, template_name
+from ffkit.templates import (
+    FONT_MOUNT,
+    LOGO_MOUNT,
+    custom_font_path,
+    mount_font,
+    resolve_template,
+    template_name,
+)
 
 LOG = logging.getLogger(__name__)
 
@@ -269,6 +276,9 @@ class GraphicsComposer:
         else:
             page = (base / entry["page"]).expanduser().resolve()
             params, mounts = dict(entry.get("params") or {}), {}
+            if "font_file" in params:
+                params["font_file"] = custom_font_path(entry["_where"], params["font_file"], base)
+                mount_font(params, mounts)
         if not page.is_file():
             raise GraphicsError(f"{entry['_where']}: the page is not there: {page}")
         size = self._size(entry)

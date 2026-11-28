@@ -297,10 +297,7 @@ def resolve_template(name: str, given: Mapping[str, Any] | None) -> TemplateJob:
     _fit_timing(name, params, given)
     mounts: dict[str, Path] = {}
     # The logo template draws no words, so it takes no font.
-    font = params.pop("font_file", None)
-    if font:
-        mounts[FONT_MOUNT] = Path(font).parent
-        params["font_url"] = FONT_MOUNT + Path(font).name
+    mount_font(params, mounts)
     logo = params.pop("logo", None)
     if logo:
         mounts[LOGO_MOUNT] = Path(logo).parent
@@ -308,6 +305,20 @@ def resolve_template(name: str, given: Mapping[str, Any] | None) -> TemplateJob:
     if name == "kinetic_caption" and not params["duration"]:
         params["duration"] = params["words"][-1]["end"] + 0.3
     return TemplateJob(DATA / "templates" / f"{name}.html", params, mounts)
+
+
+def mount_font(params: dict[str, Any], mounts: dict[str, Path]) -> None:
+    """Swaps `font_file` (an absolute path) for the `font_url` that `ffkit.loadFont()` reads."""
+    font = params.pop("font_file", None)
+    if font:
+        mounts[FONT_MOUNT] = Path(font).parent
+        params["font_url"] = FONT_MOUNT + Path(font).name
+
+
+def custom_font_path(where: str, value: object, base: Path) -> str:
+    """The font file of a custom page's `params.font_file`, taken from `base` when relative."""
+    named = _text(f"{where}.params.font_file", value)
+    return _file(f"{where}.params.font_file", str(base / Path(named).expanduser()))
 
 
 def _fit_timing(name: str, params: dict[str, Any], given: Mapping[str, Any]) -> None:

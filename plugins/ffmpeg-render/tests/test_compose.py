@@ -12,6 +12,7 @@ from ffkit.errors import GraphicsError
 from ffkit.graph import compile_plan
 from ffkit.graphics import GraphicsRenderer, PageJob, Rendered
 from ffkit.probe import MediaFacts
+from ffkit.templates import FONT_MOUNT
 from test_graph import small_film
 
 
@@ -137,6 +138,59 @@ class TestTheCache:
 
         assert first[0].path == again[0].path != other[0].path
         assert len(renderer.jobs) == 2
+
+    def custom_page(self, tmp_path: Path, font: str) -> dict[str, object]:
+        (tmp_path / "sign.html").write_text("<html></html>", encoding="utf-8")
+        if not (tmp_path / "Face.ttf").exists():
+            (tmp_path / "Face.ttf").write_bytes(b"face")
+        return {
+            "page": "sign.html",
+            "params": {"font_file": font},
+            "start": 0,
+            "_where": "x",
+            "_base": str(tmp_path),
+        }
+
+    def test_a_custom_page_gets_its_font_mounted_and_named_by_url(
+        self, write_manifest: Write, tmp_path: Path
+    ) -> None:
+        renderer = RecordingRenderer()
+        composer = GraphicsComposer(
+            small_film(write_manifest), tmp_path / "out", ComposerTools(renderer)
+        )
+
+        composer.overlays([self.custom_page(tmp_path, "Face.ttf")])
+
+        (job,) = renderer.jobs
+        assert job.params == {"font_url": FONT_MOUNT + "Face.ttf"}
+        assert job.mounts == {FONT_MOUNT: tmp_path.resolve()}
+
+    def test_a_new_font_renders_a_custom_page_again(
+        self, write_manifest: Write, tmp_path: Path
+    ) -> None:
+        renderer = RecordingRenderer()
+        plan = small_film(write_manifest)
+        tools = ComposerTools(renderer)
+
+        first = GraphicsComposer(plan, tmp_path / "out", tools).overlays(
+            [self.custom_page(tmp_path, "Face.ttf")]
+        )
+        (tmp_path / "Face.ttf").write_bytes(b"other face")
+        other = GraphicsComposer(plan, tmp_path / "out", tools).overlays(
+            [self.custom_page(tmp_path, "Face.ttf")]
+        )
+
+        assert first[0].path != other[0].path
+
+    def test_a_missing_font_of_a_custom_page_is_an_error(
+        self, write_manifest: Write, tmp_path: Path
+    ) -> None:
+        composer = GraphicsComposer(
+            small_film(write_manifest), tmp_path / "out", ComposerTools(RecordingRenderer())
+        )
+
+        with pytest.raises(GraphicsError, match=r"params\.font_file is not a file"):
+            composer.overlays([self.custom_page(tmp_path, "no.ttf")])
 
     def test_two_renders_into_other_folders_share_one_cache(
         self, write_manifest: Write, tmp_path: Path
