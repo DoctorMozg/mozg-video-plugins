@@ -13,6 +13,7 @@ from falkit.inputs import check_input
 from falkit.inputs_values import shown
 from falkit.keep_out import named_in
 from falkit.models import Models, UnknownEndpointError, UnpricedError
+from falkit.plan_avatar_motion import avatar_motion_notes
 from falkit.plan_copies import copied_out_notes, copied_shows_notes
 from falkit.plan_defaults import resolve_plan
 from falkit.plan_expect import expect_problems
@@ -160,6 +161,7 @@ class PlanChecker:
             *self._motion.notes(ready),
             *self._motion.pose_notes(ready),
             *h3_voice_notes(self._models, ready),
+            *avatar_motion_notes(ready),
             *redraw_cap_notes(ready),
         )
         return Review(ready, tuple(found), notes, input_problems, tuple(stopping))
