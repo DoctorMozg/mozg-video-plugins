@@ -454,12 +454,17 @@ class _Compiler:
             SOUND_FORMAT,
             "asetpts=PTS-STARTPTS",
             *self._plan.voice_filters,
+            *self._take_gain(piece),
             f"apad=whole_len={samples}",
             f"atrim=end_sample={samples}",
             "asetpts=PTS-STARTPTS",
             *self._cut_fades(samples, *fades, out_s=0.0 if piece.audio_tail else piece.end_fade_s),
         ]
         self._chains.append(f"{','.join(chain)}[{label}]")
+
+    @staticmethod
+    def _take_gain(piece: Piece) -> list[str]:
+        return [f"volume={piece.sound_gain_db:g}dB"] if piece.sound_gain_db else []
 
     @staticmethod
     def _tempo(speed: float) -> str:
@@ -489,7 +494,8 @@ class _Compiler:
             cursor += source
         joined = "".join(f"[{label}_s{i}]" for i in range(count))
         tail = f"apad=whole_len={samples},atrim=end_sample={samples},asetpts=PTS-STARTPTS"
-        self._chains.append(f"{joined}concat=n={count}:v=0:a=1,{tail}[{label}]")
+        gain = "".join(f",{each}" for each in self._take_gain(piece))
+        self._chains.append(f"{joined}concat=n={count}:v=0:a=1{gain},{tail}[{label}]")
 
     def _silence(self, frames: int, start: int, label: str) -> None:
         samples = self._plan.sample(start + frames) - self._plan.sample(start)

@@ -63,6 +63,7 @@ from ffkit.render import DEFAULT_REVIEW_CRF, MASTERS, Renderer, choose_outputs, 
 from ffkit.sampling import FrameSampler
 from ffkit.scandata import ScanError
 from ffkit.songgrid import load_song_grid
+from ffkit.takegain import load_take_gains
 from ffkit.templates import resolve_template, template_name
 from ffkit.texture import Texture, parse_texture
 from ffkit.timecode import exact_rate
@@ -141,6 +142,11 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("--font", type=Path, default=DEFAULT_FONT, help="font of title cards")
         command.add_argument(
             "--effects", type=Path, help="JSON of effects keyed by shot id or joint (a>b)"
+        )
+        command.add_argument(
+            "--take-gain",
+            type=Path,
+            help="JSON of dB added to the own sound of a take, keyed by shot id",
         )
         command.add_argument(
             "--reframe",
@@ -423,6 +429,7 @@ def _reel_plan(args: argparse.Namespace) -> RenderPlan:
     """A reel edit states its own effects, zoom and fonts, so the side files do not apply."""
     side = {"--grades": args.grades, "--effects": args.effects, "--reframe": args.reframe}
     side["--texture"] = args.texture
+    side["--take-gain"] = args.take_gain
     given = [flag for flag, value in side.items() if value]
     if given:
         raise PlanError(
@@ -440,6 +447,7 @@ def _plan(args: argparse.Namespace) -> RenderPlan:
     catalogue = Catalogue.load()
     selections = load_selections(args.effects, catalogue) if args.effects else None
     reframes = load_reframes(args.reframe) if args.reframe else None
+    take_gains = load_take_gains(args.take_gain) if args.take_gain else None
     planner = Planner(
         FfprobeProber(),
         grades,
@@ -449,6 +457,7 @@ def _plan(args: argparse.Namespace) -> RenderPlan:
         cut_fade_s=CUT_FADE_S if args.cut_fade_ms is None else args.cut_fade_ms / 1000,
         texture=_texture(args),
         reframes=reframes,
+        take_gains=take_gains,
     )
     plan = planner.plan(manifest)
     if plan.needs_font and not args.font.is_file():

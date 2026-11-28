@@ -103,6 +103,8 @@ class Piece:
     lines: tuple[TextLine, ...] = ()
     grade: Grade | None = None
     sound: PieceSound = "none"
+    # Decibels added to the own sound of the take.
+    sound_gain_db: float = 0.0
     effects: tuple[AppliedEffect, ...] = ()
     # The transition from the piece before, centred on the cut between them.
     joint: Joint | None = None
@@ -269,6 +271,7 @@ class Planner:
         cut_fade_s: float = CUT_FADE_S,
         texture: Texture | None = None,
         reframes: Mapping[str, Reframe] | None = None,
+        take_gains: Mapping[str, float] | None = None,
     ) -> None:
         if cut_fade_s < 0:
             raise PlanError(f"the cut fade cannot be negative, got {cut_fade_s}")
@@ -279,10 +282,16 @@ class Planner:
         self._texture = texture
         self._grades = dict(grades or {})
         self._reframes = dict(reframes or {})
+        self._take_gains = dict(take_gains or {})
         self._font = font
         self._facts: dict[Path, MediaFacts] = {}
 
     def plan(self, manifest: Manifest) -> RenderPlan:
+        unknown = sorted(set(self._take_gains) - {shot.shot_id for shot in manifest.shots})
+        if unknown:
+            raise PlanError(
+                f"the take-gain file names shots the manifest lacks: {', '.join(unknown)}"
+            )
         manifest = footage_in_seconds(manifest, self._probe_shot)
         manifest = self._voices_of_silent_takes(manifest)
         project = manifest.project
@@ -397,6 +406,7 @@ class Planner:
             seek_s=seek,
             grade=self._grade_for(manifest, shot),
             sound=sound,
+            sound_gain_db=self._take_gains.get(shot.shot_id, 0.0),
             scene_id=shot.scene_id,
             reframe=None if image else self._reframe_for(shot, facts),
         )
