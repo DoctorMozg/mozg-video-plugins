@@ -128,7 +128,12 @@ class TakeFactsBuilder:
         self._rows = tuple(rows)
 
     def facts(
-        self, path: str, sha256: str, cwd: str | None, qc: Sequence[JsonObject]
+        self,
+        path: str,
+        sha256: str,
+        cwd: str | None,
+        qc: Sequence[JsonObject],
+        voice_pinned: bool = False,
     ) -> JsonObject:
         """The `impacts`, `observed`, `usable` and `metrics` of the file, each only where found."""
         file = located(path, cwd)
@@ -150,7 +155,8 @@ class TakeFactsBuilder:
         if decision is not None:
             found[DECISION_FACT] = decision
         metrics = _metrics(file, sha256)
-        usable = self._usable(sha256, scan, record, qc, _measured_window(metrics))
+        window = _measured_window(metrics)
+        usable = self._usable(sha256, scan, record, qc, window, voice_pinned)
         if usable is not None:
             found["usable"] = [span.as_document() for span in usable]
         if metrics is not None:
@@ -167,6 +173,7 @@ class TakeFactsBuilder:
         record: Mapping[str, object] | None,
         qc: Sequence[JsonObject],
         window: tuple[float, float] | None = None,
+        voice_pinned: bool = False,
     ) -> tuple[UsableSpan, ...] | None:
         """The user's choice, else the agent's; then the scan with the judge's findings, or the
         scan alone, cut down to the window the measure found where there is one."""
@@ -175,7 +182,7 @@ class TakeFactsBuilder:
             return chosen
         if scan is None:
             return None if window is None else (UsableSpan(*window, "measure"),)
-        measured = scan_spans(scan)
+        measured = scan_spans(scan, voice_pinned)
         if record is not None:
             measured = _both(measured, judge_spans(scan, _faults(qc), plan_layout(scan).step_s))
         return measured if window is None else _within(measured, window)

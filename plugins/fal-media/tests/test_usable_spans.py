@@ -57,6 +57,14 @@ class TestByTheScan:
     ) -> None:
         assert stretches(scan_spans(scan_of(60, spoiled))) == left  # type: ignore[arg-type]
 
+    def test_a_take_pinned_to_a_voice_keeps_its_first_frames(self) -> None:
+        # The voice starts at 0 s, so cutting the settling frames would cut the first word.
+        scan = scan_of(60, event("bad_start", 1, 8), event("flash", 33))
+
+        spans = scan_spans(scan, voice_pinned=True)
+
+        assert stretches(spans) == [(0.0, round(32 * FRAME, 4)), (round(33 * FRAME, 4), LENGTH)]
+
     def test_an_impact_onset_spoils_nothing(self) -> None:
         assert scan_spans(scan_of(60, event("impact", 20))) == scan_spans(scan_of(60))
 

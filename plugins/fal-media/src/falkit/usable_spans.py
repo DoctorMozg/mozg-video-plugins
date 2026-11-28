@@ -95,10 +95,15 @@ def _frame_end(scan: TakeScan, frame: int) -> float:
     return scan.times[frame] if frame < len(scan.times) else scan.duration_s
 
 
-def scan_spans(scan: TakeScan) -> tuple[UsableSpan, ...]:
-    """The stretches between the events the scan found; a cut splits the take where it falls."""
+def scan_spans(scan: TakeScan, voice_pinned: bool = False) -> tuple[UsableSpan, ...]:
+    """The stretches between the events the scan found; a cut splits the take where it falls.
+
+    A take pinned to a voice speaks from 0 s, so its settling first frames are kept: cutting them
+    would cut the first word.
+    """
     spoiled: list[tuple[float, float]] = []
-    for event in scan.events_of(*SPOILING):
+    spoiling = tuple(kind for kind in SPOILING if not (voice_pinned and kind == "bad_start"))
+    for event in scan.events_of(*spoiling):
         if event.kind == "cut":
             # The cut lies between its two frames, so the shot after it starts with the second.
             spoiled.append((event.to_s, event.to_s))

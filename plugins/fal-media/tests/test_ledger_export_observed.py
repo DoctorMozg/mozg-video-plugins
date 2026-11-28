@@ -51,9 +51,11 @@ def scanned(*events: ScanEvent, version: int = 2) -> TakeScan:
     return replace(scan_of(60, *events), scan_version=version)
 
 
-def facts(take: Path, *qc: JsonObject, rows: tuple[object, ...] = ()) -> JsonObject:
+def facts(
+    take: Path, *qc: JsonObject, rows: tuple[object, ...] = (), voice_pinned: bool = False
+) -> JsonObject:
     builder = TakeFactsBuilder(rows)  # type: ignore[arg-type]
-    return builder.facts(take.name, SHA, str(take.parent), list(qc))
+    return builder.facts(take.name, SHA, str(take.parent), list(qc), voice_pinned)
 
 
 def stretch(start: float, end: float, source: str) -> JsonObject:
@@ -116,6 +118,24 @@ class TestUsableStretches:
         assert facts(take)["usable"] == [
             stretch(0.0, 1.333, "scan"),
             stretch(1.375, LENGTH, "scan"),
+        ]
+
+    def test_a_bad_start_cuts_the_head_of_a_take_with_its_own_sound(self, take: Path) -> None:
+        write_motion(take, SHA, scanned(event("bad_start", 1, 8)))
+
+        assert facts(take)["usable"] == [stretch(0.333, LENGTH, "scan")]
+
+    def test_a_take_pinned_to_a_voice_is_usable_from_its_first_frame(self, take: Path) -> None:
+        write_motion(take, SHA, scanned(event("bad_start", 1, 8)))
+
+        assert facts(take, voice_pinned=True)["usable"] == [stretch(0.0, LENGTH, "scan")]
+
+    def test_a_stretch_the_user_chose_beats_the_voice_pin(self, take: Path) -> None:
+        write_motion(take, SHA, scanned(event("bad_start", 1, 8)))
+        chose = verdict(1.0, "user", sha256=SHA, usable=[{"from_s": 0.5, "to_s": 2.0}])
+
+        assert facts(take, rows=(chose,), voice_pinned=True)["usable"] == [
+            stretch(0.5, 2.0, "user")
         ]
 
     def test_an_open_finding_and_the_scans_events_are_both_left_out(self, take: Path) -> None:
