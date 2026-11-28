@@ -447,7 +447,7 @@ class TestParser:
         assert build_parser().prog == "pin_schemas"
 
     def test_the_shipped_price_data_names_the_endpoints_the_script_would_pin(self) -> None:
-        assert len(Models.load().endpoints()) == 58
+        assert len(Models.load().endpoints()) == 59
 
 
 SCRIPT = PLUGIN_ROOT / "scripts" / "pin_schemas.py"

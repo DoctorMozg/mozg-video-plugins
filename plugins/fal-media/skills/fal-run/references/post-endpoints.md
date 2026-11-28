@@ -24,6 +24,7 @@ These endpoints have a price rule and a pinned schema, so a direct call is price
 | `fal-ai/elevenlabs/sound-effects/v2`      | $0.002 a second (page read 2026-11-23)                                                | `duration_seconds`, or 22 s when it is left out                                  |
 | `fal-ai/sam-audio/separate`               | $0.05 per 30 s of output, $0.025 more per extra candidate                             | started 30 s blocks of `audio_url`, each with its candidates                     |
 | `fal-ai/demucs`                           | $0.0007 "per seconds"                                                                 | seconds of `audio_url` (the page does not say whose seconds)                     |
+| `fal-ai/kling-video/ai-avatar/v2/pro`     | $0.115 "per second" of output (page read 2026-11-28)                                  | seconds of `audio_url`: the page says the output matches the audio length        |
 
 ## What is left out, and why
 

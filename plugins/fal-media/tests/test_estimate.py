@@ -416,6 +416,10 @@ SAMPLES: dict[str, tuple[Payload, float]] = {
         {"video_url": TAKE, "character_orientation": "video"},
         0.35,
     ),
+    "fal-ai/kling-video/ai-avatar/v2/pro": (
+        {"image_url": "@ref:a", "audio_url": LINE},
+        0.483,
+    ),
     "lightricks/ltx-2.5/alpha-gen": ({"video_url": TAKE}, 5.0),
     "topaz/upscale/video/precision": ({"video_url": TAKE}, 0.30),
     "fal-ai/bytedance-upscaler/upscale/video": (

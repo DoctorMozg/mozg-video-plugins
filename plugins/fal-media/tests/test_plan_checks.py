@@ -60,6 +60,7 @@ BY_INPUT_SECONDS = {
     "topaz/upscale/video/precision": ("video", "video_url"),
     "fal-ai/bytedance-upscaler/upscale/video": ("video", "video_url"),
     "fal-ai/demucs": ("sound", "audio_url"),
+    "fal-ai/kling-video/ai-avatar/v2/pro": ("video", "audio_url"),
     "fal-ai/sam-audio/separate": ("sound", "audio_url"),
 }
 MOTION_CONTROL = "fal-ai/kling-video/v3/pro/motion-control"

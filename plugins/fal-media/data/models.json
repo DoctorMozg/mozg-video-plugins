@@ -2349,6 +2349,37 @@
         }
       }
     },
+    "kling-ai-avatar-v2-pro": {
+      "kind": "video",
+      "pricing": "per_input_second",
+      "endpoints": {
+        "fal-ai/kling-video/ai-avatar/v2/pro": {
+          "sync_ok": false
+        }
+      },
+      "facts": {
+        "input_field": {
+          "value": "audio_url",
+          "unit": "field name",
+          "population": "the input whose seconds are billed",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/ai-avatar/v2/pro",
+          "verified_on": "2026-11-28",
+          "quote": "Output Duration Matches audio length Video automatically scaled to audio file duration",
+          "note": "The output is billed per second and is as long as the audio, so the seconds of audio_url are counted. The statement is on the page's specification table only, not in the llms.txt or the output schema, whose `duration` field says only 'Duration of the output video in seconds'; no rounding and no longest audio are stated (UNTESTED against a billed call). An audio of unknown length is refused, not guessed."
+        },
+        "usd_per_second.output": {
+          "value": 0.115,
+          "unit": "usd per second",
+          "population": "one second of output video, which is one second of the audio input",
+          "basis": "page",
+          "source_url": "https://fal.ai/models/fal-ai/kling-video/ai-avatar/v2/pro",
+          "verified_on": "2026-11-28",
+          "quote": "Your request will cost $0.115 per second.",
+          "note": "The page text also says '$0.115 per second of output'; the llms.txt says '- **Price**: $0.115 per seconds'. fal's get_pricing read the same day: unit_price 0.115, unit seconds, USD."
+        }
+      }
+    },
     "elevenlabs-sound-effects-v2": {
       "kind": "sound",
       "pricing": "per_output_second",

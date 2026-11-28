@@ -32,6 +32,7 @@ NOT_COMPARED = [
     "kling-v3-standard-motion-control",
     "kling-v2.6-pro-motion-control",
     "kling-v2.6-standard-motion-control",
+    "kling-ai-avatar-v2-pro",
     "ltx-2.5-alpha-gen",
     "topaz-upscale-video-precision",
     "bytedance-video-upscaler",

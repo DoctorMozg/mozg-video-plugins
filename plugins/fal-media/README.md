@@ -228,7 +228,7 @@ The ledger can count less than fal bills:
 
 `falkit estimate` shows what a request costs before it runs, and calls nothing.
 
-- It reads `data/models.json`: 49 models on 58 endpoints.
+- It reads `data/models.json`: 50 models on 59 endpoints.
 
 - Video: Seedance 2.5, H3 Max with Recast, insert and extend, plain H3, the sync lip-sync, Kling v3 and v2.6 motion control (pro and standard), LTX 2.5 alpha generation, and the Topaz and ByteDance video upscalers.
 

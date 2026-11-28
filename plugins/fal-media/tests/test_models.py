@@ -454,6 +454,7 @@ EXPECTED_KINDS = {
     "fal-ai/kling-video/v3/standard/motion-control": "video",
     "fal-ai/kling-video/v2.6/pro/motion-control": "video",
     "fal-ai/kling-video/v2.6/standard/motion-control": "video",
+    "fal-ai/kling-video/ai-avatar/v2/pro": "video",
     "lightricks/ltx-2.5/alpha-gen": "video",
     "topaz/upscale/video/precision": "video",
     "fal-ai/bytedance-upscaler/upscale/video": "video",

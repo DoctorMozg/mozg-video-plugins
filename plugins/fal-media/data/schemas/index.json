@@ -145,6 +145,14 @@
       "file_bytes": 14434,
       "file_sha256": "4bbecb64767814c3b301c6bcab0d5f2eeb1f766c4800bba4f2476919f6e68627"
     },
+    "fal-ai/kling-video/ai-avatar/v2/pro": {
+      "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/kling-video/ai-avatar/v2/pro",
+      "fetched_on": "2026-11-28",
+      "body_bytes": 5216,
+      "body_sha256": "0d778275f3fe7f75b7560a30af75d052802fedaea971729367a0fa6f4e8d8475",
+      "file_bytes": 9360,
+      "file_sha256": "aa307681464ef7ebb3e18ac22f667b52ba3e4c1420874b12c29e322474b1b79d"
+    },
     "fal-ai/kling-video/v2.6/pro/motion-control": {
       "url": "https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/kling-video/v2.6/pro/motion-control",
       "fetched_on": "2026-11-12",
