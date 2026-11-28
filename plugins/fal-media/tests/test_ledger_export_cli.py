@@ -734,20 +734,17 @@ class TestSeveralHomes:
         [record] = objects_at(file, "qc")
         assert (record["disposition"], record["decided_by"]) == ("best_possible", "user")
 
-    def test_a_call_in_both_homes_is_refused_and_nothing_is_printed(
+    def test_a_call_in_both_homes_is_exported_once(
         self, command: LedgerCommand, older: Path, put_rows: PutRows, shoot: Shoot
     ) -> None:
         rows = taken_elsewhere(shoot, "harbour-plate", "toolu_old_plate", 30)
         put_rows(*rows)
         put_in(older, *rows)
 
-        result = run(command, *with_homes(older))
+        document = document_of(run(command, *with_homes(older)))
 
-        assert (result.status, result.out) == (EXIT_REFUSED, "")
-        assert result.err == (
-            "falkit: the call toolu_old_plate is in two of the ledgers: give each home once, "
-            "and never a copy of another\n"
-        )
+        ids = [entry["tool_use_id"] for entry in objects_at(document, "entries")]
+        assert ids.count("toolu_old_plate") == 1
 
     def test_the_home_of_this_session_is_not_another(
         self, command: LedgerCommand, fal_home: Path, shoot: Shoot

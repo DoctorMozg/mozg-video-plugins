@@ -517,9 +517,27 @@ class TestSeveralLedgersReadAsOne:
 
         assert LedgerState.merged([own, other]).last_event_at == 300.0
 
-    def test_a_call_in_two_ledgers_is_refused(self) -> None:
-        with pytest.raises(ValueError, match="the call toolu_1 is in two of the ledgers"):
-            LedgerState.merged([state_of(*ROWS), state_of(*ROWS)])
+    def test_a_call_copied_whole_into_a_second_ledger_is_read_once(self) -> None:
+        merged = LedgerState.merged([state_of(*ROWS), state_of(*ROWS)])
+
+        assert list(merged.entries) == ["toolu_1"]
+        by_input = merged.as_record()["by_input"]
+        assert isinstance(by_input, list)
+        assert [calls for *_, calls in by_input] == [["toolu_1"]]
+
+    @pytest.mark.parametrize("own_first", [True, False], ids=["own copy partial", "other partial"])
+    def test_a_call_copied_in_part_keeps_its_fuller_copy(
+        self, own_first: bool, caplog: pytest.LogCaptureFixture
+    ) -> None:
+        # The copy holds the reserve row only, as when rows were carried over for the guard.
+        partial, whole = state_of(ROWS[1]), state_of(*ROWS)
+        states = [partial, whole] if own_first else [whole, partial]
+
+        with caplog.at_level(logging.WARNING):
+            merged = LedgerState.merged(states)
+
+        assert merged.entry("toolu_1") == whole.entry("toolu_1")
+        assert "toolu_1 is in two of the ledgers" in caplog.text
 
     @pytest.mark.parametrize("states", [[], ["ledger.jsonl"]], ids=["none", "not a state"])
     def test_nothing_but_ledger_states_is_merged(self, states: list[object]) -> None:

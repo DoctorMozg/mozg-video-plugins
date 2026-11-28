@@ -290,7 +290,4 @@ def _other_home(home: Path, err: TextIO) -> tuple[LedgerState, JournalFactory]:
 def _read_as_one(own: LedgerState, others: list[LedgerState]) -> LedgerState:
     if not others:
         return own
-    try:
-        return LedgerState.merged([own, *others])
-    except ValueError as error:
-        raise Refusal(f"{error}: give each home once, and never a copy of another") from error
+    return LedgerState.merged([own, *others])

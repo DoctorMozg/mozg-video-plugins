@@ -118,6 +118,11 @@ def _duplicate_kind(entry: Entry) -> DuplicateKind | None:
     return None
 
 
+def _fullness(entry: Entry) -> tuple[bool, bool, float]:
+    """How far the rows of a call went: answered, then settled, then the latest end."""
+    return (not entry.in_flight, entry.settled_usd is not None, entry.ended_at or 0.0)
+
+
 def _output_urls(entry: Entry, event: Event) -> tuple[OutputUrl, ...]:
     """The links of a completion that point to files the job made. Rows written before previews
     were skipped hold them too, and replay drops them, so such a call can still be verified.
@@ -285,9 +290,16 @@ class LedgerState:
         held: dict[str, Entry] = {}
         for state in states:
             for entry in state.entries.values():
-                if entry.tool_use_id in held:
-                    raise ValueError(f"the call {entry.tool_use_id} is in two of the ledgers")
-                held[entry.tool_use_id] = entry
+                known = held.get(entry.tool_use_id)
+                if known is None:
+                    held[entry.tool_use_id] = entry
+                elif known != entry:
+                    # Rows carried into a second home for the guard are a part of the call's rows.
+                    LOG.warning(
+                        "the call %s is in two of the ledgers; the fuller copy is read",
+                        entry.tool_use_id,
+                    )
+                    held[entry.tool_use_id] = max(known, entry, key=_fullness)
         # A stable sort keeps the order of the replay where two calls began at the same moment.
         for entry in sorted(held.values(), key=lambda each: each.started_at):
             merged._entries[entry.tool_use_id] = entry
@@ -295,9 +307,11 @@ class LedgerState:
                 merged._by_request.setdefault(entry.request_id, entry.tool_use_id)
         for state in states:
             for key, calls in state._by_input.items():
-                merged._by_input.setdefault(key, []).extend(calls)
+                known_calls = merged._by_input.setdefault(key, [])
+                known_calls.extend(call for call in calls if call not in known_calls)
             for key, adoptions in state._adoptions.items():
-                merged._adoptions.setdefault(key, []).extend(adoptions)
+                known_adoptions = merged._adoptions.setdefault(key, [])
+                known_adoptions.extend(each for each in adoptions if each not in known_adoptions)
             merged.damaged.extend(state.damaged)
             merged.anomalies.extend(state.anomalies)
             merged.event_count += state.event_count
