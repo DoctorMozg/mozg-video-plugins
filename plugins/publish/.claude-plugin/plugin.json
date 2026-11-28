@@ -1,6 +1,6 @@
 {
   "name": "publish",
-  "version": "0.48.1",
+  "version": "0.48.2",
   "description": "Write and check the upload text of a finished film: YouTube titles and descriptions, Reel and TikTok captions, held to the film and to each platform's limits",
   "author": {
     "name": "Stanislav Gonorovskii"

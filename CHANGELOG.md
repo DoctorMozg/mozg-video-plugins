@@ -4,6 +4,14 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.48.2] - 2026-11-28
+
+A plan-check note for lip-sync avatar takes asked to act.
+
+### Changed
+
+- fal-media: `plan check` notes a Kling avatar take whose `shows.motion` names an action or an end state.
+
 ## [0.48.1] - 2026-11-28
 
 A ledger export over two data folders that hold one call, and a note on Kling avatar takes.

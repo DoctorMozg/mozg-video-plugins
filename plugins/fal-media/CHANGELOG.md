@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.48.2 - 2026-11-28
+
+- `plan check` notes a Kling AI Avatar take whose `shows.motion` names an `action` or an `end_state`: the endpoint animates the still to the voice and cannot stage them, and the judge's action and end-state questions are asked from those fields (one production, three takes redone, 2026-11-28). A warning, never a refusal.
+
 ## 0.48.1 - 2026-11-28
 
 - `ledger export --home DIR` reads a call found in two ledgers once instead of refusing the export: an identical copy is dropped, and of two copies that differ the one whose rows went furthest (answered, then settled, then the latest end) is read, with a warning. Rows carried into a second home for the guard made the refusal (one production, 2026-11-28).
