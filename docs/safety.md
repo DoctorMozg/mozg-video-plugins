@@ -151,7 +151,7 @@ It denies when:
 - a cap (total or daily) would be broken
 - an identical call is already in flight
 
-`select_account` and the writers of the user's fal library are always asked. `submit_jobs` and any fal tool missing from `data/tools.json` are denied. Free tools such as `check_job`, `wait_for_jobs` and `estimate_cost` get no answer from the guard, so Claude Code's own permission flow decides.
+`select_account` and the writers of the user's fal library are always asked. Any fal tool missing from `data/tools.json` is denied. `submit_jobs` is priced like `submit_job`: each request is held as its own call, and the batch is refused whole when one request is unpriced or the sum breaks a cap. Free tools such as `check_job`, `wait_for_jobs` and `estimate_cost` get no answer from the guard, so Claude Code's own permission flow decides.
 
 To be asked every time, add `mcp__plugin_fal-media_fal__submit_job` and `mcp__plugin_fal-media_fal__run_model` to `permissions.ask` in the settings.
 
