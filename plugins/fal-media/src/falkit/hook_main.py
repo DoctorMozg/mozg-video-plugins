@@ -196,9 +196,18 @@ def _execute(argv: Sequence[str], stdin: BinaryIO, env: Mapping[str, str]) -> Ho
         shown = clipped(" ".join(argv), 80)
         return HookResult(EXIT_BLOCK, stderr=f"fal-media guard: {USAGE}, got {shown!r}\n")
     mode = argv[0]
+    from falkit.cli_home import hook_env
+
+    try:
+        homed, fault = hook_env(env), None
+    except FalError as error:
+        homed, fault = env, error
+    env = homed
     # Session ends and starts come with every session, fal or not, and must leave no folder.
     with _private_files(), _hook_log(env, make_folder=mode not in NO_FOLDER_MODES):
         try:
+            if fault is not None:
+                raise fault
             return _run(mode, _read_input(stdin), env)
         except Exception as error:
             if mode == "start":

@@ -274,6 +274,15 @@ def _name_ledger(command: Command, err: TextIO) -> None:
         LOG.warning("%s: the ledger could not be named: %s", command.name, error)
 
 
+def _pin_home() -> None:
+    from falkit.cli_home import CliHomePin
+
+    try:
+        CliHomePin(os.environ).remember()
+    except (FalError, OSError) as error:
+        LOG.warning("the data folder of this run could not be recorded for the hooks: %s", error)
+
+
 def execute(command: Command, args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     LOG.info("running %s", command.name)
     try:
@@ -293,6 +302,7 @@ def main(argv: Sequence[str] | None = None, commands: Sequence[Command] | None =
     args = build_parser(available).parse_args(arguments)
     configure_logging(args.verbose)
     chosen = {command.name: command for command in available}[args.command]
+    _pin_home()
     if chosen.name in LEDGER_NOTICE_COMMANDS:
         _name_ledger(chosen, sys.stderr)
     return execute(chosen, args, sys.stdout, sys.stderr)

@@ -37,6 +37,8 @@ HOME_VARIABLE = "FAL_MEDIA_HOME"
 # so a command run under another HOME still finds it. The variable exists for tests.
 LOGIN_HOME_VARIABLE = "FAL_MEDIA_LOGIN_HOME"
 HOOK_HOME_NAME = "fal-media-hook-home.json"
+# Beside it, the folder a shell pinned for the CLI, so the hooks write the one the CLI reads.
+CLI_HOME_NAME = "fal-media-cli-home.json"
 LEDGER_NAME = "ledger.jsonl"
 LOCK_NAME = "ledger.lock"
 # The folded state of the ledger's first rows; deleting it only costs one whole replay.
