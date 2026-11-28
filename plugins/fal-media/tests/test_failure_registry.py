@@ -184,6 +184,7 @@ class TestTheSplitOfTheCatchAll:
             "gaze_position",
             "placement",
             "part_placement",
+            "build",
             "contact",
             "lands_on_last_frame",
             "earlier_fault",

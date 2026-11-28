@@ -34,6 +34,7 @@ BUILT_QUESTIONS: Mapping[str, str] = MappingProxyType(
         "face_unlike": "face_unlike",
         "face_shown": "extra_person",
         "wardrobe": "wardrobe",
+        "build": "other",
         "location": "location",
         "openings": "location",
         "light": "light",

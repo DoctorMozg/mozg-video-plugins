@@ -161,6 +161,19 @@ def _wardrobe(person: ShownPerson) -> Asked:
     )
 
 
+def _build(person: ShownPerson) -> Asked:
+    return Asked(
+        f"build:{person.name}",
+        "major",
+        "other",
+        f'Does the body of {person.name} match the build the package gives, "{person.build}"?',
+        "Judge the frame and bulk of the body against the words, shoulders, chest, waist, limbs "
+        "and weight as the clothes and pose let them show, not the face. Fail when the body is "
+        "plainly slimmer, heavier, shorter or taller than the words say, as a slim figure for a "
+        "heavy build. Answer unverified when too little of the body is in the frame to tell.",
+    )
+
+
 def _placement(subject: ShownPerson | ShownProp) -> Asked:
     where = subject.placed
     return Asked(
@@ -344,6 +357,7 @@ def questions_from(
         # passed (round of 2026-11-27), so only a face out of the frame is asked.
         asked += [_face_kept(person) for person in people if person.face == "out_of_frame"]
         asked += [_wardrobe(person) for person in people if person.wears is not None]
+        asked += [_build(person) for person in people if person.build is not None]
     positioned: list[ShownPerson | ShownProp] = [*(people or ()), *(shows.props or ())]
     asked += [_placement(each) for each in positioned if each.placed is not None]
     if shows.place is not None:

@@ -193,6 +193,24 @@ class TestWardrobe:
         assert "wardrobe:Tom" not in asked(RequestShows(people=(TOM,)))
 
 
+class TestBuild:
+    def test_a_person_with_a_build_is_asked_whether_the_body_matches_it_quoted(self) -> None:
+        stated = ShownPerson("Tom", build="rugby-forward, about 90 kg")
+
+        question = asked(RequestShows(people=(stated,)))["build:Tom"]
+
+        assert question.ask == (
+            'Does the body of Tom match the build the package gives, "rugby-forward, about 90 kg"?'
+        )
+        assert (question.severity, question.tag) == ("major", "other")
+        assert "Answer unverified" in question.look_for
+
+    def test_a_person_without_a_build_gets_no_build_question(self) -> None:
+        assert not [
+            key for key in asked(RequestShows(people=(TOM, MARA))) if key.startswith("build")
+        ]
+
+
 class TestPlacement:
     def test_a_person_the_package_places_is_asked_whether_they_are_there(self) -> None:
         placed = ShownPerson("The Clerk", placed="inside the booth")
