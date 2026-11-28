@@ -8,7 +8,7 @@ from typing import ClassVar
 
 import pytest
 from fal_fetch_docs import requires_ffmpeg
-from fal_motion_docs import scan_of
+from fal_motion_docs import event, scan_of
 from fal_scan_docs import RATE, TINY, encode, held, ramp, scenes, shot, timed
 from falkit.config import TRIM_WINDOW_PATH
 from falkit.expect import Window
@@ -22,6 +22,7 @@ from falkit.trim_window import (
     WindowReading,
     measure_window,
     shipped_limits,
+    window_text,
 )
 
 LIMITS = shipped_limits()
@@ -39,10 +40,15 @@ def take_of(pictures: list[bytes], *events: ScanEvent) -> tuple[list, TakeScan]:
 
 
 def read(
-    pictures: list[bytes], planned: Window | None = None, *, locked: bool = False
+    pictures: list[bytes],
+    planned: Window | None = None,
+    *,
+    locked: bool = False,
+    speech_from_s: float | None = None,
+    events: tuple[ScanEvent, ...] = (),
 ) -> WindowReading:
-    frames, scan = take_of(pictures)
-    return measure_window(frames, scan, LIMITS, planned, locked=locked)
+    frames, scan = take_of(pictures, *events)
+    return measure_window(frames, scan, LIMITS, planned, locked=locked, speech_from_s=speech_from_s)
 
 
 def seconds(frames: int) -> float:
@@ -69,6 +75,56 @@ class TestHeldHead:
 
     def test_a_take_that_never_moves_has_no_head_to_cut(self) -> None:
         assert read(held(ramp(0), 48)).held_head_until_s is None
+
+
+class TestASpeakingHead:
+    HELD: ClassVar[list[bytes]] = [*held(ramp(0), 24), *shot(48, 20)]
+
+    def test_a_head_that_holds_while_the_take_speaks_from_the_start_is_not_cut(self) -> None:
+        found = read(self.HELD, speech_from_s=0.0)
+
+        assert found.held_head_until_s == pytest.approx(1.0, abs=0.05)
+        assert found.window is not None
+        assert found.window.in_s == 0.0
+
+    def test_the_window_starts_at_the_first_speech_when_that_is_inside_the_head(self) -> None:
+        found = read(self.HELD, speech_from_s=0.5)
+
+        assert found.window is not None
+        assert found.window.in_s == pytest.approx(0.5)
+
+    def test_speech_that_starts_after_the_head_leaves_the_head_cut(self) -> None:
+        found = read(self.HELD, speech_from_s=1.5)
+
+        assert found.window is not None
+        assert found.window.in_s == pytest.approx(1.0, abs=0.05)
+
+    def test_without_speech_the_head_is_cut_as_before(self) -> None:
+        found = read(self.HELD, speech_from_s=None)
+
+        assert found.window is not None
+        assert found.window.in_s == pytest.approx(1.0, abs=0.05)
+
+    def test_a_settling_start_is_kept_when_the_take_speaks_from_zero(self) -> None:
+        settling = (event("bad_start", 1, 8),)
+        found = read(self.HELD, speech_from_s=0.0, events=settling)
+
+        assert found.window is not None
+        assert found.window.in_s == 0.0
+
+    def test_a_planned_start_after_the_speech_is_kept_and_named(self) -> None:
+        found = read(self.HELD, Window(1.5, 3.0), speech_from_s=0.0)
+
+        assert found.window is not None
+        assert found.window.in_s == pytest.approx(1.5)
+        text = window_text("shot", found)
+        assert "the planned start cuts speech that starts at 0.00 s" in text
+        assert "in_s to 0" in text
+
+    def test_a_planned_start_before_the_speech_says_nothing(self) -> None:
+        found = read(self.HELD, Window(0.0, 3.0), speech_from_s=0.0)
+
+        assert "cuts speech" not in window_text("shot", found)
 
 
 class TestIdleTail:

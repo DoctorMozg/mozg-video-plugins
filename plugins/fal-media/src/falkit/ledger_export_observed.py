@@ -20,6 +20,7 @@ from falkit.ledger_export_cover import DECISION_FACT, recorded_box, recorded_dec
 from falkit.ledger_export_qc import located
 from falkit.metrics_file import MetricsFileError, read_metrics
 from falkit.strict_json import StrictJsonError, read_json_file
+from falkit.trim_window import speaks_from_start, speech_onset, start_by_speech
 from falkit.usable_spans import PlacedFault, UsableSpan, chosen_spans, judge_spans, scan_spans
 from falkit.validate import is_number
 
@@ -155,8 +156,14 @@ class TakeFactsBuilder:
         if decision is not None:
             found[DECISION_FACT] = decision
         metrics = _metrics(file, sha256)
+        speech_from = speech_onset(metrics)
         window = _measured_window(metrics)
-        usable = self._usable(sha256, scan, record, qc, window, voice_pinned)
+        if window is not None:
+            # A held head can be cut from a take that speaks from its start; the speech wins.
+            window = (start_by_speech(window[0], speech_from), window[1])
+        usable = self._usable(
+            sha256, scan, record, qc, window, voice_pinned or speaks_from_start(speech_from)
+        )
         if usable is not None:
             found["usable"] = [span.as_document() for span in usable]
         if metrics is not None:

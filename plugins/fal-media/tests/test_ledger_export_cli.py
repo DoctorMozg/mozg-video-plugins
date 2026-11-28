@@ -54,6 +54,7 @@ from falkit.ledger_cli import LedgerCommand
 from falkit.ledger_events import Event
 from falkit.ledger_file import LedgerFile
 from falkit.ledger_pick import PICK_TOPIC
+from falkit.metrics_file import Method, record_metrics
 from falkit.settle import Settlement
 
 PLAN_ID = "harbour-morning-plan"
@@ -553,6 +554,59 @@ class TestAFileThatFetchRecorded:
 
         [file] = objects_at(entries_by_id(document)["toolu_1"], "files")
         assert file["usable"] == [{"from_s": 1.0, "to_s": 2.0, "source": "user"}]
+
+    def _measured(
+        self, fetched: Path, window: tuple[float, float], speech_from_s: float | None
+    ) -> None:
+        measures: dict[str, object] = {
+            "window": {"window": {"from_s": window[0], "to_s": window[1]}}
+        }
+        if speech_from_s is not None:
+            heard = {"from_s": speech_from_s, "to_s": speech_from_s + 0.975, "class": "Speech"}
+            measures["speech"] = {"readable": True, "windows": [{**heard, "score": 0.9}]}
+        record_metrics(fetched, SHA, measures, [Method("test-measure", "1")])
+
+    def test_a_window_that_starts_after_the_first_speech_is_exported_from_the_speech(
+        self, ledger: Ledger, anything: Path, fetched: Path
+    ) -> None:
+        write_motion(fetched, SHA, replace(scan_of(60), scan_version=2))
+        self._measured(fetched, (0.333, 2.0), speech_from_s=0.0)
+
+        document = exported(LedgerCommand(lambda: ledger, loose_schemas), anything)
+
+        [file] = objects_at(entries_by_id(document)["toolu_1"], "files")
+        assert file["usable"] == [{"from_s": 0.0, "to_s": 2.0, "source": "measure"}]
+
+    def test_a_settling_start_does_not_cut_a_take_that_speaks_from_zero(
+        self, ledger: Ledger, anything: Path, fetched: Path
+    ) -> None:
+        write_motion(fetched, SHA, replace(scan_of(60, event("bad_start", 1, 8)), scan_version=2))
+        self._measured(fetched, (0.333, 2.0), speech_from_s=0.0)
+
+        document = exported(LedgerCommand(lambda: ledger, loose_schemas), anything)
+
+        [file] = objects_at(entries_by_id(document)["toolu_1"], "files")
+        assert file["usable"] == [{"from_s": 0.0, "to_s": 2.0, "source": "measure"}]
+
+    def test_with_no_scan_the_window_moves_back_to_the_speech_too(
+        self, ledger: Ledger, anything: Path, fetched: Path
+    ) -> None:
+        self._measured(fetched, (0.5, 3.5), speech_from_s=0.0)
+
+        document = exported(LedgerCommand(lambda: ledger, loose_schemas), anything)
+
+        [file] = objects_at(entries_by_id(document)["toolu_1"], "files")
+        assert file["usable"] == [{"from_s": 0.0, "to_s": 3.5, "source": "measure"}]
+
+    def test_a_window_that_starts_before_the_speech_is_exported_as_it_is(
+        self, ledger: Ledger, anything: Path, fetched: Path
+    ) -> None:
+        self._measured(fetched, (0.5, 3.5), speech_from_s=1.0)
+
+        document = exported(LedgerCommand(lambda: ledger, loose_schemas), anything)
+
+        [file] = objects_at(entries_by_id(document)["toolu_1"], "files")
+        assert file["usable"] == [{"from_s": 0.5, "to_s": 3.5, "source": "measure"}]
 
     def test_a_judge_record_for_other_bytes_is_left_out_and_named(
         self, ledger: Ledger, anything: Path, fetched: Path
