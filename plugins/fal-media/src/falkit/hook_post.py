@@ -6,8 +6,10 @@ import logging
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from falkit.billable_request import BadRequestError, read_request
+from falkit.billable_request import BadRequestError, BillableRequest, read_request
 from falkit.estimate import Estimator
+from falkit.hook_batch import BATCH_TOOL, ITEM_TOOL, BatchItem, read_batch
+from falkit.hook_batch_reply import BatchReply, ReplyItem, read_batch_reply
 from falkit.hook_errors import Failure, describe, redacted
 from falkit.hook_io import HookPayload, ToolCall
 from falkit.hook_results import (
@@ -72,12 +74,18 @@ class PostRecorder:
         row = self._tools.lookup(payload.call.tool_name)
         if row is not None and row.name == WAIT_TOOL:
             self._record_waited(payload)
+        elif row is not None and row.name == BATCH_TOOL:
+            self._record_batch(payload, read_batch_reply(payload.response), None)
         else:
             self._record(payload, read_reply(payload.response))
 
     def record_failure(self, payload: HookPayload) -> None:
         """The tool reported an error: classify it and file it under its call, or its job."""
-        self._record(payload, _failure_of(payload))
+        row = self._tools.lookup(payload.call.tool_name)
+        if row is not None and row.name == BATCH_TOOL:
+            self._record_batch(payload, None, _failure_of(payload))
+        else:
+            self._record(payload, _failure_of(payload))
 
     def _keep_answer(self, payload: HookPayload) -> None:
         """Saves a price or a schema for the later checks; whatever goes wrong here stays here."""
@@ -105,6 +113,23 @@ class PostRecorder:
             for job in ended:
                 scene.record_waited(job)
 
+    def _record_batch(
+        self, payload: HookPayload, reply: BatchReply | None, failure: Reply | Failure | None
+    ) -> None:
+        """A batch answers for several jobs at once; each is filed under the hold of its index."""
+        call = payload.call
+        try:
+            items = read_batch(call.tool_use_id, call.tool_input)
+        except BadRequestError as error:
+            LOG.warning("%s ran with input that cannot be read: %s", BATCH_TOOL, error)
+            return
+        with self._ledger.locked() as session:
+            scene = _Scene(session, call, BATCH_TOOL, self._estimator)
+            if failure is not None:
+                scene.note_batch_failure(failure)
+            else:
+                scene.record_batch(items, reply, payload.response)
+
     def _record(self, payload: HookPayload, outcome: Reply | Failure) -> None:
         row = self._tools.lookup(payload.call.tool_name)
         if row is None or not _is_recorded(row.name):
@@ -115,7 +140,7 @@ class PostRecorder:
 
 
 def _is_recorded(tool: str) -> bool:
-    return tool in BILLABLE_TOOLS or tool in POLL_TOOLS or tool == CANCEL_TOOL
+    return tool in BILLABLE_TOOLS or tool in POLL_TOOLS or tool in (CANCEL_TOOL, BATCH_TOOL)
 
 
 def _failure_of(payload: HookPayload) -> Reply | Failure:
@@ -193,6 +218,71 @@ class _Scene:
             return
         self._file(entry, job.reply, "result", via=self.call.tool_use_id)
 
+    def note_batch_failure(self, failure: Reply | Failure) -> None:
+        """The whole call failed: nothing is released, because a batch that errored may still have
+        started some of its jobs; the holds stay counted until a person looks."""
+        text = failure.message if isinstance(failure, Failure) else str(failure.error)
+        LOG.warning("%s failed as a whole; its holds stay: %s", self.tool, clipped(text))
+        self._note("batch_error", f"{self.tool} failed as a whole, so every hold stays: {text}")
+
+    def record_batch(
+        self, items: tuple[BatchItem, ...], reply: BatchReply | None, response: object
+    ) -> None:
+        """Files each item of the reply under its own hold. A hold is released only for an item
+        that says it was rejected; every item that cannot be matched stays counted as spent.
+        UNTESTED against a live reply: the item fields are read from fal's tool description."""
+        if reply is None:
+            self._note("unparsed", read_reply(response).text or "(empty)")
+        shared = reply.shared_request_ids() if reply is not None else frozenset()
+        for item in items:
+            entry = self._batch_entry(item)
+            if entry is None or entry.has_result or entry.request_id is not None:
+                continue
+            found = None if reply is None else reply.item(item.index)
+            problem = self._batch_problem(item, found, shared)
+            if problem is not None:
+                self._keep_hold(item, entry, problem)
+            elif found is not None and found.rejected:
+                self._release_rejected(item, entry, found)
+            elif found is not None:
+                self._accept(entry, found.reply, None)
+
+    def _batch_entry(self, item: BatchItem) -> Entry | None:
+        held = self.session.state.entry(item.key)
+        return held if held is not None else self._late_entry(item.key, ITEM_TOOL, item.request)
+
+    @staticmethod
+    def _batch_problem(
+        item: BatchItem, found: ReplyItem | None, shared: frozenset[str]
+    ) -> str | None:
+        """Why the reply says nothing safe about this item, or None when it can be filed."""
+        if found is None:
+            return "the reply has no single item with this index"
+        if found.endpoint is not None and found.endpoint != item.request.endpoint:
+            return f"the reply names {found.endpoint} for a request to {item.request.endpoint}"
+        if found.rejected:
+            return None
+        if found.reply.error is not None or found.reply.request_id is None:
+            return "the reply item is neither an accepted job nor a definite rejection"
+        if found.reply.request_id in shared:
+            return f"request {found.reply.request_id} is named by more than one item"
+        return None
+
+    def _keep_hold(self, item: BatchItem, entry: Entry, problem: str) -> None:
+        LOG.warning("item %d of %s stays held: %s", item.index, self.tool, problem)
+        worst = f"${entry.usd_reserved:.2f}"
+        text = f"item {item.index}: {problem}; its worst case of {worst} stays counted as spent"
+        self._note("batch_unmatched", text, entry=entry.tool_use_id)
+
+    def _release_rejected(self, item: BatchItem, entry: Entry, found: ReplyItem) -> None:
+        why = found.reply.error or "rejected"
+        self.session.append(
+            "released",
+            tool_use_id=entry.tool_use_id,
+            reason=redacted(f"item {item.index} was rejected by fal: {why}", MAX_NOTE_CHARS),
+        )
+        LOG.info("item %d of %s was rejected, so its hold is released", item.index, self.tool)
+
     def _file(self, entry: Entry, outcome: Reply | Failure, phase: Phase, via: str | None) -> None:
         if isinstance(outcome, Failure):
             self._fail(entry, outcome, phase, via)
@@ -208,8 +298,12 @@ class _Scene:
         held = self.session.state.entry(self.call.tool_use_id)
         if held is not None:
             return held
+        return self._late_entry(self.call.tool_use_id, self.tool, None)
+
+    def _late_entry(self, key: str, tool: str, request: BillableRequest | None) -> Entry | None:
+        """A reservation made after the call ran, at the worst case of its request."""
         try:
-            request = read_request(self.call.tool_input)
+            request = request or read_request(self.call.tool_input)
         except BadRequestError as error:
             LOG.warning("%s ran without a reservation and cannot be read: %s", self.tool, error)
             self._note("late_unreadable", f"{self.tool} ran without a reservation: {error}")
@@ -217,8 +311,8 @@ class _Scene:
         cost = self._worst_case(request.endpoint, request.payload)
         self.session.append(
             "reserved",
-            tool_use_id=self.call.tool_use_id,
-            tool=self.tool,
+            tool_use_id=key,
+            tool=tool,
             endpoint=request.endpoint,
             input_sha256=request.input_sha256,
             usd_reserved=cost,
@@ -230,7 +324,7 @@ class _Scene:
         LOG.warning(
             "%s on %s had no reservation; reserved %s late", self.tool, request.endpoint, cost
         )
-        return self.session.state.entry(self.call.tool_use_id)
+        return self.session.state.entry(key)
 
     def _worst_case(self, endpoint: str, payload: Mapping[str, object]) -> float:
         try:
