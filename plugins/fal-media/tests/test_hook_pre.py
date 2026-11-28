@@ -192,24 +192,6 @@ class TestLibrary:
         assert guard.judge(tool_call("library_delete", {"id": "asset-1"})).decision == "ask"
 
 
-class TestBlocked:
-    def test_a_batch_submit_is_denied_with_what_to_do_instead(
-        self, guard: PreGuard, ledger: Ledger
-    ) -> None:
-        verdict = guard.judge(tool_call("submit_jobs", {"requests": []}, "toolu_9"))
-
-        assert (verdict.decision, verdict.rule) == ("deny", "blocked")
-        assert "Nothing was sent. Send them one by one" in verdict.reason
-        [row] = rows_of(ledger.path)
-        assert (row.kind, row.text("tool"), row.text("rule")) == (
-            "denied",
-            "submit_jobs",
-            "blocked",
-        )
-        assert row.text("tool_use_id") == "toolu_9"
-        assert row.text("message") == verdict.reason
-
-
 class TestUnaudited:
     @pytest.mark.parametrize("tool", UNAUDITED_TOOLS)
     def test_a_tool_with_no_row_is_denied_and_the_denial_is_recorded(

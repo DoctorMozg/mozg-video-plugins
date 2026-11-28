@@ -83,11 +83,11 @@ class TestShippedFile:
         [
             ("free", FREE),
             ("platform_read", PLATFORM_READ),
-            ("billable", {"run_model", "submit_job"}),
+            ("billable", {"run_model", "submit_job", "submit_jobs"}),
             ("upload", {"upload_file"}),
             ("account", {"select_account"}),
             ("library", LIBRARY),
-            ("blocked", {"submit_jobs", "send_feedback"}),
+            ("blocked", {"send_feedback"}),
         ],
     )
     def test_each_class_holds_the_tools_the_design_names(
@@ -111,11 +111,16 @@ class TestShippedFile:
             for row in shipped.rows()
         ] == [(row.name, True, True) for row in shipped.rows()]
 
-    def test_the_blocked_batch_tool_says_what_to_do_instead(self, shipped: ToolTable) -> None:
+    def test_the_batch_tool_is_priced_like_a_single_submit(self, shipped: ToolTable) -> None:
         found = shipped.lookup("mcp__plugin_fal-media_fal__submit_jobs")
 
         assert found is not None
-        assert "one submit_job per request" in found.reason
+        assert (found.tool_class, found.source.key, found.verified_on.isoformat()) == (
+            "billable",
+            "server",
+            "2026-11-28",
+        )
+        assert "UNTESTED" in found.note
 
     def test_feedback_to_fal_is_blocked_with_what_to_do_instead(self, shipped: ToolTable) -> None:
         found = shipped.lookup("mcp__fal__send_feedback")
@@ -162,7 +167,7 @@ class TestLookup:
             ("mcp__fal__select_account", "account"),
             ("mcp__plugin_fal-media_fal__library_delete", "library"),
             ("mcp__fal__invoke_operation", "platform_read"),
-            ("mcp__fal__submit_jobs", "blocked"),
+            ("mcp__fal__submit_jobs", "billable"),
             ("run_model", "billable"),
         ],
     )
@@ -221,7 +226,7 @@ class TestSources:
             ("search_models", "docs"),
             ("run_model", "docs"),
             ("select_account", "landing"),
-            ("submit_jobs", "landing"),
+            ("submit_jobs", "server"),
             ("get_usage", "platform"),
             ("wait_for_jobs", "server"),
         ],

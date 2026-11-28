@@ -122,11 +122,10 @@
       "note": "Changes the billed account to one of the user's teams. Named on the landing page only, so its parameters are UNTESTED."
     },
     "submit_jobs": {
-      "class": "blocked",
-      "source": "landing",
-      "verified_on": "2026-10-24",
-      "reason": "submit_jobs is refused: it starts up to 8 billable jobs in one call, and the guard reserves job by job. Nothing was sent. Send them one by one: one submit_job per request, each checked against the budget.",
-      "note": "Named on the landing page only (up to 8 requests); its parameters are UNTESTED."
+      "class": "billable",
+      "source": "server",
+      "verified_on": "2026-11-28",
+      "note": "Starts 1 to 8 jobs in one call (requests: index, endpoint_id, input, optional submission_key). The guard prices every request like a submit_job, refuses the batch whole if one is unpriced or the sum breaks a cap, and holds each request as its own call. The reply is read by index; its parsing is UNTESTED, because no live batch reply has been seen."
     },
     "fetch_model_requests": {
       "class": "platform_read",

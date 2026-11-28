@@ -1,26 +1,17 @@
-"""Calls, replies and a tool table for the batch submit tool of the fal server."""
+"""Calls, replies and the tool table for the batch submit tool of the fal server."""
 
 from __future__ import annotations
 
-import json
 from dataclasses import replace
 
 from fal_hook_docs import SPEECH, VIDEO, tool_call
-from falkit.config import TOOLS_PATH
 from falkit.hook_io import ToolCall
 from falkit.tools import ToolTable
 
 
 def batch_table() -> ToolTable:
-    """The shipped tools, with submit_jobs in the class the guard prices."""
-    document = json.loads(TOOLS_PATH.read_text(encoding="utf-8"))
-    document["tools"]["submit_jobs"] = {
-        "class": "billable",
-        "source": "server",
-        "verified_on": "2026-11-28",
-        "note": "Starts 1 to 8 jobs; each is held as its own call.",
-    }
-    return ToolTable.parse(document)
+    """The shipped tools, in which submit_jobs is billable."""
+    return ToolTable.load()
 
 
 def video_item(index: int, **fields: object) -> dict[str, object]:
