@@ -151,6 +151,7 @@ class TestTheReport:
             1,
         )
         assert document["repointed"] == ["shot"]
+        assert document["kept_with_calls"] == []
         assert document["first_frame_fix"] is None
         assert document["price"]["worst_case_usd"] >= document["price"]["expected_usd"] > 0
         assert document["prompt"] == amend_prompt(FIRST_PROMPT, [CLOSE, correction("framing")])

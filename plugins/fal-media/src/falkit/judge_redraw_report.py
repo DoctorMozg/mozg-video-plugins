@@ -191,6 +191,7 @@ def _fix_document(redrawn: Redrawn) -> dict[str, object] | None:
         "fixes": fix.request["fixes"],
         "prompt": fix.prompt,
         "repointed": list(fix.repointed),
+        "kept_with_calls": list(fix.kept),
     }
 
 
@@ -204,6 +205,7 @@ def _redraw_document(redrawn: Redrawn) -> dict[str, object] | None:
         "number": frame.number,
         "prompt": frame.prompt,
         "repointed": list(frame.repointed),
+        "kept_with_calls": list(frame.kept),
     }
 
 

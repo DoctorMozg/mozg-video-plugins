@@ -235,6 +235,7 @@ def pair_answer_document(
             "number": edit.number,
             "prompt": edit.prompt,
             "repointed": list(edit.repointed),
+            "kept_with_calls": list(edit.kept),
             "notes": list(edit.notes),
         },
     }
