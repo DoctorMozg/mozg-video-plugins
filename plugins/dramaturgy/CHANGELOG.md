@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.47.0 - 2026-11-28
+
+- The generation plan carries a person's build from the identity anchors (`shows.people[].build`, generation-plan 0.20.0).
+- drama-shots: a take whose lips are pinned to a voice file starts at 0 s; the trim past a settling first second is not for it.
+
 ## 0.46.0 - 2026-11-28
 
 - Rules registry `data/rules.json`: 278 rules over eight areas with tier, owner skill, check name, scope and 585 dated evidence entries, 113 of them `UNTESTED`; SND-020 `speech.captions_planned` warns when a vertical piece has spoken lines and no caption overlay.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.47.0 - 2026-11-28
+
+- No change of its own.
+
 ## 0.46.0 - 2026-11-28
 
 - Reads production-package 0.27.0.

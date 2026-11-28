@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.47.0 - 2026-11-28
+
+- No change of its own.
+
 ## 0.46.0 - 2026-11-28
 
 - `animkit takes export` writes generation-ledger 0.14.0.

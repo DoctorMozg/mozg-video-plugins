@@ -55,7 +55,7 @@ The `drama-brief` skill loads from its description and interviews you. To genera
 
 ## Status
 
-Version 0.46.0 of 2026-11-28 for all seven plugins. The marketplace, the six plugins and the bundle pass `claude plugin validate --strict`, and `make check` runs ruff, `mypy --strict`, the test suites, contract drift, validation and pre-commit. All of this is offline. What ran live, on what and when is in [docs/evidence.md](docs/evidence.md), and each release is in [CHANGELOG.md](CHANGELOG.md). Claims no person has checked yet are marked UNTESTED.
+Version 0.47.0 of 2026-11-28 for all seven plugins. The marketplace, the six plugins and the bundle pass `claude plugin validate --strict`, and `make check` runs ruff, `mypy --strict`, the test suites, contract drift, validation and pre-commit. All of this is offline. What ran live, on what and when is in [docs/evidence.md](docs/evidence.md), and each release is in [CHANGELOG.md](CHANGELOG.md). Claims no person has checked yet are marked UNTESTED.
 
 ## Safety
 

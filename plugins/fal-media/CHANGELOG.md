@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.47.0 - 2026-11-28
+
+- `judge record --relip --by user` files a relip on the user's word when no lip offset outside the bands was read (unread, or the reading cannot tell); an offset measured inside the bands still refuses, and the agent's word still needs a measured offset.
+- A relip accepts a take whose voice input is a trimmed `@file:` cut of the speaker's line, as `measure sound` already did; the relip reserve and the record offer read it the same way.
+- `plan check` and the review page price a lip-sync of local `@file:` inputs by the seconds ffprobe reads, as `estimate --plan` does. The started-minute rule of the lip-sync price stays UNTESTED.
+- The guard hook of a session reads the data folder that `falkit` run with `FAL_MEDIA_HOME` in that same Claude Code session pinned (`fal-media-cli-home/<session id>.json`); other sessions and plain terminals are not affected. In a live session UNTESTED.
+- `judge fix --sentence` and `judge redraw --sentence` keep the user's sentence whole; it was clipped at 300 characters.
+- The sheet of a fix shows the root picture too: Q21 compares the fault with the picture the edit repairs and with the picture before any fix.
+- `judge fix --by user` and `judge redraw --by user` on a still are filed when a take built on it already has calls; such takes stay on the old picture and are named, in the text and in `kept_with_calls`, as the person's retake decision.
+- Generation-plan 0.20.0: `shows.people[].build`. A sheet asks `build:NAME`, whether the body matches the build the package gives (wording UNTESTED).
+- A take whose lips are pinned to a voice keeps its head in the ledger's usable span: the settling scan no longer starts it at 0.33 to 0.5 s, which cut the first word at the bind.
+- The judging reference says a hand-built relip drops the source take's `expect.duration_s` and `window`, since the lip-sync output can be shorter than the source.
+
 ## 0.46.0 - 2026-11-28
 
 - `judge pair --join ID --answer F --supersede REASON` replaces a joint's record made for other takes, as `judge record --supersede` does for stills; the old record is kept beside it.

@@ -4,6 +4,29 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.47.0] - 2026-11-28
+
+Eleven reports from a production run of lip-synced takes closed; one stays open.
+
+### Added
+
+- Contracts: generation-plan 0.20.0, `shows.people[].build`, read by the physical judge (`build:NAME`).
+- fal-media: a relip on the user's word without a measured offset; the root picture on the sheet of a chained fix.
+
+### Changed
+
+- fal-media: `judge fix` and `judge redraw` by the user are filed over takes that already have calls, and name them.
+- fal-media: the guard hook reads the data folder the CLI pinned in the same session.
+
+### Fixed
+
+- fal-media: relip of a take whose voice is a trimmed file; `plan check` prices a lip-sync of local files; the user's fix sentence is kept whole; a lip-synced take keeps its first word at the bind.
+- ffmpeg-render: a custom graphics page gets its font.
+
+### Known
+
+- The fal-media guard still refuses `submit_jobs` batches (send jobs one by one); holding a batch needs a ledger change and one billed call to learn the reply.
+
 ## [0.46.0] - 2026-11-28
 
 Ten reported gaps closed, and two more cheap-TV pieces.

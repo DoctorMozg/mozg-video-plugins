@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.47.0 - 2026-11-28
+
+- A custom graphics page (not a template) gets its `params.font_file` mounted and a `font_url`, as a template does; a relative path is read from the page's folder. `ffkit graphics render` on a custom page does not mount it yet.
+
 ## 0.46.0 - 2026-11-28
 
 - `venetian-blind`: a 1990s DVE transition of `strips` vertical slats that turn to black on the cut and open on the next picture (0.4 s), built by `scripts/build_dve.py` like the other three.

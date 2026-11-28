@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.47.0 - 2026-11-28
+
+- No change of its own.
+
 ## 0.46.0 - 2026-11-28
 
 - Reads generation-ledger 0.14.0 (one entry per request of a call); bind is unchanged.
