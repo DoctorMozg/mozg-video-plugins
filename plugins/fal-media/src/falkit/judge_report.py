@@ -36,6 +36,10 @@ def _relip_lines(lip: LipCheck, verdict: Verdict, paths: tuple[Path, str, Path])
     if lip.unchecked is not None:
         lines.append(f"open issue: {lip.unchecked} (it holds nothing, the gate shows it)")
     if offered is None:
+        if verdict.decision == "relip":
+            lines.append(
+                "relip: decided on the person's yes; no lip offset outside the bands was read"
+            )
         return lines
     price = (
         f"not known ({one_line(offered.price_problem or 'no price')})"

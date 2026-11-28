@@ -616,9 +616,25 @@ def _skipped(
     return "\n".join(skip_lines(ctx.step.id, judged, verdict)) + "\n"
 
 
+_NOT_THE_PERSON = (
+    "only the person says yes to a relip: it spends money on an UNTESTED measure, so ask them, "
+    "and on their yes run it again with --by user"
+)
+
+
 def _relipped(verdict: Verdict, lip: LipCheck, by: str) -> Verdict:
-    """The relip the person said yes to; refused where none is offered or the yes is not theirs."""
+    """The relip the person said yes to; refused where none can be had or the yes is not theirs.
+    Where no offset could be read or it cannot tell, their word alone files it, as a fix does."""
     offered, notes = lip.offered, lip.notes
+    if offered is None and verdict.decision == "pass" and lip.unchecked is not None:
+        if by != "user":
+            raise Refusal(_NOT_THE_PERSON)
+        LOG.info("a relip is filed on the person's yes, with no offset outside the bands")
+        return Verdict(
+            "relip",
+            "the person said yes to a relip, with no lip offset read outside the bands, so the "
+            "take's lips are synced again to its voice",
+        )
     if offered is None:
         why = (
             notes[-1]
@@ -633,10 +649,7 @@ def _relipped(verdict: Verdict, lip: LipCheck, by: str) -> Verdict:
         raise Refusal(f"no relip is offered for this take: {why}")
     relipped = relip_verdict(offered.offer, by)
     if relipped is None:
-        raise Refusal(
-            "only the person says yes to a relip: it spends money on an UNTESTED measure, so "
-            "ask them, and on their yes run it again with --by user"
-        )
+        raise Refusal(_NOT_THE_PERSON)
     return relipped
 
 

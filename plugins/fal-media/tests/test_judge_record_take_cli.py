@@ -444,10 +444,8 @@ class TestARelip:
         assert done.status == EXIT_REFUSED
         assert "--by user names who said yes to --relip" in done.err
 
-    @pytest.mark.parametrize(
-        ("ms", "readable"), [(60, True), (-185, True), (240, False)], ids=["near", "edge", "unread"]
-    )
-    def test_lips_inside_the_band_or_unread_offer_none(
+    @pytest.mark.parametrize(("ms", "readable"), [(60, True), (-185, True)], ids=["near", "edge"])
+    def test_lips_inside_the_band_offer_none(
         self, spoken: JudgeRig, ms: int, readable: bool
     ) -> None:
         lips_at(spoken, ms, readable=readable)
@@ -460,6 +458,39 @@ class TestARelip:
         assert "relip_offer" not in spoken.record_of(spoken.files["shot#1"])
         assert again.status == EXIT_REFUSED
         assert "no relip is offered for this take" in again.err
+
+    def test_the_person_s_yes_files_a_relip_where_the_offset_cannot_be_read(
+        self, spoken: JudgeRig
+    ) -> None:
+        lips_at(spoken, 240, readable=False)
+        answer = answer_for(spoken, CALM)
+        spoken.record("shot", answer)
+
+        done = spoken.record("shot", answer, *RELIP_YES)
+
+        assert done.status == EXIT_OK, done.err
+        assert "(request shot, video): relip" in done.out
+        assert "no lip offset outside the bands was read" in done.out
+        record = spoken.record_of(spoken.files["shot#1"])
+        assert record["decision"] == "relip"
+        assert "relip_offer" not in record
+
+    def test_the_person_s_yes_files_a_relip_where_no_offset_is_kept(self, spoken: JudgeRig) -> None:
+        answer = answer_for(spoken, CALM)
+        spoken.record("shot", answer)
+
+        done = spoken.record("shot", answer, *RELIP_YES)
+
+        assert done.status == EXIT_OK, done.err
+        assert spoken.record_of(spoken.files["shot#1"])["decision"] == "relip"
+
+    def test_an_agent_cannot_file_a_relip_without_an_offset(self, spoken: JudgeRig) -> None:
+        lips_at(spoken, 240, readable=False)
+
+        done = spoken.record("shot", answer_for(spoken, CALM), "--relip", "--by", "agent")
+
+        assert done.status == EXIT_REFUSED
+        assert "only the person says yes to a relip" in done.err
 
     def test_a_take_whose_picture_failed_is_offered_none(self, spoken: JudgeRig) -> None:
         lips_at(spoken, 240)
