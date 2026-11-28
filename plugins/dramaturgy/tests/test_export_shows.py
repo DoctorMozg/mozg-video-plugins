@@ -5,7 +5,7 @@ with their sizes, the place, the palette and the medium, for the judges of the g
 from __future__ import annotations
 
 import pytest
-from export_docs import LIP_SYNC, Json, MakeSubject, adding, plan_of, request, requests
+from export_docs import BUILD, LIP_SYNC, Json, MakeSubject, adding, plan_of, request, requests
 from face_view_docs import combined
 from frame_docs import FRAME_ASSET, LAST_FRAME_ASSET
 from lipsync_docs import FISHERMAN_SPEAKS, lines_added, spoken
@@ -106,6 +106,29 @@ class TestThePlates:
             "people": [{**FISHERMAN_SHEET, "wears": "dark wool suit"}],
             **TAKEN_FROM_THE_LINE,
         }
+
+
+class TestTheBuildOfAPerson:
+    def test_the_build_of_the_identity_anchors_is_shown_with_the_person(
+        self, make_subject: MakeSubject
+    ) -> None:
+        edits = {"characters[0].identity_anchors.build": BUILD}
+
+        [person] = shows(make_subject, "s03", edits)["people"]
+
+        assert person["build"] == BUILD
+
+    def test_a_character_with_no_build_has_no_key(self, make_subject: MakeSubject) -> None:
+        [person] = shows(make_subject, "s03")["people"]
+
+        assert "build" not in person
+
+    def test_a_blank_build_is_left_out(self, make_subject: MakeSubject) -> None:
+        edits = {"characters[0].identity_anchors.build": "  "}
+
+        [person] = shows(make_subject, "s03", edits)["people"]
+
+        assert "build" not in person
 
 
 class TestTheTakesAndFrames:

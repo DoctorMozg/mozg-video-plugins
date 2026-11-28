@@ -237,6 +237,8 @@ def _person(
         person["height_cm"] = tidy_number(character.height_cm)
     if (wears := outfit_worn(character, look)) is not None:
         person["wears"] = wears
+    if (build := _build_of(character)) is not None:
+        person["build"] = build
     if face is not None:
         person["face"] = face.value
     if references := list(dict.fromkeys(pictures.get(character.id, ()))):
@@ -253,6 +255,11 @@ def _person(
     if placed is not None:
         person["placed"] = placed
     return person
+
+
+def _build_of(character: Character) -> str | None:
+    anchors = character.identity_anchors
+    return None if anchors is None else text_or_none(anchors.build)
 
 
 def _at(placed: Placed | None) -> str | None:
