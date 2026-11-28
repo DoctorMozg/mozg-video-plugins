@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.48.1 - 2026-11-28
+
+- `ledger export --home DIR` reads a call found in two ledgers once instead of refusing the export: an identical copy is dropped, and of two copies that differ the one whose rows went furthest (answered, then settled, then the latest end) is read, with a warning. Rows carried into a second home for the guard made the refusal (one production, 2026-11-28).
+- The H3 skill notes that a Kling AI Avatar take is judged like any take: one take of three burned garbled subtitle text into the lower third, which the `text` question caught, and an avatar take animates a still, so motion copied from a gesturing take fails the action questions (one production, 2026-11-28).
+
 ## 0.48.0 - 2026-11-28
 
 - The guard accepts `mcp__fal__submit_jobs`: every item is priced as a `submit_job`, the batch is refused whole when an item is unpriced, repeated or breaks a cap (naming the item), and each item is held as its own entry. The reply is split by `index`; an item it cannot match keeps its worst case held as spent until `falkit orphans` settles it. A batch that would be asked is refused in auto and bypass modes. The parsing of the batch reply follows the tool description and is UNTESTED until a live batch.

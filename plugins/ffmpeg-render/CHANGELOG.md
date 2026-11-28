@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.48.1 - 2026-11-28
+
+- No change of its own.
+
 ## 0.48.0 - 2026-11-28
 
 - `--take-gain FILE` on `plan`, `render` and `verify`: a JSON of shot id to dB that sets the level of a take's own sound, a lip-synced voice included; a shot the manifest lacks is refused. Gain only, no loudness target; the manifest is unchanged.

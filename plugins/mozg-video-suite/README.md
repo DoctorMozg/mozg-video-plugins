@@ -9,6 +9,6 @@ claude plugin marketplace add DoctorMozg/mozg-video-plugins
 claude plugin install mozg-video-suite@mozg-video --scope project
 ```
 
-Version 0.48.0. Updating the bundle alone leaves its plugins at their old version, so update each plugin by name as well. The steps are in [docs/getting-started.md](../../docs/getting-started.md).
+Version 0.48.1. Updating the bundle alone leaves its plugins at their old version, so update each plugin by name as well. The steps are in [docs/getting-started.md](../../docs/getting-started.md).
 
 See the [root README](../../README.md) for what the plugins do and the [docs](../../docs/README.md) for the rest.

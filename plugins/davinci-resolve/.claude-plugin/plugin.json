@@ -1,6 +1,6 @@
 {
   "name": "davinci-resolve",
-  "version": "0.48.0",
+  "version": "0.48.1",
   "description": "Drive DaVinci Resolve Studio from Claude: guarded scripting, conform of AI-generated and filmed media, grading, captions, delivery",
   "author": {
     "name": "Stanislav Gonorovskii"

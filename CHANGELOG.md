@@ -4,6 +4,18 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.48.1] - 2026-11-28
+
+A ledger export over two data folders that hold one call, and a note on Kling avatar takes.
+
+### Fixed
+
+- fal-media: `ledger export --home` reads a call found in two ledgers once, from its fuller copy, instead of refusing.
+
+### Changed
+
+- fal-media: the H3 skill notes that a Kling avatar take may burn in subtitles and animates a still.
+
 ## [0.48.0] - 2026-11-28
 
 Batches through the spend guard, a lip-sync avatar model, and the first word of a speaking take kept.

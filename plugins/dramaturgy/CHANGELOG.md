@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.48.1 - 2026-11-28
+
+- No change of its own.
+
 ## 0.48.0 - 2026-11-28
 
 - drama-shots: an H3 take with a voice in `target_audio_url` gets the voice as a soundtrack, not moving lips (one production, 2026-11-28).

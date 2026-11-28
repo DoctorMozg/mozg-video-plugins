@@ -1,6 +1,6 @@
 {
   "name": "dramaturgy",
-  "version": "0.48.0",
+  "version": "0.48.1",
   "description": "Script, pacing, characters, camera, dialogue and narration for 30 second to 5 minute AI-generated video, with checks and a production package",
   "author": {
     "name": "Stanislav Gonorovskii"
