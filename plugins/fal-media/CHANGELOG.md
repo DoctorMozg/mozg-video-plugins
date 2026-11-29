@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.48.3 - 2026-11-30
+
+- `plan status` and `plan next` count a fix whose judge decided a redraw as answered once a redraw of its root stands after it (`judge redraw --step FIX` adds one there). Before, only the root and earlier redraws were answered, so the fix stayed "waiting for its redraw" after the redraw was verified (one production, 2026-11-30).
+
 ## 0.48.2 - 2026-11-28
 
 - `plan check` notes a Kling AI Avatar take whose `shows.motion` names an `action` or an `end_state`: the endpoint animates the still to the voice and cannot stage them, and the judge's action and end-state questions are asked from those fields (one production, three takes redone, 2026-11-28). A warning, never a refusal.

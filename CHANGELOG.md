@@ -4,6 +4,14 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.48.3] - 2026-11-30
+
+`plan status` stops waiting on a fix once a redraw of its root follows it.
+
+### Fixed
+
+- fal-media: a redraw added after a fix answers the fix's redraw decision, so `plan status` and `plan next` no longer wait on it.
+
 ## [0.48.2] - 2026-11-28
 
 A plan-check note for lip-sync avatar takes asked to act.

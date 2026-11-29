@@ -25,7 +25,7 @@ Each schema is `contracts/<name>/schema.json`, with examples beside it. Every do
 | `upload-listing`     | 0.2.0   | publish         | the upload text of a film for each target                                     | `publish-listing`                              | `pubkit listing check`                                                              |
 | `film-viewing`       | 1.0.0   | ffmpeg-render   | the words heard in a finished film and its picture sheets, for a blind viewer | `ffkit viewing`                                | `dramakit viewer view`                                                              |
 
-Versions are the `contract_version` constants of the schemas at 0.48.2. Owners, writers and readers follow the table in [contracts/README.md](../contracts/README.md). The plugins that receive a copy of each schema come from `contracts/consumers.json`:
+Versions are the `contract_version` constants of the schemas at 0.48.3. Owners, writers and readers follow the table in [contracts/README.md](../contracts/README.md). The plugins that receive a copy of each schema come from `contracts/consumers.json`:
 
 | Contract             | Copied into                                         |
 | -------------------- | --------------------------------------------------- |

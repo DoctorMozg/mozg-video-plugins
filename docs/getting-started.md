@@ -66,7 +66,7 @@ claude plugin update ffmpeg-render@mozg-video
 claude plugin update publish@mozg-video
 ```
 
-Restart Claude Code afterwards. All seven plugins carry the same version, 0.48.2 at the time of writing.
+Restart Claude Code afterwards. All seven plugins carry the same version, 0.48.3 at the time of writing.
 
 ## Platforms
 
