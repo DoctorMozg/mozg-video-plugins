@@ -16,7 +16,7 @@ torch>=2.11
 beat-this>=1.1.0
 einops>=0.8
 soxr>=1.0
-rotary-embedding-torch>=0.9
+rotary-embedding-torch>=0.9.2
 # Optional: faster-whisper, the speech model of `ffkit captions` (transcribe and check). It imports
 # only there; the floor is the version tested (1.2.1 with ctranslate2 4.8.5). The model is read from
 # the Hugging Face cache and fetched only when `--download-model` is given. The GPU needs the CUDA 12
