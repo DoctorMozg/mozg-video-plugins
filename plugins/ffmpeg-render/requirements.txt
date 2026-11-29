@@ -7,7 +7,7 @@
 # Each command imports only what it uses, so a missing package fails the one command that needs it.
 # The render path (plan, render, verify, effects) needs none of them; scan, beats and beatfit need numpy,
 # reframe needs numpy and OpenCV, captions needs faster-whisper.
-numpy>=2.3
+numpy>=2.5.5
 opencv-contrib-python>=5.0
 # Optional: Beat This!, the primary tracker of `ffkit beats`. Without them it falls back to the
 # numpy tracker and says so. The checkpoint is read from the shared weights cache and fetched only by
