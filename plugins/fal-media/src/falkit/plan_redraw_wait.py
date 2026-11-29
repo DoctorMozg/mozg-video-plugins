@@ -8,7 +8,9 @@ from collections.abc import Mapping
 from pathlib import Path
 from types import MappingProxyType
 
+from falkit.judge_chain import chain_members
 from falkit.judge_record import record_path
+from falkit.plan_model import Plan
 from falkit.plan_status import PlanStatus, StepStatus
 from falkit.strict_json import StrictJsonError, read_json_file
 from falkit.validate import is_sha256
@@ -19,7 +21,7 @@ LOG = logging.getLogger(__name__)
 def awaiting_redraw(status: PlanStatus, decided: frozenset[str]) -> Mapping[str, str]:
     """Each request by id whose standing file has a judge record that decided a redraw no request
     of the plan makes yet, with what to run; one the user passed has no redraw to wait for."""
-    answered = _answered(status)
+    answered = redraw_answered(status.plan)
     found: dict[str, str] = {}
     for item in status.steps:
         step_id = item.step.id
@@ -33,18 +35,15 @@ def awaiting_redraw(status: PlanStatus, decided: frozenset[str]) -> Mapping[str,
     return MappingProxyType(found)
 
 
-def _answered(status: PlanStatus) -> frozenset[str]:
-    """The requests a redraw answers: a root by any redraw of it, and a redraw by a later one of
-    its chain, since every redraw names the root and a redraw goes in right after what it redraws.
-    """
+def redraw_answered(plan: Plan) -> frozenset[str]:
+    """The requests a redraw answers: every request of its chain that stands before it, the root,
+    earlier redraws and fixes alike, since a redraw goes in right after the last of its chain."""
     answered: set[str] = set()
-    seen_in_chain: dict[str, list[str]] = {}
-    for step in status.plan.steps:
-        if step.redraws is None:
-            continue
-        answered.add(step.redraws)
-        answered.update(seen_in_chain.setdefault(step.redraws, []))
-        seen_in_chain[step.redraws].append(step.id)
+    for step in plan.steps:
+        if step.redraws is not None:
+            answered.update(
+                member.id for member in chain_members(plan, step) if member.index < step.index
+            )
     return frozenset(answered)
 
 
