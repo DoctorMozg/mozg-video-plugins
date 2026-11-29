@@ -15,7 +15,7 @@ opencv-contrib-python>=5.0
 torch>=2.11
 beat-this>=1.1.0
 einops>=0.8
-soxr>=1.0
+soxr>=1.1.0
 rotary-embedding-torch>=0.9
 # Optional: faster-whisper, the speech model of `ffkit captions` (transcribe and check). It imports
 # only there; the floor is the version tested (1.2.1 with ctranslate2 4.8.5). The model is read from
