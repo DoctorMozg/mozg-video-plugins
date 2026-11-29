@@ -4,7 +4,7 @@
 # Each tool imports only what it uses, so a missing package fails the one tool that needs it.
 numpy>=2.3
 scipy>=1.17
-soundfile>=0.13
+soundfile>=0.14.0
 Pillow>=12.0
 jsonschema>=4.26
 faster-whisper>=1.2.1
