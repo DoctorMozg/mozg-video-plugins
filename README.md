@@ -22,6 +22,8 @@ flowchart TB
 
 The dashed arrow is filmed footage: `dvr-probe` reads the clips and dramaturgy plans the edit from its report. Dramaturgy writes plans without generating anything, fal-media runs any plan, and both renderers take any bound manifest, built or hand-written. [docs/workflows.md](docs/workflows.md) walks each route.
 
+<p align="center"><img src="docs/images/gifs/pipeline.gif" alt="A spark travels from the prompt through drama-brief, drama-story, drama-script, drama-shots, fal-plan, fal-run, ff-render and publish-listing, ending at delivery/listing.md" width="100%"></p>
+
 ## Plugins
 
 | Plugin                                                 | What it does                                                                                              |
@@ -34,9 +36,15 @@ The dashed arrow is filmed footage: `dvr-probe` reads the clips and dramaturgy p
 | [`publish`](plugins/publish/README.md)                 | Upload text of a finished film, checked against the film and each platform's limits                       |
 | [`mozg-video-suite`](plugins/mozg-video-suite)         | Bundle that installs the six above                                                                        |
 
+<p align="center"><img src="docs/images/gifs/animkit-dogfood.gif" alt="JSON scene actions typed on the left, then animkit render draws a bouncing ball take on the right; the README GIFs were drawn the same way" width="100%"></p>
+
+The animation plugin's `animkit` drew the GIFs in this README, from scene files like the one above.
+
 Requirements per plugin are in [docs/getting-started.md](docs/getting-started.md).
 
 ## Quick start
+
+<p align="center"><img src="docs/images/gifs/quick-start.gif" alt="Terminal: add the marketplace, install mozg-video-suite, six plugin chips appear, then a sourdough explainer prompt loads the drama-brief skill" width="100%"></p>
 
 ```bash
 claude plugin marketplace add DoctorMozg/mozg-video-plugins
@@ -63,6 +71,8 @@ Version 0.48.2 of 2026-11-28 for all seven plugins. The marketplace, the six plu
 - fal.ai: hooks reserve a worst-case cost before every paid call, and with no budget set every billable call is denied. The budget cap is the spending consent. It prevents accidents and runaway loops and is not a security boundary.
 - Gates: each opens the film's review page. Only an explicit Approve counts, and silence stops the run.
 - Uploads: a file sent to fal's storage is public to anyone with its address. Prompts and media travel to `mcp.fal.ai` under [fal's privacy policy](https://fal.ai/privacy).
+
+<p align="center"><img src="docs/images/gifs/spend-guard.gif" alt="With no budget a billable call hits the spend guard and is denied; after falkit budget set the call reserves its worst case in the ledger, the gate opens, and the result is verified" width="100%"></p>
 
 Details are in [docs/safety.md](docs/safety.md).
 
