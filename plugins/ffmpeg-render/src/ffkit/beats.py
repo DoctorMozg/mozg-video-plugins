@@ -55,8 +55,8 @@ HITS_SHARE = 0.25
 STAND_OUT = 1.5
 DECODE_TIMEOUT_S = 300.0
 CONTRACT_VERSION = "0.2.0"
-TOOL = {"name": "ffkit beats", "version": "0.48.3"}
-NUMPY_TOOL = {"name": "ffkit beats numpy tracker", "version": "0.48.3"}
+TOOL = {"name": "ffkit beats", "version": "0.49.0"}
+NUMPY_TOOL = {"name": "ffkit beats numpy tracker", "version": "0.49.0"}
 # Beat This! imports these without declaring them, so each is asked for by name first.
 BEAT_THIS_PACKAGES = ("torch", "einops", "soxr", "rotary_embedding_torch", "beat_this")
 # The model folder of the shared weights cache, which `ffkit doctor weights --fetch` fills.

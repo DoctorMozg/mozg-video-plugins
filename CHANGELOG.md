@@ -4,6 +4,18 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.49.0] - 2026-12-03
+
+### Added
+
+- animation: take receipts, resumable stage comparisons, and coverage for judge-sheet checks.
+- ffmpeg-render: shared render preflight, reproducible verification receipts, live frame progress, and evidence for montage picks.
+
+### Fixed
+
+- Animation takes preserve their encoded frame count when assembled in FFmpeg, including at 23.976 fps.
+- FFmpeg checks bound media hashes before encoding, detects unexpected frozen tails, and refreshes graphics when a declared dependency changes.
+
 ## [0.48.3] - 2026-11-30
 
 `plan status` stops waiting on a fix once a redraw of its root follows it.

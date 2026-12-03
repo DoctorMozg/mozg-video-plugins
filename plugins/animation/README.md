@@ -4,7 +4,7 @@
 
 2D animation and 3D stage takes for the shots of a film, made without generative video: rigged cutout characters with mouth-chart lip-sync, motion graphics, multiplane parallax, frame-by-frame drawing, and three.js stages of GLB set pieces, cutout cards and primitives matched to a reference frame. A shot that `dramaturgy` marks as animated is drawn here from a scene or stage file, rendered in headless Chrome one frame at a time, and handed to the assemblers as a take, beside the takes `fal-media` makes. Part of the `mozg-video` marketplace. The package and command line are `animkit`.
 
-Version 0.48.3. The 2D scene model, the 3D stage and the pipeline into the edit are built. The lip-sync heard against its words, the joints of AI-art parts at full size and the 3D stage match loop are weak or UNTESTED, as the tables below say. History is in [CHANGELOG.md](CHANGELOG.md).
+Version 0.49.0. The 2D scene model, the 3D stage and the pipeline into the edit are built. The lip-sync heard against its words, the joints of AI-art parts at full size and the 3D stage match loop are weak or UNTESTED, as the tables below say. History is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Requirements
 

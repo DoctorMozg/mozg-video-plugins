@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.49.0 - 2026-12-03
+
+- No change of its own.
+
 ## 0.48.3 - 2026-11-30
 
 - No change of its own.

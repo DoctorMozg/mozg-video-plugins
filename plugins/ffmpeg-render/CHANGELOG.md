@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.49.0 - 2026-12-03
+
+- `plan` and `render` share preflight checks for inputs, audio and FFmpeg capabilities. Bound media hashes are checked before encoding.
+- `render` writes a receipt that `verify --receipt` can replay with the original inputs and options.
+- Verification detects unexpected frozen tails, and changes to declared graphics dependencies invalidate the cache.
+- Long renders report frame progress. Montage scan results explain why each moment was shortlisted.
+
 ## 0.48.3 - 2026-11-30
 
 - No change of its own.

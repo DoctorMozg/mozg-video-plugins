@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.49.0 - 2026-12-03
+
+- Animation takes keep their encoded frame count through export and editing, including at 23.976 fps.
+- Render receipts record the source, assets and output hashes so export can detect stale takes.
+- Stage comparisons can resume from saved rounds. Judge sheets report which frames they checked.
+- A worked example shows how to composite transparent animation over a cut.
+
 ## 0.48.3 - 2026-11-30
 
 - No change of its own.

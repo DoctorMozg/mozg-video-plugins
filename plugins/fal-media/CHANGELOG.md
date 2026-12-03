@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.49.0 - 2026-12-03
+
+- No change of its own.
+
 ## 0.48.3 - 2026-11-30
 
 - `plan status` and `plan next` count a fix whose judge decided a redraw as answered once a redraw of its root stands after it (`judge redraw --step FIX` adds one there). Before, only the root and earlier redraws were answered, so the fix stayed "waiting for its redraw" after the redraw was verified (one production, 2026-11-30).
