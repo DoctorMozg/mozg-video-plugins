@@ -3,6 +3,7 @@ how many of a pane's pixels are white, and the box around them."""
 
 from __future__ import annotations
 
+import io
 import logging
 import tempfile
 from collections.abc import Callable, Sequence
@@ -10,6 +11,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import TypeVar
+
+from PIL import Image
 
 from animkit.errors import AnimError
 from animkit.graphics import DATA, GraphicsRenderer, PageJob
@@ -103,10 +106,38 @@ class MaskRender:
             raise AnimError(
                 f"the step is {SHORTEST_STEP_S:.3f} to {LONGEST_STEP_S:g} s, got {step_s:g}"
             )
+        rate = Fraction(1) / Fraction(step_s).limit_denominator(1000)
+        job, shape = self._job(scene, panes, rate)
+        with tempfile.TemporaryDirectory(prefix="animkit-mask-") as folder:
+            mask = self._graphics.render(job, Path(folder) / "mask.mov").path
+            results = _reduced(mask, Path(folder) / "mask.gray", shape, reduce)
+        LOG.info("%d pane(s), %d steps of %g s read", len(panes), len(results), float(1 / rate))
+        return float(1 / rate), results
+
+    def read_frames(
+        self,
+        scene: Scene,
+        panes: Sequence[Pane],
+        times: Sequence[float],
+        reduce: Callable[[MaskFrame], TResult],
+    ) -> list[TResult]:
+        """Read masks at the exact times of the take's selected output frames."""
+        job, shape = self._job(scene, panes, scene.fps)
+        results = []
+        for sample in self._graphics.sample(job, times):
+            if sample.png is None:
+                raise AnimError(f"the mask renderer produced no picture at {sample.moment:g} s")
+            with Image.open(io.BytesIO(sample.png)) as image:
+                results.append(reduce(_mask_frame(image.convert("L").tobytes(), shape)))
+        LOG.info("%d pane(s) read at %d output frames", len(panes), len(results))
+        return results
+
+    def _job(
+        self, scene: Scene, panes: Sequence[Pane], rate: Fraction
+    ) -> tuple[PageJob, tuple[int, int, int]]:
         if not panes:
             raise AnimError("a mask render needs at least one pane")
         width, height = self.pane_size(scene)
-        rate = Fraction(1) / Fraction(step_s).limit_denominator(1000)
         masks = [pane.param(index) for index, pane in enumerate(panes)]
         params = {"scene": scene.page_params(), "panes": masks, "width": width, "height": height}
         job = PageJob(
@@ -117,12 +148,18 @@ class MaskRender:
             params,
             mounts=scene.mounts(),
         )
-        with tempfile.TemporaryDirectory(prefix="animkit-mask-") as folder:
-            mask = self._graphics.render(job, Path(folder) / "mask.mov").path
-            shape = (width, height, len(panes))
-            results = _reduced(mask, Path(folder) / "mask.gray", shape, reduce)
-        LOG.info("%d pane(s), %d steps of %g s read", len(panes), len(results), float(1 / rate))
-        return float(1 / rate), results
+        return job, (width, height, len(panes))
+
+
+def _mask_frame(chunk: bytes, shape: tuple[int, int, int]) -> MaskFrame:
+    width, height, count = shape
+    white = chunk.translate(_WHITE)
+    row = width * count
+    panes = tuple(
+        b"".join(white[r + i * width : r + (i + 1) * width] for r in range(0, len(chunk), row))
+        for i in range(count)
+    )
+    return MaskFrame(width, height, panes)
 
 
 def _reduced(
@@ -136,15 +173,9 @@ def _reduced(
                   "-pix_fmt", "gray", str(raw)], READ_TIMEOUT_S)  # fmt: skip
     except ToolError as error:
         raise AnimError(f"the mask render {mask} cannot be read: {error}") from error
-    width, height, count = shape
-    row, size = width * count, width * count * height
+    size = shape[0] * shape[1] * shape[2]
     results = []
     with raw.open("rb") as handle:
         while len(chunk := handle.read(size)) == size:
-            white = chunk.translate(_WHITE)
-            panes = tuple(
-                b"".join(white[r + i * width : r + (i + 1) * width] for r in range(0, size, row))
-                for i in range(count)
-            )
-            results.append(reduce(MaskFrame(width, height, panes)))
+            results.append(reduce(_mask_frame(chunk, shape)))
     return results

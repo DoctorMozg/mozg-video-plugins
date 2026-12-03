@@ -5,12 +5,15 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
+import shlex
+import shutil
 import sys
 import tempfile
 import time
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from pathlib import Path
 from typing import Any, TextIO
@@ -18,16 +21,16 @@ from typing import Any, TextIO
 from ffkit import captionrun, cuts_cli, doctor_cli, keepout, music_cli, pagepreview, viewing_cli
 from ffkit import transitions as suggesting
 from ffkit.adgraphics import ad_entries
-from ffkit.assfile import StyleSheet
 from ffkit.beatdefaults import TRACKERS, FitOptions
-from ffkit.captionfaces import caption_face_findings
 from ffkit.captionplaces import CaptionPlaces, PlacesError, load_places
+from ffkit.cdp import find_chrome, gl_mode
 from ffkit.colour import DEFAULT_STRENGTH
 from ffkit.compose import (
     CACHE_FOLDER,
     ComposerTools,
     GraphicOverlay,
     GraphicsComposer,
+    PreparedGraphic,
     load_spec,
 )
 from ffkit.cube import DEFAULT_SIZE, write_cube
@@ -47,19 +50,21 @@ from ffkit.graph import Graph, compile_plan
 from ffkit.graphics import GraphicsRenderer, PageJob
 from ffkit.looks import LOOKS, get_look
 from ffkit.manifest import Manifest, load_manifest
-from ffkit.manifestcaptions import burned_captions, caption_bands
+from ffkit.manifestcaptions import burned_captions
 from ffkit.matching import ShotMatcher
 from ffkit.matching import report_text as match_text
 from ffkit.mediarun import ToolError, run_tool
 from ffkit.montage import describe_lengths
-from ffkit.plan import CUT_FADE_S, Planner, RenderPlan
+from ffkit.plan import CUT_FADE_S, Planner, RenderPlan, UnusableVoice
 from ffkit.probe import FfprobeProber
+from ffkit.receipt import RenderInputs, RenderReceipt
 from ffkit.reel import REEL_CUT_FADE_S, ReelPlanner, is_reel_file, load_reel
 from ffkit.reframe import SAMPLE_FPS, Reframer, read_scan_cuts, write_new
 from ffkit.reframe_film import MAP_NAME, FilmReframer, parse_shot_box
 from ffkit.reframe_path import load_reframes
 from ffkit.reframe_track import SUBJECTS, Box, FitSettings, parse_aspect, parse_box
 from ffkit.render import DEFAULT_REVIEW_CRF, MASTERS, Renderer, choose_outputs, series_folder
+from ffkit.render_checks import checks_for
 from ffkit.sampling import FrameSampler
 from ffkit.scandata import ScanError
 from ffkit.songgrid import load_song_grid
@@ -73,8 +78,6 @@ from ffkit.verify import (
     Verifier,
     card_windows,
     check_logo_sizes,
-    check_reel_captions,
-    graphic_windows,
     has_errors,
     report_json,
     report_text,
@@ -86,6 +89,24 @@ EXIT_OK = 0
 EXIT_FAILED = 1
 EXIT_USAGE = 2
 PROG = "ffkit"
+
+
+class PreflightError(PlanError):
+    def __init__(self, code: str, message: str, next_action: str) -> None:
+        super().__init__(message)
+        self.code = code
+        self.next_action = next_action
+
+
+@dataclass(frozen=True)
+class PreparedRender:
+    plan: RenderPlan
+    manifest: Manifest | None
+    entries: list[dict[str, Any]]
+    places: CaptionPlaces | None
+    composer: GraphicsComposer
+    graphics: tuple[PreparedGraphic, ...]
+    graph: Graph
 
 
 def _rate(text: str) -> Fraction:
@@ -125,8 +146,10 @@ def _parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
-    def with_manifest(name: str, help_text: str) -> argparse.ArgumentParser:
-        command = commands.add_parser(name, help=help_text)
+    def with_manifest(
+        name: str, help_text: str, shared: argparse.ArgumentParser | None = None
+    ) -> argparse.ArgumentParser:
+        command = commands.add_parser(name, help=help_text, parents=[shared] if shared else [])
         command.add_argument(
             "manifest", type=Path, help="the bound assembly manifest, or a reel edit (ffkit-reel/1)"
         )
@@ -161,10 +184,8 @@ def _parser() -> argparse.ArgumentParser:
         )
         return command
 
-    render = with_manifest("render", "render the master and the review file, then verify them")
-    render.add_argument("--out", type=Path, required=True, help="folder for the new files")
-    render.add_argument("--name", help="base name of the files (default: the manifest's name)")
-    render.add_argument(
+    shared = argparse.ArgumentParser(add_help=False)
+    shared.add_argument(
         "--master",
         choices=MASTERS,
         default="prores",
@@ -172,6 +193,17 @@ def _parser() -> argparse.ArgumentParser:
         "(pictures of 256x120 or more), or none, which leaves the review file to verify "
         "(default: %(default)s)",
     )
+    shared.add_argument("--graphics", type=Path, help="JSON of graphics to lay over the picture")
+    shared.add_argument(
+        "--preflight-json",
+        action="store_true",
+        help="print a tagged JSON preflight result to stderr",
+    )
+    render = with_manifest(
+        "render", "render the master and the review file, then verify them", shared
+    )
+    render.add_argument("--out", type=Path, required=True, help="folder for the new files")
+    render.add_argument("--name", help="base name of the files (default: the manifest's name)")
     render.add_argument(
         "--review-crf",
         type=int,
@@ -181,7 +213,6 @@ def _parser() -> argparse.ArgumentParser:
         "default (default: %(default)s)",
     )
     render.add_argument("--timeout", type=float, help="seconds ffmpeg may run (default: by length)")
-    render.add_argument("--graphics", type=Path, help="JSON of graphics to lay over the picture")
     render.add_argument(
         "--graphics-cache",
         type=Path,
@@ -204,8 +235,7 @@ def _parser() -> argparse.ArgumentParser:
     page.add_argument("--out", type=Path, required=True, help="the new .mov file")
     pagepreview.add_still_parser(graphics_commands, _size)
     keepout.add_keepout_parser(graphics_commands, _size)
-    planned = with_manifest("plan", "print the filtergraph without running ffmpeg")
-    planned.add_argument("--graphics", type=Path, help="a graphics file to check before render")
+    with_manifest("plan", "preflight and print the filtergraph without rendering", shared)
     scan = commands.add_parser(
         "scan", help="find cuts, action peaks and candidate moments in a long video"
     )
@@ -377,9 +407,12 @@ def _parser() -> argparse.ArgumentParser:
     verify.add_argument("--target-lufs", type=float, help="loudness the file should be near")
     verify.add_argument("--json", action="store_true", help="print the findings as JSON")
     verify.add_argument(
+        "--receipt", type=Path, help="verify with the recorded render inputs and options"
+    )
+    verify.add_argument(
         "--graphics",
         type=Path,
-        help="the graphics file of the render, whose overlays hold the picture still",
+        help="the graphics file of the render, used to locate intentional end cards",
     )
 
     match = commands.add_parser("match", help="match the shots of each scene to a hero shot")
@@ -439,10 +472,14 @@ def _reel_plan(args: argparse.Namespace) -> RenderPlan:
     return ReelPlanner(FfprobeProber(), fade).plan(load_reel(args.manifest))
 
 
-def _plan(args: argparse.Namespace) -> RenderPlan:
-    if is_reel_file(args.manifest):
+def _plan(
+    args: argparse.Namespace,
+    manifest: Manifest | None,
+    *,
+    known_digests: Mapping[Path, str] | None = None,
+) -> RenderPlan:
+    if manifest is None:
         return _reel_plan(args)
-    manifest = load_manifest(args.manifest)
     grades = load_grades(args.grades) if args.grades else None
     catalogue = Catalogue.load()
     selections = load_selections(args.effects, catalogue) if args.effects else None
@@ -459,7 +496,7 @@ def _plan(args: argparse.Namespace) -> RenderPlan:
         reframes=reframes,
         take_gains=take_gains,
     )
-    plan = planner.plan(manifest)
+    plan = planner.plan(manifest, known_digests=known_digests)
     if plan.needs_font and not args.font.is_file():
         raise PlanError(
             f"the font of the title cards is not there: {args.font}; name one with --font"
@@ -472,10 +509,13 @@ def _lengths(plan: RenderPlan) -> str:
 
 
 def _summary(plan: RenderPlan, graph: Graph) -> str:
+    integrity = ""
+    if plan.checked_inputs or plan.unchecked_inputs:
+        integrity = f"; integrity: {plan.checked_inputs} checked, {plan.unchecked_inputs} unchecked"
     return (
         f"{plan.manifest_id}: {plan.width}x{plan.height} at {plan.rate} fps, {plan.length} frames "
         f"({plan.seconds:.2f} s); {len(plan.pieces)} piece(s), {len(plan.overlays)} insert(s), "
-        f"{len(plan.parts)} sound part(s), {len(graph.inputs)} input(s)"
+        f"{len(plan.parts)} sound part(s), {len(graph.inputs)} input(s){integrity}"
     )
 
 
@@ -491,15 +531,21 @@ def _text_note(plan: RenderPlan, args: argparse.Namespace) -> str:
 
 
 def _run_plan(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
-    plan = _plan(args)
-    graph = compile_plan(plan)
+    prepared = _prepare(args, err)
+    _preflight_report(args, err)
+    plan, graph, manifest, places = (
+        prepared.plan,
+        prepared.graph,
+        prepared.manifest,
+        prepared.places,
+    )
     if args.graphics is not None:
-        err.write(f"graphics: {len(load_spec(args.graphics))} overlay(s) in {args.graphics}\n")
-    manifest = _bound_manifest(args)
+        err.write(f"graphics: {len(prepared.graphics)} overlay(s) checked\n")
+    if any(item.job for item in prepared.graphics):
+        err.write("graphics: HTML pages are checked, then added to the graph during render\n")
     if manifest is not None:
         for finding in check_logo_sizes(manifest.logo_cues, plan.width, plan.height):
             err.write(f"{finding.level.value}: {finding.message}\n")
-    places = _caption_places(args, manifest)
     if manifest is not None and manifest.captions:
         moved = "" if places is None else f", {places.count} place(s) from {args.caption_places}"
         err.write(
@@ -511,30 +557,51 @@ def _run_plan(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     return EXIT_OK
 
 
-FILTER_LIST_TIMEOUT_S = 30.0
+CAPABILITY_TIMEOUT_S = 30.0
 
 
-def _need_filters(plan: RenderPlan) -> None:
-    """Stops a render that needs a filter this ffmpeg lacks, before any time is spent."""
-    used, hdr = plan.effects_used, plan.hdr_sources
-    if not used and not hdr:
-        return
+def _capabilities(kind: str) -> set[str]:
     try:
-        listing = run_tool(
-            ["ffmpeg", "-hide_banner", "-filters"], FILTER_LIST_TIMEOUT_S
-        ).stdout_text
+        listing = run_tool(["ffmpeg", "-hide_banner", f"-{kind}"], CAPABILITY_TIMEOUT_S).stdout_text
     except ToolError as error:
-        raise PlanError(f"cannot list the filters of this ffmpeg: {error}") from error
-    available = {fields[1] for line in listing.splitlines() if len(fields := line.split()) > 2}
+        raise PreflightError(
+            f"ffmpeg_{kind}",
+            f"cannot list this FFmpeg's {kind}: {error}",
+            "Install FFmpeg with ffprobe and put both on PATH.",
+        ) from error
+    return {
+        fields[1]
+        for line in listing.splitlines()
+        if len(fields := line.split()) > 2
+        and all(char == "." or char.isupper() for char in fields[0])
+    }
+
+
+def _need_filters(plan: RenderPlan, extra: set[str] | None = None) -> None:
+    """Check configured effects, HDR conversion and optional filters needed by the job."""
+    used, hdr = plan.effects_used, plan.hdr_sources
+    available = _capabilities("filters")
     missing = missing_filters(used, available)
     if missing:
-        raise PlanError(f"this ffmpeg lacks the filter(s) the effects need: {', '.join(missing)}")
+        raise PreflightError(
+            "ffmpeg_filters",
+            f"this ffmpeg lacks the filter(s) the effects need: {', '.join(missing)}",
+            "Install FFmpeg with these filters or change the selected effects.",
+        )
     lacking = sorted({"zscale", "tonemap"} - available)
     if hdr and lacking:
-        raise PlanError(
+        raise PreflightError(
+            "ffmpeg_filters",
             f"{', '.join(path.name for path in hdr)} is HLG or PQ video, which needs the "
-            f"filter(s) {', '.join(lacking)} to become SDR, and this ffmpeg lacks them; use an "
-            "ffmpeg built with libzimg, or convert the file to SDR first"
+            f"filter(s) {', '.join(lacking)} to become SDR, and this ffmpeg lacks them",
+            "Use FFmpeg built with libzimg, or convert the input to SDR first.",
+        )
+    missing = sorted((extra or set()) - available)
+    if missing:
+        raise PreflightError(
+            "ffmpeg_filters",
+            f"this ffmpeg lacks required filters: {', '.join(missing)}",
+            "Install FFmpeg with these filters or change the render inputs.",
         )
 
 
@@ -565,6 +632,127 @@ def _graphic_entries(args: argparse.Namespace, manifest: Manifest | None) -> lis
     return entries
 
 
+def _render_requirements(
+    plan: RenderPlan, manifest: Manifest | None, graphics: Sequence[PreparedGraphic], master: str
+) -> None:
+    needs_pages = any(item.job is not None for item in graphics)
+    filters = {"blackdetect", "freezedetect", "ebur128"}
+    if graphics or plan.overlays:
+        filters.add("overlay")
+    if plan.captions or plan.titles or (manifest is not None and manifest.captions):
+        filters.add("ass")
+    if any(piece.lines for piece in plan.pieces):
+        filters.add("drawtext")
+    pieces = (*plan.pieces, *(insert.piece for insert in plan.overlays))
+    if any(piece.grade and piece.grade.cubes for piece in pieces):
+        filters.add("lut3d")
+    _need_filters(plan, filters)
+
+    encoders = {"libx264", "aac"}
+    if master != "none":
+        encoders.update(("pcm_s24le", "dnxhd" if master == "dnxhr_lb" else "prores_ks"))
+    if needs_pages:
+        encoders.add("prores_ks")
+    missing = sorted(encoders - _capabilities("encoders"))
+    if missing:
+        raise PreflightError(
+            "ffmpeg_encoders",
+            f"this ffmpeg lacks required encoders: {', '.join(missing)}",
+            "Install FFmpeg with these encoders or change the output format.",
+        )
+    needs_vp9 = any(item.overlay.path.suffix == ".webm" and item.job is None for item in graphics)
+    if needs_vp9 and "libvpx-vp9" not in _capabilities("decoders"):
+        raise PreflightError(
+            "ffmpeg_decoders",
+            "this ffmpeg lacks libvpx-vp9 for WebM overlays",
+            "Install FFmpeg with libvpx or use a MOV overlay.",
+        )
+    if needs_pages:
+        try:
+            find_chrome()
+            gl_mode()
+        except GraphicsError as error:
+            raise PreflightError(
+                "graphics_browser", str(error), "Check FFKIT_CHROME and FFKIT_GL."
+            ) from error
+
+
+def _prepare(args: argparse.Namespace, err: TextIO) -> PreparedRender:
+    if shutil.which("ffprobe") is None:
+        raise PreflightError(
+            "ffprobe_unavailable", "ffprobe is not on PATH", "Install FFmpeg with ffprobe."
+        )
+    try:
+        manifest = _bound_manifest(args)
+        plan = _plan(args, manifest)
+        places = _caption_places(args, manifest)
+    except UnusableVoice as error:
+        raise PreflightError(
+            "voice_unusable", str(error), "Bind a usable voice file or correct the stem timing."
+        ) from error
+    except FfkitError as error:
+        raise PreflightError(
+            "invalid_plan",
+            str(error),
+            "Correct the manifest or side file and run ffkit plan again.",
+        ) from error
+
+    folder = getattr(args, "out", Path("."))
+    try:
+        if manifest is not None:
+            folder = series_folder(folder, manifest.project.series_id)
+    except ValueError as error:
+        raise PreflightError("output_folder", str(error), "Use a plain series id.") from error
+    cache = getattr(args, "graphics_cache", None) or folder / CACHE_FOLDER
+    refresh_arg = getattr(args, "refresh_graphics", None)
+    refresh = (
+        None
+        if refresh_arg is None
+        else frozenset(shot.strip() for shot in refresh_arg.split(",") if shot.strip())
+    )
+    composer = GraphicsComposer(
+        plan, cache, ComposerTools(progress=lambda line: err.write(line + "\n")), refresh
+    )
+    try:
+        entries = _graphic_entries(args, manifest)
+        graphics = composer.prepare(entries)
+    except GraphicsError as error:
+        raise PreflightError(
+            "graphics_input",
+            str(error),
+            "Correct the named graphics entry and run ffkit plan again.",
+        ) from error
+
+    if plan.width % 2 or plan.height % 2:
+        raise PreflightError(
+            "output_size",
+            f"H.264 needs even dimensions, got {plan.width}x{plan.height}",
+            "Set even width and height in the manifest.",
+        )
+    if args.master == "dnxhr_lb" and (plan.width < 256 or plan.height < 120):
+        raise PreflightError(
+            "output_size",
+            "DNxHR LB needs a picture of at least 256x120",
+            "Use --master prores or --master none for a smaller picture.",
+        )
+    _render_requirements(plan, manifest, graphics, args.master)
+    graph = compile_plan(plan, tuple(item.overlay for item in graphics if item.job is None))
+    return PreparedRender(plan, manifest, entries, places, composer, graphics, graph)
+
+
+def _preflight_report(
+    args: argparse.Namespace, err: TextIO, error: PreflightError | None = None
+) -> None:
+    if not getattr(args, "preflight_json", False):
+        return
+    findings = (
+        []
+        if error is None
+        else [{"code": error.code, "message": str(error), "next": error.next_action}]
+    )
+    err.write("preflight-json: " + json.dumps({"ok": error is None, "findings": findings}) + "\n")
+
+
 @contextmanager
 def _pass(err: TextIO, name: str) -> Iterator[None]:
     """Says on stderr that a long pass has started and how long it took, so a render of half an
@@ -578,12 +766,30 @@ def _pass(err: TextIO, name: str) -> Iterator[None]:
 
 
 def _run_render(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
-    plan = _plan(args)
-    _need_filters(plan)
-    manifest = _bound_manifest(args)
-    entries = _graphic_entries(args, manifest)
+    authored = RenderInputs.capture(args, (), {}, missing_ok=True)
+    prepared = _prepare(args, err)
+    plan, manifest, entries, places = (
+        prepared.plan,
+        prepared.manifest,
+        prepared.entries,
+        prepared.places,
+    )
     folder = args.out if manifest is None else series_folder(args.out, manifest.project.series_id)
-    places = _caption_places(args, manifest)
+    try:
+        outputs = choose_outputs(
+            folder, args.name or args.manifest.stem, args.master, args.review_crf
+        )
+    except ValueError as error:
+        raise PreflightError(
+            "output_options", str(error), "Correct the requested output name or CRF."
+        ) from error
+    if args.timeout is not None and (not math.isfinite(args.timeout) or args.timeout <= 0):
+        raise PreflightError(
+            "output_options",
+            f"--timeout must be positive and finite, got {args.timeout}",
+            "Specify a positive timeout in seconds or omit --timeout.",
+        )
+    _preflight_report(args, err)
     if manifest is not None and manifest.captions:
         cache = args.graphics_cache or folder / CACHE_FOLDER
         captions = burned_captions(manifest, plan, cache, places)
@@ -592,25 +798,25 @@ def _run_render(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     overlays: tuple[GraphicOverlay, ...] = ()
     if entries:
         cache = args.graphics_cache or folder / CACHE_FOLDER
-        tools = ComposerTools(progress=lambda line: err.write(line + "\n"))
-        refresh = None
-        if args.refresh_graphics is not None:
-            refresh = frozenset(
-                each.strip() for each in args.refresh_graphics.split(",") if each.strip()
-            )
-        composer = GraphicsComposer(plan, cache, tools, refresh)
+        composer = prepared.composer
         with _pass(err, f"graphics: laying {len(entries)} overlay(s)"):
-            overlays = composer.overlays(entries)
+            overlays = composer.render_overlays(prepared.graphics)
         err.write(
             f"graphics: {composer.rendered} rendered, {composer.reused} reused from {cache}"
             + (
                 f", {composer.reused_despite_changes} reused despite changes (--refresh-graphics)"
-                if refresh is not None
+                if args.refresh_graphics is not None
                 else ""
             )
             + "\n"
         )
-    renderer = Renderer(timeout_s=args.timeout)
+    total_frames = plan.length
+
+    def progress(frame: int) -> None:
+        err.write(f"encode: frame {frame}/{total_frames}\n")
+        err.flush()
+
+    renderer = Renderer(timeout_s=args.timeout, progress=progress)
     plan = renderer.level_stems(plan)
     if plan.loudnorm is not None:
         with _pass(err, "loudness: measuring pass"):
@@ -621,31 +827,58 @@ def _run_render(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
         )
         plan = replace(plan, loudnorm=replace(plan.loudnorm, fit=fit))
     graph = compile_plan(plan, overlays)
+    sources = {Path(item.path) for item in graph.inputs}
+    sources.update(path for item in prepared.graphics for path in item.dependencies)
+    # Reel captions are supplied as inputs. The title track and manifest captions come from JSON.
+    if manifest is None and plan.captions is not None:
+        sources.add(plan.captions.file)
+    pieces = (*plan.pieces, *(overlay.piece for overlay in plan.overlays))
+    sources.update(cube for piece in pieces if piece.grade for cube in piece.grade.cubes)
+    inputs = RenderInputs.capture(args, sources, authored.check() | dict(plan.input_digests))
     err.write(_summary(plan, graph) + "\n" + _text_note(plan, args))
-    outputs = choose_outputs(folder, args.name or args.manifest.stem, args.master, args.review_crf)
     with _pass(err, f"render: {plan.seconds:.1f} s of film, {len(plan.pieces)} piece(s)"):
         renderer.render(plan, graph, outputs)
     if outputs.master is not None:
         out.write(f"master: {outputs.master}\n")
     out.write(f"review: {outputs.review}\ngraph: {outputs.graph}\n")
-    verifier = Verifier(FfprobeProber())
-    windows = graphic_windows(plan, entries)
-    cards = card_windows(plan, entries)
-    findings = []
+    prober = FfprobeProber()
+    verifier = Verifier(prober)
+    cards = tuple(card_windows(plan, entries, overlays=overlays, prober=prober))
+    checks = checks_for(
+        plan, verifier, cards, source=args.manifest, manifest=manifest, places=places
+    )
+    findings: dict[Path, list[Finding]] = {}
+    coverage: dict[Path, dict[str, str]] = {}
     for path in (each for each in (outputs.master, outputs.review) if each is not None):
         with _pass(err, f"verify: {path.name}"):
-            found = verifier.verify(path, plan, graphics=windows, cards=cards)
-        out.write(f"\n{path.name}\n{report_text(found)}")
-        findings += found
-    rule = _reel_rules(args.manifest, plan)
-    if rule:
-        out.write(f"\n{report_text(rule)}")
-        findings += rule
-    out.write(
-        f"\nnext: watch {outputs.review}; `ffkit verify {args.manifest} FILE` checks a "
-        "changed file again; `pubkit listing` (publish) writes the upload text\n"
+            result = checks.check(path)
+        out.write(f"\n{path.name}\n{report_text(result.findings)}")
+        findings[path] = result.findings
+        coverage[path] = {
+            **result.coverage,
+            "graphics_dependencies": (
+                "some custom pages did not declare dependencies"
+                if any(not item.cacheable for item in prepared.graphics)
+                else "known files recorded"
+            ),
+        }
+    RenderReceipt(inputs, cards, findings, coverage).write(outputs.receipt)
+    out.write(f"receipt: {outputs.receipt}\n")
+    verify = shlex.join(
+        [
+            "ffkit",
+            "verify",
+            str(args.manifest),
+            str(outputs.review),
+            "--receipt",
+            str(outputs.receipt),
+        ]
     )
-    return EXIT_FAILED if has_errors(findings) else EXIT_OK
+    out.write(
+        f"\nnext: watch {outputs.review}; `{verify}` repeats the check; "
+        "`pubkit listing` (publish) writes the upload text\n"
+    )
+    return EXIT_FAILED if any(has_errors(report) for report in findings.values()) else EXIT_OK
 
 
 def _run_graphics(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
@@ -668,32 +901,30 @@ def _run_graphics(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     return EXIT_OK
 
 
-def _reel_rules(path: Path, plan: RenderPlan) -> list[Finding]:
-    """What only a reel edit is held to: captions on speech, and no phrase cut short."""
-    if not is_reel_file(path):
-        return []
-    return check_reel_captions(plan) + cuts_cli.voice_cut_findings(path, plan)
-
-
 def _run_verify(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
-    plan = _plan(args)
+    replay = RenderReceipt.read(args.receipt) if args.receipt is not None else None
+    known_digests = None
+    if replay is not None:
+        replay.restore(args)
+        known_digests = replay.inputs.check()
     manifest = _bound_manifest(args)
-    entries = _graphic_entries(args, manifest)
-    findings = Verifier(FfprobeProber()).verify(
-        args.file,
+    plan = _plan(args, manifest, known_digests=known_digests)
+    cards = replay.cards if replay else card_windows(plan, _graphic_entries(args, manifest))
+    checks = checks_for(
         plan,
-        args.target_lufs,
-        graphics=graphic_windows(plan, entries),
-        cards=card_windows(plan, entries),
+        Verifier(FfprobeProber()),
+        cards,
+        source=args.manifest,
+        manifest=manifest,
+        places=_caption_places(args, manifest),
     )
-    if manifest is not None:
-        findings += check_logo_sizes(manifest.logo_cues, plan.width, plan.height)
-        places = _caption_places(args, manifest)
-        bands = caption_bands(manifest, plan, StyleSheet.load(), places)
-        findings += caption_face_findings(args.file, (plan.width, plan.height), bands)
-    findings += _reel_rules(args.manifest, plan)
-    out.write(report_json(findings) if args.json else report_text(findings))
-    return EXIT_FAILED if has_errors(findings) else EXIT_OK
+    result = checks.check(args.file, args.target_lufs)
+    out.write(
+        report_json(result.findings, coverage=result.coverage)
+        if args.json
+        else report_text(result.findings)
+    )
+    return EXIT_FAILED if has_errors(result.findings) else EXIT_OK
 
 
 def _run_match(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
@@ -935,6 +1166,10 @@ def run(argv: Sequence[str], out: TextIO, err: TextIO) -> int:
     )
     try:
         return COMMANDS[args.command](args, out, err)
+    except PreflightError as error:
+        err.write(f"{PROG}: {error.code}: {error}\nnext: {error.next_action}\n")
+        _preflight_report(args, err, error)
+        return EXIT_FAILED
     except FfkitError as error:
         err.write(f"{PROG}: {error}\n")
         return EXIT_FAILED

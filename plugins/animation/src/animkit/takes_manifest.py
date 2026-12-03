@@ -13,7 +13,17 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from animkit.errors import AnimError
-from animkit.takes import ENDPOINT, PROVIDER, Probe, TakeRecord, checked, ffprobe, sha256, stamp
+from animkit.take_receipt import has_receipt, sha256
+from animkit.takes import (
+    ENDPOINT,
+    PROVIDER,
+    CheckedTake,
+    Probe,
+    TakeRecord,
+    checked,
+    ffprobe,
+    stamp,
+)
 
 LOG = logging.getLogger(__name__)
 
@@ -56,8 +66,7 @@ class Series:
     episode: int
 
 
-def newest_take(folder: Path, shot_id: str) -> Path:
-    """The take of `shot_id` in `folder` with the highest retake number."""
+def _numbered_takes(folder: Path, shot_id: str) -> dict[int, list[Path]]:
     numbered: dict[int, list[Path]] = {}
     for path in folder.iterdir():
         stem = path.stem
@@ -75,12 +84,16 @@ def newest_take(folder: Path, shot_id: str) -> Path:
         raise AnimError(
             f"{folder} holds no take of {shot_id} named {shot_id}...-vN or _tN (.mp4 or .mov)"
         )
-    top = max(numbered)
-    if len(numbered[top]) > 1:
-        names = ", ".join(sorted(path.name for path in numbered[top]))
-        raise AnimError(f"{folder} holds two takes numbered {top} for {shot_id}: {names}")
-    LOG.info("shot %s: newest take %s of %d numbered", shot_id, numbered[top][0], len(numbered))
-    return numbered[top][0]
+    return numbered
+
+
+def _one(paths: Sequence[Path], record: TakeRecord, version: int) -> Path:
+    if len(paths) > 1:
+        names = ", ".join(sorted(path.name for path in paths))
+        raise AnimError(
+            f"{record.take} holds two takes numbered {version} for {record.shot_id}: {names}"
+        )
+    return paths[0]
 
 
 def read_stems(path: Path) -> list[StemRecord]:
@@ -138,9 +151,56 @@ class ManifestWriter:
         self,
         probe: Callable[[Path], Probe] = ffprobe,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
+        report: Callable[[str], object] = LOG.warning,
     ) -> None:
         self._probe = probe
         self._now = now
+        self._report = report
+
+    def _take(self, record: TakeRecord) -> CheckedTake:
+        if not record.take.is_dir():
+            return self._check(record)
+        numbered = _numbered_takes(record.take, record.shot_id)
+        tracked = {
+            version: [path for path in paths if has_receipt(path)]
+            for version, paths in numbered.items()
+        }
+        if not any(tracked.values()):
+            top = max(numbered)
+            path = _one(numbered[top], record, top)
+            return self._check(TakeRecord(record.shot_id, record.scene, path))
+
+        rejected: list[str] = []
+        for version, paths in sorted(tracked.items(), reverse=True):
+            for path in sorted(set(numbered[version]) - set(paths)):
+                self._report(f"shot {record.shot_id}: skipped untracked take {path.name}")
+            kept: dict[Path, CheckedTake] = {}
+            for path in sorted(paths):
+                try:
+                    candidate = checked(TakeRecord(record.shot_id, record.scene, path), self._probe)
+                    if candidate.receipt is None:
+                        raise AnimError("render receipt disappeared during selection")
+                    kept[path] = candidate
+                except AnimError as error:
+                    reason = f"{path.name}: {error}"
+                    rejected.append(reason)
+                    self._report(f"shot {record.shot_id}: skipped {reason}")
+            if kept:
+                selected = _one(tuple(kept), record, version)
+                self._report(f"shot {record.shot_id}: selected {selected.name}, receipt matches")
+                return kept[selected]
+        raise AnimError(
+            f"shot {record.shot_id}: no matching render receipt in {record.take}; "
+            f"{'; '.join(rejected)}; render the source again"
+        )
+
+    def _check(self, record: TakeRecord) -> CheckedTake:
+        found = checked(record, self._probe)
+        if found.receipt is None:
+            self._report(
+                f"shot {record.shot_id}: using untracked take {record.take.name}; no render receipt"
+            )
+        return found
 
     def document(
         self,
@@ -159,7 +219,7 @@ class ManifestWriter:
         doubled = sorted({shot for shot in named if named.count(shot) > 1})
         if doubled:
             raise AnimError(f"a film shows each shot once; named twice: {', '.join(doubled)}")
-        found = [checked(record, self._probe) for record in takes]
+        found = [self._take(record) for record in takes]
         shapes = {(take.scene.size, take.scene.fps) for take in found}
         if len(shapes) > 1:
             listed = "; ".join(f"{w}x{h} at {fps} fps" for (w, h), fps in sorted(shapes))
@@ -167,10 +227,7 @@ class ManifestWriter:
                 f"a film has one frame size and rate, and these takes have several: {listed}"
             )
         (width, height), fps = shapes.pop()
-        shots = [
-            _shot(order, record, take.scene.duration_s)
-            for order, (record, take) in enumerate(zip(takes, found, strict=True), start=1)
-        ]
+        shots = [_shot(order, take) for order, take in enumerate(found, start=1)]
         LOG.info("%d takes and %d stems as manifest %s", len(shots), len(stems), manifest_id)
         project: dict[str, object] = {"timeline_fps": float(fps), "width": width, "height": height}
         if series is not None:
@@ -190,16 +247,17 @@ class ManifestWriter:
         }
 
 
-def _shot(order: int, record: TakeRecord, seconds: float) -> dict[str, object]:
+def _shot(order: int, take: CheckedTake) -> dict[str, object]:
+    record = take.record
     shot: dict[str, object] = {
         "shot_id": record.shot_id,
         "scene_id": record.shot_id,
         "order": order,
         "origin": "generated",
         "status": "ok",
-        "planned_s": seconds,
+        "planned_s": float(take.frames / take.scene.fps),
         "file": str(record.take.resolve()),
-        "sha256": sha256(record.take),
+        "sha256": take.take_sha256,
         # animkit renders silent takes; the sound of the film is its stems.
         "audio_content": "none",
         "generation": {"provider": PROVIDER, "model": ENDPOINT},

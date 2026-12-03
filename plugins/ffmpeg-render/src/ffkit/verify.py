@@ -10,18 +10,21 @@ import shutil
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from enum import Enum
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 from ffkit.adgraphics import END_CARD_PAGE
-from ffkit.compose import start_of
+from ffkit.compose import GraphicOverlay, start_of
 from ffkit.errors import FfkitError
+from ffkit.graphics import frame_count
 from ffkit.manifest import LogoCue
 from ffkit.mediarun import ToolError, run_tool
 from ffkit.plan import Loudness, Piece, RenderPlan
-from ffkit.probe import MediaFacts, Prober
+from ffkit.probe import FfprobeProber, MediaFacts, Prober
 from ffkit.sampling import FrameSampler
 from ffkit.scopes import BRNG_WARN_PCT, ShotScope, measure_shot, scope_notices
+from ffkit.templates import resolve_template
 
 LOG = logging.getLogger(__name__)
 
@@ -55,6 +58,7 @@ LOGO_MIN_SHORT_SIDE_SHARE = 0.15
 _BLACK = re.compile(r"black_start:(?P<start>[\d.]+)\s+black_end:(?P<end>[\d.]+)")
 _FREEZE_START = re.compile(r"freeze_start:\s*(?P<value>[\d.]+)")
 _FREEZE_END = re.compile(r"freeze_end:\s*(?P<value>[\d.]+)")
+_PROGRESS_FRAMES = re.compile(r"^frame=(?P<value>\d+)$", re.MULTILINE)
 _INTEGRATED = re.compile(r"^\s*I:\s*(?P<value>-?[\d.]+|-inf)\s+LUFS", re.MULTILINE)
 _PEAK = re.compile(r"^\s*Peak:\s*(?P<value>-?[\d.]+|-inf)\s+dBFS", re.MULTILINE)
 
@@ -170,25 +174,47 @@ def unplanned(
     return [each for each in found if not _covered(each[0], each[1], planned, slack)]
 
 
-def graphic_windows(
-    plan: RenderPlan, entries: Sequence[Mapping[str, Any]]
-) -> list[tuple[float, float]]:
-    """Where the entries of a graphics file sit on the timeline, in seconds; an entry with no
-    duration lasts to the end of the film. Read from the entries, so nothing is rendered."""
-    windows = []
-    for entry in entries:
-        start = start_of(plan, entry)
-        shown = entry.get("duration")
-        windows.append((start, plan.seconds if shown is None else start + float(shown)))
-    return windows
-
-
 def card_windows(
-    plan: RenderPlan, entries: Sequence[Mapping[str, Any]]
+    plan: RenderPlan,
+    entries: Sequence[Mapping[str, Any]],
+    *,
+    overlays: Sequence[GraphicOverlay] | None = None,
+    prober: Prober | None = None,
 ) -> list[tuple[float, float]]:
-    """The windows of end cards: an opaque dark card is read as a black picture by blackdetect
-    while it builds, so the black inside one is the plan itself."""
-    return graphic_windows(plan, [each for each in entries if each.get("page") == END_CARD_PAGE])
+    """Where an end card intentionally covers the picture, bounded by the clip's length."""
+    prober = prober or FfprobeProber()
+    windows = []
+    for index, entry in enumerate(entries):
+        if entry.get("page") != END_CARD_PAGE:
+            continue
+        if overlays is None:
+            start = start_of(plan, entry)
+            shown = entry.get("duration")
+            duration = (
+                float(shown)
+                if shown is not None
+                else float(resolve_template("end_card", entry.get("params")).params["duration"])
+            )
+            length = float(frame_count(duration, plan.rate) / plan.rate)
+            if shown is not None:
+                length = min(length, duration)
+        else:
+            overlay = overlays[index]
+            start = overlay.start_s
+            facts = prober.probe(overlay.path)
+            if facts.video_frames is not None and facts.fps:
+                length = float(facts.video_frames / facts.fps)
+            elif facts.has_video and not facts.has_audio and facts.duration_s is not None:
+                length = facts.duration_s
+            else:
+                LOG.warning("cannot establish end-card coverage for %s", overlay.path)
+                continue
+            if overlay.duration_s is not None:
+                length = min(length, overlay.duration_s)
+        end = min(plan.seconds, start + length)
+        if start < end:
+            windows.append((start, end))
+    return windows
 
 
 def _shot_at(plan: RenderPlan, start: float, end: float) -> str:
@@ -199,13 +225,17 @@ def _shot_at(plan: RenderPlan, start: float, end: float) -> str:
     return plan.pieces[-1].shot_id
 
 
-def parse_stretches(text: str) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
+def parse_stretches(
+    text: str, *, picture_end_s: float | None = None
+) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
     """The black and the frozen stretches that blackdetect and freezedetect logged."""
     black = [(float(m["start"]), float(m["end"])) for m in _BLACK.finditer(text)]
     starts = [float(m["value"]) for m in _FREEZE_START.finditer(text)]
     ends = [float(m["value"]) for m in _FREEZE_END.finditer(text)]
-    # A freeze that runs to the end of the file logs a start and no end.
     frozen = list(zip(starts, ends, strict=False))
+    # freezedetect cannot emit an end event without a changed frame.
+    if len(starts) > len(ends) and picture_end_s is not None and picture_end_s > starts[-1]:
+        frozen.append((starts[-1], picture_end_s))
     return black, frozen
 
 
@@ -341,28 +371,6 @@ def check_stem_lengths(plan: RenderPlan) -> list[Finding]:
     return found
 
 
-def _excused_freezes(
-    plan: RenderPlan, frozen: list[tuple[float, float]], graphics: Sequence[tuple[float, float]]
-) -> list[Finding]:
-    """The count of freezes that graphics overlays excuse, so a reader sees what was not flagged."""
-    if not graphics:
-        return []
-    open_ = unplanned(frozen, list(graphics), plan)
-    excused = [each for each in frozen if each not in open_]
-    if not excused:
-        return []
-    seconds = sum(end - start for start, end in excused)
-    return [
-        Finding(
-            Level.INFO,
-            "freeze_check",
-            f"freeze check: {len(excused)} stretch(es), {seconds:.2f} s, under graphics overlays "
-            "counted as planned",
-            {"count": len(excused), "seconds": round(seconds, 3)},
-        )
-    ]
-
-
 class Verifier:
     """Verifies a rendered file; `prober` reads its streams and ffmpeg measures it."""
 
@@ -376,14 +384,13 @@ class Verifier:
         path: Path,
         plan: RenderPlan,
         target_lufs: float | None = None,
-        graphics: Sequence[tuple[float, float]] = (),
         cards: Sequence[tuple[float, float]] = (),
     ) -> list[Finding]:
         facts = self._prober.probe(path)
         found = check_streams(facts, plan) + check_voice_cut(plan) + check_stem_lengths(plan)
         LOG.info("verify %s: %d stream finding(s)", path.name, len(found))
         if facts.has_video:
-            found += self._gaps(path, plan, graphics, cards)
+            found += self._gaps(path, plan, facts.fps or plan.rate, cards)
             found += self._scopes(path, plan)
             found += self._poster(path)
         if facts.has_audio:
@@ -405,14 +412,31 @@ class Verifier:
         self,
         path: Path,
         plan: RenderPlan,
-        graphics: Sequence[tuple[float, float]],
+        picture_rate: Fraction,
         cards: Sequence[tuple[float, float]] = (),
     ) -> list[Finding]:
         chain = (
             f"blackdetect=d={BLACK_MIN_S}:pix_th={BLACK_PIXEL_THRESHOLD},"
             f"freezedetect=n={FREEZE_NOISE}:d={FREEZE_MIN_S}"
         )
-        black, frozen = parse_stretches(self._analyse(path, ["-an", "-vf", chain]))
+        report = self._analyse(
+            path,
+            [
+                "-map",
+                "0:v:0",
+                "-an",
+                "-vf",
+                chain,
+                "-fps_mode",
+                "passthrough",
+                "-progress",
+                "pipe:2",
+            ],
+        )
+        counts = _PROGRESS_FRAMES.findall(report)
+        # Use decoded picture frames so audio padding cannot extend the freeze.
+        picture_end = float(int(counts[-1]) / picture_rate) if counts else None
+        black, frozen = parse_stretches(report, picture_end_s=picture_end)
         found: list[Finding] = []
         dark = _planned_stretches(plan, ("black",), False) + list(cards)
         for start, end in unplanned(black, dark, plan):
@@ -421,15 +445,9 @@ class Verifier:
                     Level.WARN, "unplanned_black", f"black picture at {_stretch_text(start, end)}"
                 )
             )
-        # A hold under a graphics overlay (an end card, a super) is the plan itself.
-        planned = _planned_stretches(plan, (), True) + list(graphics)
+        planned = _planned_stretches(plan, (), True) + list(cards)
         loose = unplanned(frozen, planned, plan)
-        return (
-            found
-            + _freeze_findings(plan, loose)
-            + _voiceless_findings(plan, loose)
-            + _excused_freezes(plan, frozen, graphics)
-        )
+        return found + _freeze_findings(plan, loose) + _voiceless_findings(plan, loose)
 
     def _poster(self, path: Path) -> list[Finding]:
         """A first frame of one flat tone is a poor poster: no picture and no title on it."""
@@ -614,8 +632,8 @@ def report_text(findings: list[Finding]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def report_json(findings: list[Finding]) -> str:
-    document = {
+def report_json(findings: list[Finding], *, coverage: Mapping[str, str] | None = None) -> str:
+    document: dict[str, object] = {
         "verdict": "failed" if has_errors(findings) else "passed",
         "findings": [
             {
@@ -627,4 +645,6 @@ def report_json(findings: list[Finding]) -> str:
             for each in findings
         ],
     }
+    if coverage is not None:
+        document["coverage"] = coverage
     return json.dumps(document, indent=2) + "\n"

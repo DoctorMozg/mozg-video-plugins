@@ -7,16 +7,18 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+import math
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 from ffkit import graphics
-from ffkit.errors import GraphicsError
+from ffkit.errors import GraphicsError, ProbeError
 from ffkit.graphics import GraphicsRenderer, PageJob
 from ffkit.plan import RenderPlan
-from ffkit.probe import FfprobeProber, Prober
+from ffkit.probe import FfprobeProber, MediaFacts, Prober
 from ffkit.templates import (
     FONT_MOUNT,
     LOGO_MOUNT,
@@ -31,8 +33,9 @@ LOG = logging.getLogger(__name__)
 # The default cache, inside the output folder; `--graphics-cache` shares one across renders.
 CACHE_FOLDER = "graphics-cache"
 # Bumped when the way a page is rendered changes, so old cached clips are not reused.
-CACHE_VERSION = 2
+CACHE_VERSION = 3
 _KEYS = {
+    "dependencies",
     "file",
     "page",
     "params",
@@ -66,15 +69,38 @@ class GraphicOverlay:
     fit: str = "stretch"
 
 
+@dataclass(frozen=True)
+class PreparedGraphic:
+    """A checked overlay. Page jobs still need a browser pass to produce their clip."""
+
+    overlay: GraphicOverlay
+    entry: Mapping[str, Any]
+    job: PageJob | None = None
+    dependencies: tuple[Path, ...] = ()
+    cacheable: bool = True
+
+
 def _number(where: str, value: object, low: float = 0.0) -> float:
-    if isinstance(value, bool) or not isinstance(value, int | float) or value < low:
-        raise GraphicsError(f"{where} must be a number of {low:g} or more, got {value!r}")
-    return float(value)
+    if not isinstance(value, bool) and isinstance(value, int | float):
+        try:
+            number = float(value)
+        except OverflowError:
+            pass
+        else:
+            if math.isfinite(number) and number >= low:
+                return number
+    raise GraphicsError(f"{where} must be a number of {low:g} or more and finite, got {value!r}")
 
 
 def _integer(where: str, value: object) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise GraphicsError(f"{where} must be a whole number of pixels, got {value!r}")
+    return value
+
+
+def _text(where: str, value: object) -> str:
+    if not isinstance(value, str) or not value.strip() or "\0" in value:
+        raise GraphicsError(f"{where} must be non-empty text, got {value!r}")
     return value
 
 
@@ -138,7 +164,7 @@ def start_of(plan: RenderPlan, entry: Mapping[str, Any]) -> float:
     if "start" in entry:
         return _number(f"{where}.start", entry["start"])
     offset = _number(f"{where}.offset", entry.get("offset", 0.0), -3600.0)
-    wanted = entry["shot"]
+    wanted = _text(f"{where}.shot", entry["shot"])
     pieces = [*plan.pieces, *(each.piece for each in plan.overlays)]
     for piece in pieces:
         if piece.shot_id == wanted:
@@ -147,10 +173,15 @@ def start_of(plan: RenderPlan, entry: Mapping[str, Any]) -> float:
     raise GraphicsError(f"{where}: the film has no shot {wanted!r} (it has {known})")
 
 
-def _hash(parts: Mapping[str, Any], files: list[Path]) -> str:
+def _hash(parts: Mapping[str, Any], files: Sequence[Path]) -> str:
     digest = hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode())
-    for each in files:
-        digest.update(each.read_bytes())
+    for path in files:
+        try:
+            with path.open("rb") as stream:
+                content = hashlib.file_digest(stream, "sha256").hexdigest()
+        except OSError as error:
+            raise GraphicsError(f"cannot read graphics input {path}: {error}") from error
+        digest.update(json.dumps((str(path), content)).encode())
     return digest.hexdigest()[:20]
 
 
@@ -164,15 +195,32 @@ def _mounted(params: Mapping[str, Any], mounts: Mapping[str, Path]) -> list[Path
     ]
 
 
-def _siblings(page: Path) -> list[str]:
-    """Name and content hash of the files beside a page: its css, scripts and fonts count. A file
-    that was only touched keeps its hash, so a shared stylesheet that comes out the same costs no
-    render."""
-    return [
-        f"{each.name}:{hashlib.sha256(each.read_bytes()).hexdigest()[:16]}"
-        for each in sorted(page.parent.iterdir())
-        if each.is_file()
-    ]
+def _local_dependencies(where: str, page_folder: Path, declared: object) -> tuple[Path, ...]:
+    if not isinstance(declared, list):
+        raise GraphicsError(f"{where} must be a list of paths relative to the page folder")
+    paths: set[Path] = set()
+    for index, value in enumerate(declared):
+        field = f"{where}[{index}]"
+        name = _text(field, value)
+        relative = Path(name)
+        if (
+            not relative.parts
+            or relative.is_absolute()
+            or ".." in relative.parts
+            or ":" in relative.parts[0]
+        ):
+            raise GraphicsError(f"{field} must name a file inside the page folder, got {name!r}")
+        path = page_folder / relative
+        try:
+            target = path.resolve()
+        except (OSError, RuntimeError) as error:
+            raise GraphicsError(f"{field}: cannot resolve {name!r}: {error}") from error
+        if not target.is_relative_to(page_folder):
+            raise GraphicsError(f"{field} must resolve inside the page folder, got {name!r}")
+        if not target.is_file():
+            raise GraphicsError(f"{field}: {name!r} is not a file in {page_folder}")
+        paths.add(path)
+    return tuple(sorted(paths))
 
 
 def _quiet(line: str) -> None:
@@ -189,8 +237,7 @@ class ComposerTools:
 
 
 class GraphicsComposer:
-    """Turns the entries of a graphics file into overlays, rendering each page once: a clip is
-    named by the hash of everything it was made from, and an existing one is used as it is."""
+    """Renders overlays, reusing a cached clip when all of its identified inputs still match."""
 
     def __init__(
         self,
@@ -215,44 +262,96 @@ class GraphicsComposer:
         self.reused_despite_changes = 0
 
     def overlays(self, entries: list[dict[str, Any]]) -> tuple[GraphicOverlay, ...]:
+        return self.render_overlays(self.prepare(entries))
+
+    def prepare(self, entries: Sequence[Mapping[str, Any]]) -> tuple[PreparedGraphic, ...]:
+        """Resolve every entry before starting Chrome or writing a cache file."""
         if self._refresh is not None:
-            asked = {each.get("shot") for each in entries if "page" in each}
+            asked = {
+                shot
+                for each in entries
+                if "page" in each and isinstance(shot := each.get("shot"), str)
+            }
             unknown = sorted(self._refresh - asked)
             if unknown:
                 raise GraphicsError(
                     f"--refresh-graphics names shots with no page entry: {', '.join(unknown)}"
                 )
-        return tuple(self._overlay(entry) for entry in entries)
+        return tuple(self._prepare_overlay(entry) for entry in entries)
 
-    def _overlay(self, entry: dict[str, Any]) -> GraphicOverlay:
+    def render_overlays(self, prepared: Sequence[PreparedGraphic]) -> tuple[GraphicOverlay, ...]:
+        return tuple(
+            item.overlay if item.job is None else replace(item.overlay, path=self._render(item))
+            for item in prepared
+        )
+
+    def _prepare_overlay(self, entry: Mapping[str, Any]) -> PreparedGraphic:
         where = entry["_where"]
         base = Path(entry["_base"])
+        custom = "page" in entry and template_name(_text(f"{where}.page", entry["page"])) is None
+        declared = "dependencies" in entry
+        if declared and not custom:
+            raise GraphicsError(f"{where}.dependencies is only for a custom page")
         start = start_of(self._plan, entry)
         if start < 0:
             raise GraphicsError(f"{where} starts before the film, at {start:.3f} s")
+        if start >= self._plan.seconds:
+            raise GraphicsError(f"{where} starts outside the film, at {start:.3f} s")
         shown = entry.get("duration")
         shown_s = None if shown is None else _number(f"{where}.duration", shown, 0.001)
-        if "file" in entry:
-            path = (base / entry["file"]).expanduser()
-            if not path.is_file():
-                raise GraphicsError(f"{where}: the file is not there: {path}")
-        else:
-            path = self._render(entry, base, shown_s)
+        if shown_s is not None and start + shown_s > self._plan.seconds + 0.5 / self._plan.rate:
+            raise GraphicsError(
+                f"{where} ends past the film at {start + shown_s:.3f} s "
+                f"(film: {self._plan.seconds:.3f} s)"
+            )
         x = _integer(f"{where}.x", entry.get("x", 0))
         y = _integer(f"{where}.y", entry.get("y", 0))
         w, h, fit = _box(entry)
-        if w is None and h is None:
-            return GraphicOverlay(path, start, shown_s, x, y)
-        w, h = self._box_size(where, path, w, h)
-        return GraphicOverlay(path, start, shown_s, x, y, w, h, fit or "stretch")
+        if "file" in entry:
+            path = base / Path(_text(f"{where}.file", entry["file"])).expanduser()
+            facts = self._file_facts(where, path)
+            if w is not None or h is not None:
+                w, h = self._box_size(where, facts, w, h)
+            overlay = GraphicOverlay(path, start, shown_s, x, y, w, h, fit or "stretch")
+            return PreparedGraphic(overlay, entry, dependencies=(path,))
 
-    def _box_size(self, where: str, path: Path, w: int | None, h: int | None) -> tuple[int, int]:
+        job = self._page_job(entry, base, shown_s)
+        local = (
+            _local_dependencies(f"{where}.dependencies", job.page.parent, entry["dependencies"])
+            if declared
+            else ()
+        )
+        helpers = (graphics.DATA / "ffkit-page.js", graphics.DATA / "ffkit-motion.js")
+        mounted = _mounted(job.params, job.mounts)
+        files = tuple(dict.fromkeys((job.page, *helpers, *mounted, *local)))
+        return PreparedGraphic(
+            GraphicOverlay(job.page, start, shown_s, x, y),
+            entry,
+            job,
+            dependencies=files,
+            cacheable=not custom or declared,
+        )
+
+    def _file_facts(self, where: str, path: Path) -> MediaFacts:
+        if not path.is_file():
+            raise GraphicsError(f"{where}: the file is not there: {path}")
+        try:
+            facts = self._prober.probe(path)
+        except ProbeError as error:
+            raise GraphicsError(f"{where}: {error}") from error
+        if not facts.has_video:
+            raise GraphicsError(f"{where}: {path.name} has no picture stream")
+        return facts
+
+    @staticmethod
+    def _box_size(where: str, facts: MediaFacts, w: int | None, h: int | None) -> tuple[int, int]:
         """Both sides of the box; a side left out follows the aspect of the clip."""
         if w is not None and h is not None:
             return w, h
-        facts = self._prober.probe(path)
         if not facts.width or not facts.height:
-            raise GraphicsError(f"{where}: {path.name} has no picture size to follow; give w and h")
+            raise GraphicsError(
+                f"{where}: {facts.path.name} has no picture size to follow; give w and h"
+            )
         if w is None and h is not None:
             return max(1, round(h * facts.width / facts.height)), h
         assert w is not None
@@ -263,48 +362,64 @@ class GraphicsComposer:
         if not (
             isinstance(size, list)
             and len(size) == 2
-            and all(isinstance(n, int) and n > 0 for n in size)
+            and all(isinstance(n, int) and not isinstance(n, bool) and n > 0 for n in size)
         ):
             raise GraphicsError(f"{entry['_where']}.size must be [width, height], got {size!r}")
         return size[0], size[1]
 
-    def _render(self, entry: dict[str, Any], base: Path, shown_s: float | None) -> Path:
-        name = template_name(entry["page"])
+    def _page_job(self, entry: Mapping[str, Any], base: Path, shown_s: float | None) -> PageJob:
+        where = entry["_where"]
+        page_text = _text(f"{where}.page", entry["page"])
+        given = entry.get("params")
+        if given is not None and not isinstance(given, Mapping):
+            raise GraphicsError(f"{where}.params must be an object")
+        name = template_name(page_text)
         if name is not None:
-            made = resolve_template(name, entry.get("params"))
+            try:
+                made = resolve_template(name, given)
+            except GraphicsError as error:
+                raise GraphicsError(f"{where}: {error}") from error
             page, params, mounts = made.page, made.params, made.mounts
         else:
-            page = (base / entry["page"]).expanduser().resolve()
-            params, mounts = dict(entry.get("params") or {}), {}
+            page = (base / Path(page_text).expanduser()).resolve()
+            params, mounts = dict(given or {}), {}
             if "font_file" in params:
                 params["font_file"] = custom_font_path(entry["_where"], params["font_file"], base)
                 mount_font(params, mounts)
         if not page.is_file():
             raise GraphicsError(f"{entry['_where']}: the page is not there: {page}")
-        size = self._size(entry)
-        job = PageJob(page, size, self._plan.rate, shown_s, params, mounts)
-        helpers = [graphics.DATA / "ffkit-page.js", graphics.DATA / "ffkit-motion.js"]
-        files = [page, *helpers, *_mounted(params, mounts)]
-        key = _hash(
-            {
-                "version": CACHE_VERSION,
-                "template": name,
-                "params": params,
-                "size": size,
-                "fps": str(self._plan.rate),
-                "duration": shown_s,
-                "siblings": [] if name else _siblings(page),
-            },
-            files,
+        duration = shown_s if shown_s is not None else params.get("duration") if name else None
+        if duration is not None:
+            graphics.frame_count(duration, self._plan.rate)
+        return PageJob(page, self._size(entry), self._plan.rate, shown_s, params, mounts)
+
+    def _render(self, item: PreparedGraphic) -> Path:
+        entry, job = item.entry, item.job
+        assert job is not None
+        name = template_name(entry["page"])
+        key = (
+            _hash(
+                {
+                    "version": CACHE_VERSION,
+                    "template": name,
+                    "params": job.params,
+                    "size": job.size,
+                    "fps": str(job.fps),
+                    "duration": job.duration_s,
+                },
+                item.dependencies,
+            )
+            if item.cacheable
+            else f"untracked-{uuid4().hex}"
         )
         # What makes it the same entry across edits of the page: where it sits, its size and rate.
         identity = {
-            "page": entry["page"] if name else str(page),
+            "page": entry["page"] if name else str(job.page),
             "at": [entry.get("shot"), entry.get("offset", 0.0)]
             if "shot" in entry
             else entry["start"],
-            "size": list(size),
-            "fps": str(self._plan.rate),
+            "size": list(job.size),
+            "fps": str(job.fps),
         }
         target = self._cache / f"{key}.mov"
         if target.exists():
@@ -315,10 +430,16 @@ class GraphicsComposer:
             older = self._newest(identity)
             if older is not None:
                 LOG.info("graphic %s reused for %s without a hash match", older.name, identity)
+                reason = "inputs changed" if item.cacheable else "dependencies undeclared"
+                self._progress(
+                    f"reusing graphic: {entry['page']} ({entry['_where']}) as {older.name} "
+                    f"(--refresh-graphics; {reason})"
+                )
                 self.reused_despite_changes += 1
                 return older
         number = self.rendered + 1
-        self._progress(f"rendering graphic {number}: {entry['page']} ({entry['_where']})")
+        note = "" if item.cacheable else "; dependencies undeclared, cache disabled"
+        self._progress(f"rendering graphic {number}: {entry['page']} ({entry['_where']}{note})")
         self._renderer.render(job, target)
         target.with_suffix(".json").write_text(
             json.dumps({"entry": identity, "key": key}), encoding="utf-8"

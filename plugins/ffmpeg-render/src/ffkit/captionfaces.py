@@ -27,7 +27,7 @@ class FaceFinder(Protocol):
     @property
     def has_faces(self) -> bool: ...
 
-    def find(self, picture: Frame, t: float, scale: float) -> list[Detection]: ...
+    def find_faces(self, picture: Frame, t: float, scale: float) -> list[Detection]: ...
 
 
 # Takes the frame of a video at a time, scaled to a width and height, as a picture to search.
@@ -51,7 +51,9 @@ def faces_under(
     for band in bands:
         moment = (band.start_s + band.end_s) / 2
         picture = tools.grab(video, moment, picture_size)
-        faces = [face for face in tools.finder.find(picture, moment, 1.0) if face.kind == "face"]
+        faces = [
+            face for face in tools.finder.find_faces(picture, moment, 1.0) if face.kind == "face"
+        ]
         for face in faces:
             top = (face.y - face.head_h / 2) / picture_size[1]
             bottom = (face.y + face.head_h / 2) / picture_size[1]

@@ -6,6 +6,7 @@ from __future__ import annotations
 import io
 import json
 import subprocess
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,8 @@ from animkit import app
 from animkit.errors import AnimError
 from animkit.judge import (
     JudgeRecorder,
+    JudgeSheetMaker,
+    SheetBrief,
     Target,
     checks,
     claims_of,
@@ -321,7 +324,8 @@ class TestJudgeCommands:
         assert app.main(argv, printed, io.StringIO()) == app.EXIT_OK
 
         sheet = json.loads((out / "sheet.json").read_text())
-        assert [row["t_s"] for row in sheet["frames"]] == [0.0, 0.5]
+        assert [row["source_frame"] for row in sheet["frames"]] == [0, 12, 23]
+        assert [row["t_s"] for row in sheet["frames"]] == [0.0, 0.5, 23 / 24]
         assert sheet["frames"][0]["tiles"][:2] == ["desk", "boss"]
         assert (out / "frames" / "f001.jpg").is_file()
         assert (out / "frames" / "z001.jpg").is_file()
@@ -383,17 +387,22 @@ class TestJudgeCommands:
             in (out / "sheet.md").read_text()
         )
 
-    def test_each_frame_is_the_picture_at_its_time(self, tmp_path: Path) -> None:
+    @pytest.mark.parametrize(("step", "indices"), [("0.5", [0, 12, 24, 36, 47]),
+                                                   ("0.03", list(range(48)))])  # fmt: skip
+    def test_each_frame_is_the_picture_at_its_time(
+        self, tmp_path: Path, step: str, indices: list[int]
+    ) -> None:
         take = tmp_path / "count.mp4"
         lavfi = "color=black:s=64x64:r=24:d=2,format=gray,geq=lum='N*5'"
         tool = ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", lavfi, "-pix_fmt", "yuv420p"]
         subprocess.run([*tool, str(take)], check=True)
         out = tmp_path / "sheet"
-        argv = ["judge", "sheet", str(take), "--out", str(out), "--every", "0.5"]
+        argv = ["judge", "sheet", str(take), "--out", str(out), "--every", step]
         assert app.main(argv, io.StringIO(), io.StringIO()) == app.EXIT_OK
 
         rows = json.loads((out / "sheet.json").read_text())["frames"]
-        assert [row["t_s"] for row in rows] == [0.0, 0.5, 1.0, 1.5]
+        assert [row["source_frame"] for row in rows] == indices
+        assert [row["t_s"] for row in rows] == [index / 24 for index in indices]
         for row in rows:
             grey = ImageStat.Stat(Image.open(out / "frames" / row["file"])).mean[0]
             assert grey == pytest.approx(row["t_s"] * 24 * 5, abs=2), row
@@ -409,7 +418,80 @@ class TestJudgeCommands:
         assert app.main(argv, io.StringIO(), io.StringIO()) == app.EXIT_OK
 
         rows = json.loads((out / "sheet.json").read_text())["frames"]
-        assert len(rows) == 4
+        assert len(rows) == 5
         assert all(row["zooms"] is None and row["tiles"] == [] for row in rows)
         assert sorted(p.name for p in (out / "frames").iterdir())[0] == "f001.jpg"
         assert not list((out / "frames").glob("z*.jpg"))
+
+    def test_a_variable_rate_cut_uses_the_decoded_frame_timestamps(self, tmp_path: Path) -> None:
+        take = tmp_path / "vfr.mp4"
+        subprocess.run(
+            ["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i",
+             "testsrc2=size=64x64:rate=24", "-vf", "setpts=N*N",
+             "-frames:v", "4", "-fps_mode", "vfr", str(take)],
+            check=True, timeout=60,
+        )  # fmt: skip
+        out = tmp_path / "sheet"
+
+        JudgeSheetMaker().make(take, None, out, SheetBrief(every_s=0.01))
+
+        rows = json.loads((out / "sheet.json").read_text())["frames"]
+        assert [(row["source_frame"], row["t_s"]) for row in rows] == [
+            (index, index * index / 24) for index in range(4)
+        ]
+
+    def test_event_neighbors_and_masks_use_the_same_ntsc_frames(
+        self, office: dict[str, Any], tmp_path: Path
+    ) -> None:
+        rate = Fraction(24000, 1001)
+        office["fps"] = str(rate)
+        office["parts"].append(
+            {"id": "slip", "parent": "world", "position": [100, 60],
+             "art": "<text font-size='30' y='30' fill='red'>REFUND</text>"}
+        )  # fmt: skip
+        office["tracks"] = [
+            {"part": "slip", "prop": "x", "keys": [
+                {"t": 0, "v": 100, "hold": True},
+                {"t": float(7 / rate), "v": -30, "hold": True},
+                {"t": float(8 / rate), "v": 100, "hold": True},
+            ]},
+        ]  # fmt: skip
+        scene = SceneReader().parse(office)
+        take = SceneRenderer().render(scene, tmp_path / "take.mp4").path
+        out = tmp_path / "sheet"
+
+        JudgeSheetMaker().make(take, scene, out, SheetBrief())
+
+        rows = json.loads((out / "sheet.json").read_text())["frames"]
+        by_index = {row["source_frame"]: row for row in rows}
+        assert set(by_index) >= {0, 6, 7, 8, 9, 23}
+        assert by_index[7]["t_s"] == float(7 / rate)
+        assert by_index[7]["checks"] == ["slip, which carries text, runs past the left edge"]
+        assert by_index[6]["checks"] == by_index[8]["checks"] == []
+        image = Image.open(out / "frames" / by_index[7]["file"]).convert("RGB")
+        pixels = image.crop((0, 60, 20, 90)).tobytes()
+        assert any(
+            pixels[index] > 2 * max(pixels[index + 1 : index + 3])
+            for index in range(0, len(pixels), 3)
+        )
+
+    def test_a_failed_extraction_leaves_no_sheet(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        take = tmp_path / "take.mp4"
+        take.write_bytes(b"take")
+        out = tmp_path / "review" / "sheet"
+        monkeypatch.setattr(
+            "animkit.judge.ffprobe",
+            lambda _: {"width": 64, "height": 64, "frames": 2, "fps": 24, "duration_s": 0.08},
+        )
+
+        def interrupted(_take: Path, folder: Path, *_args: object) -> None:
+            (folder / "f001.jpg").write_bytes(b"interrupted")
+            raise AnimError("decoder failed")
+
+        maker = JudgeSheetMaker()
+        monkeypatch.setattr(maker, "_frames", interrupted)
+        with pytest.raises(AnimError, match="decoder failed"):
+            maker.make(take, None, out, SheetBrief())
+        assert not out.exists()

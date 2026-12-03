@@ -268,19 +268,24 @@ class SubjectFinder:
     def has_faces(self) -> bool:
         return self._yunet is not None
 
+    def find_faces(self, picture: Frame, t: float, scale: float) -> list[Detection]:
+        """Look for faces without guessing from standing people."""
+        if self._yunet is None:
+            return []
+        height, width = picture.shape[:2]
+        self._yunet.setInputSize((width, height))
+        _, rows = self._yunet.detect(picture)
+        found = []
+        for row in rows if rows is not None else []:
+            x, y, w, h = (float(v) for v in row[:4])
+            found.append(Detection(t, (x + w / 2) * scale, (y + h / 2) * scale, h * scale, "face"))
+        return found
+
     def find(self, picture: Frame, t: float, scale: float) -> list[Detection]:
         """Heads in `picture` at time `t`; `scale` maps its pixels to source pixels."""
         cv2 = self._cv2
         height, width = picture.shape[:2]
-        found: list[Detection] = []
-        if self._yunet is not None:
-            self._yunet.setInputSize((width, height))
-            _, rows = self._yunet.detect(picture)
-            for row in rows if rows is not None else []:
-                x, y, w, h = (float(v) for v in row[:4])
-                found.append(
-                    Detection(t, (x + w / 2) * scale, (y + h / 2) * scale, h * scale, "face")
-                )
+        found = self.find_faces(picture, t, scale)
         if not found:
             shrink = min(1.0, HOG_SIDE / max(width, height))
             small = cv2.resize(picture, None, fx=shrink, fy=shrink) if shrink < 1 else picture

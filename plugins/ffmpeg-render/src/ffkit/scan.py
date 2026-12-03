@@ -11,8 +11,9 @@ import shutil
 import time
 from dataclasses import asdict, dataclass
 from fractions import Fraction
+from itertools import islice
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 import numpy as np
 
@@ -25,6 +26,7 @@ from ffkit.scansignal import (
     Candidate,
     Floats,
     Peak,
+    Phrase,
     Settings,
     bin_to_steps,
     frame_levels,
@@ -229,7 +231,7 @@ class Scanner:
             loudness_db=[round(float(x), 1) for x in loudness],
             silences=[{"start": round(a, 3), "end": round(b, 3)} for a, b in audio.silences],
             peaks=[_peak_dict(p) for p in peaks],
-            candidates=[_candidate_dict(c) for c in candidates],
+            candidates=[_candidate_dict(c, transcript.phrases) for c in candidates],
             extra={
                 "samples": {
                     "spread": [round(float(x), 3) for x in profile.spread],
@@ -297,13 +299,35 @@ def _peak_dict(peak: Peak) -> dict[str, Any]:
     }
 
 
-def _candidate_dict(candidate: Candidate) -> dict[str, Any]:
+class TranscriptCue(TypedDict):
+    start: float
+    end: float
+    text: str
+    clipped: bool
+
+
+def _candidate_dict(candidate: Candidate, phrases: list[Phrase]) -> dict[str, Any]:
+    overlapping = (
+        phrase
+        for phrase in phrases
+        if phrase.start < candidate.end and phrase.end > candidate.start and phrase.text.strip()
+    )
+    transcript_cues: list[TranscriptCue] = [
+        {
+            "start": round(phrase.start, 3),
+            "end": round(phrase.end, 3),
+            "text": " ".join(phrase.text.split())[:160],
+            "clipped": phrase.start < candidate.start - 1e-6 or phrase.end > candidate.end + 1e-6,
+        }
+        for phrase in islice(overlapping, 3)
+    ]
     return {
         "start": candidate.start,
         "end": candidate.end,
         "score": candidate.score,
         "reasons": list(candidate.reasons),
-        **{k: v for k, v in candidate.details.items() if k not in ("peak_t", "onset_t")},
+        "transcript_cues": transcript_cues,
+        **candidate.details,
     }
 
 
@@ -344,4 +368,22 @@ def summary_text(result: ScanResult) -> str:
             f"{rank:2d}. {c['start']:7.2f} - {c['end']:7.2f} s  score {c['score']:.2f}  "
             + "; ".join(c["reasons"])
         )
+        anchors = []
+        if "peak_t" in c:
+            anchors.append(f"{c['peak_kind']} onset {c['onset_t']:.2f} s, peak {c['peak_t']:.2f} s")
+        if anchor := c.get("speech_anchor"):
+            anchors.append(f"{anchor['text']!r} at {anchor['time']:.2f} s")
+        if cues := c.get("transcript_cues"):
+            cue = cues[0]
+            label = "clipped cue" if cue["clipped"] else "cue"
+            anchors.append(f"{label} {cue['start']:.2f} to {cue['end']:.2f} s {cue['text']!r}")
+        terms = c.get("score_terms", {}) | c.get("score_adjustments", {})
+        strongest = sorted(terms, key=lambda name: -abs(terms[name]))[:3]
+        contributions = ", ".join(
+            f"{name.replace('_', ' ')} {terms[name]:+.2f}" for name in strongest if terms[name]
+        )
+        if c.get("rank_score", c["score"]) < c["score"]:
+            contributions += f"; repeat-adjusted rank score {c['rank_score']:.2f}"
+        evidence = [*anchors, c["sheet"], contributions]
+        lines.append("    inspect " + "; ".join(part for part in evidence if part))
     return "\n".join(lines) + "\n"

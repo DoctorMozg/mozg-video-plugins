@@ -182,6 +182,19 @@ class TestRanking:
         assert crowded.score == pytest.approx(calm - SETTINGS.spread_weight)
         assert any("penalised" in reason for reason in crowded.reasons)
 
+    def test_motion_evidence_accounts_for_the_score(self) -> None:
+        [candidate] = self.rank(
+            [Peak(20.0, 19.8, 0.9, "motion")],
+            [Phrase(20.1, 20.9, "A lamp")],
+            spread=np.full(400, 0.12),
+        )
+        terms = candidate.details["score_terms"]
+        assert terms["peak_strength"] == pytest.approx(0.55)
+        assert terms["whole_phrase"] == pytest.approx(0.10)
+        assert terms["frame_change_penalty"] == pytest.approx(-0.12)
+        assert round(sum(terms.values()), 4) == candidate.score
+        assert candidate.details["frame_change_p75"] == pytest.approx(0.12)
+
     def test_no_window_crosses_a_cut(self) -> None:
         count = 400
         ranked = rank_candidates(
@@ -415,7 +428,7 @@ class TestScanEndToEnd:
         _, folder = scanned
         srt = folder / "t.srt"
         srt.write_text("1\n00:00:01,300 --> 00:00:01,700\nhey\n")
-        status, _, err = call(
+        status, summary, err = call(
             "scan",
             str(folder / "known.mp4"),
             "--out",
@@ -430,6 +443,15 @@ class TestScanEndToEnd:
         for candidate in scan.candidates:
             assert not 1.3 < candidate["start"] < 1.7
             assert not 1.3 < candidate["end"] < 1.7
+        assert any(
+            {"start": 1.3, "end": 1.7, "text": "hey", "clipped": False}
+            in candidate["transcript_cues"]
+            for candidate in scan.candidates
+        )
+        peak = next(candidate for candidate in scan.candidates if candidate["peak_kind"] == "sound")
+        assert peak["peak_t"] == pytest.approx(2.0, abs=2 / 25)
+        assert "inspect" in summary
+        assert "peak strength" in summary
 
 
 class TestScanCommandLine:

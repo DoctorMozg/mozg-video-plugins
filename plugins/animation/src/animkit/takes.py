@@ -3,7 +3,6 @@ and dramakit takes read beside fal's. Each take is checked against its scene bef
 
 from __future__ import annotations
 
-import hashlib
 import json
 import logging
 from collections import Counter
@@ -14,10 +13,12 @@ from fractions import Fraction
 from pathlib import Path
 
 from animkit.errors import AnimError
+from animkit.graphics import frame_count
 from animkit.mediarun import ToolError, run_tool
 from animkit.scene import SceneReader
-from animkit.scene_model import Scene, SceneError
+from animkit.scene_model import Scene
 from animkit.stage_model import Stage, StageReader
+from animkit.take_receipt import SourceFingerprint, TakeReceipt, parse_json, sha256, source_bytes
 
 LOG = logging.getLogger(__name__)
 
@@ -100,14 +101,19 @@ class TakesExporter:
         }
 
     def _entry(self, record: TakeRecord, attempt: int) -> dict[str, object]:
-        probe = checked(record, self._probe).probe
-        take_sha = sha256(record.take)
+        facts = checked(record, self._probe)
+        if facts.receipt is None:
+            raise AnimError(
+                f"shot {record.shot_id}: {record.take} has no render receipt; "
+                "render the scene with animkit before exporting a verified take"
+            )
+        take_sha = facts.take_sha256
         made = stamp(datetime.fromtimestamp(record.take.stat().st_mtime, UTC))
         return {
             "tool_use_id": f"animkit-{record.shot_id}-{take_sha[:12]}",
             "provider": PROVIDER,
             "endpoint": ENDPOINT,
-            "input_sha256": sha256(record.scene),
+            "input_sha256": facts.receipt.input.sha256,
             "attempt": attempt,
             "state": "verified",
             "usd_reserved": 0,
@@ -120,7 +126,7 @@ class TakesExporter:
                     "name": record.take.name,
                     "bytes": record.take.stat().st_size,
                     "sha256": take_sha,
-                    "probe": probe,
+                    "probe": facts.probe,
                 }
             ],
             "links": {"shot_id": record.shot_id},
@@ -129,28 +135,42 @@ class TakesExporter:
 
 @dataclass(frozen=True)
 class CheckedTake:
+    record: TakeRecord
     scene: Scene | Stage
     probe: Probe
+    frames: int
+    take_sha256: str
+    receipt: TakeReceipt | None
 
 
-def read_source(path: Path) -> Scene | Stage:
+def _source(path: Path, raw: bytes) -> Scene | Stage:
     """The file a take was rendered from: a 3D stage when it carries stage_version, else a scene."""
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
-        raise SceneError(f"{path} cannot be read as JSON: {error}") from error
+    data = parse_json(path, raw)
     if isinstance(data, dict) and "stage_version" in data:
         return StageReader().parse(data, path.parent)
     return SceneReader().parse(data, path.parent)
 
 
 def checked(record: TakeRecord, probe: Callable[[Path], Probe]) -> CheckedTake:
-    """The take's scene and probe, once its size, frame rate and frame count match the scene."""
-    scene = read_source(record.scene)
+    """Check the media and any receipt against the same source used to plan the take."""
     if not record.take.is_file():
         raise AnimError(f"shot {record.shot_id}: the take {record.take} is not a file")
+    raw = source_bytes(record.scene)
+    receipt = TakeReceipt.read(record.take)
+    if receipt is not None:
+        receipt.input.check_source(record.scene, raw)
+    scene = _source(record.scene, raw)
+    frames = frame_count(scene.duration_s, scene.fps)
+    if receipt is not None:
+        receipt.input.check_assets(SourceFingerprint.capture(record.scene, raw, scene))
+        if (receipt.frames, receipt.fps) != (frames, str(scene.fps)):
+            raise AnimError(
+                f"{record.take}: render receipt frame count or rate differs from its source"
+            )
+    digest = sha256(record.take)
+    if receipt is not None and receipt.take_sha256 != digest:
+        raise AnimError(f"{record.take}: take bytes changed since its render receipt")
     found_probe = probe(record.take)
-    frames = round(scene.duration_s * scene.fps)
     wanted = (scene.size[0], scene.size[1], float(scene.fps), frames)
     found = (found_probe["width"], found_probe["height"], found_probe["fps"], found_probe["frames"])
     if found != wanted:
@@ -158,15 +178,7 @@ def checked(record: TakeRecord, probe: Callable[[Path], Probe]) -> CheckedTake:
             f"shot {record.shot_id}: {record.take} is {_shape(found)}, but its scene "
             f"{record.scene} renders {_shape(wanted)}; render the scene again"
         )
-    return CheckedTake(scene, found_probe)
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
+    return CheckedTake(record, scene, found_probe, frames, digest, receipt)
 
 
 def stamp(moment: datetime) -> str:

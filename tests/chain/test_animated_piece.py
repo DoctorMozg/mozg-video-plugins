@@ -61,8 +61,18 @@ def piece(make_workshop: MakeWorkshop, media: Media) -> Piece:
     take_args: list[str | Path] = []
     for shot in ANIMATED:
         scene = workshop.save(SCENE, f"{shot}.scene.json")
-        takes[shot] = media.make(scene.with_name(f"{shot}.mp4"), SHOT_S, sound=False)
-        take_args += ["--take", shot, scene, takes[shot]]
+        take = media.make(scene.with_name(f"{shot}.mp4"), SHOT_S, sound=False)
+        # Separate render tests exercise Chrome. This fixture exercises the ledger and conform.
+        take.with_suffix(".mp4.receipt.json").write_text(json.dumps({
+            "receipt_version": 1,
+            "source_sha256": sha256_of(scene),
+            "assets": {},
+            "take_sha256": sha256_of(take),
+            "frames": 24 * SHOT_S,
+            "fps": "24",
+        }))  # fmt: skip
+        takes[shot] = take
+        take_args += ["--take", shot, scene, take]
     animkit_ledger = scene.with_name("animkit-ledger.json")
     workshop.suite.animkit(
         "takes", "export", *take_args, "--ledger-id", "harbour-anim",

@@ -81,7 +81,7 @@ class FakeFinder:
     def has_faces(self) -> bool:
         return self._has_faces
 
-    def find(self, picture: Frame, t: float, scale: float) -> list[Detection]:
+    def find_faces(self, picture: Frame, t: float, scale: float) -> list[Detection]:
         self.asked.append(t)
         return self._found
 

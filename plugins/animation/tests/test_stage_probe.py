@@ -26,7 +26,7 @@ from animkit.stage_probe import (
     StageProbeError,
     camera_room,
     card_crossings,
-    every_frame,
+    every_frame_times,
     exposure,
     layout,
     moving_ids,
@@ -121,14 +121,20 @@ def clean(tmp_path: Path) -> dict[str, Any]:
 class TestVisibility:
     def test_an_object_hidden_at_every_moment_is_a_fault_that_says_why(self) -> None:
         box = (0, 0, 0, 1, 1, 1)
-        found = visibility([moment(view("lamp", box, 0)), moment(view("lamp", box, 0), t=1)])
+        found = visibility(
+            [moment(view("lamp", box, 0)), moment(view("lamp", box, 0), t=1)],
+            exhaustive=True,
+        )
         assert [(f.level, f.message) for f in found] == [
             ("fault", "lamp never shows: in view but hidden behind other objects")
         ]
 
     def test_an_object_outside_the_frame_is_named_so(self) -> None:
         found = visibility([moment(view("crate", (0, 0, 0, 1, 1, 1), 0, in_view=False))])
-        assert found[0].message == "crate never shows: outside the frame"
+        assert found[0].level == "warning"
+        assert found[0].message == (
+            "crate does not show at any of 1 sampled moment(s): outside the frame"
+        )
 
     def test_an_object_gone_for_part_of_the_take_or_a_speck_only_warns(self) -> None:
         box = (0, 0, 0, 1, 1, 1)
@@ -140,7 +146,7 @@ class TestVisibility:
         )
         assert [(f.level, f.code, f.message) for f in found] == [
             ("warning", "unseen", "a does not show at 1 s"),
-            ("warning", "speck", "b shows 5 px at most"),
+            ("warning", "speck", "b shows 5 px at most at the sampled moments"),
         ]
 
 
@@ -350,14 +356,37 @@ class TestProbe:
     def test_moments_default_to_the_first_middle_and_last_frames(self, tmp_path: Path) -> None:
         assert probe_moments(stage_of(tmp_path, stage_folder(tmp_path))) == (
             0.0,
-            0.479167,
-            0.958333,
+            11 / 24,
+            23 / 24,
         )
 
     def test_moments_add_every_key_time_held_to_the_last_frame(self, tmp_path: Path) -> None:
         data = stage_folder(tmp_path)
         data["objects"][3]["keys"] = [{"t": 0.3, "x": 0, "z": 1}, {"t": 1, "x": 1, "z": 1}]
-        assert probe_moments(stage_of(tmp_path, data)) == (0.0, 0.3, 0.479167, 0.958333)
+        assert probe_moments(stage_of(tmp_path, data)) == (
+            0.0,
+            7 / 24,
+            8 / 24,
+            9 / 24,
+            11 / 24,
+            23 / 24,
+        )
+
+    @pytest.mark.parametrize(
+        ("fps", "duration", "count"),
+        [(24, 0.10417, 2), ("24000/1001", 1.0, 24)],
+    )
+    def test_every_frame_uses_the_same_count_and_grid_as_render(
+        self, tmp_path: Path, fps: int | str, duration: float, count: int
+    ) -> None:
+        data = stage_folder(tmp_path)
+        data.update(fps=fps, duration_s=duration)
+        data["camera"]["keys"] = []
+        stage = stage_of(tmp_path, data)
+        frames = every_frame_times(stage)
+
+        assert frames == tuple(float(index / stage.fps) for index in range(count))
+        assert probe_moments(stage)[-1] == frames[-1]
 
     def test_a_moment_past_the_take_is_refused(self, tmp_path: Path) -> None:
         with pytest.raises(StageProbeError, match="within 0 to 1 s"):
@@ -391,7 +420,7 @@ class TestCardCrossings:
         assert card_crossings([(0.0, None)]) == []
 
     def test_every_frame_is_each_frame_start_of_the_take(self, tmp_path: Path) -> None:
-        frames = every_frame(stage_of(tmp_path, stage_folder(tmp_path)))
+        frames = every_frame_times(stage_of(tmp_path, stage_folder(tmp_path)))
 
         assert len(frames) == 24
         assert (frames[0], frames[1], frames[-1]) == pytest.approx((0, 1 / 24, 23 / 24), abs=1e-6)
@@ -415,7 +444,7 @@ class TestInChrome:
         report = StageProbe().probe(stage_of(tmp_path, clean))
         codes = {(f.level, f.code, f.message.split(" ")[0]) for f in report.findings}
 
-        assert ("fault", "unseen", "lamp") in codes
+        assert ("warning", "unseen", "lamp") in codes
         assert ("fault", "camera", "the") in codes
         assert ("fault", "card_cross", "house") in codes
         assert ("warning", "floats", "shelf") in codes
@@ -461,6 +490,9 @@ class TestInChrome:
         moments = StageProbe().probe(stage)
         frames = StageProbe().probe(stage, every_frame=True)
 
+        assert moments.visibility_coverage == frames.visibility_coverage == "sampled"
+        assert moments.card_coverage == "sampled"
+        assert frames.card_coverage == "every frame"
         assert [f.code for f in moments.findings if f.code == "card_cross"] == []
         [found] = [f for f in frames.findings if f.code == "card_cross"]
         assert found.message.startswith("slider passes through the drawing of puppet at ")
@@ -618,6 +650,7 @@ class TestInChrome:
         report = json.loads(out.getvalue())
         assert code == 1, err.getvalue()
         assert report["moments"] == [0.0]
+        assert report["coverage"] == {"visibility": "sampled", "card_crossings": "sampled"}
         assert {
             "level": "fault",
             "code": "camera",

@@ -90,8 +90,19 @@ class TestCommandLine:
         scene = FIXTURES / "pendulum.json"
         assert app.main(["scene", "check", str(scene)], out, err) == 0
         assert out.getvalue() == (
-            f"{scene}: 320x180 at 24 fps, 1 s, 3 part(s), 2 track(s); renders as h264\n"
+            f"{scene}: 320x180 at 24 fps, 1 s, 24 frame(s), "
+            "3 part(s), 2 track(s); renders as h264\n"
         )
+
+    def test_scene_check_refuses_a_duration_that_does_not_make_a_frame(
+        self, pendulum: dict[str, Any], tmp_path: Path
+    ) -> None:
+        scene = tmp_path / "short.json"
+        scene.write_text(json.dumps({**pendulum, "duration_s": 0.01, "tracks": []}))
+        out, err = io.StringIO(), io.StringIO()
+
+        assert app.main(["scene", "check", str(scene)], out, err) == 1
+        assert "0 frames" in err.getvalue()
 
     def test_a_bad_scene_is_one_message_and_exit_one(self, tmp_path: Path) -> None:
         bad = tmp_path / "bad.json"

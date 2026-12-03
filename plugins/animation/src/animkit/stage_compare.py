@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw
 from animkit.errors import AnimError
 from animkit.graphics import GraphicsRenderer
 from animkit.render import StageRenderer
-from animkit.stage_model import StageReader
+from animkit.stage_model import Stage, StageReader
 
 LOG = logging.getLogger(__name__)
 
@@ -384,16 +384,18 @@ class StageComparer:
     def scene_frame(self, scene: Path, at: float) -> Image.Image:
         """A stage file drawn at `at` seconds, or a picture read as it is."""
         if scene.suffix.lower() == ".json":
-            stage = StageReader().read(scene)
-            if not 0 <= at <= stage.duration_s:
-                raise StageCompareError(
-                    f"--at {at:g} is outside the stage's 0 to {stage.duration_s:g} s"
-                )
-            graphics = self._graphics or GraphicsRenderer()
-            png = graphics.sample(StageRenderer(graphics).job(stage), [at])[0].png
-            assert png is not None
-            return Image.open(io.BytesIO(png))
+            return self.draw_stage(StageReader().read(scene), at)
         return read_picture(scene)
+
+    def draw_stage(self, stage: Stage, at: float) -> Image.Image:
+        if not 0 <= at <= stage.duration_s:
+            raise StageCompareError(
+                f"--at {at:g} is outside the stage's 0 to {stage.duration_s:g} s"
+            )
+        graphics = self._graphics or GraphicsRenderer()
+        png = graphics.sample(StageRenderer(graphics).job(stage), [at])[0].png
+        assert png is not None
+        return Image.open(io.BytesIO(png))
 
     def run(self, reference: Path, scene: Path, at: float, out: Path) -> Comparison:
         if out.exists():

@@ -29,6 +29,26 @@ The renderer calls `window.__seek(t)` for each frame and takes a screenshot when
 - The page is served from its own folder on `127.0.0.1` and the helper from `/__ffkit/`; nothing else is reachable and no web font is fetched. Keep every file the page needs in its folder.
 - A page that cannot be rendered fails with a message naming the contract and the page errors Chrome saw.
 
+## Declaring dependencies for a film render
+
+Add `dependencies` to a custom page entry in the graphics side file. The `page` path starts at the side file's folder. Each dependency starts at the page's folder.
+
+```json
+{
+  "overlays": [
+    {
+      "page": "pages/bug.html",
+      "shot": "s04",
+      "dependencies": ["ui.css", "assets/logo.svg"]
+    }
+  ]
+}
+```
+
+List every local file the page loads, including assets loaded by its stylesheets or scripts. The cache already includes the page, the shipped helpers and a font mounted through `params.font_file`. Use `[]` for a self-contained page. Each declaration must name a file inside the page's folder. The cache uses file contents, so editing a declared asset triggers a render and touching it leaves the cached clip reusable.
+
+When the entry omits `dependencies`, a normal film render renders that page again. With `--refresh-graphics`, an entry outside the selected shots can explicitly reuse a previous clip. The render log names that clip and reports when its dependencies were undeclared.
+
 ## Templates
 
 `template:NAME` takes JSON parameters; a misspelled or invalid one fails before Chrome starts. Text goes in through `textContent` or `fillText`, so markup in a title is shown, not run. Colours are `#hex` or a name.

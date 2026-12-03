@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from fractions import Fraction
+
 import pytest
 from builders import Write, document, shot, stem
 from ffkit.layout import (
@@ -14,6 +16,26 @@ from ffkit.layout import (
 
 
 class TestPlanLayout:
+    def test_whole_animation_takes_keep_their_encoded_frames_at_ntsc_rate(
+        self, write_manifest: Write
+    ) -> None:
+        rate = Fraction(24000, 1001)
+        animation = {"provider": "animation", "model": "animkit/render"}
+        manifest = write_manifest(
+            document(
+                [
+                    shot("a", 1, planned_s=float(2877 / rate), generation=animation),
+                    shot("b", 2, planned_s=float(24 / rate), generation=animation),
+                    shot("c", 3, planned_s=120),
+                ],
+                timeline_fps=float(rate),
+            )
+        )
+
+        layout = plan_layout(manifest, 24)
+
+        assert layout.shots == {"a": Span(0, 2877), "b": Span(2877, 2901), "c": Span(2901, 5781)}
+
     def test_shots_follow_each_other_at_their_window_or_planned_length(
         self, write_manifest: Write
     ) -> None:

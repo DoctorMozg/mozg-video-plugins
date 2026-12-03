@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 from datetime import UTC, datetime
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -12,9 +13,10 @@ import pytest
 from anim_rig import requires_tools
 from animkit import app
 from animkit.errors import AnimError
-from animkit.render import SceneRenderer
 from animkit.review_page_io import ReviewFolder
 from animkit.scene import SceneReader
+from animkit.stage_model import StageReader
+from animkit.take_receipt import SourceFingerprint, TakeReceipt, receipt_path, sha256
 from animkit.takes import CONTRACT_VERSION, TakeRecord, TakesExporter, ffprobe
 from animkit.takes_page import TakesPage
 from jsonschema import Draft202012Validator
@@ -33,6 +35,9 @@ def shot(pendulum: dict[str, Any], tmp_path: Path) -> TakeRecord:
     scene.write_text(json.dumps(pendulum))
     take = tmp_path / "s1.mp4"
     take.write_bytes(b"take")
+    scene_file = SceneReader().read(scene)
+    source = SourceFingerprint.capture(scene, scene.read_bytes(), scene_file)
+    TakeReceipt(source, sha256(take), 24, "24").write(take)
     return TakeRecord("s1", scene, take)
 
 
@@ -46,7 +51,7 @@ def matching(scene: Path) -> dict[str, object]:
     }  # fmt: skip
 
 
-def matching_shape(size: tuple[int, int], fps: int, frames: int) -> dict[str, object]:
+def matching_shape(size: tuple[int, int], fps: int | Fraction, frames: int) -> dict[str, object]:
     return {
         "frames": frames, "width": size[0], "height": size[1], "fps": float(fps),
         "has_audio": False, "video_codec": "h264",
@@ -68,6 +73,13 @@ def exporter(probe: dict[str, object]) -> TakesExporter:
 
 
 class TestDocument:
+    def test_a_legacy_take_can_be_used_in_an_edit_but_not_attested_by_the_ledger(
+        self, shot: TakeRecord
+    ) -> None:
+        receipt_path(shot.take).unlink()
+        with pytest.raises(AnimError, match="no render receipt"):
+            exporter(matching(shot.scene)).document([shot], "anim-1")
+
     def test_the_export_fits_the_ledger_contract(self, shot: TakeRecord) -> None:
         document = exporter(matching(shot.scene)).document([shot], "anim-1")
         schema = json.loads(SCHEMA.read_text())
@@ -103,6 +115,8 @@ class TestDocument:
         stage = save_stage(tmp_path, stage_folder(tmp_path))
         take = tmp_path / "stage.mp4"
         take.write_bytes(b"take")
+        source = SourceFingerprint.capture(stage, stage.read_bytes(), StageReader().read(stage))
+        TakeReceipt(source, sha256(take), 24, "24").write(take)
         fits = {**matching_shape((320, 568), 24, 24), "duration_s": 1.0}
         record = TakeRecord("s3d", stage, take)
 
@@ -115,6 +129,15 @@ class TestDocument:
     def test_a_missing_take_is_refused(self, shot: TakeRecord) -> None:
         shot.take.unlink()
         with pytest.raises(AnimError, match=r"the take .* is not a file"):
+            exporter(matching(shot.scene)).document([shot], "anim-1")
+
+    def test_editing_a_scene_even_at_the_same_shape_makes_the_take_stale(
+        self, shot: TakeRecord
+    ) -> None:
+        scene = json.loads(shot.scene.read_text())
+        scene["background"] = "#225588"
+        shot.scene.write_text(json.dumps(scene))
+        with pytest.raises(AnimError, match=r"source changed:.*s1\.scene\.json"):
             exporter(matching(shot.scene)).document([shot], "anim-1")
 
 
@@ -170,12 +193,29 @@ class TestCommand:
 
 
 @requires_tools
-def test_a_real_take_is_probed_and_fits(pendulum: dict[str, Any], tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("fps", "duration", "frames"),
+    [(24, 0.10417, 2), (30, 0.15, 4), ("24000/1001", 0.17, 4)],
+)
+def test_a_real_take_is_probed_and_fits(
+    pendulum: dict[str, Any], tmp_path: Path, fps: int | str, duration: float, frames: int
+) -> None:
     scene_path = tmp_path / "s1.scene.json"
-    scene_path.write_text(json.dumps(pendulum))
+    scene_path.write_text(
+        json.dumps({**pendulum, "fps": fps, "duration_s": duration, "tracks": []})
+    )
     take = tmp_path / "s1.mp4"
-    SceneRenderer().render(SceneReader().read(scene_path), take)
+    err = io.StringIO()
+    assert app.main(["render", str(scene_path), "--out", str(take)], io.StringIO(), err) == 0, (
+        err.getvalue()
+    )
     probe = ffprobe(take)
-    assert probe == {**matching(scene_path), "duration_s": probe["duration_s"]}
+    assert {name: value for name, value in probe.items() if name != "duration_s"} == matching_shape(
+        (320, 180), Fraction(fps), frames
+    )
     document = TakesExporter().document([TakeRecord("s1", scene_path, take)], "live")
     assert entries(document)[0]["files"][0]["probe"] == probe
+    receipt = json.loads(take.with_suffix(".mp4.receipt.json").read_text())
+    assert receipt["frames"] == frames
+    assert receipt["fps"] == str(Fraction(fps))
+    assert receipt["take_sha256"] == entries(document)[0]["files"][0]["sha256"]

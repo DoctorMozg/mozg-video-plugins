@@ -15,6 +15,10 @@
 
 Every threshold is a heuristic; `settings` in the file records the ones used. The score weighs peak strength (.55), motion variance (.25), sustained motion (.10) and a whole spoken phrase (.10), less up to .30 when much of the frame changes at once and .30 when the window cuts a phrase. With `--transcript`, a window edge inside a phrase moves to the phrase edge when the length and the shot allow, and is penalised when not.
 
+The `inspect` line gives a contact-sheet path, motion onset and peak times, and the largest score contributions. Where transcript data is available it also names the speech cue or anchor to check. The scan file keeps the individual terms, any reveal adjustments and up to three overlapping transcript cues, marked when the window clips them. A repeat-adjusted rank score explains why a later mention of the same object can appear lower in the list.
+
+On a controlled 22 s clip with five labeled local movements and two whole-frame flashes, the top five covered three labeled movement centers and both flashes. The ranks, windows and scores matched the previous output exactly. The score breakdown marked both flashes as large frame changes. This verifies the explanation against a known fixture. The quality of beat-fit cuts still needs a blind viewing comparison before any stronger default is enabled.
+
 ## Speech mode (opt-in)
 
 For footage in which someone speaks to the camera, motion and sound peaks mark shake, breath and handling as much as content. `--mode speech` (with `--transcript`) keeps the motion candidates and adds what is said; `--mode auto` picks it when the transcript covers 40 % or more of the source (a heuristic); the default is `--mode motion`, because on the one measured clip speech mode did not beat motion ranking (below). The mode is written as `mode` at the top of the scan file and printed in the summary.

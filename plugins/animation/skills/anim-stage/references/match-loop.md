@@ -20,11 +20,10 @@ One round changes the stage, measures it against the reference and lets a judge 
 
 1. Pick one family to change: camera (lens, height, angle), layout (which objects, where, how big), light (sun side and height, intensity, environment), colour (ground, primitives, set-piece textures), look (the preset, the background).
 1. Write the new stage and run `animkit stage check` and `animkit stage probe` on it.
-1. `animkit stage compare REF stage-rN.json --at T --out compare/rN.png --json` draws the sheet (reference, scene, onion skin, edges) and prints the metrics. Read the sheet: the numbers say where the frames part, the panels say why.
-1. `animkit stage judge sheet REF --a stage-rN.json --b BEST.json --at T --out judge/rN` writes `plate-1.png`, `plate-2.png`, `sheet.json` and `sheet.md`. A and B can also be rendered pictures.
-1. Dispatch the Agent tool with `subagent_type` `animation:stage-judge` and the path of `judge/rN/sheet.md` as the whole prompt. Save its reply as `judge/rN/answer.json`.
-1. `animkit stage judge record judge/rN --answer judge/rN/answer.json` checks the reply, maps sides back to candidates and prints `sheet SJ-…: winner a|b|tie`, one line per question and the judge's summary. It writes `answer.json` and `verdict.json` beside the sheet.
-1. Keep or revert, as below, and note the round: the family, the change, the metrics, the verdict.
+1. `animkit stage round prepare REF --candidate stage-rN.json --incumbent BEST.json --at T --out rounds/rN` saves the reference and draws one still from each stage. The comparison and judge sheet use those same images. Read `compare.png` for the reference, candidate, onion skin and edges. `round.json` holds the comparison metrics, moment and input hashes.
+1. If the round stops before it prints the judge sheet, run `animkit stage round resume rounds/rN`. Completed stills are reused. If the reference, stage or a stage asset changed, start a new round folder with those inputs.
+1. Dispatch the Agent tool with `subagent_type` `animation:stage-judge` and the path of `rounds/rN/judge/sheet.md` as the whole prompt. Save its reply as `ANSWER.json`.
+1. `animkit stage round record rounds/rN --answer ANSWER.json` validates the reply and prints the winner, a line per question, the judge's summary and the selected stage. `round.json` saves the answer, verdict and `best` together. A tie keeps the incumbent.
 
 Pick T where the reference's moment is: the start for a still reference, the matching second for a frame of a moving shot.
 
@@ -39,7 +38,7 @@ Pick T where the reference's moment is: the start for a still reference, the mat
 
 - The reference is centre-cropped to the stage's aspect before measuring.
 - Planted tests (2026-11-22): an identical pair scores perfect; a palette shift moves the palette past 10 dE while SSIM stays above 0.85; a missing object drops its region; a moved horizon drops the middle row.
-- The metrics barely see a set piece's yaw: SSIM moved by less than 0.004 over four quarter turns of each of three props. Orientation is picked by eye.
+- The metrics barely see a set piece's yaw. SSIM moved by less than 0.004 over four quarter turns of each of three props. `animkit stage orientations STAGE PROP --at T --out yaw.png` shows local yaw at 0°, 90°, 180° and 270° side by side. Choose by eye. The preview holds the selected prop at each yaw while keeping its pitch, roll and pivot. The stage file stays available for the chosen edit.
 - A stage is not the reference's renderer: SSIM near 0.8 between a good stage and a product render was usual in the bake-off of 2026-11-22. Use the metrics to compare rounds, not as a pass mark.
 
 ## The judge

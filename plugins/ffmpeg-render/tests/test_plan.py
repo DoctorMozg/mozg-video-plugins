@@ -271,7 +271,7 @@ class TestGradesAndStems:
             parts = Planner(known).plan(manifest).parts
 
         assert [part.part_id for part in parts] == (["v#1"] if mixed else [])
-        warning = "stem v is lip_sync but the take of shot a has no sound, so it is mixed"
+        warning = "stem v is lip_sync but shot a has no usable take sound, so it is mixed"
         assert (warning in caplog.text) is mixed
 
     def test_the_music_dips_under_the_voice(self, write_manifest: Write) -> None:

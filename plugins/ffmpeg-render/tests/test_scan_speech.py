@@ -291,8 +291,11 @@ class TestSpeechRanking:
             + say("look at this lamp", 15.0)
             + say("look at this chair", 25.0)
         )
-        starts = [round(c.start) for c in rank(words, ("lamp", "chair"))]
+        ranked = rank(words, ("lamp", "chair"))
+        starts = [round(c.start) for c in ranked]
         assert starts[:2] == [5, 25]
+        repeated = ranked[2]
+        assert repeated.details["rank_score"] == pytest.approx(repeated.score * 0.7)
 
     def test_the_speech_candidate_lies_where_the_cue_word_is(self) -> None:
         words = say("then look at lamp", 10.0) + say("then look at shade", 30.0)
@@ -308,6 +311,11 @@ class TestHybridRanking:
         assert ranked[0].start < 22.0 < ranked[0].end
         assert any("follows 'lamp'" in r for r in ranked[0].reasons)
         assert any("motion peak" in r for r in ranked[0].reasons)
+        assert ranked[0].details["peak_t"] == 22.0
+        anchor = ranked[0].details["speech_anchor"]
+        assert anchor["text"] == "lamp"
+        assert 20 <= anchor["time"] < 22
+        assert ranked[0].details["score_adjustments"]["reveal_bonus"] > 0
 
     def test_a_peak_long_after_the_name_gets_no_boost(self) -> None:
         peaks = [Peak(27.0, 26.8, 0.5, "motion"), Peak(35.0, 34.8, 0.95, "motion")]

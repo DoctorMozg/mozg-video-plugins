@@ -484,3 +484,7 @@ class TestLooks:
         assert take.is_file()
         assert "24 frames, 1 s, WebGL on " in out.getvalue()
         assert re.search(r"; drawn in \d+\.\d s at \d+\.\d fps\n$", out.getvalue())
+        receipt = json.loads(take.with_suffix(".mp4.receipt.json").read_text())
+        assert set(receipt["assets"]) == {"house.glb", "puppet.png"}
+        assert receipt["frames"] == 24
+        assert receipt["fps"] == "24"

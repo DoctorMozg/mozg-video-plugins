@@ -3,10 +3,11 @@ where, with the facts of every file already probed, so that compiling the plan n
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import math
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from itertools import pairwise
 from pathlib import Path
@@ -47,6 +48,10 @@ ENDLESS = 10**6
 PieceKind = Literal["take", "still", "black", "title"]
 # The sound of a piece: its file's own, switched off by the take-sound rule, or none to play.
 PieceSound = Literal["own", "muted", "none"]
+
+
+class UnusableVoice(PlanError):
+    """A declared voice that cannot be laid on the timeline."""
 
 
 @dataclass(frozen=True)
@@ -212,6 +217,9 @@ class RenderPlan:
     short_stems: tuple[tuple[str, float, float], ...] = ()
     # Where the last music stem stops and the seconds of film left after it; None without music.
     music_tail: tuple[float, float] | None = None
+    checked_inputs: int = 0
+    unchecked_inputs: int = 0
+    input_digests: Mapping[Path, str] = field(default_factory=dict)
 
     @property
     def length(self) -> int:
@@ -285,8 +293,17 @@ class Planner:
         self._take_gains = dict(take_gains or {})
         self._font = font
         self._facts: dict[Path, MediaFacts] = {}
+        self._digests: dict[Path, str] = {}
+        self._hashless: set[Path] = set()
+        self._checked: set[Path] = set()
 
-    def plan(self, manifest: Manifest) -> RenderPlan:
+    def plan(
+        self, manifest: Manifest, *, known_digests: Mapping[Path, str] | None = None
+    ) -> RenderPlan:
+        self._facts.clear()
+        self._digests = dict(known_digests or {})
+        self._hashless.clear()
+        self._checked.clear()
         unknown = sorted(set(self._take_gains) - {shot.shot_id for shot in manifest.shots})
         if unknown:
             raise PlanError(
@@ -337,17 +354,22 @@ class Planner:
             cut_voice=laid_parts.cut_voice,
             short_stems=laid_parts.short_stems,
             music_tail=laid_parts.music_tail,
+            checked_inputs=len(self._checked),
+            unchecked_inputs=len(self._hashless - self._checked),
+            input_digests={path: self._digests[path] for path in self._checked},
         )
 
     def _voices_of_silent_takes(self, manifest: Manifest) -> Manifest:
-        """A lip_sync voice whose take has no sound is mixed, so the line is not lost silently."""
-        files = {shot.shot_id: shot.file for shot in manifest.shots}
+        """Mix the voice stem when its take could not carry the voice into the edit."""
+        files = {shot.shot_id: shot.file for shot in manifest.shots if shot.usable}
         stems = []
         for stem in manifest.stems:
             file = files.get(stem.shot_id) if stem.lip_sync and stem.shot_id else None
-            if file is not None and not self._probe(file, f"shot {stem.shot_id}").has_audio:
+            if stem.lip_sync and (
+                file is None or not self._probe(file, f"shot {stem.shot_id}").has_audio
+            ):
                 LOG.warning(
-                    "stem %s is lip_sync but the take of shot %s has no sound, so it is mixed",
+                    "stem %s is lip_sync but shot %s has no usable take sound, so it is mixed",
                     stem.stem_id,
                     stem.shot_id,
                 )
@@ -367,6 +389,23 @@ class Planner:
                 raise PlanError(f"{owner}: {error}") from error
         return self._facts[path]
 
+    def _check_bound_file(self, path: Path, owner: str, expected: str | None) -> None:
+        try:
+            resolved = path.resolve()
+            if expected is None:
+                self._hashless.add(resolved)
+                return
+            if resolved not in self._digests:
+                with resolved.open("rb") as source:
+                    self._digests[resolved] = hashlib.file_digest(source, "sha256").hexdigest()
+        except OSError as error:
+            raise PlanError(f"hash_unreadable: {owner}: cannot hash {path}: {error}") from error
+        if self._digests[resolved] != expected:
+            raise PlanError(
+                f"hash_mismatch: {owner}: {path} changed since binding; rebind the manifest"
+            )
+        self._checked.add(resolved)
+
     def _grade_for(self, manifest: Manifest, shot: Shot) -> Grade | None:
         own = self._grades.get(shot.shot_id) or self._grades.get(ALL_SHOTS)
         if own is not None:
@@ -385,6 +424,7 @@ class Planner:
         facts = self._probe(shot.file, f"shot {shot.shot_id}")
         if not facts.has_video:
             raise PlanError(f"shot {shot.shot_id}: {shot.file} holds no picture")
+        self._check_bound_file(shot.file, f"shot {shot.shot_id}", shot.sha256)
         stated = stated_range(shot, fps)
         seek = 0.0 if stated is None else stated[0] / fps
         image = facts.is_image or shot.origin == "still"
@@ -540,15 +580,34 @@ class Planner:
         laid = {}
         lefts: dict[str, float] = {}
         for stem in manifest.stems:
-            if stem.file is None or stem.kind == "native" or stem.lip_sync:
+            if stem.kind == "native" or stem.lip_sync:
                 continue
-            if stem.status not in ("ok", "stale"):
+            voice = stem.kind == "voice"
+            if stem.file is None or stem.status not in ("ok", "stale"):
+                if voice:
+                    raise UnusableVoice(
+                        f"voice stem {stem.stem_id} has no usable file (status: {stem.status})"
+                    )
                 continue
-            facts = self._probe(stem.file, f"stem {stem.stem_id}")
+            try:
+                facts = self._probe(stem.file, f"stem {stem.stem_id}")
+            except PlanError as error:
+                if voice:
+                    raise UnusableVoice(f"voice stem {stem.stem_id}: {error}") from error
+                raise
             if not facts.has_audio or facts.duration_s is None:
+                if voice:
+                    raise UnusableVoice(
+                        f"voice stem {stem.stem_id} has no audio of a known length in {stem.file}"
+                    )
                 LOG.warning("stem %s has no sound in %s: left out", stem.stem_id, stem.file)
                 continue
             if stem.trim_from_s >= facts.duration_s:
+                if voice:
+                    raise UnusableVoice(
+                        f"voice stem {stem.stem_id} starts at {stem.trim_from_s:.2f} s but "
+                        f"{stem.file} ends at {facts.duration_s:.2f} s"
+                    )
                 LOG.warning(
                     "stem %s trims from %.2f s but %s is %.2f s long: left out",
                     stem.stem_id,
@@ -560,6 +619,8 @@ class Planner:
             left = facts.duration_s - stem.trim_from_s
             lefts[stem.stem_id] = left
             pieces = layout.stem_pieces(stem, max(1, round(left * fps)))
+            if voice and not pieces:
+                raise UnusableVoice(f"voice stem {stem.stem_id} has no playable span in the film")
             lost = sum(piece.cut for piece in pieces)
             if stem.kind == "voice" and lost and not stem.loop:
                 # Speech cut by the end of the film is heard as a broken line, unlike a bed.
@@ -576,6 +637,7 @@ class Planner:
             if stem.kind == "music" and pieces:
                 music_end = max(music_end, *(piece.end for piece in pieces))
             if pieces:
+                self._check_bound_file(stem.file, f"stem {stem.stem_id}", stem.sha256)
                 placed[stem.stem_id] = (stem, facts)
                 laid[stem.stem_id] = pieces
         spans = {key: [Span(p.start, p.end) for p in pieces] for key, pieces in laid.items()}

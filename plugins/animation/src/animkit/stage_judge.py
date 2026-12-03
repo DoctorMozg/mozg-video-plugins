@@ -94,7 +94,16 @@ class StageSheetMaker:
     def __init__(self, comparer: StageComparer | None = None) -> None:
         self._comparer = comparer or StageComparer()
 
-    def make(self, reference: Path, a: Path, b: Path, at: float, out: Path) -> Path:
+    def make(
+        self,
+        reference: Path,
+        a: Path,
+        b: Path,
+        at: float,
+        out: Path,
+        *,
+        published: Path | None = None,
+    ) -> Path:
         """Writes plates P1 and P2, sheet.json and sheet.md into the new folder `out`."""
         if out.exists():
             raise StageJudgeError(f"{out} exists; a sheet goes into a new folder")
@@ -120,7 +129,7 @@ class StageSheetMaker:
             "at": at,
         }
         (out / "sheet.json").write_text(json.dumps(sheet, indent=2) + "\n", encoding="utf-8")
-        (out / "sheet.md").write_text(_markdown(code, out), encoding="utf-8")
+        (out / "sheet.md").write_text(_markdown(code, published or out), encoding="utf-8")
         LOG.info("stage judge sheet %s in %s: a=%s, b=%s", code, out, a.name, b.name)
         return out / "sheet.md"
 
@@ -190,6 +199,16 @@ class StageVerdict:
 class StageJudgeRecorder:
     def record(self, folder: Path, answer: str) -> StageVerdict:
         """Checks the answer against the sheet and writes answer.json and verdict.json beside it."""
+        verdict, found = self.validate(folder, answer)
+        (folder / "answer.json").write_text(json.dumps(found, indent=2) + "\n", encoding="utf-8")
+        (folder / "verdict.json").write_text(
+            json.dumps(verdict.as_json(), indent=2) + "\n", encoding="utf-8"
+        )
+        LOG.info("stage verdict %s: winner %s", verdict.sheet, verdict.winner)
+        return verdict
+
+    def validate(self, folder: Path, answer: str) -> tuple[StageVerdict, dict[str, object]]:
+        """Read an answer and validate it without changing the judge sheet."""
         try:
             sheet = cast(
                 StageSheetFile, json.loads((folder / "sheet.json").read_text(encoding="utf-8"))
@@ -201,12 +220,7 @@ class StageJudgeRecorder:
         except json.JSONDecodeError as error:
             raise StageJudgeError(f"the answer is not JSON: {error}") from error
         verdict = checked(sheet, found)
-        (folder / "answer.json").write_text(json.dumps(found, indent=2) + "\n", encoding="utf-8")
-        (folder / "verdict.json").write_text(
-            json.dumps(verdict.as_json(), indent=2) + "\n", encoding="utf-8"
-        )
-        LOG.info("stage verdict %s: winner %s", verdict.sheet, verdict.winner)
-        return verdict
+        return verdict, cast("dict[str, object]", found)
 
 
 def checked(sheet: StageSheetFile, found: object) -> StageVerdict:

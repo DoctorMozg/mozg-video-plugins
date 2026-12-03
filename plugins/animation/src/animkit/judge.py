@@ -7,17 +7,22 @@ import json
 import logging
 import math
 import re
+import tempfile
 from collections.abc import Sequence
 from dataclasses import dataclass
+from fractions import Fraction
+from itertools import groupby
 from pathlib import Path
 from typing import TypedDict, cast
 
 from animkit.errors import AnimError
+from animkit.frame_samples import event_frames
 from animkit.masks import Box, MaskFrame, MaskRender, Pane
 from animkit.mediarun import ToolError, run_tool
 from animkit.rig import ARM
 from animkit.scene_model import Part, Scene
-from animkit.takes import Probe, ffprobe, sha256
+from animkit.take_receipt import sha256
+from animkit.takes import Probe, ffprobe
 
 LOG = logging.getLogger(__name__)
 
@@ -104,6 +109,7 @@ QUESTIONS: tuple[Question, ...] = (
 
 class FrameRow(TypedDict):
     frame: str
+    source_frame: int
     t_s: float
     file: str
     zooms: str | None
@@ -117,6 +123,7 @@ class SheetFile(TypedDict):
     duration_s: float
     size: list[int]
     every_s: float
+    source_frames: int
     frames: list[FrameRow]
     script: str | None
     claims: list[str]
@@ -350,6 +357,21 @@ def _clamped(
     return x0, y0, max(x1, x0 + 2), max(y1, y0 + 2)
 
 
+def _sample_indices(count: int, rate: Fraction, every_s: float, scene: Scene | None) -> list[int]:
+    step = Fraction(str(every_s)) * rate
+    if step <= 1:
+        return list(range(count))
+    indices = {0, count - 1}
+    indices.update(math.floor(position * step) for position in range(math.ceil(count / step)))
+    if scene is not None:
+        times = [float(number / rate) for number in range(count)]
+        for track in scene.tracks:
+            indices.update(
+                event_frames(times, (key.t for key in track.keys), track.stepping or scene.stepping)
+            )
+    return sorted(indices)
+
+
 class JudgeSheetMaker:
     def __init__(self, masks: MaskRender | None = None) -> None:
         self._masks = masks or MaskRender()
@@ -357,44 +379,77 @@ class JudgeSheetMaker:
     def make(self, take: Path, scene: Scene | None, out: Path, brief: SheetBrief) -> Path:
         """Writes the frames, the zoom grids, sheet.json and sheet.md into `out`, a new folder.
         Without a scene, such as for a whole cut, there are frames and no zooms."""
-        if out.exists():
+        if out.exists() or out.is_symlink():
             raise AnimError(f"{out} already exists; a sheet goes into a new folder")
         if brief.script is not None and not brief.script.is_file():
             raise AnimError(f"the script {brief.script} is not there")
         if brief.film_start_s is not None and brief.package is None:
             raise AnimError("the film second of a take needs the package that lists its overlays")
+        if not math.isfinite(brief.every_s) or brief.every_s <= 0:
+            raise AnimError(f"--every must be a positive finite number, got {brief.every_s:g}")
         facts = ffprobe(take)
+        try:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(prefix=".animkit-sheet-", dir=out.parent) as scratch:
+                staged = Path(scratch) / "sheet"
+                sheet = self._make(take, scene, brief, facts, staged / "frames")
+                (staged / "sheet.json").write_text(
+                    json.dumps(sheet, indent=2) + "\n", encoding="utf-8"
+                )
+                (staged / "sheet.md").write_text(_markdown(sheet, out), encoding="utf-8")
+                if out.exists() or out.is_symlink():
+                    raise AnimError(f"{out} appeared while the sheet was being made")
+                staged.rename(out)
+        except OSError as error:
+            raise AnimError(f"the sheet could not be published to {out}: {error}") from error
+        return out / "sheet.md"
+
+    def _make(
+        self, take: Path, scene: Scene | None, brief: SheetBrief, facts: Probe, frames: Path
+    ) -> SheetFile:
         size = (int(str(facts["width"])), int(str(facts["height"])))
-        reads: list[FrameRead] = []
+        count = int(str(facts["frames"]))
+        fps = float(str(facts["fps"]))
+        if not math.isfinite(fps) or fps <= 0 or count <= 0:
+            raise AnimError(f"{take} reports {count} frames at {fps:g} fps, so none can be timed")
+        rate = scene.fps if scene is not None else Fraction(fps).limit_denominator(1_000_000)
+        numbers = _sample_indices(count, rate, brief.every_s, scene)
+        if len(numbers) > MANY_FRAMES:
+            LOG.warning("%d frames; judge a take this long shot by shot", len(numbers))
+        frames.mkdir(parents=True)
+        times = self._frames(take, frames, numbers)
+        reads = [FrameRead([], []) for _ in numbers]
         if scene is not None:
             if abs(size[0] / size[1] - scene.size[0] / scene.size[1]) > 0.01:
                 raise AnimError(
                     f"the take is {size[0]}x{size[1]} and the scene {scene.size[0]}x"
                     f"{scene.size[1]}: not the same shape, so not this scene's take"
                 )
+            scene_times = [float(number / rate) for number in numbers]
+            if not all(
+                math.isclose(actual, expected, rel_tol=0, abs_tol=1e-6)
+                for actual, expected in zip(times, scene_times, strict=True)
+            ):
+                raise AnimError(f"{take} and the scene use different frame times for the zooms")
             panes, targets = targets_of(scene)
-            _, reads = self._masks.read(
+            reads = self._masks.read_frames(
                 scene,
                 panes,
-                brief.every_s,
+                scene_times,
                 lambda frame: FrameRead(zooms(frame, targets, size), checks(frame, targets)),
             )
-        (out / "frames").mkdir(parents=True)
-        times = self._frames(take, out / "frames", brief.every_s, facts)
-        if len(times) > MANY_FRAMES:
-            LOG.warning("%d frames; judge a take this long shot by shot", len(times))
         code = f"AJ-{sha256(take)[:10]}"
         rows: list[FrameRow] = []
-        for index, t in enumerate(times):
-            frame = out / "frames" / f"f{index + 1:03d}.jpg"
-            grid = out / "frames" / f"z{index + 1:03d}.jpg"
-            read = reads[index] if index < len(reads) else FrameRead([], [])
+        for index, (number, t, read) in enumerate(zip(numbers, times, reads, strict=True), start=1):
+            frame = frames / f"f{index:03d}.jpg"
+            grid = frames / f"z{index:03d}.jpg"
             shown = read.zooms
             if shown:
                 self._grid(frame, shown, grid)
             rows.append(
                 {
-                    "frame": f"F{index + 1}",
+                    "frame": f"F{index}",
+                    "source_frame": number,
                     "t_s": t,
                     "file": frame.name,
                     "zooms": grid.name if shown else None,
@@ -413,6 +468,7 @@ class JudgeSheetMaker:
             "duration_s": float(str(facts["duration_s"])),
             "size": list(size),
             "every_s": brief.every_s,
+            "source_frames": count,
             "frames": rows,
             "script": None if brief.script is None else str(brief.script.resolve()),
             "claims": list(brief.claims),
@@ -422,35 +478,30 @@ class JudgeSheetMaker:
             "notes": list(brief.notes),
             "questions": [q["id"] for q in QUESTIONS],
         }
-        (out / "sheet.json").write_text(json.dumps(sheet, indent=2) + "\n", encoding="utf-8")
-        (out / "sheet.md").write_text(_markdown(sheet, out), encoding="utf-8")
         LOG.info("sheet %s: %d frames of %s", code, len(rows), take)
-        return out / "sheet.md"
+        return sheet
 
     @staticmethod
-    def _frames(take: Path, folder: Path, every_s: float, facts: Probe) -> list[float]:
-        # Frames are picked by number: the fps filter keeps the last frame of each bin, which
-        # showed the picture up to half a step late and out of step with the zooms.
-        fps, count = float(str(facts["fps"])), int(str(facts["frames"]))
-        if fps <= 0 or count <= 0:
-            raise AnimError(f"{take} reports {count} frames at {fps:g} fps, so none can be timed")
-        times: list[float] = []
-        numbers: list[int] = []
-        while (number := math.floor(len(times) * every_s * fps + 1e-6)) < count:
-            times.append(round(len(times) * every_s, 3))
-            numbers.append(number)
-        chosen = "+".join(f"eq(n\\,{number})" for number in numbers)
+    def _frames(take: Path, folder: Path, numbers: Sequence[int]) -> list[float]:
+        chosen = []
+        for _, run in groupby(enumerate(numbers), key=lambda pair: pair[1] - pair[0]):
+            block = [number for _, number in run]
+            first, last = block[0], block[-1]
+            chosen.append(f"eq(n\\,{first})" if first == last else f"between(n\\,{first}\\,{last})")
         try:
-            run_tool(
+            reply = run_tool(
                 [
                     "ffmpeg",
                     "-nostdin",
+                    "-nostats",
                     "-v",
-                    "error",
+                    "info",
                     "-i",
                     str(take),
+                    "-map",
+                    "0:v:0",
                     "-vf",
-                    f"select={chosen}",
+                    f"select={'+'.join(chosen)},showinfo",
                     "-fps_mode",
                     "passthrough",
                     "-q:v",
@@ -462,9 +513,14 @@ class JudgeSheetMaker:
         except ToolError as error:
             raise AnimError(f"frames of {take} cannot be read: {error}") from error
         written = len(list(folder.glob("f*.jpg")))
-        if written != len(times):
-            raise AnimError(f"{written} frames of {take} were written, {len(times)} were asked")
-        return times
+        if written != len(numbers):
+            raise AnimError(f"{written} frames of {take} were written, {len(numbers)} were asked")
+        time_base = re.search(r"config in time_base: (\d+/\d+)", reply.stderr_text)
+        stamps = re.findall(r"\]\s+n:\s*\d+\s+pts:\s*(-?\d+)", reply.stderr_text)
+        if time_base is None or len(stamps) != written:
+            raise AnimError(f"could not read the timestamps of all {written} frames from {take}")
+        tick = Fraction(time_base[1])
+        return [float(int(stamp) * tick) for stamp in stamps]
 
     @staticmethod
     def _grid(frame: Path, tiles: Sequence[Zoom], out: Path) -> None:
@@ -520,8 +576,9 @@ def _markdown(sheet: SheetFile, out: Path) -> str:
     lines = [
         f"# Judge sheet {sheet['sheet']}",
         "",
-        f"Take: {sheet['take']} ({sheet['duration_s']} s, {sheet['size']}). Frames every "
-        f"{sheet['every_s']} s in {out.resolve() / 'frames'}. Each F frame is the whole picture; "
+        f"Take: {sheet['take']} ({sheet['duration_s']} s, {sheet['size']}). The sheet shows "
+        f"{len(sheet['frames'])} of {sheet['source_frames']} source frames in "
+        f"{out.resolve() / 'frames'}. Each F frame is the whole picture; "
         f"its Z grid holds zooms, {COLUMNS} tiles a row, left to right, in the order listed.",
         "",
     ]
@@ -535,7 +592,10 @@ def _markdown(sheet: SheetFile, out: Path) -> str:
         tiles = ", ".join(f"Z{number}.{i + 1} {label}" for i, label in enumerate(row["tiles"]))
         zoom = f"; {row['zooms']}: {tiles}" if row["zooms"] else ""
         flagged = "".join(f"; check: {line}" for line in row["checks"])
-        lines.append(f"- {row['frame']} at {row['t_s']:.2f} s: {row['file']}{zoom}{flagged}")
+        lines.append(
+            f"- {row['frame']} at {row['t_s']:.3f} s (source frame {row['source_frame']}): "
+            f"{row['file']}{zoom}{flagged}"
+        )
     script = sheet["script"] or "none given (Q6 is unverified)"
     lines += ["", "## Script", "", f"{script}", "", "## Claim list", ""]
     lines += [f"- {line}" for line in sheet["claims"]] or ["- none given"]

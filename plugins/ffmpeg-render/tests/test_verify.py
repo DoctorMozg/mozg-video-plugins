@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import io
+import json
 from fractions import Fraction
 from pathlib import Path
 
@@ -15,14 +17,16 @@ from builders import (
     shot,
     stem,
 )
+from ffkit.cli import main
+from ffkit.compose import GraphicOverlay
 from ffkit.errors import FfkitError
 from ffkit.manifest import LogoCue
 from ffkit.plan import Loudness, Planner, RenderPlan
+from ffkit.probe import FfprobeProber
 from ffkit.sampling import FrameSampler
 from ffkit.verify import (
     Level,
     Verifier,
-    _excused_freezes,
     _freeze_findings,
     _voiceless_findings,
     card_windows,
@@ -31,7 +35,6 @@ from ffkit.verify import (
     check_stem_lengths,
     check_streams,
     check_voice_cut,
-    graphic_windows,
     has_errors,
     parse_loudness,
     parse_stretches,
@@ -142,6 +145,14 @@ class TestGaps:
         )
         assert parse_stretches(log) == ([(1.5, 2.0)], [(3.0, 4.0)])
 
+    def test_an_open_freeze_closes_at_the_measured_picture_end(self) -> None:
+        log = (
+            "lavfi.freezedetect.freeze_start: 1\n"
+            "lavfi.freezedetect.freeze_end: 2\n"
+            "lavfi.freezedetect.freeze_start: 3\n"
+        )
+        assert parse_stretches(log, picture_end_s=4.5) == ([], [(1.0, 2.0), (3.0, 4.5)])
+
     def test_a_stretch_inside_a_planned_one_is_not_unplanned(self, write_manifest: Write) -> None:
         plan = plan_of(write_manifest, shot("a", 1))
         planned = [(1.0, 2.0)]
@@ -163,23 +174,6 @@ class TestFreezeFindings:
         assert _freeze_findings(plan_of(write_manifest, shot("a", 1)), []) == []
 
 
-class TestGraphicWindows:
-    def test_an_entry_covers_its_start_and_duration_and_is_not_rendered(
-        self, write_manifest: Write
-    ) -> None:
-        plan = plan_of(write_manifest, shot("a", 1, planned_s=2), shot("b", 2, planned_s=2))
-        entries = [
-            {"start": 1.0, "duration": 0.5, "_where": "x"},
-            {"shot": "b", "offset": 0.5, "_where": "y"},
-        ]
-        assert graphic_windows(plan, entries) == [(1.0, 1.5), (2.5, plan.seconds)]
-
-    def test_a_hold_under_a_window_is_planned(self, write_manifest: Write) -> None:
-        plan = plan_of(write_manifest, shot("a", 1, planned_s=4))
-        windows = graphic_windows(plan, [{"start": 1.0, "duration": 2.0, "_where": "x"}])
-        assert unplanned([(1.2, 2.8), (3.0, 3.6)], windows, plan) == [(3.0, 3.6)]
-
-
 class TestCardWindows:
     def test_only_the_end_card_entries_make_a_window(self, write_manifest: Write) -> None:
         plan = plan_of(write_manifest, shot("a", 1, planned_s=4))
@@ -188,6 +182,75 @@ class TestCardWindows:
             {"page": "template:lower_third", "start": 0.0, "duration": 1.0, "_where": "y"},
         ]
         assert card_windows(plan, entries) == [(1.0, 3.0)]
+
+    def test_render_verification_bounds_the_card_by_the_actual_clip(
+        self, write_manifest: Write
+    ) -> None:
+        plan = plan_of(write_manifest, shot("a", 1, planned_s=8))
+        entries = [{"page": "template:end_card", "start": 1.0, "duration": 5.0, "_where": "x"}]
+        card = GraphicOverlay(Path("/card.mov"), 1.0, 5.0)
+        prober = FakeProber(facts(card.path, seconds=3, audio=False, video_frames=48))
+
+        assert card_windows(plan, entries, overlays=(card,), prober=prober) == [(1.0, 3.0)]
+
+    def test_standalone_verification_uses_the_end_card_template_duration(
+        self, write_manifest: Write
+    ) -> None:
+        plan = plan_of(write_manifest, shot("a", 1, planned_s=8))
+        entries = [
+            {"page": "template:end_card", "start": 1.0, "params": {"brand": "Test"}, "_where": "x"}
+        ]
+
+        assert card_windows(plan, entries) == [(1.0, 5.0)]
+
+
+@requires_ffmpeg
+class TestFinalFreeze:
+    @pytest.fixture
+    def frozen_clip(self, tmp_path: Path) -> Path:
+        return make_clip(
+            tmp_path / "frozen.mp4", frames=72, tone=None, pattern="color", pattern_args="c=green"
+        )
+
+    def test_closes_the_freeze_at_actual_picture_end_even_if_the_plan_runs_longer(
+        self, frozen_clip: Path, write_manifest: Write
+    ) -> None:
+        plan = plan_of(write_manifest, shot("a", 1, planned_s=4))
+
+        findings = Verifier(FfprobeProber()).verify(frozen_clip, plan)
+
+        [freeze] = [each for each in findings if each.code == "unplanned_freeze"]
+        assert freeze.data["stretches"] == [[0.0, 3.0]]
+
+    def test_an_intentional_still_does_not_warn(
+        self, frozen_clip: Path, write_manifest: Write
+    ) -> None:
+        plan = plan_of(write_manifest, shot("a", 1, origin="still", planned_s=3))
+
+        assert "unplanned_freeze" not in codes(Verifier(FfprobeProber()).verify(frozen_clip, plan))
+
+    def test_a_generic_overlay_does_not_excuse_the_freeze(
+        self, frozen_clip: Path, tmp_path: Path
+    ) -> None:
+        manifest = tmp_path / "manifest.json"
+        manifest.write_text(
+            json.dumps(document([shot("a", 1, file=str(frozen_clip), planned_s=3)])),
+            encoding="utf-8",
+        )
+        graphics = tmp_path / "graphics.json"
+        graphics.write_text(
+            json.dumps({"overlays": [{"file": "frozen.mp4", "start": 0}]}), encoding="utf-8"
+        )
+        out = io.StringIO()
+
+        main(
+            ["verify", str(manifest), str(frozen_clip), "--graphics", str(graphics), "--json"],
+            out,
+            io.StringIO(),
+        )
+
+        report = json.loads(out.getvalue())
+        assert "unplanned_freeze" in {each["code"] for each in report["findings"]}
 
 
 @requires_ffmpeg
@@ -199,17 +262,19 @@ class TestBlackUnderAnEndCard:
             tmp_path / "dark.mp4", frames=72, tone=None, pattern="color", pattern_args="c=0x0E0E10"
         )
         plan = plan_of(write_manifest, shot("a", 1, planned_s=3))
-        return [each.code for each in Verifier(FakeProber())._gaps(clip, plan, (), cards)]
+        return [each.code for each in Verifier(FakeProber())._gaps(clip, plan, plan.rate, cards)]
 
     def test_a_dark_card_is_black_to_the_detector_and_unplanned_without_its_window(
         self, tmp_path: Path, write_manifest: Write
     ) -> None:
         assert "unplanned_black" in self.found(tmp_path, write_manifest, [])
 
-    def test_black_inside_an_end_card_window_is_planned(
+    def test_black_and_freeze_inside_an_end_card_window_are_planned(
         self, tmp_path: Path, write_manifest: Write
     ) -> None:
-        assert "unplanned_black" not in self.found(tmp_path, write_manifest, [(0.0, 3.0)])
+        found = self.found(tmp_path, write_manifest, [(0.0, 3.0)])
+        assert "unplanned_black" not in found
+        assert "unplanned_freeze" not in found
 
 
 def voiced_plan(write_manifest: Write, seconds: float = 4, length: float = 1.5) -> RenderPlan:
@@ -267,24 +332,6 @@ class TestStemLengths:
         known = FakeProber(facts("/media/a.mp4"), facts("/media/m.wav", seconds=1.0))
         manifest = document([shot("a", 1)], [stem("m", kind="music")])
         assert check_stem_lengths(Planner(known).plan(write_manifest(manifest))) == []
-
-
-class TestExcusedFreezes:
-    def test_freezes_under_graphics_are_counted_in_one_info_line(
-        self, write_manifest: Write
-    ) -> None:
-        plan = plan_of(write_manifest, shot("a", 1, planned_s=6))
-        found = _excused_freezes(plan, [(1.0, 2.0), (4.0, 4.6)], [(0.5, 2.5)])
-        assert [(each.code, each.level) for each in found] == [("freeze_check", Level.INFO)]
-        assert found[0].data == {"count": 1, "seconds": 1.0}
-        assert "under graphics overlays counted as planned" in found[0].message
-
-    def test_without_graphics_or_excused_stretches_there_is_no_line(
-        self, write_manifest: Write
-    ) -> None:
-        plan = plan_of(write_manifest, shot("a", 1, planned_s=6))
-        assert _excused_freezes(plan, [(1.0, 2.0)], []) == []
-        assert _excused_freezes(plan, [(4.0, 4.6)], [(0.5, 2.5)]) == []
 
 
 class StubSampler:

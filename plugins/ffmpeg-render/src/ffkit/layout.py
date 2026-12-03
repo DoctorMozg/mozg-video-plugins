@@ -7,9 +7,10 @@ from __future__ import annotations
 import logging
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 
 from ffkit.manifest import USABLE_STATUSES, Manifest, Shot, Stem, TakeSound
-from ffkit.timecode import frames_at, seconds_to_frames
+from ffkit.timecode import exact_rate, frames_at, seconds_to_frames
 
 LOG = logging.getLogger(__name__)
 
@@ -46,11 +47,14 @@ def stated_range(shot: Shot, fps: int) -> tuple[int, int] | None:
     return seconds_to_frames(seconds[0], fps), seconds_to_frames(seconds[1], fps)
 
 
-def planned_frames(shot: Shot, fps: int) -> int:
+def planned_frames(shot: Shot, fps: int, rate: Fraction) -> int:
     """How long a shot plays: the range it names, else its planned length."""
     stated = stated_range(shot, fps)
     if stated is not None and stated[1] > stated[0]:
         return stated[1] - stated[0]
+    if shot.origin == "generated" and shot.generation_provider == "animation" and stated is None:
+        # Animkit writes the encoded duration of a whole take at the project's exact rate.
+        return frames_at(shot.planned_s, rate)
     return frames_at(shot.planned_s, fps)
 
 
@@ -118,12 +122,13 @@ def plan_layout(manifest: Manifest, fps: int) -> Layout:
     shots: dict[str, Span] = {}
     scenes: dict[str, str] = {}
     skipped: set[str] = set()
+    rate = exact_rate(manifest.project.fps)
     cursor = 0
     for shot in manifest.main_line:
         if shot.fallback == "skip" and shot.criticality != "must" and not shot.usable:
             skipped.add(shot.shot_id)
             continue
-        frames = planned_frames(shot, fps)
+        frames = planned_frames(shot, fps, rate)
         shots[shot.shot_id] = Span(cursor, cursor + frames)
         scenes[shot.shot_id] = shot.scene_id
         cursor += frames
@@ -135,7 +140,9 @@ def plan_layout(manifest: Manifest, fps: int) -> Layout:
             continue
         start = anchor.start + seconds_to_frames(insert.at_s, fps)
         if start < cursor:
-            inserts[insert.shot_id] = Span(start, min(start + planned_frames(insert, fps), cursor))
+            inserts[insert.shot_id] = Span(
+                start, min(start + planned_frames(insert, fps, rate), cursor)
+            )
     LOG.info(
         "layout: %d shot(s), %d insert(s), %d skipped, %d frames",
         len(shots),

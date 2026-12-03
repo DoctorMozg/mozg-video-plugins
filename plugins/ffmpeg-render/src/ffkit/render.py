@@ -5,13 +5,15 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import shlex
 import shutil
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from threading import Event, Thread
 
 from ffkit.errors import RenderError
 from ffkit.fonts import FontGuard, isolated_env, last_event_end_s
@@ -28,12 +30,14 @@ MASTER_SUFFIX = ".mov"
 MASTERS = ("prores", "dnxhr_lb", "none")
 REVIEW_SUFFIX = ".mp4"
 GRAPH_SUFFIX = ".graph.txt"
+RECEIPT_SUFFIX = ".receipt.json"
 DEFAULT_REVIEW_CRF = 18
 MAX_CRF = 51
 PART = ".part"
 TIMEOUT_BASE_S = 120.0
 TIMEOUT_PER_FILM_SECOND_S = 12.0
 STDERR_SHOWN = 1500
+_FRAME_PROGRESS = re.compile(r"^frame=(\d+)\r?\n", re.MULTILINE)
 COLOUR_TAGS = [
     "-colorspace",
     "bt709",
@@ -56,6 +60,10 @@ class Outputs:
     graph: Path
     master_kind: str = "prores"
     review_crf: int = DEFAULT_REVIEW_CRF
+
+    @property
+    def receipt(self) -> Path:
+        return self.graph.with_name(self.graph.name.removesuffix(GRAPH_SUFFIX) + RECEIPT_SUFFIX)
 
     def all(self) -> tuple[Path, ...]:
         return (*(() if self.master is None else (self.master,)), self.review, self.graph)
@@ -81,7 +89,7 @@ def choose_outputs(
             master,
             review_crf,
         )
-        if not any(os.path.lexists(path) for path in found.all()):
+        if not any(os.path.lexists(path) for path in (*found.all(), found.receipt)):
             if revision > 1:
                 LOG.info("%s is taken: the render is named %s", name, stem)
             return found
@@ -169,12 +177,50 @@ def _claim(path: Path) -> None:
     os.close(fd)
 
 
+@contextmanager
+def _progress_file(report: Callable[[int], None]) -> Iterator[Path]:
+    """Poll FFmpeg's progress separately from the timeout and error handling of run_tool."""
+    done = Event()
+    with tempfile.TemporaryDirectory(prefix="ffkit-progress-") as folder:
+        path = Path(folder) / "progress.txt"
+
+        def follow() -> None:
+            seen = 0
+            while True:
+                finished = done.wait(0.5)
+                try:
+                    if path.is_file():
+                        frames = _FRAME_PROGRESS.findall(path.read_text(encoding="ascii"))
+                        if frames and (frame := int(frames[-1])) > seen:
+                            report(frame)
+                            seen = frame
+                except OSError as error:
+                    LOG.warning("render progress unavailable: %s", error)
+                    return
+                if finished:
+                    return
+
+        thread = Thread(target=follow, name="ffkit-progress", daemon=True)
+        thread.start()
+        try:
+            yield path
+        finally:
+            done.set()
+            thread.join()
+
+
 class Renderer:
     """Writes a plan's graph next to its outputs and runs ffmpeg on it."""
 
-    def __init__(self, program: str | None = None, timeout_s: float | None = None) -> None:
+    def __init__(
+        self,
+        program: str | None = None,
+        timeout_s: float | None = None,
+        progress: Callable[[int], None] | None = None,
+    ) -> None:
         self._program = program or shutil.which("ffmpeg")
         self._timeout_s = timeout_s
+        self._progress = progress
 
     @contextmanager
     def _caption_env(self, plan: RenderPlan) -> Iterator[dict[str, str] | None]:
@@ -231,7 +277,12 @@ class Renderer:
                 outputs.master_kind,
                 outputs.review_crf,
             )
-            self._run(argv, self._timeout_s or timeout_for(plan.seconds), env)
+            timeout = self._timeout_s or timeout_for(plan.seconds)
+            if self._progress is None:
+                self._run(argv, timeout, env)
+            else:
+                with _progress_file(self._progress) as progress:
+                    self._run([argv[0], "-progress", str(progress), *argv[1:]], timeout, env)
             for target in outputs.all():
                 self._part(target).rename(target)
         except BaseException:

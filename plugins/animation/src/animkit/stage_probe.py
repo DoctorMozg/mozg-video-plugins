@@ -16,7 +16,8 @@ import numpy as np
 from PIL import Image
 
 from animkit.errors import AnimError, GraphicsError
-from animkit.graphics import GraphicsRenderer, PageJob
+from animkit.frame_samples import event_frames
+from animkit.graphics import GraphicsRenderer, PageJob, frame_count
 from animkit.nodes import NodeTree
 from animkit.render import StageRenderer
 from animkit.stage_model import Stage, StageObject
@@ -39,6 +40,7 @@ CLIPPED_SHARE, CRUSHED_SHARE = 0.02, 0.05
 BACKDROP_SLACK = 2
 
 Level = Literal["fault", "warning"]
+Coverage = Literal["sampled", "every frame", "unavailable"]
 
 
 class StageProbeError(AnimError):
@@ -173,6 +175,8 @@ class ProbeReport:
     findings: tuple[Finding, ...]
     moments: tuple[float, ...]
     boxes: tuple[MomentBoxes, ...] = ()
+    visibility_coverage: Coverage = "unavailable"
+    card_coverage: Coverage = "unavailable"
 
     @property
     def faults(self) -> int:
@@ -187,6 +191,10 @@ class ProbeReport:
             "moments": list(self.moments),
             "faults": self.faults,
             "warnings": self.warnings,
+            "coverage": {
+                "visibility": self.visibility_coverage,
+                "card_crossings": self.card_coverage,
+            },
             "findings": [
                 {"level": f.level, "code": f.code, "at": f.at, "message": f.message}
                 for f in self.findings
@@ -251,7 +259,7 @@ def read_card_crossings(value: Any) -> tuple[CardCrossing, ...]:  # noqa: ANN401
     )
 
 
-def visibility(moments: Sequence[Moment]) -> list[Finding]:
+def visibility(moments: Sequence[Moment], *, exhaustive: bool = False) -> list[Finding]:
     found: list[Finding] = []
     for index, first in enumerate(moments[0].objects):
         seen = [moment.objects[index] for moment in moments]
@@ -260,7 +268,18 @@ def visibility(moments: Sequence[Moment]) -> list[Finding]:
             why = (
                 "in view but hidden behind other objects" if first.in_view else "outside the frame"
             )
-            found.append(Finding("fault", "unseen", f"{first.id} never shows: {why}"))
+            if not all(view.in_view == first.in_view for view in seen):
+                why = "outside the frame or hidden behind other objects"
+            scope = (
+                "never shows"
+                if exhaustive
+                else (f"does not show at any of {len(moments)} sampled moment(s)")
+            )
+            found.append(
+                Finding(
+                    "fault" if exhaustive else "warning", "unseen", f"{first.id} {scope}: {why}"
+                )
+            )
             continue
         if len(shown) < len(seen):
             gone = ", ".join(
@@ -271,7 +290,8 @@ def visibility(moments: Sequence[Moment]) -> list[Finding]:
             found.append(Finding("warning", "unseen", f"{first.id} does not show at {gone}"))
         most = max(view.pixels for view in shown)
         if most < MIN_SHARE * moments[0].frame_px:
-            found.append(Finding("warning", "speck", f"{first.id} shows {most} px at most"))
+            scope = "" if exhaustive else " at the sampled moments"
+            found.append(Finding("warning", "speck", f"{first.id} shows {most} px at most{scope}"))
     return found
 
 
@@ -477,19 +497,20 @@ def exposure(png: bytes, at: float, background: str | None = None) -> list[Findi
     return found
 
 
-def every_frame(stage: Stage) -> tuple[float, ...]:
-    count = max(1, round(stage.duration_s * float(stage.fps)))
-    return tuple(round(index / float(stage.fps), 6) for index in range(count))
+def every_frame_times(stage: Stage) -> tuple[float, ...]:
+    count = frame_count(stage.duration_s, stage.fps)
+    return tuple(float(index / stage.fps) for index in range(count))
 
 
 def probe_moments(stage: Stage) -> tuple[float, ...]:
-    """The first, middle and last frames, where a camera move shows most of its range, and every
-    key time of an object or the camera, held to the last frame."""
-    last = max(0.0, stage.duration_s - 1 / float(stage.fps))
+    """First, middle and last rendered frames, plus frames around each key."""
+    frames = every_frame_times(stage)
+    last = len(frames) - 1
     keyed = [key.t for item in stage.objects for key in item.keys]
     keyed += [key.t for key in stage.camera.keys]
-    held = {round(min(t, last), 6) for t in keyed}
-    return tuple(sorted({0.0, round(last / 2, 6), round(last, 6)} | held))
+    indices = {0, last // 2, last}
+    indices.update(event_frames(frames, keyed))
+    return tuple(frames[index] for index in sorted(indices))
 
 
 class StageProbe:
@@ -515,16 +536,22 @@ class StageProbe:
             LOG.warning("stage probe: the page failed: %s", error)
             return ProbeReport((Finding("fault", "page", str(error)),), times)
         views = [read_moment(sample.probe, sample.png) for sample in samples]
+        exhaustive = set(every_frame_times(stage)).issubset(times)
+        sampled: Coverage = "every frame" if exhaustive else "sampled"
+        if every_frame:
+            cards = self._every_frame(job, stage)
+            card_coverage: Coverage = (
+                "unavailable" if any(finding.code == "page" for finding in cards) else "every frame"
+            )
+        else:
+            cards = card_crossings([(view.t, view.card_crossing) for view in views])
+            card_coverage = sampled
         findings = [
-            *visibility(views),
+            *visibility(views, exhaustive=exhaustive),
             *camera_room(views),
             *layout(stage, views[0]),
             *scale(views[0]),
-            *(
-                self._every_frame(job, stage)
-                if every_frame
-                else card_crossings([(view.t, view.card_crossing) for view in views])
-            ),
+            *cards,
         ]
         moving = moving_ids(stage)
         if moving:
@@ -541,12 +568,12 @@ class StageProbe:
             )
             for view in views
         )
-        report = ProbeReport(tuple(findings), times, boxes)
+        report = ProbeReport(tuple(findings), times, boxes, sampled, card_coverage)
         LOG.info("stage probe: %d fault(s), %d warning(s)", report.faults, report.warnings)
         return report
 
     def _every_frame(self, job: PageJob, stage: Stage) -> list[Finding]:
-        frames = every_frame(stage)
+        frames = every_frame_times(stage)
         try:
             samples = self._graphics.sample(job, frames, probe=CROSS_CARDS, screenshot=False)
         except GraphicsError as error:

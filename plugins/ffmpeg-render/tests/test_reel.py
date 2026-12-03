@@ -652,6 +652,7 @@ class TestRealRender:
         assert code == 0, text
         assert sorted(p.name for p in (folder / "out").iterdir()) == [
             "lean.graph.txt",
+            "lean.receipt.json",
             "lean_review.mp4",
         ]
         assert "lean_review.mp4" in text
@@ -836,8 +837,14 @@ class TestRealRender:
 
     def test_titles_are_burned_into_the_picture_under_the_same_guard(self, folder: Path) -> None:
         plain = self.render(folder, self.edit(folder), "plain")[2]
-        titled = self.render(folder, self.edit(folder, **LABELS), "titled")[2]
+        edit = self.edit(folder, **LABELS)
+        titled = self.render(folder, edit, "titled")[2]
         assert self.frame(plain, 10) != self.frame(titled, 10)
+        receipt = titled.with_name("titled.receipt.json")
+        inputs = json.loads(receipt.read_text())["inputs"]
+        assert all(not name.endswith("_titles.ass") for name in inputs)
+        status, _, err = call("verify", str(edit), str(titled), "--receipt", str(receipt))
+        assert status == 0, err
 
     def test_the_render_guard_refuses_a_face_that_resolved_outside_the_fonts_folder(
         self, folder: Path

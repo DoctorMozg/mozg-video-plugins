@@ -29,7 +29,7 @@ from ffkit.layout import planned_frames, stated_range
 from ffkit.manifest import Manifest, Shot, Stem
 from ffkit.probe import Prober
 from ffkit.songgrid import Scan, SongGrid
-from ffkit.timecode import whole_rate
+from ffkit.timecode import exact_rate, whole_rate
 
 LOG = logging.getLogger(__name__)
 
@@ -513,13 +513,14 @@ def clips_of(manifest: Manifest, prober: Prober) -> list[Clip]:
     """The main line as clips: a shot is movable when it is a usable footage or generated take
     whose file's length is known."""
     fps = whole_rate(manifest.project.fps)
+    timeline_rate = exact_rate(manifest.project.fps)
     manifest = footage_in_seconds(manifest, lambda shot: prober.probe(_file(shot)))
     clips: list[Clip] = []
     cursor = 0
     for shot in manifest.main_line:
         if shot.fallback == "skip" and shot.criticality != "must" and not shot.usable:
             continue
-        length = planned_frames(shot, fps)
+        length = planned_frames(shot, fps, timeline_rate)
         stated = stated_range(shot, fps)
         seek = 0 if stated is None else stated[0]
         total: int | None = None

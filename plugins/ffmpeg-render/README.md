@@ -75,9 +75,15 @@ ffkit music get ID --use commercial | add FILE ... | fit FILE --length S [--drop
 ffkit music check-plan BED... --plan REQUEST.json --bpm N [--beats SONG.json] [--json OUT]   # generated beds against the plan they were made from
 ```
 
-`plan`, `render` and `verify` share these options: `--grades FILE` (a grade for each shot), `--effects FILE` (effects and transitions), `--take-gain FILE` (dB on the own sound of a take, by shot id), `--cut-fade-ms N` and `--font FILE`. `render` also takes `--graphics graphics.json`. `-v` logs the decisions and `-vv` the commands.
+`plan`, `render` and `verify` share these options: `--grades FILE` (a grade for each shot), `--effects FILE` (effects and transitions), `--take-gain FILE` (dB on the own sound of a take, by shot id), `--cut-fade-ms N` and `--font FILE`. All three take `--graphics graphics.json`. `-v` logs the decisions and `-vv` the commands.
 
-`render` writes `NAME_master.mov` (ProRes 422 HQ, PCM 24-bit), `NAME_review.mp4` (H.264 and AAC, faststart) and `NAME.graph.txt`, the graph that made them. Both video files are tagged bt709, limited range.
+The plan checks the SHA-256 of each take or stem it uses when the manifest supplies one. If the file changed, rebind the manifest before rendering. Inputs without a declared hash still play and count as unchecked in the summary.
+
+`plan` and `render` run the same preflight. It probes media and checks the required FFmpeg capabilities and graphics assets. The plan prints its filtergraph to stdout without launching Chrome or encoding media. HTML graphics join the graph during render. Use `--master` to check the encoder you want and `--preflight-json` for a tagged result on stderr.
+
+`render` writes `NAME_master.mov` (ProRes 422 HQ, PCM 24-bit), `NAME_review.mp4` (H.264 and AAC, faststart), `NAME.graph.txt` and `NAME.receipt.json`. The receipt records the inputs and options along with findings and coverage for each output. Repeat the checks with `ffkit verify MANIFEST FILE --receipt NAME.receipt.json`. Both video files are tagged bt709, limited range.
+
+The graph summary reports its input count. During encoding, stderr reports FFmpeg's current frame count against the planned total, between the render and verify phase messages.
 
 - `--master prores|dnxhr_lb|none` picks the mezzanine. `dnxhr_lb` is lighter (pictures of 256x120 or more). `none` writes the review file alone, which `render` then verifies.
 - `--review-crf N` (0 to 51, default 18) sets the x264 quality of the review file. A 320 s film of flat graphics came out at 1.19 Mbps video at CRF 18 (2026-11-21, n = 1), so a lower number gives a sharper review file of such a film.
@@ -271,8 +277,8 @@ What the page sees:
 - `duration` is how long it shows (default: the page's, or the clip's end). `x` and `y` place its top left corner (default 0, 0). `size` is the page's render size (default: the film's).
 - A `file` also takes `w` and `h` (whole pixels, and one alone keeps the clip's aspect) and `fit` for a box of both: `stretch` (default), `contain` or `cover`. Scaling runs in the graphic's own chain and keeps alpha. A page takes `size` and refuses `w`, `h` and `fit`.
 - A clip without alpha is laid opaque, so a moving background is a `file` entry with `w` and `h` of the film. List order is z-order, later entries on top. Relative paths are read from the folder of the JSON.
-- Pages are rendered first, at the film's frame rate, into `DIR/graphics-cache/` under a hash of the page, its parameters, the helper, the font and the settings. A cached clip is reused and an existing one is never overwritten. `--graphics-cache DIR` names one cache that several renders share. `render` prints `graphics: N rendered, M reused`.
-- `--refresh-graphics s07,s08` renders only the named shots when their hash is new and reuses the newest clip of every other entry (a `KEY.json` sidecar beside each clip records which entry it was made for). It prints `K reused despite changes (--refresh-graphics)`. It is opt-in, because a reused clip can be out of date.
+- Pages are rendered first, at the film's frame rate, into `DIR/graphics-cache/`. Templates and custom pages with a `dependencies` list reuse clips when their inputs match. List the files the custom page loads, relative to the page's folder, such as `["ui.css", "assets/logo.svg"]`. Custom pages without a declaration render again on every run. Use `--graphics-cache DIR` to share a cache across renders.
+- With `--refresh-graphics s07,s08`, those shots follow normal cache rules. Other entries can reuse their latest clip even when the inputs changed or the dependencies are undeclared. The log names each clip reused this way.
 
 Graphics go on last, after grades, effects, joints, inserts and the whole-film texture, so they are never graded or given grain. Compositing runs in bt709 4:4:4 with `overlay=format=yuv444:alpha=straight`, since a Chrome screenshot is straight alpha. A pixel no graphic touches comes back unchanged, which an end-to-end test checks. `.webm` files are decoded with `libvpx-vp9` so that their alpha survives, and a clip with alpha that `ffkit` did not make is assumed bt709 limited range.
 
@@ -428,7 +434,7 @@ Details are in `skills/ff-montage/references/finding-music.md`.
 - picture size, frame rate, colour tags, sound rate and channels
 - duration within one frame of the plan (AAC sound may run up to four AAC frames, about 85 ms, past the picture because of encoder padding), and the frame count when the container states it
 - integrated loudness and true peak (`ebur128`). A reel render warns when the level is more than 0.5 LU off its target or the peak is above it.
-- black or frozen stretches (`blackdetect`, `freezedetect`) that no gap, hold, card or still of the plan accounts for. A hold under a graphics overlay (an end card, a super, or an entry of `--graphics`, which `verify` takes too) is planned. The frozen stretches of one shot roll up into one `unplanned_freeze` finding with their count and total seconds.
+- black or frozen stretches (`blackdetect`, `freezedetect`) that no gap, hold, card or still of the plan accounts for. The check includes freezes that run through the last video frame. Planned holds and end cards account for freezes within their own spans. The frozen stretches of one shot roll up into one `unplanned_freeze` finding with their count and total seconds.
 
 An error fails the verdict, and unplanned black or freeze is a warning. The thresholds (black below 0.10, still for 0.5 s) are heuristic. Black stops at about 4 to 7 percent grey, a still with 2 grey levels of noise is not frozen, and an exact still shorter than 0.55 s is not flagged (synthetic clips, ffmpeg 6.1.1, 2026-11-19). They are UNTESTED against a person's eye. A ProRes file cannot state its range, so an unstated range passes for it.
 

@@ -145,6 +145,7 @@ class TestTheCache:
             (tmp_path / "Face.ttf").write_bytes(b"face")
         return {
             "page": "sign.html",
+            "dependencies": [],
             "params": {"font_file": font},
             "start": 0,
             "_where": "x",
@@ -245,8 +246,9 @@ class TestSharedFiles:
         for shot in ("a", "b"):
             (folder / f"{shot}.html").write_text(f"<p>{shot}</p>", encoding="utf-8")
             entries.append(
-                {"page": f"{shot}.html", "shot": shot, "_where": shot, "_base": str(folder)}
-            )
+                {"page": f"{shot}.html", "shot": shot, "dependencies": ["ui.css"],
+                 "_where": shot, "_base": str(folder)}
+            )  # fmt: skip
         return entries
 
     def composer(
@@ -279,18 +281,34 @@ class TestSharedFiles:
         second.overlays(self.pages(folder, "a{color:red}"))
         assert second.rendered == 2
 
-    def test_refresh_renders_the_named_shots_and_reuses_the_rest_despite_the_change(
-        self, write_manifest: Write, tmp_path: Path
+    @pytest.mark.parametrize("declared", [True, False], ids=["declared", "legacy"])
+    def test_refresh_renders_the_named_shots_and_reports_stale_reuse(
+        self, write_manifest: Write, tmp_path: Path, declared: bool
     ) -> None:
         folder = tmp_path / "pages"
+        entries = self.pages(folder)
+        if not declared:
+            for entry in entries:
+                entry.pop("dependencies")
         before = self.composer(write_manifest, tmp_path)[0]
-        old = before.overlays(self.pages(folder))
-        second, renderer = self.composer(write_manifest, tmp_path, frozenset({"a"}))
-        new = second.overlays(self.pages(folder, "a{color:red}"))
+        old = before.overlays(entries)
+        (folder / "ui.css").write_text("a{color:red}", encoding="utf-8")
+        lines: list[str] = []
+        renderer = RecordingRenderer()
+        second = GraphicsComposer(
+            small_film(write_manifest),
+            tmp_path / "cache",
+            ComposerTools(renderer, progress=lines.append),
+            frozenset({"a"}),
+        )
+        new = second.overlays(entries)
         assert new[0].path != old[0].path
         assert new[1].path == old[1].path
         assert (second.rendered, second.reused, second.reused_despite_changes) == (1, 0, 1)
         assert [job.page.name for job in renderer.jobs] == ["a.html"]
+        reason = "inputs changed" if declared else "dependencies undeclared"
+        expected = f"reusing graphic: b.html (b) as {old[1].path.name} "
+        assert expected + f"(--refresh-graphics; {reason})" in lines
 
     def test_refresh_without_an_older_clip_renders_the_page(
         self, write_manifest: Write, tmp_path: Path
@@ -306,6 +324,92 @@ class TestSharedFiles:
         composer, _ = self.composer(write_manifest, tmp_path, frozenset({"zz"}))
         with pytest.raises(GraphicsError, match="no page entry: zz"):
             composer.overlays(self.pages(tmp_path / "pages"))
+
+
+@pytest.fixture
+def nested_graphic(tmp_path: Path) -> tuple[Path, Path]:
+    page = tmp_path / "pages" / "sign.html"
+    asset = page.parent / "assets" / "logo.svg"
+    asset.parent.mkdir(parents=True)
+    page.write_text('<img src="assets/logo.svg">', encoding="utf-8")
+    asset.write_text("<svg/>", encoding="utf-8")
+    return page, asset
+
+
+class TestGraphicDependencies:
+    def test_nested_asset_content_is_the_cache_input(
+        self, write_manifest: Write, tmp_path: Path, nested_graphic: tuple[Path, Path]
+    ) -> None:
+        page, asset = nested_graphic
+        renderer = RecordingRenderer()
+        composer = GraphicsComposer(
+            small_film(write_manifest), tmp_path / "cache", ComposerTools(renderer)
+        )
+        entries = load_spec(write_spec(tmp_path, [{
+            "page": "pages/sign.html", "start": 0, "dependencies": ["assets/logo.svg"],
+        }]))  # fmt: skip
+        prepared = composer.prepare(entries)
+        assert set(prepared[0].dependencies) >= {page, asset}
+        first = composer.render_overlays(prepared)[0].path
+
+        # Another file in the page folder and a touch must leave the cached clip reusable.
+        (page.parent / "unrelated.txt").write_text("another job", encoding="utf-8")
+        os.utime(asset, ns=(1, 1))
+        assert composer.overlays(entries)[0].path == first
+        assert len(renderer.jobs) == 1
+
+        asset.write_text("<svg>changed logo</svg>", encoding="utf-8")
+        assert composer.overlays(entries)[0].path != first
+        assert len(renderer.jobs) == 2
+
+    def test_a_legacy_page_rerenders_even_if_only_a_nested_dependency_could_have_changed(
+        self, write_manifest: Write, tmp_path: Path, nested_graphic: tuple[Path, Path]
+    ) -> None:
+        _, asset = nested_graphic
+        renderer = RecordingRenderer()
+        composer = GraphicsComposer(
+            small_film(write_manifest), tmp_path / "cache", ComposerTools(renderer)
+        )
+        entries = load_spec(write_spec(tmp_path, [{"page": "pages/sign.html", "start": 0}]))
+        first = composer.overlays(entries)[0].path
+        asset.write_text("<svg>changed logo</svg>", encoding="utf-8")
+        assert composer.overlays(entries)[0].path != first
+        assert len(renderer.jobs) == 2
+
+    @pytest.mark.parametrize(
+        "declaration", [None, "assets/logo.svg", [3], ["../other.svg"], ["missing.png"], ["assets"]]
+    )
+    def test_an_invalid_dependency_names_the_field_before_rendering(
+        self,
+        declaration: object,
+        write_manifest: Write,
+        tmp_path: Path,
+        nested_graphic: tuple[Path, Path],
+    ) -> None:
+        renderer = RecordingRenderer()
+        composer = GraphicsComposer(
+            small_film(write_manifest), tmp_path / "cache", ComposerTools(renderer)
+        )
+        with pytest.raises(GraphicsError, match=r"overlays\[0\]\.dependencies"):
+            composer.overlays(load_spec(write_spec(tmp_path, [{
+                "page": str(nested_graphic[0]), "start": 0, "dependencies": declaration,
+            }])))  # fmt: skip
+        assert renderer.jobs == []
+
+    def test_a_symlink_outside_the_page_folder_is_refused(
+        self, write_manifest: Write, tmp_path: Path, nested_graphic: tuple[Path, Path]
+    ) -> None:
+        page, _ = nested_graphic
+        external = tmp_path / "outside.txt"
+        external.write_text("outside", encoding="utf-8")
+        (page.parent / "link.txt").symlink_to(external)
+        composer = GraphicsComposer(
+            small_film(write_manifest), tmp_path / "cache", ComposerTools(RecordingRenderer())
+        )
+        with pytest.raises(GraphicsError, match="inside the page folder"):
+            composer.prepare(load_spec(write_spec(tmp_path, [{
+                "page": "pages/sign.html", "start": 0, "dependencies": ["link.txt"],
+            }])))  # fmt: skip
 
 
 class TestFileBox:

@@ -14,9 +14,10 @@ import re
 import unicodedata
 from bisect import bisect_left
 from collections.abc import Iterable
-from dataclasses import dataclass
-from functools import cache
+from dataclasses import dataclass, replace
+from functools import cache, reduce
 from itertools import islice
+from operator import add
 from pathlib import Path
 
 import numpy as np
@@ -441,7 +442,7 @@ def _pick(
         best = max(pool, key=lambda c: value[id(c)])
         pool.remove(best)
         if all(_overlap(best, k) <= settings.overlap_limit for k in kept):
-            kept.append(best)
+            kept.append(replace(best, details={**best.details, "rank_score": value[id(best)]}))
             listed.extend(best.details["named"])
     return kept
 
@@ -493,16 +494,17 @@ def _score_unit(
         "reveal": reveal,
         "motion": peak,
     }
-    score = (
-        speech.keyword_weight * signals["keyword"]
-        + speech.content_weight * signals["content"]
-        + speech.cue_weight * signals["cue"]
-        + speech.emphasis_weight * signals["emphasis"]
-        + speech.repetition_weight * signals["repetition"]
-        + speech.reveal_weight * reveal
-        + speech.motion_weight * peak
-        - settings.spread_weight * crowding * (1 - reveal_raw)
-    )
+    terms = {
+        "keyword": speech.keyword_weight * signals["keyword"],
+        "content": speech.content_weight * signals["content"],
+        "cue": speech.cue_weight * signals["cue"],
+        "emphasis": speech.emphasis_weight * signals["emphasis"],
+        "repetition": speech.repetition_weight * signals["repetition"],
+        "visual_reveal": speech.reveal_weight * reveal,
+        "motion": speech.motion_weight * peak,
+        "frame_change_penalty": -settings.spread_weight * crowding * (1 - reveal_raw),
+    }
+    score = reduce(add, terms.values())
     reasons = [f"keyword: {norms[i]}" for i in hits]
     reasons += [f"cue '{norms[c]}' before '{norms[n]}'" for c, n in pointed]
     if nouns:
@@ -523,6 +525,9 @@ def _score_unit(
         "named": list(dict.fromkeys([norms[i] for i in hits] + [norms[n] for _, n in pointed])),
         "text": " ".join(w.text for w in unit),
         "signals": {k: round(v, 3) for k, v in signals.items()},
+        "speech_anchor": {"time": round(anchor.start, 3), "text": anchor.text},
+        "frame_change_p75": round(moved, 4),
+        "score_terms": {name: round(value, 6) for name, value in terms.items()},
     }
     return Candidate(window[0], window[1], round(max(score, 0.0), 4), tuple(reasons), details)
 
@@ -637,7 +642,7 @@ def _lift(
     settings: Settings,
     speech: SpeechSettings,
 ) -> Candidate:
-    plain = {"mode": "speech", "source": "motion", "words": [], "named": []}
+    plain = {**candidate.details, "mode": "speech", "source": "motion", "words": [], "named": []}
     if best is None:
         return Candidate(candidate.start, candidate.end, candidate.score, candidate.reasons, plain)
     peak_t = candidate.details["peak_t"]
@@ -650,6 +655,17 @@ def _lift(
     )
     if freed >= 0.1:
         reasons.append("much of the frame changes after the name: kept as a possible reveal")
-    named = {**plain, "source": "motion+speech", "words": [best.label], "named": [best.label]}
-    score = candidate.score + freed + speech.boost_weight * best.weight
+    bonus = speech.boost_weight * best.weight
+    named = {
+        **plain,
+        "source": "motion+speech",
+        "words": [best.label],
+        "named": [best.label],
+        "speech_anchor": {"time": round(best.t, 3), "text": best.label},
+        "score_adjustments": {
+            "frame_change_waiver": round(freed, 6),
+            "reveal_bonus": round(bonus, 6),
+        },
+    }
+    score = candidate.score + freed + bonus
     return Candidate(candidate.start, candidate.end, round(score, 4), tuple(reasons), named)

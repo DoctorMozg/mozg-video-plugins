@@ -48,13 +48,21 @@ A JSON object keyed by shot id or by joint (`outgoing>incoming`, two neighbours 
 
 ## Graphics list
 
-`ffkit render --graphics FILE` takes an object with a non-empty `overlays` list (a bare list is refused); `ffkit plan --graphics FILE` reads and counts it before any render:
+`ffkit render --graphics FILE` takes an object with a non-empty `overlays` list. `ffkit plan --graphics FILE` checks the entries before rendering.
 
 ```json
 {"overlays": [{"page": "template:lower_third", "shot": "s03", "offset": 0.5, "duration": 2.5, "params": {"name": "Night shift"}}]}
 ```
 
-The entries are of `file` (a clip with alpha) or `page` (`template:NAME` or an `.html` path, with `params`), placed by `start` in timeline seconds or by `shot` and `offset`, with optional `duration`, `x`, `y` and `size`. A `file` takes `w` and `h` (one alone follows the clip's aspect) and, with both, `fit`: `stretch` (default), `contain` (transparent padding) or `cover` (cropped at the centre); a page refuses all three. An opaque clip works as a `file` too (a moving background: `w` and `h` of the film), and the list order is the z-order, later entries on top. Relative paths are read from the folder of the JSON. Pages are rendered into `graphics-cache/` of the output folder under a hash and reused; `--graphics-cache DIR` names one folder that several renders share, so a new round renders only the pages that changed, and `render` prints `graphics: N rendered, M reused`. The hash covers the files beside a page by content, so a stylesheet that was only touched renders nothing again, while a changed shared `ui.css` or script re-renders every page that sits beside it. `--refresh-graphics s07,s08` is the opt-in for a late edit: the named shots render when their hash is new and every other page reuses the newest clip made for the same entry (page, shot and offset or start, size, rate), recorded in a `KEY.json` beside each clip; `render` then prints `, K reused despite changes (--refresh-graphics)`, the count of clips taken although their page or params changed. Look at those pages before delivery. Page rules: `references/graphics-pages.md`. ffkit shows a `title` cue of the manifest only as the card of a shot without a picture; every other `title` and `on_screen_text` cue is laid by this file, and `plan` and `render` print `note: N text cue(s) of the manifest are not drawn` when none is given.
+The entries are of `file` (a clip with alpha) or `page` (`template:NAME` or an `.html` path, with `params`), placed by `start` in timeline seconds or by `shot` and `offset`, with optional `duration`, `x`, `y` and `size`. A `file` takes `w` and `h` (one alone follows the clip's aspect) and, with both, `fit` (`stretch` by default, `contain` with transparent padding, or `cover` cropped at the centre). An opaque clip can provide a moving background using the film's `w` and `h`. Later entries appear above earlier ones.
+
+An animation take rendered by `animkit` from a scene or stage without a background is a ProRes 4444 `.mov` with alpha. Put it over an existing shot with a `file` entry such as `{"file":"badge.mov","shot":"s04","offset":0.5}`. Without a `duration`, the overlay ends when the take runs out.
+
+`page` and `file` paths are relative to the JSON. A custom page can declare its local files in `dependencies`, using paths relative to the page's folder. The renderer uses the page and those files to check whether a clip in `graphics-cache/` is current. A custom page without a declaration renders again by default. Use `--graphics-cache DIR` to share a cache across renders. See [Graphics pages](graphics-pages.md) for an example.
+
+With `--refresh-graphics s07,s08`, the named shots follow normal cache rules. Other entries can reuse the latest clip for the same page, placement, size and rate. The log lists any clip reused despite changed or undeclared inputs.
+
+ffkit shows a `title` cue from the manifest as the card of a shot without a picture. Use the graphics file for other titles and on-screen text. When the graphics file is absent, `plan` and `render` report how many text cues will be omitted.
 
 ## Reframe
 

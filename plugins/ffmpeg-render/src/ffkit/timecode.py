@@ -27,7 +27,7 @@ def whole_rate(fps: float) -> int:
     return max(1, math.floor(float(exact_rate(fps)) + 0.5))
 
 
-def seconds_to_frames(seconds: float, fps: int) -> int:
+def seconds_to_frames(seconds: float, fps: int | Fraction) -> int:
     """Frames for decimal seconds, halves up: round() takes ties to even and floats drift."""
     if isinstance(seconds, bool) or not isinstance(seconds, int | float):
         raise ValueError(f"seconds must be a number, got {seconds!r}")
@@ -37,7 +37,7 @@ def seconds_to_frames(seconds: float, fps: int) -> int:
     return math.floor(exact * fps + Fraction(1, 2))
 
 
-def frames_at(seconds: float, fps: int) -> int:
+def frames_at(seconds: float, fps: int | Fraction) -> int:
     """Whole frames a stretch lasts; a shot lasts one at least."""
     return max(1, seconds_to_frames(seconds, fps))
 

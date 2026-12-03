@@ -39,12 +39,12 @@ A bound manifest (`file`, `sha256`, `status ok` on each shot, written by `dvr-ma
 ## Core Process
 
 1. **Choose the route and say it.** Headless `ffkit` when the cut needs no hand work; Resolve when it does. Check `ffkit --help` runs, then `ffmpeg -version` and `ffprobe -version`; title cards need a font file (DejaVu Sans Bold is the default, `--font` names another; burned-in captions and titles use the shipped roster, `references/fonts-and-captions.md`). Name the manifest, the output folder and the base name in words before anything is written.
-1. **Plan, read the summary.** `ffkit plan MANIFEST` runs nothing: the graph goes to stdout (redirect it to a new file only when needed), the summary, the shot lengths and the warnings go to stderr. A shot with no usable file becomes a held frame, a card, black or nothing, and one that must play stops the run; quote each warning.
+1. **Plan, read the summary.** `ffkit plan MANIFEST` probes media and checks capabilities before a render. It prints the base graph to stdout and sends the summary, shot lengths and warnings to stderr. It launches no Chrome and writes no media. Add `--preflight-json` for a tagged result on stderr. A shot with no usable file becomes a held frame, a card, black or nothing, and one that must play stops the run; quote each warning.
 1. **Write the side files.** Grades, effects, graphics and reframe paths are side files in new names (`references/side-files.md`). Never add a field to the manifest. A look is a `.cube` made by `ffkit look write NAME OUT.cube`; `ffkit match MANIFEST --out DIR` writes a cube for each shot of a scene and a `grades.json`. Read the report of `match` as a proposal: its numbers are heuristics.
 1. **Plan again with them.** A film that needs no grade, effect or graphic skips steps 3 to 5: it is planned once and rendered with no side files. Otherwise the same `plan` line with `--grades`, `--effects`, `--texture`, `--reframe` and `--cut-fade-ms` as chosen. A joint reduced to a cut, an unknown effect id or a lacking ffmpeg filter shows here, before any time is spent.
 1. **Graphics.** An ad's end card and legal supers need none of this: they are drawn from the manifest (`references/ads-and-aspects.md`). A title, lower third, kinetic caption or prop card is an HTML page rendered in headless Chrome (`references/graphics-pages.md`). Try one with `ffkit graphics render` first, then lay the set over the film with `ffkit render --graphics graphics.json`. Graphics go on last, so they are never graded or given grain.
-1. **Render once.** `ffkit render MANIFEST --out DIR --name NAME` with the options of step 4 (`--master none` skips the master, `--master dnxhr_lb` makes a lighter one) writes `NAME_master.mov`, `NAME_review.mp4` and `NAME.graph.txt` (`--out` is created when missing; an episode of a series goes to `DIR/<series_id>/`, unless a folder of that name is already in `DIR`, so episodes never lie loose beside other films), then verifies both files. Exit 0 means no error finding; 1 means a file was written and a check failed, files kept; 2 is a usage error. **Never** run it twice to see whether it works: a taken name gets `-r2`, and the first result is the evidence.
-1. **Verify with the same options.** `render` already verified both files with its own options; `ffkit verify MANIFEST FILE` runs again when a side file changed or in a later session, with the options of the render, once for the master and once for the review file (`--json` prints every number). Then `ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,color_space,sample_rate,channels:format=duration -of compact FILE` on the master for size, rate, colour tags and sound. Quote the findings and name each warning with its meaning (`references/verify-findings.md`).
+1. **Render once.** `ffkit render MANIFEST --out DIR --name NAME` with the options of step 4 (`--master none` skips the master, `--master dnxhr_lb` makes a lighter one) writes `NAME_master.mov`, `NAME_review.mp4`, `NAME.graph.txt` and `NAME.receipt.json` (`--out` is created when missing; an episode of a series goes to `DIR/<series_id>/`, unless a folder of that name is already in `DIR`, so episodes never lie loose beside other films), then verifies both files. Exit 0 means no error finding. Exit 1 means preflight, rendering or a check failed. When a check fails after rendering, the outputs and receipt are kept. Exit 2 is a usage error. **Never** run it twice to see whether it works: a taken name gets `-r2`, and the first result is the evidence.
+1. **Verify with the same options.** `render` already verified both files. Repeat the check in a later session with `ffkit verify MANIFEST FILE --receipt NAME.receipt.json`. The receipt restores the options and reports a changed input before running the checks. `--json` prints findings and coverage. Then `ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,pix_fmt,color_space,sample_rate,channels:format=duration -of compact FILE` on the master for size, rate, colour tags and sound. Quote the findings and name each warning with its meaning (`references/verify-findings.md`).
 1. **Hand the files over.** The review file is for looking and listening; the master goes on. Platform files, loudness and covers are `resolve-deliver` through `dvr-deliver MASTER`; a 24 fps master is refused by its platform profile, and `--profile review` accepted an ffkit master (measured once). Name the leftovers: the graph, the `graphics-cache/` folder of the output and the side files.
 
 ## Techniques
@@ -63,13 +63,14 @@ A bound manifest (`file`, `sha256`, `status ok` on each shot, written by `dvr-ma
 ```bash
 ffkit plan MANIFEST
 ffkit render MANIFEST --out DIR --name NAME --grades grades.json --effects effects.json --graphics graphics.json
-ffkit verify MANIFEST DIR/NAME_master.mov --grades grades.json --effects effects.json
+ffkit verify MANIFEST DIR/NAME_master.mov --receipt DIR/NAME.receipt.json
 ```
 
 ```text
 master: DIR/NAME_master.mov
 review: DIR/NAME_review.mp4
 graph: DIR/NAME.graph.txt
+receipt: DIR/NAME.receipt.json
 ```
 
 ### Ads and aspect versions
@@ -104,7 +105,7 @@ A joint is centred on the cut and adds no time: the outgoing take plays a few fr
 
 - `ffkit plan MANIFEST` printed a summary and exit status 0; `echo $?` read right after it.
 - `ffkit render` printed `master:`, `review:` and `graph:`, and the two reports after them; every warning is quoted with its meaning.
-- `ffkit verify MANIFEST DIR/NAME_master.mov` with the render's options ended with no error finding, and the same for the review file.
+- `ffkit verify MANIFEST DIR/NAME_master.mov --receipt DIR/NAME.receipt.json` ended with no error finding, and the same for the review file.
 - `ffprobe` of the master states the size, the rate and `bt709` that the plan names, with 48 kHz sound; a ProRes master shows `color_range=unknown`, which is expected.
 - No file existed under any new name before the run, and `ls DIR` shows nothing deleted.
 

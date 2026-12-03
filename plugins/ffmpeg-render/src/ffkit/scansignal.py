@@ -4,7 +4,9 @@ heuristic, tuned by eye on a handful of clips and meant to be moved with `Settin
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import reduce
 from itertools import pairwise
+from operator import add
 from typing import Any
 
 import numpy as np
@@ -308,7 +310,16 @@ def _score(
     moved = float(np.percentile(spread[a:b], 75)) if spread.size and b > a else 0.0
     whole = [p for p in phrases if p.start >= window.start - 1e-6 and p.end <= window.end + 1e-6]
     strength = peak.strength / biggest
-    score = 0.55 * strength + 0.25 * variance + 0.10 * sustained + (0.10 if whole else 0.0)
+    crowding = settings.spread_weight * min(1.0, moved / settings.spread_full)
+    terms = {
+        "peak_strength": 0.55 * strength,
+        "motion_variance": 0.25 * variance,
+        "sustained_motion": 0.10 * sustained,
+        "whole_phrase": 0.10 if whole else 0.0,
+        "frame_change_penalty": -crowding,
+        "cut_phrase_penalty": -0.30 if window.cuts_speech else 0.0,
+    }
+    score = reduce(add, terms.values())
     reasons = [f"{peak.kind} peak {peak.strength:.2f} at {peak.t:.2f} s"]
     if len(peak.kinds) > 1:
         reasons.append("motion and sound together")
@@ -318,17 +329,20 @@ def _score(
         reasons.append("sustained motion")
     if whole:
         reasons.append(f"{len(whole)} whole spoken phrase(s)")
-    crowding = settings.spread_weight * min(1.0, moved / settings.spread_full)
-    score -= crowding
     if crowding >= 0.1:
         reasons.append("much of the frame changes: near-lens movement or shake (penalised)")
     if window.cuts_speech:
-        score -= 0.30
         reasons.append("cuts a spoken phrase (penalised)")
     if silent.size and float(silent[a:b].mean()) > 0.8:
         reasons.append("silent")
-    where = {"peak_t": peak.t, "onset_t": peak.onset_t}
-    return Candidate(window.start, window.end, round(max(score, 0.0), 4), tuple(reasons), where)
+    details = {
+        "peak_t": peak.t,
+        "onset_t": peak.onset_t,
+        "peak_kind": peak.kind,
+        "frame_change_p75": round(moved, 4),
+        "score_terms": {name: round(value, 6) for name, value in terms.items()},
+    }
+    return Candidate(window.start, window.end, round(max(score, 0.0), 4), tuple(reasons), details)
 
 
 def frame_levels(samples: NDArray[np.float32], rate: int, hop_s: float) -> Floats:

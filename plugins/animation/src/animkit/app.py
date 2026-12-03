@@ -15,6 +15,7 @@ from animkit.cut_sheets import CutSpec, SheetCutter
 from animkit.depth import DepthError, DepthEstimator, save_depth
 from animkit.doctor import MODELS, Doctor
 from animkit.errors import AnimError
+from animkit.graphics import frame_count
 from animkit.importer import ImportOptions, SvgImporter
 from animkit.inbetween import SPACINGS, Inbetweener, InbetweenRequest
 from animkit.judge import EVERY_S, JudgeRecorder, JudgeSheetMaker, SheetBrief, claims_of
@@ -31,13 +32,14 @@ from animkit.stage_compare import StageComparer
 from animkit.stage_judge import StageJudgeRecorder, StageSheetMaker
 from animkit.stage_model import INTENTS, StageReader
 from animkit.stage_probe import StageProbe
+from animkit.stage_round import RoundBrief, StageRounds, orientations
 from animkit.stage_scale import scale_stage_file
+from animkit.take_receipt import render_with_receipt
 from animkit.takes import TakeRecord, TakesExporter
 from animkit.takes_manifest import (
     ManifestWriter,
     Series,
     StemRecord,
-    newest_take,
     read_stems,
 )
 from animkit.takes_page import TakesPage
@@ -108,9 +110,11 @@ def run_panel_split(args: argparse.Namespace, out: TextIO) -> int:
 def run_scene_check(args: argparse.Namespace, out: TextIO) -> int:
     scene = SceneReader().read(args.scene)
     width, height = scene.size
+    frames = frame_count(scene.duration_s, scene.fps)
     out.write(
         f"{args.scene}: {width}x{height} at {scene.fps} fps, {scene.duration_s:g} s, "
-        f"{len(scene.parts)} part(s), {len(scene.tracks)} track(s); renders as {scene.encoding}\n"
+        f"{frames} frame(s), {len(scene.parts)} part(s), {len(scene.tracks)} track(s); "
+        f"renders as {scene.encoding}\n"
     )
     return EXIT_OK
 
@@ -131,9 +135,11 @@ def run_stage_check(args: argparse.Namespace, out: TextIO) -> int:
     stage = StageReader().read(args.stage)
     width, height = stage.size
     camera = stage.camera
+    frames = frame_count(stage.duration_s, stage.fps)
     out.write(
-        f"{args.stage}: {width}x{height} at {stage.fps} fps, {stage.duration_s:g} s, look "
-        f"{stage.look}; {stage.count('mesh')} mesh(es), {stage.count('card')} card(s), "
+        f"{args.stage}: {width}x{height} at {stage.fps} fps, {stage.duration_s:g} s, "
+        f"{frames} frame(s), look {stage.look}; "
+        f"{stage.count('mesh')} mesh(es), {stage.count('card')} card(s), "
         f"{stage.count('box', 'cylinder', 'sphere')} primitive(s), {len(stage.lights)} light(s); "
         f"{camera.intent} camera at {camera.fov_y:g} degrees with {len(camera.keys)} key(s); "
         f"renders as {stage.encoding}\n"
@@ -142,9 +148,8 @@ def run_stage_check(args: argparse.Namespace, out: TextIO) -> int:
 
 
 def run_stage_render(args: argparse.Namespace, out: TextIO) -> int:
-    stage = StageReader().read(args.stage)
     start = time.monotonic()
-    done = StageRenderer().render(stage, args.out)
+    done = render_with_receipt(args.stage, args.out, StageReader().parse, StageRenderer().render)
     took = time.monotonic() - start
     out.write(
         f"{done.path}: {done.frames} frames, {done.seconds:g} s, WebGL on {done.gl}; "
@@ -175,6 +180,29 @@ def run_stage_judge_record(args: argparse.Namespace, out: TextIO) -> int:
     return EXIT_OK
 
 
+def run_stage_round_prepare(args: argparse.Namespace, out: TextIO) -> int:
+    brief = RoundBrief(args.reference, args.candidate, args.incumbent, args.at)
+    out.write(f"{StageRounds().prepare(brief, args.out)}\n")
+    return EXIT_OK
+
+
+def run_stage_round_resume(args: argparse.Namespace, out: TextIO) -> int:
+    out.write(f"{StageRounds().resume(args.round)}\n")
+    return EXIT_OK
+
+
+def run_stage_round_record(args: argparse.Namespace, out: TextIO) -> int:
+    answer = sys.stdin.read() if str(args.answer) == "-" else _read(args.answer)
+    verdict, best = StageRounds().record(args.round, answer)
+    out.write("\n".join([*verdict.lines(), f"best: {best}"]) + "\n")
+    return EXIT_OK
+
+
+def run_stage_orientations(args: argparse.Namespace, out: TextIO) -> int:
+    out.write(f"{orientations(args.stage, args.prop, args.at, args.out)}\n")
+    return EXIT_OK
+
+
 def run_stage_probe(args: argparse.Namespace, out: TextIO) -> int:
     report = StageProbe().probe(
         StageReader().read(args.stage), args.at, every_frame=args.every_frame
@@ -185,10 +213,9 @@ def run_stage_probe(args: argparse.Namespace, out: TextIO) -> int:
         for finding in report.findings:
             out.write(finding.line() + "\n")
         moments = ", ".join(f"{t:g}" for t in report.moments)
-        cards = "; cards on every frame" if args.every_frame else ""
         out.write(
             f"{args.stage}: {report.faults} fault(s), {report.warnings} warning(s) at {moments} s"
-            f"{cards}\n"
+            f"; visibility {report.visibility_coverage}, card crossings {report.card_coverage}\n"
         )
     return EXIT_FAILED if report.faults else EXIT_OK
 
@@ -296,7 +323,7 @@ def _read(path: Path) -> str:
 
 
 def run_render(args: argparse.Namespace, out: TextIO) -> int:
-    done = SceneRenderer().render(SceneReader().read(args.scene), args.out)
+    done = render_with_receipt(args.scene, args.out, SceneReader().parse, SceneRenderer().render)
     out.write(f"{done.path}: {done.frames} frames, {done.seconds:g} s\n")
     return EXIT_OK
 
@@ -433,21 +460,15 @@ def run_takes_manifest(
         raise AnimError(
             f"{args.out} exists; takes manifest writes a new file and never overwrites one"
         )
-    takes = [
-        TakeRecord(
-            shot, Path(scene), newest_take(Path(take), shot) if Path(take).is_dir() else Path(take)
-        )
-        for shot, scene, take in args.take
-    ]
+    takes = [TakeRecord(shot, Path(scene), Path(take)) for shot, scene, take in args.take]
     stems = [_stem(values) for values in args.stem or []]
     if args.stems is not None:
         stems += read_stems(args.stems)
     if (args.series is None) != (args.episode is None):
         raise AnimError("--series and --episode go together")
     series = None if args.series is None else Series(args.series, args.episode)
-    document = (writer or ManifestWriter()).document(takes, stems, args.manifest_id, series)
-    for record in takes:
-        LOG.info("shot %s plays %s", record.shot_id, record.take)
+    manifest_writer = writer or ManifestWriter(report=lambda message: out.write(message + "\n"))
+    document = manifest_writer.document(takes, stems, args.manifest_id, series)
     args.out.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     shots: list[dict[str, float]] = document["shots"]  # type: ignore[assignment]
     seconds = sum(shot["planned_s"] for shot in shots)
@@ -650,26 +671,50 @@ def build_parser() -> argparse.ArgumentParser:
         "--answer", type=Path, required=True, help="the answer JSON, or - for stdin"
     )
     stage_record.set_defaults(handler=run_stage_judge_record)
+    stage_round = stage_commands.add_parser("round", help="checkpoint a stage comparison and judge")
+    round_commands = stage_round.add_subparsers(dest="round_command", required=True)
+    prepare = round_commands.add_parser("prepare", help="start a round and write its judge sheet")
+    prepare.add_argument("reference", type=Path, help="the reference frame")
+    prepare.add_argument("--candidate", type=Path, required=True, help="the revised stage JSON")
+    prepare.add_argument(
+        "--incumbent", type=Path, required=True, help="the current best stage JSON"
+    )
+    prepare.add_argument("--at", type=float, default=0.0, help="seconds into both stages")
+    prepare.add_argument("--out", type=Path, required=True, help="the new round folder")
+    prepare.set_defaults(handler=run_stage_round_prepare)
+    resume = round_commands.add_parser("resume", help="finish a round using its saved stills")
+    resume.add_argument("round", type=Path, help="the existing round folder")
+    resume.set_defaults(handler=run_stage_round_resume)
+    record = round_commands.add_parser("record", help="save the verdict and pick the best stage")
+    record.add_argument("round", type=Path, help="the existing round folder")
+    record.add_argument(
+        "--answer", type=Path, required=True, help="judge answer JSON, or - for stdin"
+    )
+    record.set_defaults(handler=run_stage_round_record)
+    turn = stage_commands.add_parser("orientations", help="draw one prop at four quarter turns")
+    turn.add_argument("stage", type=Path, help="the stage JSON")
+    turn.add_argument("prop", help="the object id to turn")
+    turn.add_argument("--at", type=float, default=0.0, help="seconds into the stage")
+    turn.add_argument("--out", type=Path, required=True, help="the new sheet PNG")
+    turn.set_defaults(handler=run_stage_orientations)
     stage_probe = stage_commands.add_parser(
         "probe",
         help="find what a viewer would see wrong in a stage, before a render",
-        description="Opens the stage in headless Chrome and reports faults (an object that never "
-        "shows, a camera inside an object or under the ground, a solid through the drawing of a "
-        "card, a blank frame, a page error) and "
-        "warnings (an object hidden for part of the take or a speck, overlapping, floating or "
-        "sunken boxes, an odd scale, blown or crushed exposure). Exits 1 on any fault.",
+        description="Opens the stage in headless Chrome and checks visibility, camera placement, "
+        "card crossings, layout and exposure at sampled moments. A missing object is a warning "
+        "unless visibility was checked on every frame. Exits 1 on any fault.",
     )
     stage_probe.add_argument("stage", type=Path, help="the stage JSON")
     stage_probe.add_argument(
         "--at",
         type=float,
         action="append",
-        help="a moment in seconds (default: first, middle, last)",
+        help="a moment in seconds (default: first, middle, last and frames near keys)",
     )
     stage_probe.add_argument(
         "--every-frame",
         action="store_true",
-        help="check solids through card drawings on every frame, not only at the moments",
+        help="check card crossings on every frame; visibility still uses sampled moments",
     )
     stage_probe.add_argument("--json", action="store_true", help="print the report as JSON")
     stage_probe.set_defaults(handler=run_stage_probe)
@@ -726,7 +771,8 @@ def build_parser() -> argparse.ArgumentParser:
     sheet = judge_commands.add_parser(
         "sheet",
         help="write the frames, zooms and questions of one take",
-        description="Writes OUT/frames (a frame every --every seconds and a grid of zooms: each "
+        description="Writes OUT/frames (unique frames near --every seconds, the first and last "
+        "frame, frames around scene keys, and a grid of zooms: each "
         "top-level part, and hands and shoulders at 3x, placed from the scene's masks), "
         "sheet.json and sheet.md with the questions Q1 to Q8 that the anim-judge agent answers. "
         "The claim list comes from --package and --claims; --facts adds design facts and rulings. "
@@ -749,7 +795,9 @@ def build_parser() -> argparse.ArgumentParser:
         type=float,
         help="the second of the film where this take starts; needs --package, lists its overlays",
     )
-    sheet.add_argument("--every", type=float, default=EVERY_S, help="seconds between frames (0.5)")
+    sheet.add_argument(
+        "--every", type=float, default=EVERY_S, help="seconds between regular samples (0.5)"
+    )
     sheet.set_defaults(handler=run_judge_sheet)
     record = judge_commands.add_parser(
         "record",

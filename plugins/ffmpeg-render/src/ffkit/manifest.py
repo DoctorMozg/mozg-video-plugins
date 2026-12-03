@@ -56,6 +56,8 @@ class Shot:
     at_s: float
     insert_sound: InsertSound
     graded: bool
+    generation_provider: str | None = None
+    sha256: str | None = None
     # What a crop to another aspect keeps in the frame: faces, the product or both.
     keep_in_frame: tuple[str, ...] = ()
 
@@ -90,6 +92,7 @@ class Stem:
     fade_in_s: float = 0.0
     fade_out_s: float = 0.0
     loop: bool = False
+    sha256: str | None = None
 
     @property
     def is_bed(self) -> bool:
@@ -433,6 +436,7 @@ class _Reader:
 
     def shot(self, index: int, entry: Entry, gap_policy: Fallback) -> Shot:
         where = f"shots[{index}]"
+        generation = entry.get("generation")
         return Shot(
             shot_id=cast("str", _text(entry, "shot_id", where, required=True)),
             scene_id=cast("str", _text(entry, "scene_id", where, required=True)),
@@ -453,6 +457,12 @@ class _Reader:
             at_s=_number(entry, "at_s", where, 0.0),
             insert_sound=cast("InsertSound", entry.get("insert_sound", "under")),
             graded=entry.get("graded") is True,
+            sha256=_text(entry, "sha256", where),
+            generation_provider=(
+                _text(generation, "provider", f"{where}.generation")
+                if isinstance(generation, Mapping)
+                else None
+            ),
             keep_in_frame=tuple(
                 str(each) for each in cast("list[object]", entry.get("keep_in_frame", []))
             ),
@@ -483,6 +493,7 @@ class _Reader:
             fade_in_s=_seconds(entry, "fade_in_s", where),
             fade_out_s=_seconds(entry, "fade_out_s", where),
             loop=_flag(entry, "loop", where),
+            sha256=_text(entry, "sha256", where),
         )
 
     def read(self, path: Path) -> Manifest:

@@ -5,10 +5,12 @@ from __future__ import annotations
 import io
 import json
 from datetime import UTC, datetime
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 import pytest
+from anim_rig import requires_tools
 from animkit import app
 from animkit.errors import AnimError
 from animkit.takes import TakeRecord
@@ -17,11 +19,11 @@ from animkit.takes_manifest import (
     ManifestWriter,
     Series,
     StemRecord,
-    newest_take,
     read_stems,
 )
 from jsonschema import Draft202012Validator
-from test_takes import CONTRACTS, matching
+from PIL import Image
+from test_takes import CONTRACTS, listed, matching, matching_shape
 
 SCHEMA = CONTRACTS / "assembly-manifest" / "schema.json"
 NOON = datetime(2026, 11, 18, 12, 0, tzinfo=UTC)
@@ -52,6 +54,29 @@ def writer(takes: list[TakeRecord]) -> ManifestWriter:
 
 
 class TestDocument:
+    @pytest.mark.parametrize(
+        ("fps", "duration", "count"),
+        [(24, 0.10417, 2), (30, 0.15, 4), ("24000/1001", 120.0, 2877)],
+    )
+    def test_manifest_uses_the_encoded_duration(
+        self,
+        takes: list[TakeRecord],
+        pendulum: dict[str, Any],
+        fps: int | str,
+        duration: float,
+        count: int,
+    ) -> None:
+        [take, _] = takes
+        take.scene.write_text(
+            json.dumps({**pendulum, "fps": fps, "duration_s": duration, "tracks": []})
+        )
+        rate = Fraction(fps)
+        probe = matching_shape((320, 180), rate, count)
+        document = ManifestWriter(probe=lambda _: probe).document([take], [], "film-1")
+
+        shots: list[dict[str, Any]] = document["shots"]  # type: ignore[assignment]
+        assert shots[0]["planned_s"] == float(count / rate)
+
     def test_the_manifest_fits_the_assembly_contract(
         self, takes: list[TakeRecord], voice: StemRecord
     ) -> None:
@@ -147,6 +172,12 @@ class TestCommand:
 
 
 class TestNewestTake:
+    @staticmethod
+    def picked(takes: list[TakeRecord], folder: Path, shot: str) -> Path:
+        record = TakeRecord(shot, takes[0].scene, folder)
+        doc = writer(takes).document([record], [], "film-1")
+        return Path(listed(doc, "shots")[0]["file"])
+
     @pytest.mark.parametrize(
         ("names", "newest"),
         [(["s01-v2.mp4", "s01-v14.mp4", "s01-v9.mp4"], "s01-v14.mp4"),
@@ -155,26 +186,30 @@ class TestNewestTake:
         ids=["dash-v", "underscore-t", "other-files"],
     )  # fmt: skip
     def test_the_highest_retake_of_the_shot_is_picked(
-        self, tmp_path: Path, names: list[str], newest: str
+        self, takes: list[TakeRecord], tmp_path: Path, names: list[str], newest: str
     ) -> None:
         for name in names:
             (tmp_path / name).write_bytes(b"take")
         shot = newest.split("-")[0].split("_")[0]
-        assert newest_take(tmp_path, shot) == tmp_path / newest
+        assert self.picked(takes, tmp_path, shot) == tmp_path / newest
 
-    def test_another_shot_with_the_same_prefix_is_not_taken(self, tmp_path: Path) -> None:
+    def test_another_shot_with_the_same_prefix_is_not_taken(
+        self, takes: list[TakeRecord], tmp_path: Path
+    ) -> None:
         (tmp_path / "s1-v1.mp4").write_bytes(b"take")
         (tmp_path / "s10-v7.mp4").write_bytes(b"take")
-        assert newest_take(tmp_path, "s1") == tmp_path / "s1-v1.mp4"
+        assert self.picked(takes, tmp_path, "s1") == tmp_path / "s1-v1.mp4"
 
-    def test_no_numbered_take_and_a_tie_are_refused(self, tmp_path: Path) -> None:
+    def test_no_numbered_take_and_a_tie_are_refused(
+        self, takes: list[TakeRecord], tmp_path: Path
+    ) -> None:
         (tmp_path / "s1.mp4").write_bytes(b"take")
         with pytest.raises(AnimError, match="holds no take of s1"):
-            newest_take(tmp_path, "s1")
+            self.picked(takes, tmp_path, "s1")
         (tmp_path / "s1-v2.mp4").write_bytes(b"take")
         (tmp_path / "s1-v2.mov").write_bytes(b"take")
         with pytest.raises(AnimError, match="two takes numbered 2 for s1"):
-            newest_take(tmp_path, "s1")
+            self.picked(takes, tmp_path, "s1")
 
 
 STEM_IDENTITY = {"stem_id", "kind", "status", "file", "sha256", "offset_s"}
@@ -272,3 +307,55 @@ class TestCommandWithFolders:
         lone = app.build_parser().parse_args(argv(tmp_path / "b.json", "--series", "harbour"))
         with pytest.raises(AnimError, match="--series and --episode go together"):
             app.run_takes_manifest(lone, io.StringIO(), writer(takes))
+
+
+@requires_tools
+def test_a_take_receipt_tracks_scene_assets_and_picks_a_current_render(tmp_path: Path) -> None:
+    source = tmp_path / "scene.json"
+    asset = tmp_path / "card.png"
+    source.write_text(json.dumps({
+        "scene_version": 2, "size": [72, 128], "fps": 24, "duration_s": 0.125,
+        "background": "#f4efe6",
+        "parts": [{"id": "card", "image": "card.png", "position": [36, 64]}],
+    }))  # fmt: skip
+    older, newer, untracked = (tmp_path / f"s1-v{n}.mp4" for n in (1, 2, 3))
+    for path, colour in ((newer, "red"), (older, "blue")):
+        Image.new("RGBA", (24, 24), colour).save(asset)
+        err = io.StringIO()
+        assert app.main(["render", str(source), "--out", str(path)], io.StringIO(), err) == 0, (
+            err.getvalue()
+        )
+    untracked.write_bytes(older.read_bytes())
+
+    def manifest(take: Path, name: str) -> tuple[int, str, Path]:
+        out = tmp_path / f"{name}.json"
+        stdout, stderr = io.StringIO(), io.StringIO()
+        status = app.main([
+            "takes", "manifest", "--take", "s1", str(source), str(take),
+            "--manifest-id", name, "--out", str(out),
+        ], stdout, stderr)  # fmt: skip
+        return status, stdout.getvalue() + stderr.getvalue(), out
+
+    status, explanation, out = manifest(tmp_path, "folder")
+    assert status == 0, explanation
+    assert json.loads(out.read_text())["shots"][0]["file"] == str(older)
+    assert "card.png" in explanation
+    assert untracked.name in explanation
+
+    status, explanation, out = manifest(newer, "stale")
+    assert status == 1
+    assert "card.png" in explanation
+    assert not out.exists()
+    status, explanation, _ = manifest(untracked, "legacy")
+    assert status == 0
+    assert "untracked" in explanation
+
+    older.write_bytes(newer.read_bytes())
+    status, explanation, _ = manifest(older, "replaced")
+    assert status == 1
+    assert "take bytes changed" in explanation
+
+    # A folder must not silently downgrade to untracked when all tracked candidates are stale.
+    status, explanation, _ = manifest(tmp_path, "all-stale")
+    assert status == 1
+    assert "no matching render receipt" in explanation

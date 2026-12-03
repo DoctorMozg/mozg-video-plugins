@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 from pathlib import Path
 
 import pytest
-from builders import document, make_clip, shot
+from builders import document, make_clip, shot, stem
 from ffkit.cli import main
+from ffkit.mediarun import ToolOutput
 
 
 def call(*argv: str) -> tuple[int, str, str]:
@@ -33,6 +35,61 @@ class TestCommandLine:
 
     def test_render_needs_an_output_folder(self, tmp_path: Path) -> None:
         assert call("render", str(tmp_path / "m.json"))[0] == 2
+
+
+class TestBoundMediaIntegrity:
+    def test_a_shared_path_is_hashed_once_and_hashless_media_is_reported(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        take = make_clip(tmp_path / "take.mp4", frames=24, tone=None)
+        other = make_clip(tmp_path / "other.mp4", frames=24, tone=None)
+        digest = hashlib.sha256(take.read_bytes()).hexdigest()
+        manifest = tmp_path / "film.json"
+        manifest.write_text(json.dumps(document([
+            shot("a", 1, file=str(take), sha256=digest),
+            shot("b", 2, file=str(take), sha256=digest),
+            shot("c", 3, file=str(other)),
+        ])), encoding="utf-8")  # fmt: skip
+        counted = 0
+        original = hashlib.file_digest
+
+        def count(source: io.BufferedReader, algorithm: str) -> object:
+            nonlocal counted
+            counted += 1
+            return original(source, algorithm)
+
+        monkeypatch.setattr(hashlib, "file_digest", count)
+
+        status, _, err = call("plan", str(manifest))
+
+        assert status == 0
+        assert counted == 1
+        assert "integrity: 1 checked, 1 unchecked" in err
+
+    @pytest.mark.parametrize("media", ["shot", "stem"])
+    def test_replaced_bound_media_stops_before_encoding(self, tmp_path: Path, media: str) -> None:
+        clip = tmp_path / "s1.mp4"
+        take = make_clip(clip, frames=24, tone=300)
+        replacement = make_clip(tmp_path / "new.mp4", frames=24, tone=450)
+        digest = hashlib.sha256(take.read_bytes()).hexdigest()
+        picture = shot("s1", 1, file=str(clip))
+        voice = []
+        if media == "shot":
+            picture["sha256"] = digest
+        else:
+            voice = [stem("v1", kind="voice", file=str(clip), sha256=digest)]
+        manifest = tmp_path / "film.json"
+        manifest.write_text(json.dumps(document([picture], voice)), encoding="utf-8")
+        replacement.replace(clip)
+        output = tmp_path / "render"
+
+        for command in (("plan",), ("render", "--out", str(output))):
+            status, _, err = call(command[0], str(manifest), *command[1:])
+            assert status == 1
+            assert "hash_mismatch" in err
+            assert ("shot s1" if media == "shot" else "stem v1") in err
+            assert "rebind" in err
+        assert not output.exists()
 
 
 class TestEffectsCommand:
@@ -112,7 +169,10 @@ class TestTextCues:
 
     def test_plan_warns_of_a_logo_too_narrow_to_read(self, manifest: Path) -> None:
         body = json.loads(manifest.read_text(encoding="utf-8"))
-        logo = {"file": "logo.svg", "sha256": "0" * 64, "position": "top_left", "size": 0.05}
+        logo_file = manifest.parent / "logo.svg"
+        logo_file.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf-8")
+        digest = hashlib.sha256(logo_file.read_bytes()).hexdigest()
+        logo = {"file": "logo.svg", "sha256": digest, "position": "top_left", "size": 0.05}
         body["cues"].append(
             {"cue_id": "mark", "kind": "logo", "logo": logo, "start_s": 0, "end_s": 1}
         )
@@ -165,3 +225,136 @@ class TestRenderProgress:
         assert started[0].endswith("...")
         assert "done in" in started[1]
         assert "done in" not in out
+        assert "encode: frame 24/24" in err
+
+
+class TestPreflight:
+    @pytest.fixture
+    def film(self, tmp_path: Path) -> Path:
+        clip = make_clip(tmp_path / "take.mp4", frames=24, tone=None)
+        manifest = tmp_path / "film.json"
+        manifest.write_text(json.dumps(document([shot("a", 1, file=str(clip))])), encoding="utf-8")
+        return manifest
+
+    def refusals(self, film: Path, *options: str) -> str:
+        output = film.parent / "render"
+        planned, graph, plan_err = call("plan", str(film), *options)
+        rendered, media, render_err = call("render", str(film), "--out", str(output), *options)
+        assert (planned, graph, rendered, media) == (1, "", 1, "")
+        assert plan_err == render_err
+        assert "next:" in plan_err
+        assert not output.exists()
+        return plan_err
+
+    @pytest.mark.parametrize(
+        ("entry", "message"),
+        [
+            ({"file": "missing.mov", "start": 0}, "file is not there"),
+            ({"file": "take.mp4", "shot": "z"}, "has no shot 'z'"),
+            ({"file": "take.mp4", "start": 1}, "outside the film"),
+            ({"file": "take.mp4", "start": 0.5, "duration": 1}, "ends past the film"),
+            ({"file": "take.mp4", "start": 0, "x": 1.5}, ".x must be a whole number"),
+            ({"file": "take.mp4", "start": float("nan")}, ".start must be a number"),
+            ({"page": "missing.html", "start": 0}, "page is not there"),
+            ({"page": "template:missing", "start": 0}, "no template 'missing'"),
+        ],
+    )
+    def test_both_commands_reject_bad_overlays_before_writing(
+        self, film: Path, entry: dict[str, object], message: str
+    ) -> None:
+        graphics = film.parent / "bad.json"
+        graphics.write_text(json.dumps({"overlays": [entry]}), encoding="utf-8")
+
+        error = self.refusals(film, "--graphics", str(graphics))
+
+        assert "graphics_input" in error
+        assert message in error
+
+    def test_missing_filter_is_named_before_render(
+        self, film: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        graphics = film.parent / "graphics.json"
+        graphics.write_text(
+            json.dumps({"overlays": [{"file": "take.mp4", "start": 0}]}), encoding="utf-8"
+        )
+
+        def run(argv: list[str], timeout: float) -> ToolOutput:
+            assert argv[-1] == "-filters"
+            return ToolOutput(b" ... scale V->V dummy\n", b"")
+
+        monkeypatch.setattr("ffkit.cli.run_tool", run)
+        error = self.refusals(film, "--graphics", str(graphics))
+
+        assert "ffmpeg_filters" in error
+        assert "overlay" in error
+
+    def test_an_explicit_voice_without_sound_is_refused(self, film: Path) -> None:
+        body = json.loads(film.read_text(encoding="utf-8"))
+        body["stems"] = [stem("v", kind="voice", file="take.mp4")]
+        film.write_text(json.dumps(body), encoding="utf-8")
+
+        error = self.refusals(film)
+
+        assert "voice_unusable" in error
+        assert "voice stem v" in error
+
+    def test_an_explicit_voice_entirely_outside_the_edit_is_refused(self, film: Path) -> None:
+        voice = make_clip(film.parent / "voice.mp4", frames=24, tone=300)
+        body = json.loads(film.read_text(encoding="utf-8"))
+        body["stems"] = [stem("v", kind="voice", file=str(voice), offset_s=10)]
+        film.write_text(json.dumps(body), encoding="utf-8")
+
+        error = self.refusals(film)
+
+        assert "voice_unusable" in error
+        assert "voice stem v has no playable span" in error
+
+    def test_voice_falls_back_to_a_stem_when_its_lip_sync_take_is_missing(self, film: Path) -> None:
+        voice = make_clip(film.parent / "voice.mp4", frames=24, tone=300)
+        body = json.loads(film.read_text(encoding="utf-8"))
+        body["shots"][0].update({"status": "missing", "file": None})
+        owner = body["shots"][0]["shot_id"]
+        body["stems"] = [stem("v", kind="voice", file=str(voice), shot_id=owner, lip_sync=True)]
+        film.write_text(json.dumps(body), encoding="utf-8")
+
+        status, graph, err = call("plan", str(film))
+
+        assert status == 0, err
+        assert "1 sound part(s)" in err
+        assert "[0:a:0]" in graph
+
+    def test_a_page_is_checked_without_launching_chrome_or_writing_files(
+        self, film: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        page = film.parent / "card.html"
+        page.write_text("<p>Card</p>", encoding="utf-8")
+        graphics = film.parent / "graphics.json"
+        graphics.write_text(
+            json.dumps({"overlays": [{"page": page.name, "start": 0}]}), encoding="utf-8"
+        )
+
+        def launch(*args: object, **kwargs: object) -> None:
+            pytest.fail("plan must not start a browser")
+
+        monkeypatch.setattr("ffkit.cli.find_chrome", lambda: "/test/chrome")
+        monkeypatch.setattr("ffkit.graphics.ChromeSession.__enter__", launch)
+        before = list(film.parent.iterdir())
+        status, graph, err = call(
+            "plan", str(film), "--graphics", str(graphics), "--preflight-json"
+        )
+
+        assert status == 0
+        assert "setpts=" in graph
+        [record] = [line for line in err.splitlines() if line.startswith("preflight-json: ")]
+        assert json.loads(record.removeprefix("preflight-json: ")) == {"ok": True, "findings": []}
+        assert list(film.parent.iterdir()) == before
+
+    def test_json_preflight_failure_has_a_stable_code_and_action(self, film: Path) -> None:
+        error = self.refusals(film, "--graphics", str(film.parent / "no.json"), "--preflight-json")
+
+        [record] = [line for line in error.splitlines() if line.startswith("preflight-json: ")]
+        report = json.loads(record.removeprefix("preflight-json: "))
+        assert not report["ok"]
+        [finding] = report["findings"]
+        assert finding["code"] == "graphics_input"
+        assert finding["next"]
