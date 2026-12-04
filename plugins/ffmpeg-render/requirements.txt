@@ -12,7 +12,7 @@ opencv-contrib-python>=5.0
 # Optional: Beat This!, the primary tracker of `ffkit beats`. Without them it falls back to the
 # numpy tracker and says so. The checkpoint is read from the shared weights cache and fetched only by
 # `ffkit doctor weights --fetch beat-this-final0` (the davinci-resolve plugin fills the same cache).
-torch>=2.11
+torch>=2.15.0
 beat-this>=1.1.0
 einops>=0.8
 soxr>=1.0
