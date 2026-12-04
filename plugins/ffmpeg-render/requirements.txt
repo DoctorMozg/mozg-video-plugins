@@ -14,7 +14,7 @@ opencv-contrib-python>=5.0
 # `ffkit doctor weights --fetch beat-this-final0` (the davinci-resolve plugin fills the same cache).
 torch>=2.11
 beat-this>=1.1.0
-einops>=0.8
+einops>=0.8.2
 soxr>=1.0
 rotary-embedding-torch>=0.9
 # Optional: faster-whisper, the speech model of `ffkit captions` (transcribe and check). It imports
