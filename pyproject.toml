@@ -2,7 +2,7 @@
 name = "mozg-video-plugins-tooling"
 version = "0.49.0"
 description = "Shared tooling and tests for the mozg-video plugin suite"
-license = "MIT"
+license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = []
 

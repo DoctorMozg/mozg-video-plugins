@@ -102,6 +102,6 @@ Report vulnerabilities as described in [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-MIT, see [`LICENSE`](LICENSE). Vendored code, fonts and the models fetched at run time are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+[Apache-2.0](LICENSE). Vendored code, fonts and the models fetched at run time are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 An independent project, not affiliated with or endorsed by fal.ai, Blackmagic Design or Anthropic. DaVinci Resolve is a trademark of Blackmagic Design.

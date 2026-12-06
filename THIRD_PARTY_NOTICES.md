@@ -1,6 +1,6 @@
 # Third-party notices
 
-The repository's own code is MIT (see `LICENSE`). This file lists the third-party files that ship inside the tree, then the models that are fetched at run time and are not shipped. Each vendored folder has a JSON record (version, source, npm integrity, sha256 per file) beside its licence, and those records are the source for this file.
+The repository's own code is Apache-2.0 (see `LICENSE`). This file lists the third-party files that ship inside the tree, then the models that are fetched at run time and are not shipped. Each vendored folder has a JSON record (version, source, npm integrity, sha256 per file) beside its licence, and those records are the source for this file.
 
 ## Vendored code
 
