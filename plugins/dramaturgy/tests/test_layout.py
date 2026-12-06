@@ -98,7 +98,7 @@ class TestLayout:
 
 class TestManifest:
     def test_it_names_the_plugin_and_its_licence(self, manifest: dict[str, Any]) -> None:
-        assert (manifest["name"], manifest["license"]) == ("dramaturgy", "MIT")
+        assert (manifest["name"], manifest["license"]) == ("dramaturgy", "Apache-2.0")
 
     def test_the_version_is_three_numbers(self, manifest: dict[str, Any]) -> None:
         assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", manifest["version"])
