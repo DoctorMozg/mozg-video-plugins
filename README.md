@@ -2,6 +2,15 @@
 
 # mozg-video-plugins
 
+<p align="center">
+  <a href="https://github.com/DoctorMozg/mozg-video-plugins/releases"><img src="https://img.shields.io/github/v/release/DoctorMozg/mozg-video-plugins?sort=semver&amp;logo=github&amp;label=release&amp;style=flat" alt="GitHub release" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Claude%20Code-A44716?style=flat&amp;logo=claude" alt="Claude Code" /></a>
+  <a href="plugins/fal-media/README.md"><img src="https://img.shields.io/badge/fal.ai-6445A3?style=flat" alt="generation: fal.ai" /></a>
+  <a href="plugins/ffmpeg-render/README.md"><img src="https://img.shields.io/badge/FFmpeg-126B67?style=flat&amp;logo=ffmpeg" alt="render: FFmpeg" /></a>
+  <a href="plugins/davinci-resolve/README.md"><img src="https://img.shields.io/badge/DaVinci%20Resolve-1D5EAA?style=flat" alt="edit: DaVinci Resolve" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-1D5EAA?style=flat" alt="License: Apache-2.0" /></a>
+</p>
+
 Claude Code plugins for AI-generated video, from the first idea to a finished edit and its upload text. Each plugin works alone, and together they share versioned JSON contracts instead of code.
 
 ```mermaid
