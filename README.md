@@ -31,7 +31,7 @@ flowchart TB
 
 The dashed arrow is filmed footage: `dvr-probe` reads the clips and dramaturgy plans the edit from its report. Dramaturgy writes plans without generating anything, fal-media runs any plan, and both renderers take any bound manifest, built or hand-written. [docs/workflows.md](docs/workflows.md) walks each route.
 
-<p align="center"><img src="docs/images/gifs/pipeline.gif" alt="A spark travels from the prompt through drama-brief, drama-story, drama-script, drama-shots, fal-plan, fal-run, ff-render and publish-listing, ending at delivery/listing.md" width="100%"></p>
+<p align="center"><img src="docs/images/gifs/pipeline.gif" alt="The prompt to plan a 60 second sourdough explainer is typed, then a gold bead runs through eight stations, drama-brief, drama-story, drama-script, drama-shots, fal-plan, fal-run, ff-render and publish-listing, each pinned with its plugin, and ends at delivery/listing.md marked written" width="100%"></p>
 
 ## Plugins
 
@@ -45,15 +45,15 @@ The dashed arrow is filmed footage: `dvr-probe` reads the clips and dramaturgy p
 | [`publish`](plugins/publish/README.md)                 | Upload text of a finished film, checked against the film and each platform's limits                       |
 | [`mozg-video-suite`](plugins/mozg-video-suite)         | Bundle that installs the six above                                                                        |
 
-<p align="center"><img src="docs/images/gifs/animkit-dogfood.gif" alt="JSON scene actions typed on the left, then animkit render draws a bouncing ball take on the right; the README GIFs were drawn the same way" width="100%"></p>
+<p align="center"><img src="docs/images/gifs/animkit-dogfood.gif" alt="An excerpt of a bouncing-ball scene is typed as JSON on the left and passes animkit's check, then the take that animkit render drew from that file plays on the right: a gold ball that arcs, bounces and squashes" width="100%"></p>
 
-The animation plugin's `animkit` drew the GIFs in this README, from scene files like the one above.
+The take in the GIF above is real `animkit` output. The ffmpeg-render plugin's `ffkit` drew all four GIFs in this README from HTML pages in [docs/images/gifs/src](docs/images/gifs/src).
 
 Requirements per plugin are in [docs/getting-started.md](docs/getting-started.md).
 
 ## Quick start
 
-<p align="center"><img src="docs/images/gifs/quick-start.gif" alt="Terminal: add the marketplace, install mozg-video-suite, six plugin chips appear, then a sourdough explainer prompt loads the drama-brief skill" width="100%"></p>
+<p align="center"><img src="docs/images/gifs/quick-start.gif" alt="The commands to add the mozg-video marketplace and install mozg-video-suite are typed, six plugin rows show installed, and the first prompt, a sourdough explainer, loads the drama-brief skill" width="100%"></p>
 
 ```bash
 claude plugin marketplace add DoctorMozg/mozg-video-plugins
@@ -81,7 +81,7 @@ Version 0.49.0 of 2026-12-03 for all seven plugins. The marketplace, the six plu
 - Gates: each opens the film's review page. Only an explicit Approve counts, and silence stops the run.
 - Uploads: a file sent to fal's storage is public to anyone with its address. Prompts and media travel to `mcp.fal.ai` under [fal's privacy policy](https://fal.ai/privacy).
 
-<p align="center"><img src="docs/images/gifs/spend-guard.gif" alt="With no budget a billable call hits the spend guard and is denied; after falkit budget set the call reserves its worst case in the ledger, the gate opens, and the result is verified" width="100%"></p>
+<p align="center"><img src="docs/images/gifs/spend-guard.gif" alt="With no budget a billable call reaches the spend guard and is denied; after falkit budget set --total 20 the call reserves its worst case in the ledger, the gate opens, a gold trace carries the call to fal.ai, and the result comes back verified" width="100%"></p>
 
 Details are in [docs/safety.md](docs/safety.md).
 

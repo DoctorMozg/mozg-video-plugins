@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  README GIF: the pipeline. One prompt starts a chain of eight skills laid out as a snake conveyor;
+  one gold bead carries the work through each station to delivery/listing.md.
+  Render: ./render.sh pipeline   Duration: 14 s + hold.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pipeline GIF</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="video.css">
+<link rel="stylesheet" href="gif.css">
+<style>
+  .st { inline-size: 376px; block-size: 200px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: space-between;
+    color: var(--ink-dim); border-color: var(--rule); }
+  .st .g-pin { color: var(--ink-dim); --pin: var(--idle); }
+  .st .g-code { font-size: 34px; }
+  .st.on { color: var(--ink); border-color: var(--ink); }
+  .st.on .g-pin { color: var(--ink); --pin: var(--ink); }
+  .out { inset-inline-start: 0; inset-block-start: 620px; inline-size: 1792px; block-size: 100px; padding: 0 24px;
+    display: flex; align-items: center; gap: 20px; }
+  .out .g-code { font-size: 36px; }
+  .out .g-status { margin-inline-start: auto; }
+</style>
+</head>
+<body class="v-card">
+<div class="g-stage">
+  <div class="g-body" id="body">
+    <svg class="g-draw" viewBox="0 0 1792 744" width="1792" height="744">
+      <path d="M188 -10 V140 H1604 V440 H188 V620" stroke="var(--rule-strong)" stroke-width="4" fill="none"/>
+      <path id="trace" d="M188 -10 V140 H1604 V440 H188 V620" stroke="var(--signal)" stroke-width="6" fill="none"/>
+    </svg>
+
+    <div class="g-box st" id="s0" style="left:0;top:40px"><span class="g-pin">dramaturgy</span><span class="g-code">drama-brief</span></div>
+    <div class="g-box st" id="s1" style="left:472px;top:40px"><span class="g-pin">dramaturgy</span><span class="g-code">drama-story</span></div>
+    <div class="g-box st" id="s2" style="left:944px;top:40px"><span class="g-pin">dramaturgy</span><span class="g-code">drama-script</span></div>
+    <div class="g-box st" id="s3" style="left:1416px;top:40px"><span class="g-pin">dramaturgy</span><span class="g-code">drama-shots</span></div>
+    <div class="g-box st" id="s4" style="left:1416px;top:340px"><span class="g-pin">fal-media</span><span class="g-code">fal-plan</span></div>
+    <div class="g-box st" id="s5" style="left:944px;top:340px"><span class="g-pin">fal-media</span><span class="g-code">fal-run</span></div>
+    <div class="g-box st" id="s6" style="left:472px;top:340px"><span class="g-pin">ffmpeg-render</span><span class="g-code">ff-render</span></div>
+    <div class="g-box st" id="s7" style="left:0;top:340px"><span class="g-pin">publish</span><span class="g-code">publish-listing</span></div>
+
+    <div class="g-box out is-idle" id="out">
+      <i data-icon="file-text"></i><span class="g-code">delivery/listing.md</span>
+      <span class="g-status ok" id="done" style="opacity:0">Written</span>
+    </div>
+
+    <svg class="g-draw" viewBox="0 0 1792 744" width="1792" height="744">
+      <circle id="bead" r="16" fill="var(--signal)" stroke="var(--bg)" stroke-width="4"/>
+    </svg>
+  </div>
+</div>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="stage.js"></script>
+<script src="gif.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const TRAVEL = { at: 3.2, dur: 8.4 };
+// Leading edge of each station along the trace: 150 px down, 1416 across, 300 down, 1416 back, 180 down.
+const EDGE = [0, 1, 2, 3].map((i) => 150 + i * 472 - 190).concat([0, 1, 2, 3].map((j) => 150 + 1416 + 300 + j * 472 - 190));
+G.start({
+  cmd: "Plan a 60 second explainer about how sourdough rises.",
+  duration: 14,
+  steps: [
+    { at: 0, caption: "One prompt starts the whole chain" },
+    { at: 3.0, caption: "Dramaturgy writes brief, story, script and shots" },
+    { at: 7.2, caption: "fal-media prices the plan, then generates" },
+    { at: 9.4, caption: "ffmpeg-render cuts the film; publish writes the text" },
+    { at: 11.8, caption: "The listing lands in delivery/listing.md" },
+  ],
+  setup() {},
+  render(t) {
+    const { seg, show, draw, DUR, EASE } = G;
+    for (let i = 0; i < 8; i++) show($(`s${i}`), t, 0.4 + i * 0.15);
+    show($("out"), t, 1.2);
+    const trace = $("trace");
+    const total = trace.getTotalLength();
+    const k = seg(t, TRAVEL.at, TRAVEL.dur, EASE.linear);
+    const pt = draw(trace, k);
+    const bead = $("bead");
+    bead.setAttribute("cx", pt.x);
+    bead.setAttribute("cy", pt.y);
+    bead.style.opacity = t >= TRAVEL.at - 0.2 ? 1 : 0;
+    EDGE.forEach((d, i) => $(`s${i}`).classList.toggle("on", k * total >= d));
+    const arrived = k >= 1;
+    const out = $("out");
+    out.classList.toggle("is-idle", !arrived);
+    out.classList.toggle("is-turn", arrived);
+    $("done").style.opacity = seg(t, TRAVEL.at + TRAVEL.dur, DUR.dash);
+  },
+});
+</script>
+</body>
+</html>

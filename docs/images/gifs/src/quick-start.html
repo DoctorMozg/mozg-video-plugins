@@ -1,0 +1,93 @@
+<!doctype html>
+<!--
+  README GIF: quick start. Two commands in the band add the marketplace and install the suite, six
+  plugin rows land as installed, then the first prompt loads the drama-brief skill (the one gold event).
+  The kit types one command in the band, so the second command is retyped over it from t.
+  Render: ./render.sh quick-start   Duration: 14 s + hold.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>quick-start GIF</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="video.css">
+<link rel="stylesheet" href="gif.css">
+<style>
+  .g-cmd { font-size: 34px; }
+  .row { display: flex; align-items: center; gap: 20px; block-size: 92px; padding-block: 0; }
+  .row .g-status { margin-inline-start: auto; }
+  .plug { inline-size: 872px; }
+  .plug .g-pin { font-size: 36px; }
+  .prompt { inset-inline-start: 0; inset-block-start: 464px; inline-size: 1792px; }
+  .prompt .g-code { font-size: 36px; white-space: pre; }
+  .prompt .caret { display: inline-block; inline-size: 18px; block-size: 40px; background: var(--ink); vertical-align: -6px; margin-inline-start: 4px; }
+  .skill { inset-inline-start: 0; inset-block-start: 596px; inline-size: 1792px; block-size: 120px; display: flex; align-items: center; gap: 20px; padding-block: 0; }
+  .skill .g-code { font-size: 40px; }
+  .skill .g-status { margin-inline-start: auto; }
+</style>
+</head>
+<body class="v-card">
+<div class="g-stage">
+  <div class="g-body" id="body">
+    <div class="g-box row" id="mk" style="left:0;top:0;width:1792px">
+      <i data-icon="package"></i><span class="g-pin">marketplace</span><span class="g-code">mozg-video</span>
+      <span class="g-status ok">Added</span>
+    </div>
+    <div class="g-box row plug" id="p0" style="left:0;top:112px"><span class="g-pin">dramaturgy</span><span class="g-status ok">Installed</span></div>
+    <div class="g-box row plug" id="p1" style="left:0;top:220px"><span class="g-pin">fal-media</span><span class="g-status ok">Installed</span></div>
+    <div class="g-box row plug" id="p2" style="left:0;top:328px"><span class="g-pin">animation</span><span class="g-status ok">Installed</span></div>
+    <div class="g-box row plug" id="p3" style="left:920px;top:112px"><span class="g-pin">davinci-resolve</span><span class="g-status ok">Installed</span></div>
+    <div class="g-box row plug" id="p4" style="left:920px;top:220px"><span class="g-pin">ffmpeg-render</span><span class="g-status ok">Installed</span></div>
+    <div class="g-box row plug" id="p5" style="left:920px;top:328px"><span class="g-pin">publish</span><span class="g-status ok">Installed</span></div>
+
+    <div class="g-box row prompt" id="prompt"><i data-icon="message-square"></i><span class="g-code"><span id="ptxt"></span><span class="caret" id="caret"></span></span></div>
+    <div class="g-box skill" id="skill">
+      <i data-icon="book-open"></i><span class="g-pin">dramaturgy</span><span class="g-code">drama-brief</span>
+      <span class="g-status live">Loaded</span>
+    </div>
+  </div>
+</div>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="stage.js"></script>
+<script src="gif.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const CMD1 = "claude plugin marketplace add DoctorMozg/mozg-video-plugins";
+const CMD2 = "claude plugin install mozg-video-suite@mozg-video --scope project";
+const PROMPT = "Plan a 60 second explainer about how sourdough rises. Start with the brief.";
+G.start({
+  cmd: CMD1,
+  duration: 14,
+  steps: [
+    { at: 0, caption: "Add the marketplace from GitHub" },
+    { at: 3.8, caption: "Install the suite for this project" },
+    { at: 6.8, caption: "All six plugins are installed" },
+    { at: 8.8, caption: "Ask for a film in plain words" },
+    { at: 11.4, caption: "The brief skill loads from the first prompt" },
+  ],
+  setup() {},
+  render(t) {
+    const { seg, show, DUR } = G;
+    const band = document.querySelector(".g-cmd");
+    const cursor = document.querySelector(".g-cursor");
+    // The kit's band holds one command; from 4.0 s the same node retypes the second one.
+    let typing = t < 3.6 ? t < 0.3 || band.textContent.length < CMD1.length : false;
+    if (t >= 4.0) {
+      typing = G.type(band, CMD2, t, 4.0, 0.04);
+    } else if (t >= 3.6) {
+      band.textContent = CMD1;
+    }
+    cursor.style.opacity = typing || (t > 3.6 && t < 4.0) ? 1 : 0;
+    show($("mk"), t, 3.4);
+    for (let i = 0; i < 6; i++) show($(`p${i}`), t, 6.7 + i * 0.3);
+    const promptIn = show($("prompt"), t, 8.7);
+    const typingPrompt = G.type($("ptxt"), PROMPT, t, 9.0, 0.03);
+    $("caret").style.opacity = promptIn > 0 && (typingPrompt || t < 9.0) ? 1 : 0;
+    show($("skill"), t, 11.4);
+    $("skill").classList.toggle("is-turn", t >= 11.4);
+  },
+});
+</script>
+</body>
+</html>

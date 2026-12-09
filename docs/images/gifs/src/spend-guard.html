@@ -1,0 +1,122 @@
+<!doctype html>
+<!--
+  README GIF: the spend guard. A billable fal call is denied while no budget is set; `falkit budget set
+  --total 20` is typed into the band; the next call reserves its worst case in the ledger (teal: the ledger
+  write), the gate lifts, and the call passes to fal.ai and comes back verified.
+  Gold marks the one trace: the call's path once it passes. Render: ./render.sh spend-guard   Duration: 14 s + hold.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>spend-guard GIF</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="video.css">
+<link rel="stylesheet" href="gif.css">
+<style>
+  .abs { position: absolute; }
+  .end { inline-size: 420px; block-size: 180px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .end .row { display: flex; align-items: center; gap: 16px; }
+  #gate-bar { inset-inline-start: 880px; inset-block-start: 50px; inline-size: 24px; block-size: 200px; background: var(--ink); transform-origin: top; }
+  #gate-lab { inset-inline-start: 592px; inset-block-start: 0; inline-size: 600px; display: flex; justify-content: center; }
+  #denied { inset-inline-start: 592px; inset-block-start: 290px; inline-size: 600px; display: flex; justify-content: center; }
+  #ledger { inset-inline-start: 592px; inset-block-start: 400px; inline-size: 600px; block-size: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; }
+  #ledger .head { display: flex; align-items: center; gap: 16px; }
+  #ledger .g-code { font-size: 34px; }
+  #verified { inset-inline-start: 1372px; inset-block-start: 272px; }
+  .call { inline-size: 28px; block-size: 28px; background: var(--ink); }
+</style>
+</head>
+<body class="v-card">
+<div class="g-stage">
+  <div class="g-body" id="body">
+    <svg class="g-draw" viewBox="0 0 1792 744" width="1792" height="744">
+      <path id="base" d="M420 150 H1372" stroke="var(--rule-strong)" stroke-width="4" fill="none"/>
+      <path id="back" d="M1372 210 H420" stroke="var(--ink)" stroke-width="4" fill="none"/>
+      <path id="led" d="M892 250 V400" stroke="var(--read)" stroke-width="6" fill="none"/>
+      <path id="pass" d="M420 150 H1372" stroke="var(--signal)" stroke-width="6" fill="none"/>
+      <circle id="bead" r="12" fill="var(--signal)" stroke="var(--bg)" stroke-width="4"/>
+    </svg>
+
+    <div class="g-box end" id="cc" style="left:0;top:60px"><div class="row"><i data-icon="terminal"></i><span class="g-title">Claude Code</span></div><span class="g-text">billable call</span></div>
+    <div class="g-box end" id="fal" style="left:1372px;top:60px"><div class="row"><i data-icon="cloud"></i><span class="g-title">fal.ai</span></div><span class="g-text">generation</span></div>
+
+    <span class="g-pin abs" id="gate-lab" style="left:592px;top:0"><i data-icon="shield"></i>Spend guard</span>
+    <div class="abs" id="gate-bar"></div>
+    <div class="abs call" id="call" style="left:420px;top:136px"></div>
+    <span class="g-status danger abs" id="denied">denied: no budget set</span>
+
+    <div class="g-box" id="ledger">
+      <div class="head"><i data-icon="book-open"></i><span class="g-pin read">Ledger</span></div>
+      <span class="g-status warn" id="b-none">budget: not set</span>
+      <span class="g-status ok" id="b-set" style="display:none">budget: $20 total</span>
+      <span class="g-code" id="resv">reserved: worst case</span>
+    </div>
+    <span class="g-status ok abs" id="verified">result verified</span>
+  </div>
+</div>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="stage.js"></script>
+<script src="gif.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const GATE_X = 868; // the call stops at the bar
+G.start({
+  cmd: "falkit budget set --total 20",
+  typeAt: 4.4,
+  duration: 14,
+  steps: [
+    { at: 0, caption: "No budget is set, so the guard denies the call" },
+    { at: 4.2, caption: "The user sets the budget" },
+    { at: 6.8, caption: "The call reserves its worst case in the ledger" },
+    { at: 9.0, caption: "The gate opens and the call reaches fal.ai" },
+    { at: 11.4, caption: "The result comes back verified" },
+  ],
+  setup() {},
+  render(t) {
+    const { seg, show, draw, DUR, EASE } = G;
+    $("base").style.opacity = seg(t, 0.4, DUR.dash * 2);
+    show($("cc"), t, 0.2);
+    show($("fal"), t, 0.4);
+    show($("gate-lab"), t, 0.6);
+    show($("ledger"), t, 0.8);
+    $("gate-bar").style.opacity = seg(t, 0.6, DUR.dash * 2);
+
+    // Beat 1: a call walks to the closed gate and is denied; the denial clears when the budget is set.
+    const c1 = seg(t, 1.4, 1.0, EASE.track);
+    const c2 = seg(t, 7.0, 1.0, EASE.track);
+    let callX = 420 + (GATE_X - 420 - 28) * c1;
+    let callShown = t >= 1.4 && t < 3.8;
+    if (t >= 7.0) { callX = 420 + (GATE_X - 420 - 28) * c2; callShown = t < 9.2; }
+    $("call").style.left = `${callX}px`;
+    $("call").style.opacity = callShown ? 1 : 0;
+    const denied = seg(t, 2.5, DUR.dash) * (1 - seg(t, 5.8, DUR.dash));
+    $("denied").style.opacity = denied;
+    $("gate-bar").style.background = denied > 0.5 ? "var(--danger)" : "var(--ink)";
+
+    // Beat 2: the budget row of the ledger turns from not set to the cap.
+    const set = t >= 6.2;
+    $("b-none").style.display = set ? "none" : "";
+    $("b-set").style.display = set ? "" : "none";
+    $("ledger").classList.toggle("is-ok", set);
+
+    // Beat 3: the reservation is the ledger write, a teal trace from the gate down to the ledger.
+    draw($("led"), seg(t, 8.0, DUR.phrase * 0.6, EASE.track));
+    $("resv").style.opacity = seg(t, 8.8, DUR.dash * 2);
+
+    // Beat 4: the gate lifts; the one gold trace carries the call across to fal.ai.
+    $("gate-bar").style.transform = `scaleY(${1 - 0.75 * seg(t, 9.2, DUR.word)})`;
+    const pt = draw($("pass"), seg(t, 9.4, DUR.phrase * 2, EASE.track));
+    $("bead").setAttribute("cx", pt.x);
+    $("bead").setAttribute("cy", pt.y);
+    $("bead").style.opacity = t >= 9.4 ? 1 : 0;
+
+    // Beat 5: the result returns on a hairline and is verified.
+    draw($("back"), seg(t, 11.6, DUR.phrase * 1.5, EASE.track));
+    show($("verified"), t, 11.6);
+    $("fal").classList.toggle("is-ok", t >= 11.6);
+  },
+});
+</script>
+</body>
+</html>

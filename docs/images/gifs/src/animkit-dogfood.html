@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  README GIF: animkit dogfood. Left: the actions of a bouncing-ball shot, typed as an excerpt of the real
+  scene file animkit-dogfood/ball.scene.json. Right: the take that animkit rendered from that file; the page
+  shows frame = f(t) of 29 stills, so the picture is animkit's own output, not a drawing of it.
+  Frames were made with (from the repo root):
+    plugins/animation/bin/animkit scene check docs/images/gifs/src/animkit-dogfood/ball.scene.json
+    plugins/animation/bin/animkit render docs/images/gifs/src/animkit-dogfood/ball.scene.json --out ball.mp4
+    ffmpeg -i ball.mp4 -vf "select='not(mod(n\,2))',setpts=N/FRAME_RATE/TB" -vsync 0 -q:v 4 animkit-dogfood/f%02d.jpg
+  Gold marks the ball, the subject. Render: ./render.sh animkit-dogfood   Duration: 13 s + hold.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>animkit-dogfood GIF</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="video.css">
+<link rel="stylesheet" href="gif.css">
+<style>
+  .pane { block-size: 700px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; }
+  .pane .head { display: flex; align-items: center; gap: 16px; block-size: 48px; }
+  .pane .head .g-status { margin-inline-start: auto; }
+  #src { inset-inline-start: 0; inset-block-start: 20px; inline-size: 840px; }
+  #take { inset-inline-start: 872px; inset-block-start: 20px; inline-size: 920px; }
+  #code { margin: 0; font-family: var(--font-code); font-size: 30px; line-height: 44px; white-space: pre; color: var(--ink); }
+  .stills { position: relative; inline-size: 872px; block-size: 589px; background: var(--sunk); }
+  .stills img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; }
+</style>
+</head>
+<body class="v-card">
+<div class="g-stage">
+  <div class="g-body" id="body">
+    <div class="g-box pane" id="src">
+      <div class="head"><i data-icon="file-json"></i><span class="g-pin read">ball.scene.json</span>
+        <span class="g-status ok" id="chk" style="opacity:0">scene checked</span></div>
+      <pre id="code"></pre>
+    </div>
+    <div class="g-box pane is-idle" id="take">
+      <div class="head"><i data-icon="film"></i><span class="g-pin">take</span>
+        <span class="g-status idle" id="tw">waiting</span>
+        <span class="g-status ok" id="td" style="display:none">take drawn</span></div>
+      <div class="stills" id="stills"></div>
+    </div>
+  </div>
+</div>
+<script src="/__ffkit/ffkit-page.js"></script>
+<script src="stage.js"></script>
+<script src="gif.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const FRAMES = 29;
+// The first x move and the squash from ball.scene.json, same keys and values, wrapped to fit the pane.
+const CODE = [
+  '"actions": [',
+  '  {"do": "move", "part": "ball",',
+  '   "prop": "x", "from": 120, "to": 640,',
+  '   "start": 0.2, "end": 1.8,',
+  '   "anticipation": 0.15,',
+  '   "settle": "back-out"},',
+  '  ...',
+  '  {"do": "squash", "part": "ball",',
+  '   "t": 1.3, "amount": 0.3}',
+  ']',
+].join("\n");
+G.start({
+  cmd: "animkit render ball.scene.json --out ball.mp4",
+  duration: 13,
+  steps: [
+    { at: 0, caption: "A shot is a JSON scene of acting presets" },
+    { at: 5.0, caption: "animkit checks the scene before any frame" },
+    { at: 6.4, caption: "Then it draws the take frame by frame" },
+    { at: 9.6, caption: "The same scene renders the same frames every time" },
+  ],
+  setup() {
+    const box = $("stills");
+    const imgs = [];
+    for (let i = 1; i <= FRAMES; i++) {
+      const img = document.createElement("img");
+      img.src = `animkit-dogfood/f${String(i).padStart(2, "0")}.jpg`;
+      img.alt = "";
+      box.append(img);
+      imgs.push(img);
+    }
+    return { imgs, ready: Promise.all(imgs.map((i) => i.decode())) };
+  },
+  render(t, p, f, s) {
+    const { seg, show, type, DUR, EASE } = G;
+    // Step 1: the scene excerpt types into the source pane.
+    show($("src"), t, 0.2);
+    show($("take"), t, 0.4);
+    type($("code"), CODE, t, 0.7, 0.024);
+    // Step 2: the check passes once the file is complete.
+    const checked = seg(t, 5.2, DUR.dash);
+    $("chk").style.opacity = checked;
+    $("src").classList.toggle("is-ok", checked > 0.5);
+    // Steps 3-4: the take plays once, frame = f(t), and holds on the last frame.
+    const k = seg(t, 6.6, 2.4, EASE.linear);
+    const idx = Math.min(FRAMES - 1, Math.floor(k * FRAMES));
+    const started = t >= 6.6;
+    s.imgs.forEach((img, i) => { img.style.opacity = started && i === idx ? 1 : 0; });
+    $("take").classList.toggle("is-idle", !started);
+    const done = t >= 9.0;
+    $("tw").style.display = done ? "none" : "";
+    $("tw").textContent = started ? "drawing" : "waiting";
+    $("tw").className = `g-status ${started ? "live" : "idle"}`;
+    $("td").style.display = done ? "" : "none";
+    $("take").classList.toggle("is-ok", done);
+  },
+});
+</script>
+</body>
+</html>
