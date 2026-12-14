@@ -8,7 +8,7 @@
   <a href="plugins/fal-media/README.md"><img src="https://img.shields.io/badge/fal.ai-6445A3?style=flat" alt="generation: fal.ai" /></a>
   <a href="plugins/ffmpeg-render/README.md"><img src="https://img.shields.io/badge/FFmpeg-126B67?style=flat&amp;logo=ffmpeg" alt="render: FFmpeg" /></a>
   <a href="plugins/davinci-resolve/README.md"><img src="https://img.shields.io/badge/DaVinci%20Resolve-1D5EAA?style=flat" alt="edit: DaVinci Resolve" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-1D5EAA?style=flat" alt="License: Apache-2.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1D5EAA?style=flat" alt="License: MIT" /></a>
 </p>
 
 Claude Code plugins for AI-generated video, from the first idea to a finished edit and its upload text. Each plugin works alone, and together they share versioned JSON contracts instead of code.
@@ -111,6 +111,6 @@ Report vulnerabilities as described in [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-[Apache-2.0](LICENSE). Vendored code, fonts and the models fetched at run time are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). Vendored code, fonts and the models fetched at run time are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 An independent project, not affiliated with or endorsed by fal.ai, Blackmagic Design or Anthropic. DaVinci Resolve is a trademark of Blackmagic Design.
