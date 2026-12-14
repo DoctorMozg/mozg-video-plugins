@@ -8,6 +8,10 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 - Relicense from Apache-2.0 to MIT ([#17](https://github.com/DoctorMozg/mozg-video-plugins/pull/17))
 
+### Fixes
+
+- `make validate` no longer fails on the claude.ai `bin/` folder warning, and still fails on every other warning and error ([#18](https://github.com/DoctorMozg/mozg-video-plugins/pull/18))
+
 ## [0.49.0] - 2026-12-03
 
 ### Features
