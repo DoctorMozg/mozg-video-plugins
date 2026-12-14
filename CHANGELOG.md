@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+### Changes
+
+- Relicense from Apache-2.0 to MIT ([#17](https://github.com/DoctorMozg/mozg-video-plugins/pull/17))
+
 ## [0.49.0] - 2026-12-03
 
 ### Features
