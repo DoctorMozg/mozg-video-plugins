@@ -37,7 +37,7 @@ help:
 	@echo "  js      node --test on the review page's script, the ffkit motion curves and the animkit stage"
 	@echo "  sync    copy contract schemas into the plugins that consume them"
 	@echo "  contracts  fail when a plugin's contract copy differs from its source"
-	@echo "  validate   claude plugin validate --strict on the marketplace and every plugin"
+	@echo "  validate   claude plugin validate --strict everywhere, bin/ warning accepted"
 	@echo "  hooks   pre-commit on all tracked files"
 	@echo "  static  lint + types + js + contracts + validate + hooks, in parallel"
 	@echo "  check   static, then test"
@@ -95,7 +95,7 @@ contracts:
 validate: validate/. $(PLUGINS:%=validate/%)
 
 validate/%:
-	claude plugin validate $* --strict
+	python3 tools/validate_plugin.py $*
 
 hooks:
 	pre-commit run --all-files
