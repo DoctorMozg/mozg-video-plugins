@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import inspect
 import os
+import re
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import FrozenInstanceError, replace
 from pathlib import Path
@@ -386,9 +387,10 @@ class TestGather:
     ) -> None:
         found = problems_of(make_package, media, {"footage[1].file": "A001\x00.mov"})
 
-        assert (
-            found["A001\x00.mov"]
-            == f"cannot be read at '{media / 'A001?.mov'}': embedded null byte"
+        prefix = f"cannot be read at '{media / 'A001?.mov'}': "
+        assert re.fullmatch(
+            re.escape(prefix) + r"(?:stat: )?embedded null (?:byte|character in path)",
+            found["A001\x00.mov"],
         )
 
     def test_a_name_too_long_for_the_system_is_cut_short_in_the_words(
@@ -868,7 +870,7 @@ class TestDigestOf:
         with pytest.raises(Unhashable) as refused:
             digest_of(tmp_path / "clip\x00.mov")
 
-        assert "embedded null byte" in str(refused.value)
+        assert re.search(r"embedded null (?:byte|character in path)", str(refused.value))
         assert "\x00" not in str(refused.value)
 
     def test_a_long_path_is_cut_in_the_reason(self, tmp_path: Path) -> None:

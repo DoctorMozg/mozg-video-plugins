@@ -36,7 +36,7 @@ class TestTheProgramHasTheCommand:
             dramakit("--help")
 
         assert stop.value.code == 0
-        assert "review       plan a review" in capsys.readouterr().out
+        assert "review plan a review" in " ".join(capsys.readouterr().out.split())
 
     def test_the_command_plans_a_review_with_the_shipped_rules_and_data(
         self, package: Path

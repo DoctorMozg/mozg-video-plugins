@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import re
@@ -139,8 +140,10 @@ class TestLoadsStrict:
 
     @pytest.mark.parametrize("text", ["", " ", "{", '{"a": }', "[1,]", "{'a': 1}", "tru", '"x'])
     def test_broken_json_stays_a_value_error(self, text: str) -> None:
-        with pytest.raises(ValueError, match=r"Expecting|Unterminated|Extra data"):
+        with pytest.raises(json.JSONDecodeError) as caught:
             loads_strict(text)
+        assert caught.value.doc == text
+        assert caught.value.msg
 
     @pytest.mark.parametrize(
         "value", [None, b"{}", 1, ["{}"]], ids=["none", "bytes", "int", "list"]
