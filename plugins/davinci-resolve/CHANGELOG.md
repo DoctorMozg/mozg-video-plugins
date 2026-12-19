@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.49.1 - 2026-12-19
+
+### Fixes
+
+- Distinguish inaccessible files from missing files in manifest checks. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+- Treat a trailing dot as an empty extension. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+- Preserve integer frame rates at 1 fps. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+
 ## 0.49.0 - 2026-12-03
 
 - No change of its own.
