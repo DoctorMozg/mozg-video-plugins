@@ -7,7 +7,7 @@ from collections.abc import Iterator, Mapping
 from pathlib import Path
 from typing import Final
 
-from pubkit.contract_schema import bundled_contract, pinned_version
+from pubkit.contract_schema import bundled_contract, pinned_version, version_problem
 from pubkit.errors import PackageError
 from pubkit.listing_subject import Corpus
 from pubkit.strict_json import StrictJsonError, read_json_file
@@ -30,6 +30,9 @@ def read_package(path: Path) -> Mapping[str, object]:
         raise PackageError(str(error)) from error
     if not isinstance(document, dict):
         raise PackageError(f"{path} holds no package: its JSON is not an object")
+    problem = version_problem(document.get("contract_version"), CONTRACT)
+    if problem:
+        raise PackageError(f"{path} breaks the {CONTRACT} contract: {problem}")
     breaks = bundled_contract(CONTRACT).validate(
         {**document, "contract_version": pinned_version(CONTRACT)}
     )

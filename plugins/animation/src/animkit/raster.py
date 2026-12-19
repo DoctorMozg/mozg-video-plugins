@@ -3,6 +3,7 @@ joint's pivot at the centre of the pixels a child shares with its parent."""
 
 from __future__ import annotations
 
+import io
 import logging
 import math
 import re
@@ -289,6 +290,28 @@ class PngImporter:
             by_id[child].parent = parent
 
 
+def _trace_svg(image: Image.Image, mode: str, speckle: int) -> str:
+    # vtracer 0.6.15 crashes on Python 3.14 with pixel lists or keyword arguments.
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG", compress_level=0)
+    svg: str = vtracer.convert_raw_image_to_svg(
+        buffer.getvalue(),
+        "png",
+        mode,
+        "stacked",
+        "spline",
+        speckle,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        2,
+    )
+    return svg
+
+
 def trace(image: Image.Image, at: tuple[int, int], palette: Palette | None = None) -> str:
     """Flat-colour SVG paths of the image's solid pixels, in page coordinates."""
     if palette is not None:
@@ -297,15 +320,7 @@ def trace(image: Image.Image, at: tuple[int, int], palette: Palette | None = Non
     alpha = np.asarray(rgba)[:, :, 3]
     # Hard alpha keeps vtracer from tracing antialiased edges as separate rings.
     rgba.putalpha(Image.fromarray(np.where(alpha >= SOLID_ALPHA, 255, 0).astype(np.uint8)))
-    svg = vtracer.convert_pixels_to_svg(
-        list(rgba.getdata()),
-        size=rgba.size,
-        colormode="color",
-        hierarchical="stacked",
-        mode="spline",
-        filter_speckle=4,
-        path_precision=2,
-    )
+    svg = _trace_svg(rgba, "color", 4)
     paths = []
     for match in _TRACED.finditer(svg):
         dx = at[0] + float(match.group("x") or 0)
@@ -334,14 +349,7 @@ def _trace_palette(image: Image.Image, at: tuple[int, int], palette: Palette) ->
 
 def _binary_paths(mask: Mask, fill: str, at: tuple[int, int]) -> str:
     pixels = Image.fromarray(np.where(mask, 0, 255).astype(np.uint8), "L").convert("RGBA")
-    svg = vtracer.convert_pixels_to_svg(
-        list(pixels.getdata()),
-        size=pixels.size,
-        colormode="binary",
-        mode="spline",
-        filter_speckle=PALETTE_SPECKLE,
-        path_precision=2,
-    )
+    svg = _trace_svg(pixels, "binary", PALETTE_SPECKLE)
     scale = 1 / PALETTE_SUPERSAMPLE
     paths = []
     for match in _TRACED.finditer(svg):

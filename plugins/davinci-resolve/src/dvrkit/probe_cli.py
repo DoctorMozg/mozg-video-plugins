@@ -7,6 +7,7 @@ import io
 import json
 import logging
 import re
+import stat
 import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -211,9 +212,11 @@ class _Result:
 
 
 def _read_manifest(path: Path) -> Mapping[str, object]:
-    if not path.exists():
-        raise FileNotFoundError(f"manifest not found: {path}")
-    if not path.is_file():
+    try:
+        mode = path.stat().st_mode
+    except FileNotFoundError as error:
+        raise FileNotFoundError(f"manifest not found: {path}") from error
+    if not stat.S_ISREG(mode):
         raise FileNotFoundError(f"manifest path is not a file: {path}")
     try:
         data = read_capped(path, MAX_MANIFEST_BYTES)

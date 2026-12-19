@@ -7,6 +7,7 @@ import os
 import sys
 from pathlib import Path
 from subprocess import CalledProcessError, CompletedProcess
+from types import ModuleType
 
 import numpy as np
 import pytest
@@ -69,6 +70,11 @@ class FakeSeparator:
 
 
 class TestTheModel:
+    @pytest.fixture
+    def separation_packages(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        for name in ("torch", "demucs"):
+            monkeypatch.setitem(sys.modules, name, ModuleType(name))
+
     def test_the_six_stem_model_is_refused_by_name_before_the_cache_is_touched(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     ) -> None:
@@ -87,6 +93,7 @@ class TestTheModel:
         with pytest.raises(VocalsError, match="the only separation model is htdemucs, not 'mdx'"):
             DemucsSeparator.cached("mdx")
 
+    @pytest.mark.usefixtures("separation_packages")
     @pytest.mark.parametrize("package", ["torch", "demucs"])
     def test_a_missing_package_is_named_before_any_weight_is_fetched(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, package: str
@@ -101,9 +108,14 @@ class TestTheModel:
         assert "separating a vocal from a song needs it" in str(refused.value)
         assert list(tmp_path.iterdir()) == []
 
+    @pytest.mark.usefixtures("separation_packages")
     def test_htdemucs_comes_from_its_pin_in_the_cache(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     ) -> None:
+        metadata = tmp_path / "demucs-1.0.dist-info"
+        metadata.mkdir()
+        (metadata / "METADATA").write_text("Name: demucs\nVersion: 1.0\n")
+        monkeypatch.syspath_prepend(str(tmp_path))
         asked: list[Model] = []
 
         class Cache:

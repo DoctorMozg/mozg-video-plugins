@@ -10,6 +10,8 @@ class TestRates:
     @pytest.mark.parametrize(
         ("fps", "exact", "whole"),
         [
+            (1, Fraction(1), 1),
+            (59.94, Fraction(60000, 1001), 60),
             (24, Fraction(24), 24),
             (23.976, Fraction(24000, 1001), 24),
             (29.97, Fraction(30000, 1001), 30),

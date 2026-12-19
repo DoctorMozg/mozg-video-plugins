@@ -243,7 +243,7 @@ class TestHelp:
             main([*argv, "--help"], io.StringIO(), io.StringIO())
 
         assert stop.value.code == EXIT_OK
-        assert shown in capsys.readouterr().out
+        assert " ".join(shown.split()) in " ".join(capsys.readouterr().out.split())
 
 
 class TestModule:

@@ -11,6 +11,7 @@ dev = [
   "jsonschema>=4.23,<5",
   "mypy>=1.17,<2",
   "numpy>=1.26",
+  "opencv-contrib-python>=5.0",
   "pillow>=10",
   "playwright==1.64.1",
   "pre-commit>=3.6,<5",
@@ -41,7 +42,7 @@ pythonpath = [
 testpaths = ["tests"]
 markers = [
   "live_claude: runs the real claude CLI and costs cents; excluded from make check",
-  "live_ml: runs a real model on weights and a photo fetched to the cache; excluded from make check",
+  "live_ml: runs a real model using packaged or cached weights; excluded from make check",
   "live_render: starts headless Chromium through playwright to draw blockouts; excluded from make check",
 ]
 

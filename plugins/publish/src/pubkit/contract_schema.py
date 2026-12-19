@@ -445,3 +445,20 @@ def _escaped(name: str) -> str:
 
 def _spelled(loop: tuple[str, ...]) -> str:
     return " -> ".join(_ROOT if name == _ROOT else f"#/$defs/{name}" for name in loop)
+
+
+_VERSION = re.compile(r"(?P<major>0|[1-9][0-9]*)\.(?P<minor>0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
+
+
+def version_problem(version: object, contract: str) -> str | None:
+    pinned = pinned_version(contract)
+    found = _VERSION.fullmatch(version) if isinstance(version, str) else None
+    own = _VERSION.fullmatch(pinned)
+    if found is None or own is None:
+        return "contract_version must be three numbers"
+    if found["major"] != own["major"]:
+        return f"{version} is another major than this plugin reads ({pinned}): write it again"
+    minor = found["minor"]
+    if (len(minor), minor) > (len(own["minor"]), own["minor"]):
+        return f"{version} is newer than this plugin reads ({pinned}): update the publish plugin"
+    return None

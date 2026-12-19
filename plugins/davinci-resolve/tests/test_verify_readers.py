@@ -182,7 +182,7 @@ class TestOpening:
             FileMeasures(pipe, tools())
 
     def test_a_name_with_a_null_byte_is_refused_not_crashed_on(self) -> None:
-        with pytest.raises(FileUnavailableError, match="embedded null byte"):
+        with pytest.raises(FileUnavailableError, match=r"embedded null (?:byte|character in path)"):
             FileMeasures("a\0b.mp4", tools())
 
     def test_a_long_name_is_cut_in_the_message(self, tmp_path: Path) -> None:

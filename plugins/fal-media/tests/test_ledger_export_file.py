@@ -59,9 +59,11 @@ def legacy_locale(monkeypatch: pytest.MonkeyPatch) -> None:
     """A machine whose default text encoding is not UTF-8, as an old Windows or C locale is."""
     real_open = Path.open
 
-    def open_by_the_locale(self: Path, mode: str = "r", encoding: str | None = None) -> IO[Any]:
+    def open_by_the_locale(
+        self: Path, mode: str = "r", buffering: int = -1, encoding: str | None = None
+    ) -> IO[Any]:
         locale_default = None if "b" in mode else "latin-1"
-        return real_open(self, mode, encoding=encoding or locale_default)
+        return real_open(self, mode, buffering=buffering, encoding=encoding or locale_default)
 
     monkeypatch.setattr(Path, "open", open_by_the_locale)
 

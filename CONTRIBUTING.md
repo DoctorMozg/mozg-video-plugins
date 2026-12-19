@@ -36,6 +36,25 @@ pre-commit run --files <changed files>
 
 `make eval PLUGIN=<name>` runs a plugin's eval cases. It spends tokens on your own credential and needs `ANTHROPIC_API_KEY` for the judge. It is not part of `make check`.
 
+### Python 3.11 and 3.14
+
+Use separate environments with the dev group installed. Run the baseline on Python 3.11 and the three hash seeds on Python 3.14. Keep mypy in the 3.11 environment for both runs. The project targets 3.11, and newer NumPy stubs can require newer Python syntax.
+
+```bash
+# In the Python 3.11 environment
+export MYPY="$(command -v mypy)"
+make check
+
+# After activating the Python 3.14 environment in the same shell
+make gate
+```
+
+OpenCV is part of the dev group for the synthetic transition tests. The Resolve speech integration needs the optional `faster-whisper` package from [Resolve requirements](plugins/davinci-resolve/requirements.txt) and ffmpeg with the flite filter. In the environment with those dependencies, run the following check and confirm all four cases ran.
+
+```bash
+python -m pytest -m live_ml plugins/davinci-resolve/tests/test_take_speech.py
+```
+
 ## Contracts
 
 The plugins share files in `contracts/` and nothing else. They never import each other, and a test enforces it.
@@ -70,7 +89,7 @@ Every number a plugin ships carries a source, a population and a date, and goes 
 Tests check behavior and corner cases, are grouped by feature, and share fixtures. Three markers keep expensive tests out of `make check`:
 
 - `live_claude` runs the real `claude` CLI and costs cents.
-- `live_ml` runs a real model on weights fetched to the cache.
+- `live_ml` runs a real model using packaged or cached weights.
 - `live_render` starts headless Chromium through playwright.
 
 Run one with `pytest -m live_claude <path>`, deliberately.

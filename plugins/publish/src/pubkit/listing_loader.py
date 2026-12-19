@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import logging
-import re
 from pathlib import Path
 from typing import Final
 
-from pubkit.contract_schema import bundled_contract, pinned_version
+from pubkit.contract_schema import bundled_contract, pinned_version, version_problem
 from pubkit.errors import PackageError, PubError
 from pubkit.fields import Fields
 from pubkit.listing_model import (
@@ -31,9 +30,6 @@ LOG = logging.getLogger(__name__)
 CONTRACT: Final = "upload-listing"
 # A listing with many breaks is mended in rounds; the first three say what is wrong with it.
 _SHOWN_BREAKS: Final = 3
-_VERSION: Final = re.compile(
-    r"(?P<major>0|[1-9][0-9]*)\.(?P<minor>0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
-)
 
 
 class ListingError(PubError):
@@ -79,24 +75,9 @@ def _require_readable(document: object, source: str) -> None:
         raise ListingError(
             f"the listing {source} breaks the {CONTRACT} contract: $ is not an object"
         )
-    version, pinned = document.get("contract_version"), pinned_version(CONTRACT)
-    found = _VERSION.fullmatch(version) if isinstance(version, str) else None
-    own = _VERSION.fullmatch(pinned)
-    if found is None or own is None:
-        raise ListingError(
-            f"the listing {source} breaks the {CONTRACT} contract: contract_version must be "
-            "three numbers"
-        )
-    if found["major"] != own["major"]:
-        raise ListingError(
-            f"the listing {source} is {CONTRACT} {version}, another major than this plugin "
-            f"reads ({pinned}): write it again"
-        )
-    if int(found["minor"]) > int(own["minor"]):
-        raise ListingError(
-            f"the listing {source} is {CONTRACT} {version}, newer than this plugin reads "
-            f"({pinned}): update the publish plugin"
-        )
+    problem = version_problem(document.get("contract_version"), CONTRACT)
+    if problem:
+        raise ListingError(f"the listing {source} breaks the {CONTRACT} contract: {problem}")
 
 
 def _listing(fields: Fields) -> Listing:

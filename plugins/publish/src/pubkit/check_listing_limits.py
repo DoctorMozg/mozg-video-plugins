@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Final
@@ -10,6 +11,7 @@ from pubkit.findings import Issue, Severity
 from pubkit.listing_cuts import calling_cuts
 from pubkit.listing_issue import issue_at
 from pubkit.listing_model import Chapter, Kind, Target
+from pubkit.listing_prose import CHAPTER_LINE
 from pubkit.listing_subject import ListingSubject
 
 # The platforms' published limits as read on 2026-11-07; UNTESTED against a real upload.
@@ -129,13 +131,20 @@ def _tagged(subject: ListingSubject) -> Iterator[_Tagged]:
     listing = subject.listing
     if listing.youtube_video is not None:
         video = listing.youtube_video
-        yield _Tagged(
-            Target.YOUTUBE_VIDEO, "targets.youtube_video", video.hashtags, video.description
-        )
+        for title in video.titles:
+            yield _Tagged(
+                Target.YOUTUBE_VIDEO,
+                "targets.youtube_video",
+                video.hashtags,
+                f"{title}\n{video.description}",
+            )
     if listing.youtube_short is not None:
         short = listing.youtube_short
         yield _Tagged(
-            Target.YOUTUBE_SHORT, "targets.youtube_short", short.hashtags, short.description
+            Target.YOUTUBE_SHORT,
+            "targets.youtube_short",
+            short.hashtags,
+            f"{short.title}\n{short.description}",
         )
     if listing.instagram_reel is not None:
         reel = listing.instagram_reel
@@ -149,9 +158,16 @@ def hashtags(subject: ListingSubject) -> list[Issue]:
     issues: list[Issue] = []
     for held in _tagged(subject):
         place = f"{held.path}.hashtags"
-        issues += _count_issue(held, place)
+        written = tuple(re.findall(r"#\w+", held.text))
+        actual = {tag.casefold() for tag in written}
+        declared = {tag.casefold() for tag in held.tags}
+        issues += _count_issue(held.target, place, written)
+        for extra in sorted(actual - declared):
+            issues.append(
+                issue_at(place, "the text contains an unlisted hashtag", extra, Severity.WARNING)
+            )
         for index, tag in enumerate(held.tags):
-            if tag.casefold() not in held.text.casefold():
+            if tag.casefold() not in actual:
                 issues.append(
                     issue_at(
                         f"{place}[{index}]",
@@ -160,20 +176,20 @@ def hashtags(subject: ListingSubject) -> list[Issue]:
                         Severity.WARNING,
                     )
                 )
-    return issues
+    return list(dict.fromkeys(issues))
 
 
-def _count_issue(held: _Tagged, place: str) -> list[Issue]:
-    count = len(held.tags)
+def _count_issue(target: Target, place: str, tags: tuple[str, ...]) -> list[Issue]:
+    count = len(tags)
     shown = f"{count} hashtags"
-    if held.target in (Target.YOUTUBE_VIDEO, Target.YOUTUBE_SHORT):
+    if target in (Target.YOUTUBE_VIDEO, Target.YOUTUBE_SHORT):
         if count > YOUTUBE_HASHTAGS_VOID:
             return [
                 issue_at(
                     place,
                     f"{shown} void every hashtag of the video; YouTube takes "
                     f"{YOUTUBE_HASHTAGS_VOID} at most",
-                    " ".join(held.tags),
+                    " ".join(tags),
                 )
             ]
         if count not in SHOWN_HASHTAGS:
@@ -181,24 +197,22 @@ def _count_issue(held: _Tagged, place: str) -> list[Issue]:
                 issue_at(
                     place,
                     f"{shown}; three to five relevant ones read best",
-                    " ".join(held.tags),
+                    " ".join(tags),
                     Severity.WARNING,
                 )
             ]
-    elif held.target is Target.INSTAGRAM_REEL:
+    elif target is Target.INSTAGRAM_REEL:
         if count > REEL_HASHTAGS_AT_MOST:
             return [
                 issue_at(
                     place,
                     f"{shown}; a Reel takes {REEL_HASHTAGS_AT_MOST} at most",
-                    " ".join(held.tags),
+                    " ".join(tags),
                 )
             ]
     elif count not in SHOWN_HASHTAGS:
         return [
-            issue_at(
-                place, f"{shown}; three to five read best", " ".join(held.tags), Severity.WARNING
-            )
+            issue_at(place, f"{shown}; three to five read best", " ".join(tags), Severity.WARNING)
         ]
     return []
 
@@ -276,16 +290,18 @@ def stamp(seconds: float) -> str:
 
 
 def _in_description(base: str, marks: tuple[Chapter, ...], description: str) -> list[Issue]:
-    lines = {each.strip() for each in description.splitlines()}
-    missing = [each for each in marks if f"{stamp(each.at_s)} {each.title}" not in lines]
-    if not missing:
+    lines = [line.strip() for line in description.splitlines() if CHAPTER_LINE.fullmatch(line)]
+    expected = [f"{stamp(mark.at_s)} {mark.title}" for mark in marks]
+    if lines == expected:
         return []
+    mismatch = next(
+        i for i in range(max(len(lines), len(expected))) if lines[i : i + 1] != expected[i : i + 1]
+    )
     return [
         issue_at(
             f"{base}.description",
-            f"{len(missing)} of the chapters are not written in the description as a line of "
-            "time and title, so YouTube shows none",
-            f"{stamp(missing[0].at_s)} {missing[0].title}",
+            "the timestamp lines must match the declared chapters once each, in order",
+            lines[mismatch] if mismatch < len(lines) else expected[mismatch],
         )
     ]
 

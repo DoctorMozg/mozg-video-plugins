@@ -199,7 +199,7 @@ class FolderScanner:
             return "not a regular file (a pipe, a socket or a device)"
         name = Path(entry.name)
         suffix = name.suffix.lower()
-        if not suffix:
+        if suffix in ("", "."):
             return "no extension"
         if suffix not in (*VIDEO_EXTENSIONS, *PICTURE_EXTENSIONS):
             return f"unknown extension {quoted(suffix)}"

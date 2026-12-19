@@ -7,6 +7,7 @@ import argparse
 import io
 import json
 import logging
+import stat
 import sys
 from collections.abc import Sequence
 from dataclasses import asdict
@@ -105,9 +106,11 @@ def _skin(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
 
 
 def _read_manifest(path: Path) -> bytes:
-    if not path.exists():
-        raise FileNotFoundError(f"manifest not found: {path}")
-    if not path.is_file():
+    try:
+        mode = path.stat().st_mode
+    except FileNotFoundError as error:
+        raise FileNotFoundError(f"manifest not found: {path}") from error
+    if not stat.S_ISREG(mode):
         raise FileNotFoundError(f"manifest path is not a file: {path}")
     try:
         return read_capped(path, MAX_MANIFEST_BYTES)

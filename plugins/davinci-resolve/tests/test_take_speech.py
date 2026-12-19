@@ -299,6 +299,7 @@ def _has_flite() -> bool:
 
 @pytest.mark.skipif(not _has_flite(), reason="this ffmpeg has no flite filter to synthesise speech")
 @requires_ffmpeg
+@pytest.mark.live_ml
 class TestTheRealVoiceActivityModel:
     @pytest.fixture(scope="class")
     def clips(self, tmp_path_factory: pytest.TempPathFactory) -> dict[str, Path]:

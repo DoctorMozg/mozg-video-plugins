@@ -349,6 +349,16 @@ class TestWebGl:
 
 
 class TestEncoderStall:
+    def test_an_encoder_exiting_early_leaves_no_output(self, tmp_path: Path) -> None:
+        failed = tmp_path / "ffmpeg"
+        failed.write_text("#!/bin/sh\nexit 3\n")
+        failed.chmod(0o755)
+        out = tmp_path / "title.mov"
+        with pytest.raises(GraphicsError, match=r"status 3"):
+            GraphicsRenderer(ffmpeg=str(failed)).render(title_job(), out)
+        assert not out.exists()
+        assert not (tmp_path / "title.mov.part").exists()
+
     def test_an_encoder_that_takes_no_frame_is_stopped_with_the_limit_named(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:

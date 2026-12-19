@@ -11,6 +11,7 @@ import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from animkit.scene_model import CAMERA, SceneError, mapping, number
 
@@ -315,8 +316,16 @@ class FileMigration:
             return migrated
         if self.kept.exists():
             raise SceneError(f"{self.kept} is already there; move it away and migrate again")
-        self.kept.write_text(text, encoding="utf-8")
-        self.path.write_text(json.dumps(migrated.document, indent=2) + "\n", encoding="utf-8")
+        with TemporaryDirectory(dir=self.path.parent) as folder:
+            staged = Path(folder) / self.path.name
+            body = json.dumps(migrated.document, indent=2, allow_nan=False) + "\n"
+            staged.write_text(body, encoding="utf-8")
+            if json.loads(staged.read_text(encoding="utf-8")) != migrated.document:
+                raise SceneError(f"the migrated copy of {self.path} differs from the migration")
+            staged.chmod(self.path.stat().st_mode)
+            with self.kept.open("x", encoding="utf-8") as backup:
+                backup.write(text)
+            staged.replace(self.path)
         LOG.info("migrated %s, version 1 kept as %s", self.path, self.kept)
         return migrated
 

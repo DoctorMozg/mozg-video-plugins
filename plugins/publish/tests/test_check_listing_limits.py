@@ -114,6 +114,27 @@ class TestCaptionLimit:
 
 
 class TestHashtags:
+    def test_actual_reel_tags_count_even_when_undeclared(self, run_check: RunCheck) -> None:
+        edits = {f"{REEL}.caption": "#artist #b #c #d #e #e", f"{REEL}.hashtags": ["#art"]}
+        issues = run_check("listing.hashtags", edits)
+        assert any(issue.at_most is None and "6 hashtags" in issue.message for issue in issues)
+        assert f"{REEL}.hashtags[0]" in paths(issues)
+        assert any("#artist" in issue.quote for issue in issues)
+
+    def test_title_tags_are_complete_unicode_tokens(self, run_check: RunCheck) -> None:
+        edits = {
+            f"{SHORT}.title": "At #海!",
+            f"{SHORT}.description": "#sea, #sky.",
+            f"{SHORT}.hashtags": ["#海", "#Sea", "#sky"],
+        }
+        assert run_check("listing.hashtags", edits) == []
+
+    def test_each_title_is_counted_separately(self, run_check: RunCheck) -> None:
+        edits = {f"{VIDEO}.titles": ["#harbour #morning", "#shortfilm #morning"]}
+        assert run_check("listing.hashtags", edits, whole=True) == []
+        edits[f"{VIDEO}.titles"][1] = "#extra"
+        assert run_check("listing.hashtags", edits, whole=True)
+
     def tags(self, count: int) -> dict[str, object]:
         chosen = [f"#tag{n}" for n in range(count)]
         return {"hashtags": chosen, "text": " ".join(chosen)}
@@ -171,6 +192,21 @@ class TestChapters:
         40.0,
         (SceneStart("sc1", 0.0), SceneStart("sc2", 12.0), SceneStart("sc3", 24.0)),
     )
+
+    @pytest.mark.parametrize("order", [(2, 1, 0), (0, 1, 1, 2), (0, 1, 2, 3), (0, 1, 2)])
+    def test_timestamp_lines_follow_the_declared_order(
+        self, run_check: RunCheck, order: tuple[int, ...]
+    ) -> None:
+        lines = [
+            "00:00 The pier at dawn",
+            "00:12 The boat leaves",
+            "00:24 Open water",
+            "00:34 Extra",
+        ]
+        description = "\nInterlude\n".join(lines[index] for index in order)
+        edits = {f"{VIDEO}.description": description}
+        issues = run_check("listing.chapters", edits, whole=True)
+        assert paths(issues) == ([] if order == (0, 1, 2) else [f"{VIDEO}.description"])
 
     def test_the_example_chapters_pass(self, run_check: RunCheck) -> None:
         assert run_check("listing.chapters", whole=True) == []
