@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import tracemalloc
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -535,7 +536,11 @@ class TestPlanning:
         code, out, _ = run(prober, "--manifest", str(write_manifest(folder, document)))
 
         assert code == 1
-        assert "  fail unreadable: 'a\\x00b.mp4' cannot be read (embedded null byte)\n" in out
+        assert re.search(
+            r"  fail unreadable: 'a\\x00b\.mp4' cannot be read "
+            r"\((?:stat: )?embedded null (?:byte|character in path)\)\n",
+            out,
+        )
 
     def test_the_manifest_and_its_folder_are_left_exactly_as_they_were(
         self, folder: Path, prober: MediaProber
