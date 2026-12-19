@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.49.1 - 2026-12-19
+
+### Fixes
+
+- Detect files rewritten or truncated during uploads. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+- Handle unbuffered binary reads in the locale test. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+
 ## 0.49.0 - 2026-12-03
 
 - No change of its own.
