@@ -14,6 +14,8 @@ def exact_rate(fps: float) -> Fraction:
     if isinstance(fps, bool) or not isinstance(fps, int | float) or not 0 < fps < math.inf:
         raise ValueError(f"fps must be a positive finite number, got {fps!r}")
     nominal = round(fps)
+    if fps == nominal:
+        return Fraction(nominal)
     if nominal >= 1:
         ntsc = Fraction(nominal * 1000, 1001)
         if abs(fps - float(ntsc)) < NTSC_TOLERANCE:

@@ -8,7 +8,14 @@ from fractions import Fraction
 
 import numpy as np
 import pytest
-from dvrkit.timecode import MAX_HOURS, seconds_to_frames, to_frames, to_timecode, whole_rate
+from dvrkit.timecode import (
+    MAX_HOURS,
+    exact_rate,
+    seconds_to_frames,
+    to_frames,
+    to_timecode,
+    whole_rate,
+)
 
 FPS = 30
 # 100 hours, written out so the ceiling test does not lean on MAX_HOURS.
@@ -124,6 +131,19 @@ class TestFrameRate:
 
 
 class TestWholeRate:
+    @pytest.mark.parametrize(
+        ("fps", "rate"),
+        [
+            (1, Fraction(1)),
+            (24, Fraction(24)),
+            (23.976, Fraction(24000, 1001)),
+            (29.97, Fraction(30000, 1001)),
+            (59.94, Fraction(60000, 1001)),
+        ],
+    )
+    def test_exact_playback_duration(self, fps: float, rate: Fraction) -> None:
+        assert 600 / exact_rate(fps) == 600 / rate
+
     @pytest.mark.parametrize(
         ("fps", "whole"),
         [(24, 24), (23.976, 24), (29.97, 30), (25.5, 26), (24.49, 24), (0.2, 1), (59.94, 60)],

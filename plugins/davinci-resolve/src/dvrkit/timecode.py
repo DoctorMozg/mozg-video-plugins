@@ -35,6 +35,8 @@ def whole_rate(fps: float) -> int:
 def exact_rate(fps: float) -> Fraction:
     """The rate as a fraction: 23.976 is 24000/1001, 29.97 is 30000/1001, 25.0 is 25."""
     nominal = round(_require_rate(fps))
+    if fps == nominal:
+        return Fraction(nominal)
     if nominal >= 1:
         ntsc = Fraction(nominal * 1000, 1001)
         if abs(fps - float(ntsc)) < NTSC_TOLERANCE:
