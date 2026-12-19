@@ -294,7 +294,7 @@ def _trace_svg(image: Image.Image, mode: str, speckle: int) -> str:
     # vtracer 0.6.15 crashes on Python 3.14 with pixel lists or keyword arguments.
     buffer = io.BytesIO()
     image.save(buffer, format="PNG", compress_level=0)
-    return vtracer.convert_raw_image_to_svg(
+    svg: str = vtracer.convert_raw_image_to_svg(
         buffer.getvalue(),
         "png",
         mode,
@@ -309,6 +309,7 @@ def _trace_svg(image: Image.Image, mode: str, speckle: int) -> str:
         None,
         2,
     )
+    return svg
 
 
 def trace(image: Image.Image, at: tuple[int, int], palette: Palette | None = None) -> str:
