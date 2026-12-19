@@ -114,6 +114,27 @@ class TestCaptionLimit:
 
 
 class TestHashtags:
+    def test_actual_reel_tags_count_even_when_undeclared(self, run_check: RunCheck) -> None:
+        edits = {f"{REEL}.caption": "#artist #b #c #d #e #e", f"{REEL}.hashtags": ["#art"]}
+        issues = run_check("listing.hashtags", edits)
+        assert any(issue.at_most is None and "6 hashtags" in issue.message for issue in issues)
+        assert f"{REEL}.hashtags[0]" in paths(issues)
+        assert any("#artist" in issue.quote for issue in issues)
+
+    def test_title_tags_are_complete_unicode_tokens(self, run_check: RunCheck) -> None:
+        edits = {
+            f"{SHORT}.title": "At #海!",
+            f"{SHORT}.description": "#sea, #sky.",
+            f"{SHORT}.hashtags": ["#海", "#Sea", "#sky"],
+        }
+        assert run_check("listing.hashtags", edits) == []
+
+    def test_each_title_is_counted_separately(self, run_check: RunCheck) -> None:
+        edits = {f"{VIDEO}.titles": ["#harbour #morning", "#shortfilm #morning"]}
+        assert run_check("listing.hashtags", edits, whole=True) == []
+        edits[f"{VIDEO}.titles"][1] = "#extra"
+        assert run_check("listing.hashtags", edits, whole=True)
+
     def tags(self, count: int) -> dict[str, object]:
         chosen = [f"#tag{n}" for n in range(count)]
         return {"hashtags": chosen, "text": " ".join(chosen)}
