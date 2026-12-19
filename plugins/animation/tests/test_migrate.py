@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 from animkit import app
-from animkit.migrate import SceneMigration, StageMigration
+from animkit.migrate import FileMigration, SceneMigration, StageMigration
 from animkit.scene import SceneReader
 from animkit.scene_model import SceneError
 from animkit.stage_model import StageReader
@@ -130,6 +130,23 @@ class TestTheCommand:
         assert out.splitlines()[-1].endswith(
             "version 1 kept as " + str(old.parent / "shot.v1.json")
         )
+
+    @pytest.mark.parametrize("failure", ["write_text", "replace"])
+    def test_interrupted_migration_preserves_source(
+        self, old: Path, monkeypatch: pytest.MonkeyPatch, failure: str
+    ) -> None:
+        before = old.read_bytes()
+
+        def fail(path: Path, *args: object, **kwargs: object) -> None:
+            raise OSError("disk full")
+
+        monkeypatch.setattr(Path, failure, fail)
+        with pytest.raises(OSError, match="disk full"):
+            FileMigration(old).run()
+        assert old.read_bytes() == before
+        assert set(old.parent.iterdir()) <= {old, FileMigration(old).kept}
+        if FileMigration(old).kept.exists():
+            assert FileMigration(old).kept.read_bytes() == before
 
     def test_a_dry_run_lists_the_changes_and_writes_nothing(self, old: Path) -> None:
         before = old.read_text()
