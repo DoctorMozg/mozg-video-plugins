@@ -412,7 +412,7 @@ def _importer(
     except ModuleNotFoundError as error:
         raise AnimError(
             f"{kind.upper()} import needs {error.name}: python3 -m pip install "
-            "psd-tools==1.26.1 vtracer==0.6.15 (see animkit doctor)"
+            "psd-tools==1.28.0 vtracer==0.6.15 (see animkit doctor)"
         ) from error
     if kind == "psd":
         return raster.PsdImporter()

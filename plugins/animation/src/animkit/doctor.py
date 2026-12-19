@@ -79,7 +79,7 @@ class Doctor:
                 f"unpack {RHUBARB_RELEASE} and put its rhubarb on the PATH",
             ),
             self._module("vtracer", "vtracer", "PNG and generated art", "vtracer==0.6.15"),
-            self._module("psd-tools", "psd_tools", "PSD art", "psd-tools==1.26.1"),
+            self._module("psd-tools", "psd_tools", "PSD art", "psd-tools==1.28.0"),
             self._module("onnxruntime", "onnxruntime", "depth", "onnxruntime==1.31.1"),
             *(self._model(name) for name in MODELS),
         ]
