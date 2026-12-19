@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.49.1 - 2026-12-19
+
+### Fixes
+
+- Report encoder stalls during the final flush. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+- Preserve integer frame rates at 1 fps. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+
 ## 0.49.0 - 2026-12-03
 
 - `plan` and `render` share preflight checks for inputs, audio and FFmpeg capabilities. Bound media hashes are checked before encoding.

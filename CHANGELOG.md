@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 
 ## [Unreleased]
 
+## [0.49.1] - 2026-12-19
+
+### Improvements
+
+- Document Python 3.11 and 3.14 checks and separate real speech tests from the baseline ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+
 ### Changes
 
 - Relicense from Apache-2.0 to MIT ([#17](https://github.com/DoctorMozg/mozg-video-plugins/pull/17))
@@ -11,6 +17,20 @@ All notable changes are listed here. The format follows Keep a Changelog; versio
 ### Fixes
 
 - `make validate` no longer fails on the claude.ai `bin/` folder warning, and still fails on every other warning and error ([#18](https://github.com/DoctorMozg/mozg-video-plugins/pull/18))
+- `animation` Prevent raster imports from crashing on Python 3.14. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `animation` Replace migrated scenes and stages atomically. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `animation` Report encoder stalls during the final flush. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `davinci-resolve` Distinguish inaccessible files from missing files in manifest checks. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `davinci-resolve` Treat a trailing dot as an empty extension. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `davinci-resolve` Preserve integer frame rates at 1 fps. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `dramaturgy` Check CLI help, invalid paths and malformed JSON across Python versions. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `fal-media` Detect files rewritten or truncated during uploads. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `fal-media` Handle unbuffered binary reads in the locale test. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `ffmpeg-render` Report encoder stalls during the final flush. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `ffmpeg-render` Preserve integer frame rates at 1 fps. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `publish` Reject missing or incompatible package and manifest versions. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `publish` Count hashtags in upload text and check each title separately. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
+- `publish` Reject duplicate, unexpected and out-of-order chapter lines. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19), [SGO-155](https://linear.app/sgonai/issue/SGO-155/fix-plugin-review-findings-and-python-314-failures))
 
 ## [0.49.0] - 2026-12-03
 
