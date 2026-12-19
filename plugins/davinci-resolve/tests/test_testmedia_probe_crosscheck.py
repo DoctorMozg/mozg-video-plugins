@@ -25,7 +25,7 @@ def shelf(tmp_path_factory: pytest.TempPathFactory) -> DatasetShelf:
 
 
 def documented_row(shelf: DatasetShelf, dataset: str, name: str) -> dict[str, Any]:
-    rows = read_document(shelf.dataset(dataset), "dataset.json")["rows"]
+    rows: list[dict[str, Any]] = read_document(shelf.dataset(dataset), "dataset.json")["rows"]
     return next(item for item in rows if item["file"] == name)
 
 

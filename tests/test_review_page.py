@@ -552,7 +552,8 @@ class TestQcRowsOfTheWriter:
     def test_every_value_of_the_schema_makes_a_row_that_fits_it(
         self, section_validator: Draft202012Validator, field: str, value: str
     ) -> None:
-        row = QcRow(**(NEW_FINDING | {field: value}))
+        changes: Doc = {field: value}
+        row = QcRow(**(NEW_FINDING | changes))
 
         assert errors(section_validator, with_rows("fal", row.as_dict())) == []
 

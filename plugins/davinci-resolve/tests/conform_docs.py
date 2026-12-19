@@ -286,8 +286,10 @@ class Rig:
         self, shot_id: str, order: int, owner: Doc, window: tuple[float, float], **fields: object
     ) -> Doc:
         """A shot that plays a window of the take of `owner`: the same file, hash and attempt."""
-        taken = {key: owner[key] for key in ("status", "file", "sha256", "attempt") if key in owner}
-        return reuse(shot_id, order, str(owner["shot_id"]), window, **{**taken, **fields})
+        taken: dict[str, object] = {
+            key: owner[key] for key in ("status", "file", "sha256", "attempt") if key in owner
+        }
+        return reuse(shot_id, order, str(owner["shot_id"]), window, **(taken | fields))
 
     def ok_stem(
         self,

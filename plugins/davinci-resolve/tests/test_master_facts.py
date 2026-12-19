@@ -7,7 +7,7 @@ import logging
 import re
 from dataclasses import replace
 from fractions import Fraction
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pytest
@@ -167,7 +167,7 @@ class TestTheSpecDefaults:
 
     def test_the_numbers_cannot_be_given_by_position(self) -> None:
         with pytest.raises(TypeError):
-            MasterSpec(1920, 1080, 25.0, 250, 48000, 2, 480_000)  # type: ignore[misc]
+            cast(Any, MasterSpec)(1920, 1080, 25.0, 250, 48000, 2, 480_000)
 
     def test_an_unknown_fact_is_refused(self) -> None:
         with pytest.raises(TypeError, match="colour_range"):

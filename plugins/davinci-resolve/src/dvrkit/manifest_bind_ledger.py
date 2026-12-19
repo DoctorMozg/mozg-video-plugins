@@ -233,7 +233,7 @@ def _qc(raw: object, name: str) -> tuple[QcMark, ...]:
     for position, record in enumerate(raw if isinstance(raw, list) else [raw]):
         word = _text(record.get("severity")) if isinstance(record, Mapping) else None
         severity = SEVERITY_WORDS.get(word) if word is not None else None
-        if severity is None:
+        if not isinstance(record, Mapping) or severity is None:
             LOG.warning(
                 "%s: QC record %d has no known severity (%s); it is not weighed",
                 name,

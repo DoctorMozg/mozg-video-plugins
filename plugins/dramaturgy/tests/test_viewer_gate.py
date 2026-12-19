@@ -134,7 +134,8 @@ class Round:
         return report
 
     def probe(self, probe_id: str) -> Json:
-        return next(each for each in self.report()["probes"] if each["id"] == probe_id)
+        probes: list[Json] = self.report()["probes"]
+        return next(each for each in probes if each["id"] == probe_id)
 
 
 @pytest.fixture

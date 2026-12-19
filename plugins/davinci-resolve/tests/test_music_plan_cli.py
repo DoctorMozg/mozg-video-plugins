@@ -569,7 +569,7 @@ class TestExecute:
         bpm: str,
         minutes: str,
     ) -> None:
-        demo = [
+        demo: list[dict[str, object]] = [
             {"name": "A", "bars": bars, "direction": "d", "styles": []}
             for bars in (2, 3, 2, 2, 2, 2, 2)
         ]

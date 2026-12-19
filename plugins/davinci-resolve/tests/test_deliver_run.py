@@ -7,7 +7,7 @@ import math
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 import numpy as np
 import pytest
@@ -55,7 +55,7 @@ class TestWorkflowSteps(DeliveryRig):
         self, deliverer: Deliverer, ffmpeg: FakeFfmpeg, master: Path, targets: Targets
     ) -> None:
         with pytest.raises(TypeError, match="positional argument"):
-            deliverer.deliver(master, targets.out, targets.cover, None, MASTER_FACTS)  # type: ignore[misc]
+            cast(Any, deliverer.deliver)(master, targets.out, targets.cover, None, MASTER_FACTS)
 
         assert ffmpeg.calls == []
 

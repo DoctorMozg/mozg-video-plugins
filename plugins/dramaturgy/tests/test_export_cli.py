@@ -535,7 +535,8 @@ class TestTheSummaryAsJson:
 
 
 def stem_of(run: Run, stem_id: str) -> Json:
-    return next(each for each in run.document["stems"] if each["stem_id"] == stem_id)
+    stems: list[Json] = run.document["stems"]
+    return next(each for each in stems if each["stem_id"] == stem_id)
 
 
 @pytest.fixture

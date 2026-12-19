@@ -67,7 +67,10 @@ def write_wav(path: Path, sound: np.ndarray) -> Path:
 
 
 def sine(seconds: float, amplitude: float = 0.3) -> np.ndarray:
-    return amplitude * np.sin(2 * np.pi * 220 * np.arange(int(seconds * RATE)) / RATE)
+    samples: np.ndarray = amplitude * np.sin(
+        2 * np.pi * 220 * np.arange(int(seconds * RATE)) / RATE
+    )
+    return samples
 
 
 def tone_wav(path: Path, seconds: float) -> Path:

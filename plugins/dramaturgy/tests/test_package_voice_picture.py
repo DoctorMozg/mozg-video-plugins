@@ -77,7 +77,7 @@ class TestWhatGoesWithTheVoice:
     def test_a_plate_of_nobody_in_the_shot_is_no_picture_to_send(
         self, make_subject: MakeSubject
     ) -> None:
-        edits = {**FISHERMAN_SPEAKS, "shots[1].characters": [], "scenes[0].location_id": None}
+        edits: Json = {**FISHERMAN_SPEAKS, "shots[1].characters": [], "scenes[0].location_id": None}
 
         assert paths(voice_picture(make_subject(edits))) == ["shots[1].audio_content"]
 

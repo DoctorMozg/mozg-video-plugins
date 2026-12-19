@@ -38,7 +38,8 @@ def sung(*parts: tuple[float, float]) -> Stereo:
         time = np.arange(round(seconds * RATE)) / RATE
         tone = amplitude * np.sin(2 * np.pi * 220 * time)
         pieces.append(np.stack([tone, tone], axis=1))
-    return np.concatenate(pieces).astype(np.float32)
+    audio: Stereo = np.concatenate(pieces).astype(np.float32)
+    return audio
 
 
 SONG = sung((1, 0), (2, 0.5), (3, 0), (2, 0.5), (1, 0))

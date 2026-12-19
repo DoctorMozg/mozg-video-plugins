@@ -6,12 +6,12 @@ from dramakit.plan_part_faces import part_faces
 from fixtures_package import MakeSubject
 from issue_docs import one
 
-HANDS = {
+HANDS: dict[str, object] = {
     "shots[1].premise": ["body_part_closeup"],
     "shots[1].camera.size": "close-up",
     "shots[1].action": "A weathered hand grips the wet rope.",
 }
-UNSTAGED = HANDS | {"shots[1].staging.subjects": []}
+UNSTAGED: dict[str, object] = HANDS | {"shots[1].staging.subjects": []}
 
 
 def staged(**fields: str) -> dict[str, object]:

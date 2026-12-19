@@ -464,7 +464,7 @@ class TestLookDefaults:
 
     def test_a_look_takes_keywords_only(self) -> None:
         with pytest.raises(TypeError, match="positional"):
-            Look(1.2)  # type: ignore[misc]
+            cast(Any, Look)(1.2)
 
     def test_a_value_the_look_has_no_field_for_is_refused(self) -> None:
         with pytest.raises(TypeError, match="exposure"):

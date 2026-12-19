@@ -202,7 +202,8 @@ class LookCube:
         # MAX_CODE keeps this exp far from overflowing.
         weight = 1.0 / (1.0 + np.exp(offset / SHADOW_GAIN_WIDTH))
         gain = self.look.contrast + self.look.shadow_extra * weight
-        return MID_GREY + offset * gain
+        graded: Grid = MID_GREY + offset * gain
+        return graded
 
     def _warm(self, rgb: Grid) -> Grid:
         # A white-balance tilt is a gain per channel, which only means something in linear light.
@@ -236,7 +237,8 @@ class LookCube:
         weight = 1.0 - _smoothstep(SHADOW_FULL, SHADOW_NONE, luma)
         muted = luma + (rgb - luma) * (1.0 - look.shadow_desat * weight)
         cool = np.array([-0.5, 0.0, 1.0]) * look.shadow_cool
-        return muted + cool * weight
+        toned: Grid = muted + cool * weight
+        return toned
 
     def _desaturate(self, rgb: Grid) -> Grid:
         luma = _luma(rgb)

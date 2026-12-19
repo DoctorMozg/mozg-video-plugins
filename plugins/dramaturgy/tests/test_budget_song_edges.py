@@ -182,7 +182,7 @@ class TestWhenThereIsNothingToJudge:
         assert skipped(lambda: edges(music_video(song_of(16, sections)))) == NO_SECTIONS
 
     def test_a_script_map_with_no_beat_is_skipped(self, edges: Run) -> None:
-        edits = song_cut_at(0, TWO_BEATS_MEET_AT) | {"script.beats": []}
+        edits: Json = song_cut_at(0, TWO_BEATS_MEET_AT) | {"script.beats": []}
 
         assert skipped(lambda: edges(edits)) == NO_BEATS
 
