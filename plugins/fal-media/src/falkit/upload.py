@@ -130,7 +130,8 @@ class Uploader:
             raise ValueError(f"job must be an UploadJob, got {quoted(job)}")
         check_upload_url(job.url, job.allowed_hosts)
         host = urlsplit(job.url).hostname or ""
-        size = self._size_of(job.path)
+        before = self._file_info(job.path)
+        size = before.st_size
         if is_embedding(job.path):
             probe = self._check_embedding(job.path)
         else:
@@ -140,18 +141,18 @@ class Uploader:
             self._check_location(job, found)
             probe = found.probe
         LOG.info("uploading %s (%d bytes) to %s", job.path.name, size, host)
-        digest, status = self._put(job, size)
+        digest, status = self._put(job, before)
         LOG.info(
             "uploaded %s to %s: HTTP %d, sha256 %s", job.path.name, host, status, digest[:SHA_SHOWN]
         )
         return Uploaded(job.path, size, digest, status, host, probe)
 
-    def _size_of(self, path: Path) -> int:
+    def _file_info(self, path: Path) -> os.stat_result:
         info = path.stat()
         problem = file_problem(info, self._max_bytes)
         if problem is not None:
             raise _refused(f"{_named(path)} {problem}")
-        return info.st_size
+        return info
 
     @staticmethod
     def _check_embedding(path: Path) -> Probe:
@@ -187,8 +188,12 @@ class Uploader:
             "remove it first, or pass --keep-metadata to upload the file as it is"
         )
 
-    def _put(self, job: UploadJob, size: int) -> tuple[str, int]:
-        with job.path.open("rb") as file:
+    def _put(self, job: UploadJob, before: os.stat_result) -> tuple[str, int]:
+        size = before.st_size
+        with job.path.open("rb", buffering=0) as file:
+            opened = os.fstat(file.fileno())
+            if _modified(before, opened):
+                raise _changed(job.path, size, 0, opened.st_size)
             source = _Source(file, size)
             request = Request("PUT", job.url, dict(job.headers), source, size)
             try:
@@ -197,21 +202,30 @@ class Uploader:
             except TransportError as error:
                 # A file that shrank leaves the server waiting for more bytes, which the
                 # client sees as a broken line.
-                now = os.fstat(file.fileno()).st_size
-                if now != size:
-                    raise _changed(job.path, size, source.sent, now) from error
+                now = os.fstat(file.fileno())
+                if _modified(before, now):
+                    raise _changed(job.path, size, source.sent, now.st_size) from error
                 raise
             if not 200 <= status < 300:
                 LOG.warning("the server answered %d to the upload of %s", status, job.path.name)
                 raise UploadFailedError(status_message(status, "2xx"))
-            now = os.fstat(file.fileno()).st_size
-        if source.sent != size or now != size:
-            raise _changed(job.path, size, source.sent, now)
+            now = os.fstat(file.fileno())
+        if source.sent != size or _modified(before, now) or _modified(before, job.path.stat()):
+            raise _changed(job.path, size, source.sent, now.st_size)
         return source.sha256, status
 
 
 def _named(path: Path) -> str:
     return clipped(str(path))
+
+
+def _modified(before: os.stat_result, after: os.stat_result) -> bool:
+    return (
+        not os.path.samestat(before, after)
+        or before.st_size != after.st_size
+        or before.st_mtime_ns != after.st_mtime_ns
+        or before.st_ctime_ns != after.st_ctime_ns
+    )
 
 
 def _changed(path: Path, size: int, sent: int, now: int) -> UploadFailedError:

@@ -444,6 +444,15 @@ class TestAFileThatChangesWhileItIsSent:
         ):
             uploader.upload(a_job(clip))
 
+    def test_equal_size_rewrite_is_detected(self, clip: Path) -> None:
+        def rewrite() -> None:
+            clip.write_bytes(b"x" * len(CONTENT))
+            os.utime(clip, (1, 1))
+
+        uploader, _ = uploader_for(putting(FakeReply(200), during=rewrite), CLIP_AND_SOUND)
+        with pytest.raises(UploadFailedError, match="changed while it was sent"):
+            uploader.upload(a_job(clip))
+
     def test_a_body_read_without_a_size_is_still_cut_at_the_announced_size(
         self, clip: Path
     ) -> None:
