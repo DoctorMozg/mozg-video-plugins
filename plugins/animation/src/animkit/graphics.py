@@ -451,9 +451,13 @@ class GraphicsRenderer:
             with _StallGuard(encoder, ENCODE_STALL_S) as guard:
                 try:
                     written = self._frames(chrome, session, job, frames, encoder, guard)
-                    if written == frames:
-                        assert encoder.stdin is not None
+                    assert encoder.stdin is not None
+                    flush_failed = False
+                    try:
                         encoder.stdin.close()
+                    except BrokenPipeError:
+                        # Buffered frames can reach the broken pipe only during the final flush.
+                        flush_failed = True
                     status = encoder.wait()
                 except BaseException:
                     encoder.kill()
@@ -468,7 +472,7 @@ class GraphicsRenderer:
                 f"the encode stalled: ffmpeg took no frame for {ENCODE_STALL_S:.0f} s and was "
                 f"stopped at frame {written} of {frames}; {pace}"
             )
-        if written < frames:
+        if written < frames or flush_failed:
             raise GraphicsError(
                 f"ffmpeg stopped reading at frame {written} of {frames} (status {status}); "
                 f"{pace}: {tail}"
