@@ -3,6 +3,7 @@
 SUITES := tests $(patsubst %/,%,$(wildcard plugins/*/tests/))
 PLUGINS := $(patsubst %/,%,$(wildcard plugins/*/))
 SEEDS ?= 0 1 12345
+MYPY ?= mypy
 EVAL_PLUGINS := $(patsubst plugins/%/evals/,%,$(wildcard plugins/*/evals/))
 
 # Pinned, so a run is reproducible; bump the sha to take a newer mzeval.
@@ -66,14 +67,14 @@ lint:
 types: types/tools $(PLUGINS:%=types/%)
 
 types/tools:
-	mypy --cache-dir .mypy_cache/tools tools tests
+	$(MYPY) --cache-dir .mypy_cache/tools tools tests
 
 types/plugins/%:
 	@plugin=plugins/$*; [ -d "$$plugin/src" ] || exit 0; extra=; \
 	for dir in scripts hooks bin; do \
 	  find "$$plugin/$$dir" -maxdepth 1 -name '*.py' 2>/dev/null | grep -q . && extra="$$extra $$plugin/$$dir"; \
 	done; \
-	MYPYPATH="$$plugin/tests:$$plugin/scripts" mypy --cache-dir .mypy_cache/$* "$$plugin/src" "$$plugin/tests" $$extra
+	MYPYPATH="$$plugin/tests:$$plugin/scripts" $(MYPY) --cache-dir .mypy_cache/$* "$$plugin/src" "$$plugin/tests" $$extra
 
 # One process per suite: each has its own conftest, and `from conftest import` takes the first one loaded.
 # Each suite keeps its own cache, so suites running side by side never overwrite each other's lastfailed.

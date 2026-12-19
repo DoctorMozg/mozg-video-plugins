@@ -42,7 +42,7 @@ pythonpath = [
 testpaths = ["tests"]
 markers = [
   "live_claude: runs the real claude CLI and costs cents; excluded from make check",
-  "live_ml: runs a real model on weights and a photo fetched to the cache; excluded from make check",
+  "live_ml: runs a real model using packaged or cached weights; excluded from make check",
   "live_render: starts headless Chromium through playwright to draw blockouts; excluded from make check",
 ]
 
