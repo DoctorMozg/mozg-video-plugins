@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import logging
+import stat
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path, PurePath
@@ -689,13 +691,17 @@ def semantic_findings(document: Obj) -> list[Finding]:
 
 def _digest_of(path: Path) -> str | OSError:
     """The SHA-256 of a file, or why it cannot be had; FileNotFoundError means no such file."""
+    if "\x00" in str(path):
+        return FileNotFoundError("invalid media path")
     try:
         # Opening a folder or a pipe would fail or hang, so only a regular file is opened.
-        if not path.is_file():
+        if not stat.S_ISREG(path.stat().st_mode):
             return FileNotFoundError(f"{path} is not a file")
         with path.open("rb") as handle:
             return hashlib.file_digest(handle, "sha256").hexdigest()
     except OSError as error:
+        if error.errno in (errno.ELOOP, errno.ENOTDIR):
+            return FileNotFoundError(f"{path} has no reachable target")
         return error
 
 
