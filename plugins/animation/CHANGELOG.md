@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.49.1 - 2026-12-19
+
+### Fixes
+
+- Prevent raster imports from crashing on Python 3.14. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+- Replace migrated scenes and stages atomically. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+- Report encoder stalls during the final flush. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+
 ## 0.49.0 - 2026-12-03
 
 - Animation takes keep their encoded frame count through export and editing, including at 23.976 fps.
