@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.49.1 - 2026-12-19
+
+### Fixes
+
+- Check CLI help, invalid paths and malformed JSON across Python versions. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+
 ## 0.49.0 - 2026-12-03
 
 - No change of its own.
