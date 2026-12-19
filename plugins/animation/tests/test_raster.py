@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -54,6 +55,16 @@ def parts_of(scene: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 
 class TestPsd:
+    def test_import_in_a_fresh_process(self, psd_file: Path, tmp_path: Path) -> None:
+        out = tmp_path / "imported.json"
+        subprocess.run(
+            [sys.executable, "-m", "animkit", "import", str(psd_file), "--out", str(out)],
+            cwd=Path(animkit.__file__).parents[1],
+            check=True,
+            timeout=30,
+        )
+        assert list(parts_of(json.loads(out.read_text()))) == ["ground", "body", "arm", "eyes"]
+
     def test_groups_and_top_layers_become_parts_in_paint_order(self, psd_file: Path) -> None:
         parts = parts_of(PsdImporter().scene(psd_file, ImportOptions()))
         assert list(parts) == ["ground", "body", "arm", "eyes"]
