@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
 
-from pubkit.contract_schema import bundled_contract, pinned_version
+from pubkit.contract_schema import bundled_contract, pinned_version, version_problem
 from pubkit.errors import PubError
 from pubkit.listing_model import Target
 from pubkit.media_probe import ProbeUnavailable, UnreadableMedia
@@ -92,6 +92,9 @@ def cut_of_manifest(path: Path) -> CutShape:
     if not isinstance(document, dict):
         raise CutError(f"{path} holds no assembly manifest: its JSON is not an object")
     # A minor only adds fields, so an older document is held to the pinned schema as it stands.
+    problem = version_problem(document.get("contract_version"), MANIFEST_CONTRACT)
+    if problem:
+        raise CutError(f"{path} breaks the {MANIFEST_CONTRACT} contract: {problem}")
     breaks = bundled_contract(MANIFEST_CONTRACT).validate(
         {**document, "contract_version": pinned_version(MANIFEST_CONTRACT)}
     )
