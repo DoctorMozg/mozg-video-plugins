@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.49.1 - 2026-12-19
+
+### Fixes
+
+- Reject missing or incompatible package and manifest versions. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+- Count hashtags in upload text and check each title separately. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+- Reject duplicate, unexpected and out-of-order chapter lines. ([#19](https://github.com/DoctorMozg/mozg-video-plugins/pull/19))
+
 ## 0.49.0 - 2026-12-03
 
 - No change of its own.
