@@ -11,6 +11,7 @@ from pubkit.findings import Issue, Severity
 from pubkit.listing_cuts import calling_cuts
 from pubkit.listing_issue import issue_at
 from pubkit.listing_model import Chapter, Kind, Target
+from pubkit.listing_prose import CHAPTER_LINE
 from pubkit.listing_subject import ListingSubject
 
 # The platforms' published limits as read on 2026-11-07; UNTESTED against a real upload.
@@ -289,16 +290,18 @@ def stamp(seconds: float) -> str:
 
 
 def _in_description(base: str, marks: tuple[Chapter, ...], description: str) -> list[Issue]:
-    lines = {each.strip() for each in description.splitlines()}
-    missing = [each for each in marks if f"{stamp(each.at_s)} {each.title}" not in lines]
-    if not missing:
+    lines = [line.strip() for line in description.splitlines() if CHAPTER_LINE.fullmatch(line)]
+    expected = [f"{stamp(mark.at_s)} {mark.title}" for mark in marks]
+    if lines == expected:
         return []
+    mismatch = next(
+        i for i in range(max(len(lines), len(expected))) if lines[i : i + 1] != expected[i : i + 1]
+    )
     return [
         issue_at(
             f"{base}.description",
-            f"{len(missing)} of the chapters are not written in the description as a line of "
-            "time and title, so YouTube shows none",
-            f"{stamp(missing[0].at_s)} {missing[0].title}",
+            "the timestamp lines must match the declared chapters once each, in order",
+            lines[mismatch] if mismatch < len(lines) else expected[mismatch],
         )
     ]
 

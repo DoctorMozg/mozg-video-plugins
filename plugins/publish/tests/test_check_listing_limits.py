@@ -193,6 +193,21 @@ class TestChapters:
         (SceneStart("sc1", 0.0), SceneStart("sc2", 12.0), SceneStart("sc3", 24.0)),
     )
 
+    @pytest.mark.parametrize("order", [(2, 1, 0), (0, 1, 1, 2), (0, 1, 2, 3), (0, 1, 2)])
+    def test_timestamp_lines_follow_the_declared_order(
+        self, run_check: RunCheck, order: tuple[int, ...]
+    ) -> None:
+        lines = [
+            "00:00 The pier at dawn",
+            "00:12 The boat leaves",
+            "00:24 Open water",
+            "00:34 Extra",
+        ]
+        description = "\nInterlude\n".join(lines[index] for index in order)
+        edits = {f"{VIDEO}.description": description}
+        issues = run_check("listing.chapters", edits, whole=True)
+        assert paths(issues) == ([] if order == (0, 1, 2) else [f"{VIDEO}.description"])
+
     def test_the_example_chapters_pass(self, run_check: RunCheck) -> None:
         assert run_check("listing.chapters", whole=True) == []
 
