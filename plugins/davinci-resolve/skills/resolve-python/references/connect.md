@@ -23,7 +23,9 @@ Measured on Resolve Studio 21.1.1.10, Linux. Sources: `src/dvrkit/session.py`, t
 import DaVinciResolveScript as dvr_script
 
 resolve = dvr_script.scriptapp("Resolve")
-project = resolve.GetProjectManager().GetCurrentProject()   # after a launch: an empty "Untitled Project"
+project = (
+    resolve.GetProjectManager().GetCurrentProject()
+)  # after a launch: an empty "Untitled Project"
 print(resolve.GetProductName(), resolve.GetVersionString(), resolve.IsStudio(), project.GetName())
 ```
 

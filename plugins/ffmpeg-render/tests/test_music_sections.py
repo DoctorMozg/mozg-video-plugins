@@ -10,11 +10,15 @@ from ffkit.music_sections import SectionFinder
 
 
 def tone(seconds: float, amplitude: float = 0.3, pitch: float = 220.0) -> np.ndarray:
-    return amplitude * np.sin(2 * np.pi * pitch * np.arange(int(seconds * RATE)) / RATE)
+    samples: np.ndarray = amplitude * np.sin(
+        2 * np.pi * pitch * np.arange(int(seconds * RATE)) / RATE
+    )
+    return samples
 
 
 def fade(seconds: float, start: float = 0.3) -> np.ndarray:
-    return tone(seconds, 1.0) * np.linspace(start, 0.0005, int(seconds * RATE))
+    samples: np.ndarray = tone(seconds, 1.0) * np.linspace(start, 0.0005, int(seconds * RATE))
+    return samples
 
 
 def kinds(sound: np.ndarray, downbeats: tuple[float, ...] = ()) -> list[tuple[str, float]]:

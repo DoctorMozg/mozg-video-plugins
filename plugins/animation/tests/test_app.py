@@ -86,7 +86,7 @@ class TestDoctor:
             f"install: unpack {RHUBARB_RELEASE} and put its rhubarb on the PATH"
         )
         assert findings["vtracer"].line().endswith("python3 -m pip install vtracer==0.6.15")
-        assert findings["psd-tools"].line().endswith("python3 -m pip install psd-tools==1.26.1")
+        assert findings["psd-tools"].line().endswith("python3 -m pip install psd-tools==1.28.0")
         assert findings["onnxruntime"].line().endswith("python3 -m pip install onnxruntime==1.31.1")
 
     def test_a_model_animkit_does_not_read_is_not_fetched(self, fake_chrome: str) -> None:

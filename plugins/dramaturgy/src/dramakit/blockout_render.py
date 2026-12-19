@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 LOG = logging.getLogger(__name__)
 
 DATA = Path(__file__).resolve().parents[2] / "data"
-PLAYWRIGHT_PIN = "1.64.1"
+PLAYWRIGHT_PIN = "1.66.0"
 INSTALL_PLAYWRIGHT = f"python3 -m pip install playwright=={PLAYWRIGHT_PIN}"
 # The headless shell is all a render needs: about 270 MB on disk (r1248, measured 2026-11-14).
 INSTALL_BROWSER = "python3 -m playwright install --only-shell chromium"

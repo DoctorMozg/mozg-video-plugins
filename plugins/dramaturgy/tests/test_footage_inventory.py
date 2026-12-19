@@ -99,7 +99,7 @@ class TestFromProbeOutput:
         assert len(clips_of(CLIP, CLIP)) == 1
 
     def test_members_the_reader_does_not_know_are_left_alone(self) -> None:
-        entry = CLIP.entry() | {"future": 1}
+        entry: dict[str, Any] = CLIP.entry() | {"future": 1}
         entry["facts"] = entry["facts"] | {"future": [1, 2]}
 
         assert len(read_inventory(probe_text(entry)).clips) == 1

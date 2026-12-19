@@ -191,12 +191,23 @@ TIMEOUT_S = 120  # the reel took 6.4 and 6.8 s for 26 s of ProRes; allow a multi
 session = ResolveSession.connect(PROJECT)
 project = session.project
 session.wait_until(
-    lambda: OUTPUT.is_file() and not project.IsRenderingInProgress(), TIMEOUT_S, f"the render file {OUTPUT.name}"
+    lambda: OUTPUT.is_file() and not project.IsRenderingInProgress(),
+    TIMEOUT_S,
+    f"the render file {OUTPUT.name}",
 )
 print("raw job status:", project.GetRenderJobStatus(JOB))  # logged, never compared with a word
 if OUTPUT.stat().st_size == 0:
     raise ResolveError(f"{OUTPUT} is empty")
-facts = ["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,r_frame_rate", "-of", "compact", str(OUTPUT)]
+facts = [
+    "ffprobe",
+    "-v",
+    "error",
+    "-show_entries",
+    "stream=codec_name,width,height,r_frame_rate",
+    "-of",
+    "compact",
+    str(OUTPUT),
+]
 print(subprocess.run(facts, capture_output=True, text=True, timeout=60, check=True).stdout)
 ```
 

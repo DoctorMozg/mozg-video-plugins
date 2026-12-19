@@ -21,7 +21,8 @@ def voice_like(pitch: float, seconds: float = 4.0) -> Speech:
     harmonics = np.zeros_like(phase)
     for number in range(1, 12):
         harmonics += np.sin(number * phase) / number
-    return (0.2 * harmonics).astype(np.float32)
+    samples: Speech = (0.2 * harmonics).astype(np.float32)
+    return samples
 
 
 @pytest.fixture(scope="module")

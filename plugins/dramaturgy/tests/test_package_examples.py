@@ -340,9 +340,8 @@ def requested_dependencies(plan: Json) -> dict[str, set[str]]:
 
 
 def request_linked_to(plan: Json, key: str, value: str) -> Json:
-    return next(
-        request for request in plan["requests"] if request.get("links", {}).get(key) == value
-    )
+    requests: list[Json] = plan["requests"]
+    return next(request for request in requests if request.get("links", {}).get(key) == value)
 
 
 class TestExamples:

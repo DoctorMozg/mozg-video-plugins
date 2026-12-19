@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 from dataclasses import FrozenInstanceError, replace
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from dvrkit.manifest import SCHEMA_PATH
@@ -127,7 +127,7 @@ class TestExpectation:
 
     def test_the_fields_are_given_by_name(self) -> None:
         with pytest.raises(TypeError):
-            Expectation(5.0)  # type: ignore[misc]
+            cast(Any, Expectation)(5.0)
 
     def test_whole_numbers_are_taken_as_seconds_and_rates(self) -> None:
         expectation = Expectation(planned_s=5, fps=24)
