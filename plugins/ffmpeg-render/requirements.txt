@@ -8,7 +8,7 @@
 # The render path (plan, render, verify, effects) needs none of them; scan, beats and beatfit need numpy,
 # reframe needs numpy and OpenCV, captions needs faster-whisper.
 numpy>=2.3
-opencv-contrib-python>=5.0
+opencv-contrib-python>=5.1.0.95
 # Optional: Beat This!, the primary tracker of `ffkit beats`. Without them it falls back to the
 # numpy tracker and says so. The checkpoint is read from the shared weights cache and fetched only by
 # `ffkit doctor weights --fetch beat-this-final0` (the davinci-resolve plugin fills the same cache).
